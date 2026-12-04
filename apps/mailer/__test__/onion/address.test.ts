@@ -8,7 +8,7 @@ import {
 	isOnionHostname,
 	isValidOnionAddress,
 	onionIdentityFiles,
-} from "@zenthcloud/server/utils/onion/address";
+} from "@aether-mailer/server/utils/onion/address";
 import { describe, expect, it } from "vitest";
 
 /**

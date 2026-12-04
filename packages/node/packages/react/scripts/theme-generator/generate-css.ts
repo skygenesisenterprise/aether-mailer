@@ -1,8 +1,8 @@
 /**
- * CSS Generator for ZenthCloud themes
+ * CSS Generator for AetherMailer themes
  *
  * Generates theme CSS files from the centralized token config:
- * - theme-zenth.css   Base theme (@theme tokens + runtime light/dark vars)
+ * - theme-aether.css   Base theme (@theme tokens + runtime light/dark vars)
  * - theme-fedramp.css Override layer for the fedramp theme
  * - themes/light.css  Explicit light-mode token values
  * - themes/dark.css   Explicit dark-mode token values
@@ -23,16 +23,16 @@ const GENERATED_FILE_HEADER = `/**
 `;
 
 const LIGHT_SELECTOR =
-  ':root, [data-zenth-theme="zenth"], [data-theme="zenth"], [data-theme="kumo"]';
+  ':root, [data-aether-theme="aether"], [data-theme="aether"], [data-theme="kumo"]';
 
 const DARK_SELECTOR =
-  '[data-zenth-mode="dark"], [data-mode="dark"], [data-zenth-theme="zenth"][data-zenth-mode="dark"], [data-theme="zenth"][data-mode="dark"], [data-theme="kumo"][data-mode="dark"]';
+  '[data-aether-mode="dark"], [data-mode="dark"], [data-aether-theme="aether"][data-aether-mode="dark"], [data-theme="aether"][data-mode="dark"], [data-theme="kumo"][data-mode="dark"]';
 
 const FEDRAMP_LIGHT_SELECTOR =
-  '[data-zenth-theme="fedramp"], [data-theme="fedramp"]';
+  '[data-aether-theme="fedramp"], [data-theme="fedramp"]';
 
 const FEDRAMP_DARK_SELECTOR =
-  '[data-zenth-mode="dark"] [data-zenth-theme="fedramp"], [data-zenth-theme="fedramp"][data-zenth-mode="dark"], [data-mode="dark"] [data-theme="fedramp"], [data-theme="fedramp"][data-mode="dark"]';
+  '[data-aether-mode="dark"] [data-aether-theme="fedramp"], [data-aether-theme="fedramp"][data-aether-mode="dark"], [data-mode="dark"] [data-theme="fedramp"], [data-theme="fedramp"][data-mode="dark"]';
 
 /** Generate a light-dark() CSS function call. */
 function lightDark(light: string, dark: string): string {
@@ -88,7 +88,7 @@ function renderThemeSelectors(themeName: string): {
   light: string;
   dark: string;
 } {
-  if (themeName === "zenth") {
+  if (themeName === "aether") {
     return { light: LIGHT_SELECTOR, dark: DARK_SELECTOR };
   }
 
@@ -99,14 +99,14 @@ function renderThemeSelectors(themeName: string): {
 }
 
 /**
- * Generate the base ZenthCloud theme CSS.
+ * Generate the base AetherMailer theme CSS.
  * This contains @theme tokens (for Tailwind utility generation) plus
  * explicit mode-scoped variables (avoids transient unresolved light-dark()
  * values during class/DOM mutations).
  */
-export function generateZenthThemeCSS(config: ThemeConfig): string {
+export function generateAetherThemeCSS(config: ThemeConfig): string {
   const lines: string[] = [GENERATED_FILE_HEADER];
-  const entries = collectEntries(config, "zenth");
+  const entries = collectEntries(config, "aether");
 
   lines.push("@theme {");
   for (const entry of entries.text) {
@@ -132,7 +132,7 @@ export function generateZenthThemeCSS(config: ThemeConfig): string {
     lines.push("@theme {");
     lines.push("  /* Typography - text sizes and line heights */");
     for (const [tokenName, def] of Object.entries(config.typography)) {
-      const value = def.theme.zenth;
+      const value = def.theme.aether;
       if (value === undefined) continue;
       lines.push(`  --text-${tokenName}: ${value};`);
     }
@@ -156,7 +156,7 @@ export function generateZenthThemeCSS(config: ThemeConfig): string {
 export function generateModeThemeCSS(
   config: ThemeConfig,
   mode: "light" | "dark",
-  themeName = "zenth",
+  themeName = "aether",
 ): string {
   const entries = collectEntries(config, themeName);
   const selector = renderThemeSelectors(themeName)[mode];
@@ -173,14 +173,14 @@ export function generateModeThemeCSS(
 
 /**
  * Generate a theme override CSS file.
- * Only includes tokens that differ from the base zenth theme.
+ * Only includes tokens that differ from the base aether theme.
  */
 export function generateThemeOverrideCSS(
   config: ThemeConfig,
   themeName: string,
 ): string {
-  if (themeName === "zenth") {
-    throw new Error("Use generateZenthThemeCSS for the base zenth theme");
+  if (themeName === "aether") {
+    throw new Error("Use generateAetherThemeCSS for the base aether theme");
   }
 
   const overrides: string[] = [];
@@ -236,27 +236,27 @@ export function generateThemeOverrideCSS(
 
 /**
  * Generate the legacy `kumo-*` alias layer. Every alias resolves to the new
- * `zenth-*` token, so applications migrating from `@zenthcloud/kumo` keep
+ * `aether-*` token, so applications migrating from `@aether-mailer/kumo` keep
  * their variables working. Deprecated: remove in the next major release.
  */
 export function generateKumoCompatCSS(config: ThemeConfig): string {
-  const entries = collectEntries(config, "zenth");
+  const entries = collectEntries(config, "aether");
   const lines: string[] = [
     GENERATED_FILE_HEADER,
-    "/* @deprecated Legacy kumo-* aliases. Use the zenth-* tokens instead. */",
+    "/* @deprecated Legacy kumo-* aliases. Use the aether-* tokens instead. */",
     "@layer base {",
     `  ${LIGHT_SELECTOR} {`,
   ];
 
   for (const entry of entries.text) {
     lines.push(
-      `    --text-color-kumo-${entry.name.replace(/^zenth-/, "")}: var(--text-color-${entry.name});`,
+      `    --text-color-kumo-${entry.name.replace(/^aether-/, "")}: var(--text-color-${entry.name});`,
     );
   }
 
   for (const entry of entries.color) {
     lines.push(
-      `    --color-kumo-${entry.name.replace(/^zenth-/, "")}: var(--color-${entry.name});`,
+      `    --color-kumo-${entry.name.replace(/^aether-/, "")}: var(--color-${entry.name});`,
     );
   }
 
@@ -295,8 +295,8 @@ export function generateAllThemes(
   const { themes = [...AVAILABLE_THEMES] } = options;
   const files = new Map<string, string>();
 
-  if (themes.includes("zenth")) {
-    files.set("theme-zenth.css", generateZenthThemeCSS(THEME_CONFIG));
+  if (themes.includes("aether")) {
+    files.set("theme-aether.css", generateAetherThemeCSS(THEME_CONFIG));
     files.set(
       "themes/light.css",
       generateModeThemeCSS(THEME_CONFIG, "light"),
@@ -306,7 +306,7 @@ export function generateAllThemes(
   }
 
   for (const themeName of themes) {
-    if (themeName !== "zenth") {
+    if (themeName !== "aether") {
       files.set(
         `theme-${themeName}.css`,
         generateThemeOverrideCSS(THEME_CONFIG, themeName),

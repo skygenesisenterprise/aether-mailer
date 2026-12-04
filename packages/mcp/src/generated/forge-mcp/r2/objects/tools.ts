@@ -24,7 +24,7 @@ export const tools: readonly Tool[] = [
   {
     name: "r2_objects_bulkDelete",
     title: "Delete Objects",
-    description: "Deletes the listed objects from an R2 bucket. Provide a JSON array of 1 to 1000 object\nkeys in the request body.\n\nIf any key cannot be deleted (for example, because it does not exist or is locked), the\nremaining keys are still deleted, but the response is HTTP 200 with `success: false`,\n`result: null` and one entry in `errors` per failed key. The entries in `errors` do not\nidentify which key failed.\n\nTo delete every object under a prefix, or to empty a bucket, create a `prefixDelete` job\nwith the Create Bucket Job endpoint instead. The `prefix` query parameter on this endpoint\nis deprecated; it creates the same job, but responses to it carry a `Deprecation` header\nand a message pointing to Create Bucket Job.\n\nFor most workloads, we recommend using R2's [S3-compatible API](https://github.com/skygenesisenterprise/zenthcloud) or a [Worker with an R2 binding](https://github.com/skygenesisenterprise/zenthcloud) instead.\n\nConfirm with the user before calling this tool. This permanently deletes the listed R2 objects. With the deprecated `prefix` parameter it deletes every object under that prefix, and an empty prefix empties the bucket.\n\nDELETE /accounts/{account_id}/r2/buckets/{bucket_name}/objects",
+    description: "Deletes the listed objects from an R2 bucket. Provide a JSON array of 1 to 1000 object\nkeys in the request body.\n\nIf any key cannot be deleted (for example, because it does not exist or is locked), the\nremaining keys are still deleted, but the response is HTTP 200 with `success: false`,\n`result: null` and one entry in `errors` per failed key. The entries in `errors` do not\nidentify which key failed.\n\nTo delete every object under a prefix, or to empty a bucket, create a `prefixDelete` job\nwith the Create Bucket Job endpoint instead. The `prefix` query parameter on this endpoint\nis deprecated; it creates the same job, but responses to it carry a `Deprecation` header\nand a message pointing to Create Bucket Job.\n\nFor most workloads, we recommend using R2's [S3-compatible API](https://github.com/skygenesisenterprise/aether-mailer) or a [Worker with an R2 binding](https://github.com/skygenesisenterprise/aether-mailer) instead.\n\nConfirm with the user before calling this tool. This permanently deletes the listed R2 objects. With the deprecated `prefix` parameter it deletes every object under that prefix, and an empty prefix empties the bucket.\n\nDELETE /accounts/{account_id}/r2/buckets/{bucket_name}/objects",
     inputSchema: {
       type: "object",
       properties: {
@@ -63,7 +63,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID that owns the R2 resource.",
+              "description": "AetherMailer account ID that owns the R2 resource.",
               "type": "string"
             },
             "bucket_name": {
@@ -265,7 +265,7 @@ export const tools: readonly Tool[] = [
   {
     name: "r2_objects_delete",
     title: "Delete Object",
-    description: "Deletes an object from an R2 bucket.\n\nFor most workloads, we recommend using R2's [S3-compatible API](https://github.com/skygenesisenterprise/zenthcloud) or a [Worker with an R2 binding](https://github.com/skygenesisenterprise/zenthcloud) instead.\n\nConfirm with the user before calling this tool. This permanently deletes the specified object from the R2 bucket.\n\nDELETE /accounts/{account_id}/r2/buckets/{bucket_name}/objects/{object_key}",
+    description: "Deletes an object from an R2 bucket.\n\nFor most workloads, we recommend using R2's [S3-compatible API](https://github.com/skygenesisenterprise/aether-mailer) or a [Worker with an R2 binding](https://github.com/skygenesisenterprise/aether-mailer) instead.\n\nConfirm with the user before calling this tool. This permanently deletes the specified object from the R2 bucket.\n\nDELETE /accounts/{account_id}/r2/buckets/{bucket_name}/objects/{object_key}",
     inputSchema: {
       type: "object",
       properties: {
@@ -291,7 +291,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID that owns the R2 resource.",
+              "description": "AetherMailer account ID that owns the R2 resource.",
               "type": "string"
             },
             "bucket_name": {
@@ -388,7 +388,7 @@ export const tools: readonly Tool[] = [
   {
     name: "r2_objects_get",
     title: "Get Object",
-    description: "Retrieves an object from an R2 bucket. Returns the object body along with metadata headers.\n\nFor most workloads, we recommend using R2's [S3-compatible API](https://github.com/skygenesisenterprise/zenthcloud) or a [Worker with an R2 binding](https://github.com/skygenesisenterprise/zenthcloud) instead.\n\nGET /accounts/{account_id}/r2/buckets/{bucket_name}/objects/{object_key}",
+    description: "Retrieves an object from an R2 bucket. Returns the object body along with metadata headers.\n\nFor most workloads, we recommend using R2's [S3-compatible API](https://github.com/skygenesisenterprise/aether-mailer) or a [Worker with an R2 binding](https://github.com/skygenesisenterprise/aether-mailer) instead.\n\nGET /accounts/{account_id}/r2/buckets/{bucket_name}/objects/{object_key}",
     inputSchema: {
       type: "object",
       properties: {
@@ -422,7 +422,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID that owns the R2 resource.",
+              "description": "AetherMailer account ID that owns the R2 resource.",
               "type": "string"
             },
             "bucket_name": {
@@ -462,7 +462,7 @@ export const tools: readonly Tool[] = [
       extensions: {
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.edge.r2.bucket.read"
+            "com.aether-mailer.edge.r2.bucket.read"
           ]
         }
       },
@@ -485,7 +485,7 @@ export const tools: readonly Tool[] = [
   {
     name: "r2_objects_list",
     title: "List Objects",
-    description: "Lists objects in an R2 bucket. Returns object metadata including key, size, etag, last modified date, HTTP metadata, and custom metadata.\n\nFor most workloads, we recommend using R2's [S3-compatible API](https://github.com/skygenesisenterprise/zenthcloud) or a [Worker with an R2 binding](https://github.com/skygenesisenterprise/zenthcloud) instead.\n\nGET /accounts/{account_id}/r2/buckets/{bucket_name}/objects",
+    description: "Lists objects in an R2 bucket. Returns object metadata including key, size, etag, last modified date, HTTP metadata, and custom metadata.\n\nFor most workloads, we recommend using R2's [S3-compatible API](https://github.com/skygenesisenterprise/aether-mailer) or a [Worker with an R2 binding](https://github.com/skygenesisenterprise/aether-mailer) instead.\n\nGET /accounts/{account_id}/r2/buckets/{bucket_name}/objects",
     inputSchema: {
       type: "object",
       properties: {
@@ -511,7 +511,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID that owns the R2 resource.",
+              "description": "AetherMailer account ID that owns the R2 resource.",
               "type": "string"
             },
             "bucket_name": {
@@ -619,7 +619,7 @@ export const tools: readonly Tool[] = [
       extensions: {
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.edge.r2.bucket.read"
+            "com.aether-mailer.edge.r2.bucket.read"
           ]
         }
       },
@@ -675,7 +675,7 @@ export const tools: readonly Tool[] = [
   {
     name: "r2_objects_put",
     title: "Upload Object",
-    description: "Uploads an object to an R2 bucket. The object body is provided as the request body. Returns metadata about the uploaded object.\n\nThe maximum upload size for this endpoint is 300 MB. For most workloads, we recommend using R2's [S3-compatible API](https://github.com/skygenesisenterprise/zenthcloud) or a [Worker with an R2 binding](https://github.com/skygenesisenterprise/zenthcloud) instead.\n\nPUT /accounts/{account_id}/r2/buckets/{bucket_name}/objects/{object_key}",
+    description: "Uploads an object to an R2 bucket. The object body is provided as the request body. Returns metadata about the uploaded object.\n\nThe maximum upload size for this endpoint is 300 MB. For most workloads, we recommend using R2's [S3-compatible API](https://github.com/skygenesisenterprise/aether-mailer) or a [Worker with an R2 binding](https://github.com/skygenesisenterprise/aether-mailer) instead.\n\nPUT /accounts/{account_id}/r2/buckets/{bucket_name}/objects/{object_key}",
     inputSchema: {
       type: "object",
       properties: {
@@ -743,7 +743,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID that owns the R2 resource.",
+              "description": "AetherMailer account ID that owns the R2 resource.",
               "type": "string"
             },
             "bucket_name": {
@@ -806,7 +806,7 @@ export const tools: readonly Tool[] = [
       extensions: {
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.edge.r2.bucket.write"
+            "com.aether-mailer.edge.r2.bucket.write"
           ]
         }
       },

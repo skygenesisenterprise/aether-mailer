@@ -44,7 +44,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf zones transformations-config get",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${argv.zone ?? argv.zoneId ?? "<zone>"}/settings/transformations_config`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${argv.zone ?? argv.zoneId ?? "<zone>"}/settings/transformations_config`,
 						pathParams: {
 							"zone-id": String(argv.zone ?? argv["zone-id"] ?? ""),
 						},

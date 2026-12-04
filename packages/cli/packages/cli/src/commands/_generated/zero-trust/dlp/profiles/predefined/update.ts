@@ -116,7 +116,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf zero-trust dlp profiles predefined update",
 						method: "PUT",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/dlp/profiles/predefined/${argv["profile-id"] == null ? "<profile-id>" : encodeURIComponent(String(argv["profile-id"]))}`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/dlp/profiles/predefined/${argv["profile-id"] == null ? "<profile-id>" : encodeURIComponent(String(argv["profile-id"]))}`,
 						pathParams: { "profile-id": String(argv["profile-id"] ?? "") },
 						bodyKind: "json",
 						body:

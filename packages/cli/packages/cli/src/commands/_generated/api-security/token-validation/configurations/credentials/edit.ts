@@ -62,7 +62,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 						command:
 							"cf api-security token-validation configurations credentials edit",
 						method: "PATCH",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${argv.zone ?? argv.zoneId ?? "<zone>"}/token_validation/config/${argv["config-id"] == null ? "<config-id>" : encodeURIComponent(String(argv["config-id"]))}/credentials`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${argv.zone ?? argv.zoneId ?? "<zone>"}/token_validation/config/${argv["config-id"] == null ? "<config-id>" : encodeURIComponent(String(argv["config-id"]))}/credentials`,
 						pathParams: {
 							"zone-id": String(argv.zone ?? argv["zone-id"] ?? ""),
 							"config-id": String(argv["config-id"] ?? ""),

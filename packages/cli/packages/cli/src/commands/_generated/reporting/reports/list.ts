@@ -50,7 +50,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf reporting reports list",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/reporting/reports`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/reporting/reports`,
 						pathParams: {},
 						bodyKind: "none",
 					});

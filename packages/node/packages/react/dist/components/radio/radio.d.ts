@@ -9,11 +9,11 @@ export type RadioGroupChangeEventDetails = BaseRadioGroupNamespace.ChangeEventDe
 export declare const KUMO_RADIO_VARIANTS: {
     readonly variant: {
         readonly default: {
-            readonly classes: "ring-zenth-hairline";
+            readonly classes: "ring-aether-hairline";
             readonly description: "Default radio appearance";
         };
         readonly error: {
-            readonly classes: "ring-zenth-danger";
+            readonly classes: "ring-aether-danger";
             readonly description: "Error state for validation failures";
         };
     };
@@ -23,11 +23,11 @@ export declare const KUMO_RADIO_VARIANTS: {
             readonly description: "Standard inline radio item";
         };
         readonly card: {
-            readonly classes: "rounded-lg border border-zenth-hairline bg-zenth-base p-3 hover:not-has-data-checked:bg-zenth-elevated has-data-checked:border-zenth-interact has-data-checked:bg-zenth-tint";
+            readonly classes: "rounded-lg border border-aether-hairline bg-aether-base p-3 hover:not-has-data-checked:bg-aether-elevated has-data-checked:border-aether-interact has-data-checked:bg-aether-tint";
             readonly description: "Choice card appearance with border, padding, and highlighted selection state";
         };
         readonly segmented: {
-            readonly classes: "group relative z-0 my-0 mr-0 -ml-px first:ml-0 inline-flex h-8.5 shrink-0 cursor-pointer items-center border-r last:border-r-0 border-zenth-line/60 bg-transparent px-3 first:pl-2.75 last:pr-2.75 first:rounded-l-lg last:rounded-r-lg text-sm font-medium whitespace-nowrap text-zenth-default select-none has-data-checked:text-zenth-inverse has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-zenth-brand before:absolute before:-z-10 before:left-0 first:before:-left-px before:-right-px before:-inset-y-px first:before:rounded-l-[9px] last:before:rounded-r-[9px] hover:not-has-data-disabled:not-has-data-checked:before:bg-zenth-contrast/7 has-data-checked:before:bg-zenth-contrast";
+            readonly classes: "group relative z-0 my-0 mr-0 -ml-px first:ml-0 inline-flex h-8.5 shrink-0 cursor-pointer items-center border-r last:border-r-0 border-aether-line/60 bg-transparent px-3 first:pl-2.75 last:pr-2.75 first:rounded-l-lg last:rounded-r-lg text-sm font-medium whitespace-nowrap text-aether-default select-none has-data-checked:text-aether-inverse has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-aether-brand before:absolute before:-z-10 before:left-0 first:before:-left-px before:-right-px before:-inset-y-px first:before:rounded-l-[9px] last:before:rounded-r-[9px] hover:not-has-data-disabled:not-has-data-checked:before:bg-aether-contrast/7 has-data-checked:before:bg-aether-contrast";
             readonly description: "Compact grouped-button appearance for short, mutually exclusive options";
         };
     };

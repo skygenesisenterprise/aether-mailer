@@ -22,7 +22,7 @@ import { runWithTelemetry } from "#lib/telemetry/index.js";
 function builder(yargs: Argv<CommonYargsOptions>) {
 	return yargs
 		.usage(
-			"$0 zero-trust access applications revoke-tokens <app-id>\n\nRevokes all tokens issued for an application.\n\nRuns against your account. Pass --zone to run against a zone instead. ZENTHCLOUD_ZONE_ID is ignored."
+			"$0 zero-trust access applications revoke-tokens <app-id>\n\nRevokes all tokens issued for an application.\n\nRuns against your account. Pass --zone to run against a zone instead. AETHER_MAILER_ZONE_ID is ignored."
 		)
 		.positional("app-id", {
 			type: "string",
@@ -70,7 +70,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf zero-trust access applications revoke-tokens",
 						method: "POST",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${accountOrZone}/${accountOrZoneId}/access/apps/${argv["app-id"] == null ? "<app-id>" : encodeURIComponent(String(argv["app-id"]))}/revoke_tokens`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${accountOrZone}/${accountOrZoneId}/access/apps/${argv["app-id"] == null ? "<app-id>" : encodeURIComponent(String(argv["app-id"]))}/revoke_tokens`,
 						pathParams: {
 							"account-or-zone": String(accountOrZone),
 							"account-or-zone-id": String(accountOrZoneId),

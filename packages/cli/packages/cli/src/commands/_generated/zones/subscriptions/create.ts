@@ -43,7 +43,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		.option("rate-plan-externally-managed", {
 			type: "boolean",
 			description:
-				"Whether this rate plan is managed externally from Zenthcloud.",
+				"Whether this rate plan is managed externally from AetherMailer.",
 		})
 		.option("rate-plan-id", {
 			type: "string",
@@ -104,7 +104,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf zones subscriptions create",
 						method: "POST",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${argv.zone ?? argv.zoneId ?? "<zone>"}/subscription`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${argv.zone ?? argv.zoneId ?? "<zone>"}/subscription`,
 						pathParams: {
 							"zone-id": String(argv.zone ?? argv["zone-id"] ?? ""),
 						},

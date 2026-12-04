@@ -1,14 +1,14 @@
 /**
- * Zenthcloud Instance Identity & Certificate Authority — domain model.
+ * AetherMailer Instance Identity & Certificate Authority — domain model.
  *
  * This module is intentionally separate from:
  *  - `utils/tls/certificate` (application TLS certificates served by Traefik), and
  *  - `utils/identity` (human/IdP identity providers: OIDC, SAML, LDAP).
  *
  * It answers the two distinct questions of issue #75:
- *  - **Identity** — *who is this Zenthcloud instance?* → a locally generated key
+ *  - **Identity** — *who is this AetherMailer instance?* → a locally generated key
  *    pair and its X.509 certificate.
- *  - **Entitlement** — *what is it authorized to use?* → a Zenthcloud-signed token
+ *  - **Entitlement** — *what is it authorized to use?* → a AetherMailer-signed token
  *    that grants a product and its capabilities.
  *
  * Identity is not licensing: a valid certificate never by itself grants a
@@ -16,19 +16,19 @@
  */
 
 /**
- * Zenthcloud distribution/flavor running on the host.
+ * AetherMailer distribution/flavor running on the host.
  *
  * `self` is free and autonomous: it bootstraps a local trust anchor and needs no
- * contact with Zenthcloud services. `cloud` and `console` are protected products
- * that require a Zenthcloud-signed entitlement.
+ * contact with AetherMailer services. `cloud` and `console` are protected products
+ * that require a AetherMailer-signed entitlement.
  */
-export const zenthcloudProducts = ["self", "cloud", "console"] as const;
-export type ZenthcloudProduct = (typeof zenthcloudProducts)[number];
+export const aether-mailerProducts = ["self", "cloud", "console"] as const;
+export type AetherMailerProduct = (typeof aether-mailerProducts)[number];
 
-export const zenthcloudProductLabels: Record<ZenthcloudProduct, string> = {
+export const aether-mailerProductLabels: Record<AetherMailerProduct, string> = {
 	self: "Self-hosted",
-	cloud: "Zenthcloud Cloud",
-	console: "Zenthcloud Console",
+	cloud: "AetherMailer Cloud",
+	console: "AetherMailer Console",
 };
 
 /**
@@ -39,7 +39,7 @@ export const zenthcloudProductLabels: Record<ZenthcloudProduct, string> = {
  * naturally. The set is closed and validated: an unknown capability is never
  * trusted because it arrived in a token.
  */
-export const zenthcloudCapabilities = [
+export const aether-mailerCapabilities = [
 	"self.hosted",
 	"self.local-registry",
 	"self.offline",
@@ -50,12 +50,12 @@ export const zenthcloudCapabilities = [
 	"console.fleet",
 	"console.remote-management",
 ] as const;
-export type ZenthcloudCapability = (typeof zenthcloudCapabilities)[number];
+export type AetherMailerCapability = (typeof aether-mailerCapabilities)[number];
 
 /** Capabilities granted by default to each product. */
 export const productCapabilities: Record<
-	ZenthcloudProduct,
-	readonly ZenthcloudCapability[]
+	AetherMailerProduct,
+	readonly AetherMailerCapability[]
 > = {
 	self: ["self.hosted", "self.local-registry", "self.offline"],
 	cloud: ["cloud.control-plane", "cloud.managed-services", "cloud.fleet"],
@@ -67,28 +67,28 @@ export const productCapabilities: Record<
 };
 
 /**
- * Products that must present a Zenthcloud-signed entitlement. `self` is deliberately
+ * Products that must present a AetherMailer-signed entitlement. `self` is deliberately
  * absent: self-hosted must keep working with no online dependency.
  */
-export const protectedProducts: readonly ZenthcloudProduct[] = [
+export const protectedProducts: readonly AetherMailerProduct[] = [
 	"cloud",
 	"console",
 ];
 
-export const isZenthcloudProduct = (value: string): value is ZenthcloudProduct =>
-	(zenthcloudProducts as readonly string[]).includes(value);
+export const isAetherMailerProduct = (value: string): value is AetherMailerProduct =>
+	(aether-mailerProducts as readonly string[]).includes(value);
 
-export const isZenthcloudCapability = (
+export const isAetherMailerCapability = (
 	value: string,
-): value is ZenthcloudCapability =>
-	(zenthcloudCapabilities as readonly string[]).includes(value);
+): value is AetherMailerCapability =>
+	(aether-mailerCapabilities as readonly string[]).includes(value);
 
 /**
  * Private-extension OID carrying the instance identity document in the X.509
- * certificate. The pen is a placeholder until Zenthcloud's IANA PEN is assigned;
+ * certificate. The pen is a placeholder until AetherMailer's IANA PEN is assigned;
  * it only has to stay stable for the lifetime of issued certificates.
  */
-export const ZENTHCLOUD_IDENTITY_EXTENSION_OID = "1.3.6.1.4.1.99999.1.1";
+export const AETHER_MAILER_IDENTITY_EXTENSION_OID = "1.3.6.1.4.1.99999.1.1";
 
 /** Version of the instance identity extension payload. */
 export const INSTANCE_IDENTITY_EXTENSION_VERSION = 1;
@@ -96,23 +96,23 @@ export const INSTANCE_IDENTITY_EXTENSION_VERSION = 1;
 /**
  * Trust anchor a certificate chains to.
  *  - `local` — the instance's own self-signed CA (self-hosted).
- *  - `zenthcloud` — a Zenthcloud-issued CA (cloud/console, managed servers).
+ *  - `aether-mailer` — a AetherMailer-issued CA (cloud/console, managed servers).
  */
-export type TrustAnchorKind = "local" | "zenthcloud";
+export type TrustAnchorKind = "local" | "aether-mailer";
 
 /**
  * Payload embedded in the instance certificate extension. It is *self-asserted
  * identity metadata* (signed by the local CA), not an authorization: the
- * authoritative entitlement travels in a separate Zenthcloud-signed token.
+ * authoritative entitlement travels in a separate AetherMailer-signed token.
  */
 export interface InstanceIdentityDocument {
 	version: number;
 	/** Stable random identifier of this installation. */
 	instanceId: string;
 	/** Product the instance was bootstrapped as. */
-	product: ZenthcloudProduct;
+	product: AetherMailerProduct;
 	/** Capabilities the instance believes it is entitled to. */
-	capabilities: ZenthcloudCapability[];
+	capabilities: AetherMailerCapability[];
 	/** SHA-256 fingerprint (hex) of the instance public key. */
 	subjectKeyFingerprint: string;
 	/** ISO-8601 creation timestamp. */
@@ -122,8 +122,8 @@ export interface InstanceIdentityDocument {
 /** Public metadata extracted from an instance certificate. */
 export interface InstanceCertificateInfo {
 	instanceId: string;
-	product: ZenthcloudProduct;
-	capabilities: ZenthcloudCapability[];
+	product: AetherMailerProduct;
+	capabilities: AetherMailerCapability[];
 	subjectKeyFingerprint: string;
 	createdAt: string;
 	serialNumber: string;
@@ -181,8 +181,8 @@ export interface IdentityDiagnostic {
 /** Public, secret-free description of an installation identity. */
 export interface InstanceIdentity {
 	instanceId: string;
-	product: ZenthcloudProduct;
-	capabilities: ZenthcloudCapability[];
+	product: AetherMailerProduct;
+	capabilities: AetherMailerCapability[];
 	status: InstanceIdentityStatus;
 	trustAnchor: TrustAnchorKind;
 	createdAt: string;
@@ -195,15 +195,15 @@ export interface InstanceIdentity {
 
 /**
  * A signed authorization that answers "what are you authorized to use?".
- * Produced by Zenthcloud's entitlement issuing authority and verified locally with
+ * Produced by AetherMailer's entitlement issuing authority and verified locally with
  * its public key. It is bound to the instance public key so it cannot be copied
  * to another instance.
  */
 export interface EntitlementPayload {
 	version: number;
 	instanceId: string;
-	product: ZenthcloudProduct;
-	capabilities: ZenthcloudCapability[];
+	product: AetherMailerProduct;
+	capabilities: AetherMailerCapability[];
 	/** SHA-256 fingerprint (hex) of the instance public key. */
 	subjectKeyFingerprint: string;
 	issuedAt: string;
@@ -219,7 +219,7 @@ export type EntitlementVerification =
 
 export const TRUST_ANCHOR_LABELS: Record<TrustAnchorKind, string> = {
 	local: "Local instance CA",
-	"zenthcloud": "Zenthcloud issuing CA",
+	"aether-mailer": "AetherMailer issuing CA",
 };
 
 export const INSTANCE_IDENTITY_STATUS_LABELS: Record<

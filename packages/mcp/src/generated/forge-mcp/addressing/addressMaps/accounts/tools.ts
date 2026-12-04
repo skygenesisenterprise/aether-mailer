@@ -24,7 +24,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Identifier of a Zenthcloud account.",
+              "description": "Identifier of a AetherMailer account.",
               "type": "string"
             },
             "address_map_id": {
@@ -32,7 +32,7 @@ export const tools: readonly Tool[] = [
               "type": "string"
             },
             "member_account_id": {
-              "description": "Identifier of a Zenthcloud account.",
+              "description": "Identifier of a AetherMailer account.",
               "type": "string"
             }
           },
@@ -109,7 +109,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Identifier of a Zenthcloud account.",
+              "description": "Identifier of a AetherMailer account.",
               "type": "string"
             },
             "address_map_id": {
@@ -117,7 +117,7 @@ export const tools: readonly Tool[] = [
               "type": "string"
             },
             "member_account_id": {
-              "description": "Identifier of a Zenthcloud account.",
+              "description": "Identifier of a AetherMailer account.",
               "type": "string"
             }
           },

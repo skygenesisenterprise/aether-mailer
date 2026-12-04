@@ -72,7 +72,7 @@ export const tools: readonly Tool[] = [
       extensions: {
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.account.email.sending.create"
+            "com.aether-mailer.api.account.email.sending.create"
           ]
         },
         "x-cfPlanAvailability": {
@@ -157,7 +157,7 @@ export const tools: readonly Tool[] = [
       extensions: {
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.account.email.sending.read"
+            "com.aether-mailer.api.account.email.sending.read"
           ]
         },
         "x-cfPlanAvailability": {
@@ -239,7 +239,7 @@ export const tools: readonly Tool[] = [
       extensions: {
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.account.email.sending.read"
+            "com.aether-mailer.api.account.email.sending.read"
           ]
         },
         "x-cfPlanAvailability": {

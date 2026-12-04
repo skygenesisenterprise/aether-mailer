@@ -5,9 +5,9 @@ import (
 	"encoding/json"
 	"errors"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/cli"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/csr"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/initca"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/csr"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/initca"
 )
 
 var genkeyUsageText = `cfssl genkey -- generate a new key and CSR

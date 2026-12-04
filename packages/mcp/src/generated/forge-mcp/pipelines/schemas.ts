@@ -4,14 +4,14 @@
 import type { JSONObject } from "@modelcontextprotocol/server";
 
 /**
- * The schema of `zenthcloud-pipelines_ConnectionSchema`.
+ * The schema of `aether-mailer-pipelines_ConnectionSchema`.
  */
-export const zenthcloud$$pipelines_ConnectionSchema: JSONObject = {
+export const aether-mailer$$pipelines_ConnectionSchema: JSONObject = {
   "description": "Defines the schema of the events in the data stream.",
   "properties": {
     "fields": {
       "items": {
-        "$ref": "#/$defs/zenthcloud-pipelines_SourceField"
+        "$ref": "#/$defs/aether-mailer-pipelines_SourceField"
       },
       "type": "array"
     },
@@ -30,9 +30,9 @@ export const zenthcloud$$pipelines_ConnectionSchema: JSONObject = {
 };
 
 /**
- * The schema of `zenthcloud-pipelines_FieldType`.
+ * The schema of `aether-mailer-pipelines_FieldType`.
  */
-export const zenthcloud$$pipelines_FieldType: JSONObject = {
+export const aether-mailer$$pipelines_FieldType: JSONObject = {
   "oneOf": [
     {
       "properties": {
@@ -135,7 +135,7 @@ export const zenthcloud$$pipelines_FieldType: JSONObject = {
     {
       "allOf": [
         {
-          "$ref": "#/$defs/zenthcloud-pipelines_TimestampField"
+          "$ref": "#/$defs/aether-mailer-pipelines_TimestampField"
         },
         {
           "properties": {
@@ -170,7 +170,7 @@ export const zenthcloud$$pipelines_FieldType: JSONObject = {
     {
       "allOf": [
         {
-          "$ref": "#/$defs/zenthcloud-pipelines_StructField"
+          "$ref": "#/$defs/aether-mailer-pipelines_StructField"
         },
         {
           "properties": {
@@ -191,7 +191,7 @@ export const zenthcloud$$pipelines_FieldType: JSONObject = {
     {
       "allOf": [
         {
-          "$ref": "#/$defs/zenthcloud-pipelines_ListField"
+          "$ref": "#/$defs/aether-mailer-pipelines_ListField"
         },
         {
           "properties": {
@@ -213,9 +213,9 @@ export const zenthcloud$$pipelines_FieldType: JSONObject = {
 };
 
 /**
- * The schema of `zenthcloud-pipelines_JsonFormat`.
+ * The schema of `aether-mailer-pipelines_JsonFormat`.
  */
-export const zenthcloud$$pipelines_JsonFormat: JSONObject = {
+export const aether-mailer$$pipelines_JsonFormat: JSONObject = {
   "properties": {
     "decimal_encoding": {
       "enum": [
@@ -240,12 +240,12 @@ export const zenthcloud$$pipelines_JsonFormat: JSONObject = {
 };
 
 /**
- * The schema of `zenthcloud-pipelines_ListField`.
+ * The schema of `aether-mailer-pipelines_ListField`.
  */
-export const zenthcloud$$pipelines_ListField: JSONObject = {
+export const aether-mailer$$pipelines_ListField: JSONObject = {
   "properties": {
     "items": {
-      "$ref": "#/$defs/zenthcloud-pipelines_SourceField"
+      "$ref": "#/$defs/aether-mailer-pipelines_SourceField"
     }
   },
   "required": [
@@ -255,9 +255,9 @@ export const zenthcloud$$pipelines_ListField: JSONObject = {
 };
 
 /**
- * The schema of `zenthcloud-pipelines_ParquetFormat`.
+ * The schema of `aether-mailer-pipelines_ParquetFormat`.
  */
-export const zenthcloud$$pipelines_ParquetFormat: JSONObject = {
+export const aether-mailer$$pipelines_ParquetFormat: JSONObject = {
   "properties": {
     "compression": {
       "enum": [
@@ -284,12 +284,12 @@ export const zenthcloud$$pipelines_ParquetFormat: JSONObject = {
 };
 
 /**
- * The schema of `zenthcloud-pipelines_SourceField`.
+ * The schema of `aether-mailer-pipelines_SourceField`.
  */
-export const zenthcloud$$pipelines_SourceField: JSONObject = {
+export const aether-mailer$$pipelines_SourceField: JSONObject = {
   "allOf": [
     {
-      "$ref": "#/$defs/zenthcloud-pipelines_FieldType"
+      "$ref": "#/$defs/aether-mailer-pipelines_FieldType"
     },
     {
       "properties": {
@@ -322,13 +322,13 @@ export const zenthcloud$$pipelines_SourceField: JSONObject = {
 };
 
 /**
- * The schema of `zenthcloud-pipelines_StructField`.
+ * The schema of `aether-mailer-pipelines_StructField`.
  */
-export const zenthcloud$$pipelines_StructField: JSONObject = {
+export const aether-mailer$$pipelines_StructField: JSONObject = {
   "properties": {
     "fields": {
       "items": {
-        "$ref": "#/$defs/zenthcloud-pipelines_SourceField"
+        "$ref": "#/$defs/aether-mailer-pipelines_SourceField"
       },
       "type": "array"
     },
@@ -350,9 +350,9 @@ export const zenthcloud$$pipelines_StructField: JSONObject = {
 };
 
 /**
- * The schema of `zenthcloud-pipelines_TimestampField`.
+ * The schema of `aether-mailer-pipelines_TimestampField`.
  */
-export const zenthcloud$$pipelines_TimestampField: JSONObject = {
+export const aether-mailer$$pipelines_TimestampField: JSONObject = {
   "properties": {
     "unit": {
       "enum": [

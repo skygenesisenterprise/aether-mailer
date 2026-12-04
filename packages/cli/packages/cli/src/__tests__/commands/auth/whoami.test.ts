@@ -1,8 +1,8 @@
-import { writeAuthConfigFile } from "@zenthcloud/workers-auth/cf";
+import { writeAuthConfigFile } from "@aether-mailer/workers-auth/cf";
 import {
 	mockConsoleMethods,
 	runInTempDir,
-} from "@zenthcloud/workers-utils/test-helpers";
+} from "@aether-mailer/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw/http";
 import { describe, expect, it } from "vite-plus/test";
 import { server, setupMsw, TEST_BASE_URL } from "../../helpers/msw.js";
@@ -21,7 +21,7 @@ describe("cf auth whoami", () => {
 		accountResponse: { status: number; body: object },
 		membershipResponse: { status: number; body: object },
 		env: Record<string, string | undefined> = {},
-		baseURL = env.ZENTHCLOUD_API_BASE_URL ?? TEST_BASE_URL
+		baseURL = env.AETHER_MAILER_API_BASE_URL ?? TEST_BASE_URL
 	): Promise<Record<string, unknown>> {
 		server.use(
 			http.get(`${baseURL}/accounts`, () =>
@@ -36,8 +36,8 @@ describe("cf auth whoami", () => {
 			)
 		);
 		await runCf(["auth", "whoami"], {
-			ZENTHCLOUD_API_TOKEN: "test-token",
-			ZENTHCLOUD_API_BASE_URL: TEST_BASE_URL,
+			AETHER_MAILER_API_TOKEN: "test-token",
+			AETHER_MAILER_API_BASE_URL: TEST_BASE_URL,
 			...env,
 		});
 		return JSON.parse(std.getAndClearOut()) as Record<string, unknown>;
@@ -78,8 +78,8 @@ describe("cf auth whoami", () => {
 		);
 
 		await runCf(["auth", "whoami"], {
-			ZENTHCLOUD_API_TOKEN: "test-token",
-			ZENTHCLOUD_API_BASE_URL: TEST_BASE_URL,
+			AETHER_MAILER_API_TOKEN: "test-token",
+			AETHER_MAILER_API_BASE_URL: TEST_BASE_URL,
 		});
 
 		expect(JSON.parse(std.out)).toMatchObject({
@@ -217,14 +217,14 @@ describe("cf auth whoami", () => {
 		{
 			name: "API-base override",
 			baseURL: "https://api.override.test/client/v4",
-			env: { ZENTHCLOUD_API_BASE_URL: "https://api.override.test/client/v4" },
+			env: { AETHER_MAILER_API_BASE_URL: "https://api.override.test/client/v4" },
 		},
 		{
 			name: "compliance region",
-			baseURL: "https://github.com/skygenesisenterprise/zenthcloud",
+			baseURL: "https://github.com/skygenesisenterprise/aether-mailer",
 			env: {
-				ZENTHCLOUD_API_BASE_URL: undefined,
-				ZENTHCLOUD_COMPLIANCE_REGION: "fedramp_high",
+				AETHER_MAILER_API_BASE_URL: undefined,
+				AETHER_MAILER_COMPLIANCE_REGION: "fedramp_high",
 			},
 		},
 	])("verifies scoped tokens using the $name", async ({ baseURL, env }) => {
@@ -286,7 +286,7 @@ describe("cf auth whoami", () => {
 		};
 
 		const output = await runWithAccountResponses(empty, empty, {
-			ZENTHCLOUD_API_TOKEN: undefined,
+			AETHER_MAILER_API_TOKEN: undefined,
 		});
 
 		expect(output.tokenValid).toBe(true);

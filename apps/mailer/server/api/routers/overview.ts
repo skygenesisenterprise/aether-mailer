@@ -2,11 +2,11 @@ import {
 	getAllBackupsForOrganization,
 	getAllDomainsForOrganization,
 	getAllServicesForOrganization,
-} from "@zenthcloud/server";
+} from "@aether-mailer/server";
 import {
 	findMemberByUserId,
 	hasPermission,
-} from "@zenthcloud/server/services/permission";
+} from "@aether-mailer/server/services/permission";
 import { TRPCError } from "@trpc/server";
 import { createTRPCRouter, protectedProcedure, withPermission } from "../trpc";
 

@@ -55,7 +55,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf healthchecks list",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${argv.zone ?? argv.zoneId ?? "<zone>"}/healthchecks`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${argv.zone ?? argv.zoneId ?? "<zone>"}/healthchecks`,
 						pathParams: {
 							"zone-id": String(argv.zone ?? argv["zone-id"] ?? ""),
 						},

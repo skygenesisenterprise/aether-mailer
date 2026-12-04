@@ -1,4 +1,4 @@
-import { createMetricUsage } from "@zenthcloud/server/monitoring/status";
+import { createMetricUsage } from "@aether-mailer/server/monitoring/status";
 import {
 	Check,
 	ChevronDown,
@@ -415,8 +415,8 @@ export function MonitoringOverview() {
 				)}
 
 				{workspace.type === "global" && (
-					<section aria-label="Default zenthcloud instance monitoring">
-						<ContainerFreeMonitoring appName="zenthcloud" />
+					<section aria-label="Default aether-mailer instance monitoring">
+						<ContainerFreeMonitoring appName="aether-mailer" />
 					</section>
 				)}
 

@@ -6,7 +6,7 @@ import {
 	communitySources,
 	db,
 	github,
-} from "@zenthcloud/server/db";
+} from "@aether-mailer/server/db";
 import {
 	and,
 	count,
@@ -19,7 +19,7 @@ import {
 	or,
 	sql,
 } from "drizzle-orm";
-import { findGitProviderById } from "@zenthcloud/server/services/git-provider";
+import { findGitProviderById } from "@aether-mailer/server/services/git-provider";
 import {
 	classifyGithubFailure,
 	describeGithubFailure,
@@ -35,9 +35,9 @@ import {
 	mapGithubRepository,
 	resolveAttentionThresholds,
 	summarizeCommunityHealth,
-} from "@zenthcloud/server/utils/community/mappers";
-import type { Github } from "@zenthcloud/server/services/github";
-import { authGithub } from "@zenthcloud/server/utils/providers/github";
+} from "@aether-mailer/server/utils/community/mappers";
+import type { Github } from "@aether-mailer/server/services/github";
+import { authGithub } from "@aether-mailer/server/utils/providers/github";
 import type { Octokit } from "octokit";
 
 /**

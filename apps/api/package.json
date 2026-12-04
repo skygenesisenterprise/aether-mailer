@@ -1,12 +1,12 @@
 {
-	"name": "@zenthcloud/api",
+	"name": "@aether-mailer/api",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/skygenesisenterprise/zenthcloud.git"
+		"url": "git+https://github.com/skygenesisenterprise/aether-mailer.git"
 	},
-	"homepage": "https://github.com/skygenesisenterprise/zenthcloud",
+	"homepage": "https://github.com/skygenesisenterprise/aether-mailer",
 	"bugs": {
-		"url": "https://github.com/skygenesisenterprise/zenthcloud/issues"
+		"url": "https://github.com/skygenesisenterprise/aether-mailer/issues"
 	},
 	"version": "0.0.1",
 	"type": "module",
@@ -19,7 +19,7 @@
 	},
 	"dependencies": {
 		"inngest": "3.40.1",
-		"@zenthcloud/server": "workspace:*",
+		"@aether-mailer/server": "workspace:*",
 		"@hono/node-server": "^1.14.3",
 		"@hono/zod-validator": "0.9.1",
 		"dotenv": "^16.4.5",

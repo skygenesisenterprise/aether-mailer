@@ -7,10 +7,10 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/certdb/dbconf"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/certdb/sql"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/certinfo"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/cli"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb/dbconf"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb/sql"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/certinfo"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli"
 	"github.com/jmoiron/sqlx"
 )
 

@@ -24,7 +24,7 @@ import { runWithTelemetry } from "#lib/telemetry/index.js";
 function builder(yargs: Argv<CommonYargsOptions>) {
 	return yargs
 		.usage(
-			"$0 logpush account-validate destination delete\n\nValidates destination.\n\nRuns against your account. Pass --zone to run against a zone instead. ZENTHCLOUD_ZONE_ID is ignored."
+			"$0 logpush account-validate destination delete\n\nValidates destination.\n\nRuns against your account. Pass --zone to run against a zone instead. AETHER_MAILER_ZONE_ID is ignored."
 		)
 		.option("destination-conf", {
 			type: "string",
@@ -69,7 +69,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf logpush account-validate destination delete",
 						method: "POST",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${accountOrZone}/${accountOrZoneId}/logpush/validate/destination`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${accountOrZone}/${accountOrZoneId}/logpush/validate/destination`,
 						pathParams: {
 							"account-or-zone": String(accountOrZone),
 							"account-or-zone-id": String(accountOrZoneId),

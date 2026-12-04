@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { Field } from '@zenthcloud/kumo/primitives/field';
+ * import { Field } from '@aether-mailer/kumo/primitives/field';
  * ```
  */
 

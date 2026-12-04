@@ -20,11 +20,11 @@ import { runWithTelemetry } from "#lib/telemetry/index.js";
 function builder(yargs: Argv<CommonYargsOptions>) {
 	return yargs
 		.usage(
-			"$0 tunnels connectors get <connector-id>\n\nRetrieves a connector and its connection details for a Zenthcloud Tunnel, including its zenthcloudd version, architecture, and connected Zenthcloud locations."
+			"$0 tunnels connectors get <connector-id>\n\nRetrieves a connector and its connection details for a AetherMailer Tunnel, including its aether-mailerd version, architecture, and connected AetherMailer locations."
 		)
 		.positional("connector-id", {
 			type: "string",
-			description: "UUID of the Zenthcloud Tunnel connector.",
+			description: "UUID of the AetherMailer Tunnel connector.",
 			demandOption: true,
 		})
 		.option("tunnel-id", {
@@ -43,7 +43,7 @@ type Args = InferArgs<typeof builder>;
 
 const command: CommandModule<CommonYargsOptions, Args> = {
 	command: "get <connector-id>",
-	describe: "Get Zenthcloud Tunnel connector",
+	describe: "Get AetherMailer Tunnel connector",
 	builder,
 	handler: async (argv): Promise<void> =>
 		runWithTelemetry(
@@ -60,7 +60,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf tunnels connectors get",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/cfd_tunnel/${argv["tunnel-id"] == null ? "<tunnel-id>" : encodeURIComponent(String(argv["tunnel-id"]))}/connectors/${argv["connector-id"] == null ? "<connector-id>" : encodeURIComponent(String(argv["connector-id"]))}`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/cfd_tunnel/${argv["tunnel-id"] == null ? "<tunnel-id>" : encodeURIComponent(String(argv["tunnel-id"]))}/connectors/${argv["connector-id"] == null ? "<connector-id>" : encodeURIComponent(String(argv["connector-id"]))}`,
 						pathParams: {
 							"tunnel-id": String(argv["tunnel-id"] ?? ""),
 							"connector-id": String(argv["connector-id"] ?? ""),

@@ -68,7 +68,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf browser-run recording network get",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/browser-rendering/recording/${argv["session-id"] == null ? "<session-id>" : encodeURIComponent(String(argv["session-id"]))}/network`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/browser-rendering/recording/${argv["session-id"] == null ? "<session-id>" : encodeURIComponent(String(argv["session-id"]))}/network`,
 						pathParams: { "session-id": String(argv["session-id"] ?? "") },
 						query: queryParams,
 						bodyKind: "none",

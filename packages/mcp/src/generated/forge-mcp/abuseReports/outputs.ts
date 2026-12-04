@@ -99,9 +99,9 @@ export const abuse$$reports_AuthErrorResponse: JSONObject = {
 };
 
 /**
- * The schema of `abuse-reports_ZenthcloudAPIErrorResponse` in responses.
+ * The schema of `abuse-reports_AetherMailerAPIErrorResponse` in responses.
  */
-export const abuse$$reports_ZenthcloudAPIErrorResponse: JSONObject = {
+export const abuse$$reports_AetherMailerAPIErrorResponse: JSONObject = {
   "properties": {
     "errors": {
       "items": {
@@ -740,7 +740,7 @@ export const abuse$$reports_SubmittedAbuseReportListItem: JSONObject = {
           "enum": [
             "unable_to_confirm",
             "incomplete_report",
-            "not_on_zenthcloud",
+            "not_on_aether-mailer",
             "duplicate_report",
             "content_removed",
             "report_details_mismatch",
@@ -874,7 +874,7 @@ export const abuse$$reports_SubmitterDetails: JSONObject = {
 export const abuse$$reports_UnauthorizedErrorResponse: JSONObject = {
   "oneOf": [
     {
-      "$ref": "#/$defs/abuse-reports_ZenthcloudAPIErrorResponse"
+      "$ref": "#/$defs/abuse-reports_AetherMailerAPIErrorResponse"
     },
     {
       "$ref": "#/$defs/abuse-reports_AuthErrorResponse"

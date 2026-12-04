@@ -2,8 +2,8 @@ import {
 	ExecError,
 	execAsync,
 	execAsyncRemote,
-} from "@zenthcloud/server/utils/process/execAsync";
-import { getRemoteDocker } from "@zenthcloud/server/utils/servers/remote-docker";
+} from "@aether-mailer/server/utils/process/execAsync";
+import { getRemoteDocker } from "@aether-mailer/server/utils/servers/remote-docker";
 import { quote } from "shell-quote";
 
 export const getContainers = async (serverId?: string | null) => {
@@ -135,7 +135,7 @@ export const getContainersByAppNameMatch = async (
 
 const getStackTaskContainers = async (appName: string, serverId?: string) => {
 	try {
-		const divider = "__ZENTHCLOUD_DIVIDER__";
+		const divider = "__AETHER_MAILER_DIVIDER__";
 		const tasksCommand = `docker stack ps ${appName} --no-trunc --filter "desired-state=running" --format 'TASK : {{.ID}} | Name: {{.Name}} | Node: {{.Node}} | CurrentState: {{.CurrentState}} | Error: {{.Error}}'`;
 		const inspectCommand = `docker stack ps ${appName} -q --no-trunc --filter "desired-state=running" | xargs -r docker inspect --format '{{if .Status.ContainerStatus}}TASK : {{.ID}} | ContainerId: {{.Status.ContainerStatus.ContainerID}}{{end}}' 2>/dev/null`;
 		const command = `${tasksCommand} && echo "${divider}" && (${inspectCommand} || true)`;
@@ -600,7 +600,7 @@ export const getNodeApplications = async (serverId?: string) => {
 			.trim()
 			.split("\n")
 			.map((line) => JSON.parse(line))
-			.filter((service) => !service.Name.startsWith("zenthcloud-"));
+			.filter((service) => !service.Name.startsWith("aether-mailer-"));
 
 		return appArray;
 	} catch (error) {
@@ -707,7 +707,7 @@ export const uploadFileToContainer = async (
 		: `/${destinationPath}`;
 
 	const base64Content = fileBuffer.toString("base64");
-	const tempFileName = `zenthcloud-upload-${Date.now()}-${fileName.replace(/[^a-zA-Z0-9.-]/g, "_")}`;
+	const tempFileName = `aether-mailer-upload-${Date.now()}-${fileName.replace(/[^a-zA-Z0-9.-]/g, "_")}`;
 	const tempPath = `/tmp/${tempFileName}`;
 
 	const command = `echo '${base64Content}' | base64 -d > "${tempPath}" && docker cp "${tempPath}" "${containerId}:${normalizedPath}" ; rm -f "${tempPath}"`;
@@ -728,7 +728,7 @@ export const uploadFileToContainer = async (
 export const CONTAINER_FILE_SIZE_LIMIT = 512 * 1024;
 
 const NO_SHELL_UTILITIES_ERROR =
-	"This container image has no shell utilities and its filesystem is not accessible from the Zenthcloud host.";
+	"This container image has no shell utilities and its filesystem is not accessible from the AetherMailer host.";
 
 const isMissingBinaryError = (error: unknown) =>
 	error instanceof ExecError &&
@@ -804,7 +804,7 @@ export const writeContainerFile = async (
 		throw new Error("File is too large to save from the editor (max 512KB)");
 	}
 
-	const tempPath = `/tmp/zenthcloud-edit-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+	const tempPath = `/tmp/aether-mailer-edit-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 	const command = `printf '%s' ${quote([base64Content])} | base64 -d > ${quote([tempPath])} && docker cp ${quote([tempPath])} ${quote([`${containerId}:${filePath}`])}; status=$?; rm -f ${quote([tempPath])}; exit $status`;
 
 	if (serverId) {

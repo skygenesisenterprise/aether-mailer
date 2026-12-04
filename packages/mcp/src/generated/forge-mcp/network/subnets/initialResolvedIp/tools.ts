@@ -46,7 +46,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID",
+              "description": "AetherMailer account ID",
               "type": "string"
             },
             "address_family": {
@@ -131,7 +131,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID",
+              "description": "AetherMailer account ID",
               "type": "string"
             },
             "address_family": {
@@ -178,8 +178,8 @@ export const tools: readonly Tool[] = [
       pathOf: encodePath`/accounts/${"account_id"}/zerotrust/subnets/initial_resolved_ip/${"address_family"}`,
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud One Networks Write",
-          "Zenthcloud One Networks Read"
+          "AetherMailer One Networks Write",
+          "AetherMailer One Networks Read"
         ]
       },
       responses: {

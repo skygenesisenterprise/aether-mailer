@@ -42,8 +42,8 @@ const MonochromeIcon = ({
 	</svg>
 );
 
-export const ZenthcloudIcon = ({ className }: Props) => (
-	<BrandIcon data={brandIcons.zenthcloud} className={className} />
+export const AetherMailerIcon = ({ className }: Props) => (
+	<BrandIcon data={brandIcons.aether-mailer} className={className} />
 );
 
 export const PorkbunIcon = ({ className }: Props) => (
@@ -196,12 +196,12 @@ export const CustomDnsIcon = ({ className }: Props) => (
 );
 
 /**
- * First-party Zenthcloud Internal DNS. Uses the Zenthcloud brand mark published in
- * `public/zenthcloud.png`.
+ * First-party AetherMailer Internal DNS. Uses the AetherMailer brand mark published in
+ * `public/aether-mailer.png`.
  */
-export const ZenthcloudInternalIcon = ({ className }: Props) => (
+export const AetherMailerInternalIcon = ({ className }: Props) => (
 	<Image
-		src="/zenthcloud.png"
+		src="/aether-mailer.png"
 		alt=""
 		aria-hidden="true"
 		width={1254}
@@ -211,7 +211,7 @@ export const ZenthcloudInternalIcon = ({ className }: Props) => (
 );
 
 export const dnsProviderIcons = {
-	zenthcloud: ZenthcloudIcon,
+	aether-mailer: AetherMailerIcon,
 	route53: Route53Icon,
 	porkbun: PorkbunIcon,
 	infomaniak: InfomaniakIcon,
@@ -233,7 +233,7 @@ export const dnsProviderIcons = {
 	coredns: CorednsIcon,
 	unbound: UnboundIcon,
 	custom: CustomDnsIcon,
-	"zenthcloud-internal": ZenthcloudInternalIcon,
+	"aether-mailer-internal": AetherMailerInternalIcon,
 } as const;
 
 export type DnsProviderIconKey = keyof typeof dnsProviderIcons;

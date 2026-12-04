@@ -73,7 +73,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf realtime kit livestreams get",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/realtime/kit/${argv["app-id"] == null ? "<app-id>" : encodeURIComponent(String(argv["app-id"]))}/livestreams/${argv["livestream-id"] == null ? "<livestream-id>" : encodeURIComponent(String(argv["livestream-id"]))}`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/realtime/kit/${argv["app-id"] == null ? "<app-id>" : encodeURIComponent(String(argv["app-id"]))}/livestreams/${argv["livestream-id"] == null ? "<livestream-id>" : encodeURIComponent(String(argv["livestream-id"]))}`,
 						pathParams: {
 							"app-id": String(argv["app-id"] ?? ""),
 							"livestream-id": String(argv["livestream-id"] ?? ""),

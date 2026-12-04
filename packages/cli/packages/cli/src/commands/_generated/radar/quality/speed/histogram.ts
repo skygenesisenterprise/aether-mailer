@@ -15,7 +15,7 @@ import { runWithTelemetry } from "#lib/telemetry/index.js";
 function builder(yargs: Argv<CommonYargsOptions>) {
 	return yargs
 		.usage(
-			"$0 radar quality speed histogram\n\nRetrieves a histogram from the previous 90 days of Zenthcloud Speed Test data, split into fixed bandwidth (Mbps), latency (ms), or jitter (ms) buckets."
+			"$0 radar quality speed histogram\n\nRetrieves a histogram from the previous 90 days of AetherMailer Speed Test data, split into fixed bandwidth (Mbps), latency (ms), or jitter (ms) buckets."
 		)
 		.option("name", {
 			type: "string",
@@ -97,7 +97,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf radar quality speed histogram",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer`,
 						pathParams: {},
 						query: queryParams,
 						bodyKind: "none",

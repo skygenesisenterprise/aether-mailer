@@ -1,5 +1,5 @@
 import { CheckCircleIcon, XCircleIcon } from "@phosphor-icons/react";
-import { cn, Text } from "@zenthcloud/kumo";
+import { cn, Text } from "@aether-mailer/kumo";
 import type { ReactNode } from "react";
 
 interface DesignTipProps {

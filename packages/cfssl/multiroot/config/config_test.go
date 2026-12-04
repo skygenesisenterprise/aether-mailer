@@ -5,7 +5,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/log"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
 
 	_ "github.com/mattn/go-sqlite3" // import just to initialize SQLite for testing
 )

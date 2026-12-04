@@ -89,7 +89,7 @@ function AuditLogsContent() {
 							Audit Logs
 						</h1>
 						<p className="text-sm text-muted-foreground">
-							Track user and administrative actions across your Zenthcloud
+							Track user and administrative actions across your AetherMailer
 							organization.
 						</p>
 					</div>

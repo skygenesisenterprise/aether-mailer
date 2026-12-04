@@ -1,4 +1,4 @@
-// Generated from zenthcloud/workers-sdk@c2bb4c815. Do not rename cases.
+// Generated from aether-mailer/workers-sdk@c2bb4c815. Do not rename cases.
 import { describe, it } from "vite-plus/test";
 
 const groups = [
@@ -207,9 +207,9 @@ const groups = [
 		ancestors: ["loadNewConfig", "file presence"],
 		status: "skip",
 		names: [
-			"throws a UserError when zenthcloud.config.ts is missing",
-			"loads zenthcloud.config.ts alone (no wrangler.config.ts)",
-			"loads both zenthcloud.config.ts and wrangler.config.ts and merges them",
+			"throws a UserError when aether-mailer.config.ts is missing",
+			"loads aether-mailer.config.ts alone (no wrangler.config.ts)",
+			"loads both aether-mailer.config.ts and wrangler.config.ts and merges them",
 		],
 	},
 	{
@@ -217,9 +217,9 @@ const groups = [
 		ancestors: ["loadNewConfig", "ctx.mode propagation"],
 		status: "skip",
 		names: [
-			"passes args.env into the function-form zenthcloud.config.ts",
-			"falls back to ZENTHCLOUD_ENV when args.env is not provided",
-			"uses undefined when neither args.env nor ZENTHCLOUD_ENV is set",
+			"passes args.env into the function-form aether-mailer.config.ts",
+			"falls back to AETHER_MAILER_ENV when args.env is not provided",
+			"uses undefined when neither args.env nor AETHER_MAILER_ENV is set",
 			"passes ctx.mode into the function-form wrangler.config.ts",
 		],
 	},
@@ -247,7 +247,7 @@ const groups = [
 		ancestors: ["loadNewConfig", "worker schema validation"],
 		status: "skip",
 		names: [
-			"throws when zenthcloud.config.ts has invalid types",
+			"throws when aether-mailer.config.ts has invalid types",
 			"formats Zod errors with dotted paths",
 		],
 	},
@@ -347,7 +347,7 @@ const groups = [
 		ancestors: ["pages project delete"],
 		status: "skip",
 		names: [
-			"should override cached accountId with ZENTHCLOUD_ACCOUNT_ID environmental variable if provided",
+			"should override cached accountId with AETHER_MAILER_ACCOUNT_ID environmental variable if provided",
 		],
 	},
 	{

@@ -63,7 +63,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Specify the Zenthcloud account identifier.",
+              "description": "Specify the AetherMailer account identifier.",
               "type": "string"
             }
           },
@@ -185,7 +185,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Specify the Zenthcloud account identifier.",
+              "description": "Specify the AetherMailer account identifier.",
               "type": "string"
             }
           },
@@ -290,7 +290,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Specify the Zenthcloud account identifier.",
+              "description": "Specify the AetherMailer account identifier.",
               "type": "string"
             }
           },

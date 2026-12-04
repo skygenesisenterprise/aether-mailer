@@ -1,1 +1,1 @@
-export * from "@zenthcloud/config/public";
+export * from "@aether-mailer/config/public";

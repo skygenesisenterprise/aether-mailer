@@ -1,7 +1,7 @@
 import {
 	getBackupOverviewIcon,
 	getServiceOverviewIcon,
-} from "@zenthcloud/server/services/overview";
+} from "@aether-mailer/server/services/overview";
 import { describe, expect, test } from "vitest";
 
 describe("getServiceOverviewIcon", () => {

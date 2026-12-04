@@ -118,7 +118,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.user.update"
+            "com.aether-mailer.api.user.update"
           ]
         },
         "x-cfPlanAvailability": {
@@ -185,7 +185,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.user.read"
+            "com.aether-mailer.api.user.read"
           ]
         },
         "x-cfPlanAvailability": {

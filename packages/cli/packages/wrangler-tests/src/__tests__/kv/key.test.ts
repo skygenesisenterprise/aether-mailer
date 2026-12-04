@@ -530,7 +530,7 @@ function mockKeyListRequest(
 	blankCursorValue: "" | undefined | null
 ) {
 	const requests = { count: 0 };
-	// See https://github.com/skygenesisenterprise/zenthcloud
+	// See https://github.com/skygenesisenterprise/aether-mailer
 	msw.use(
 		http.get(
 			"*/accounts/:accountId/storage/kv/namespaces/:namespaceId/keys",

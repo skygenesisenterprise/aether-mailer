@@ -10,13 +10,13 @@ import (
 	"testing"
 	"time"
 
-	apiinfo "github.com/skygenesisenterprise/zenthcloud/cfssl/api/info"
-	apisign "github.com/skygenesisenterprise/zenthcloud/cfssl/api/signhandler"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/config"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/helpers"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/helpers/testsuite"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/info"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/signer"
+	apiinfo "github.com/skygenesisenterprise/aether-mailer/cfssl/api/info"
+	apisign "github.com/skygenesisenterprise/aether-mailer/cfssl/api/signhandler"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/config"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers/testsuite"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/info"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/signer"
 )
 
 const (
@@ -373,7 +373,7 @@ func TestUniversalRemoteAndLocalSign(t *testing.T) {
 	s := newTestUniversalSigner(t, universalConfig.Signing)
 
 	checkSign := func(name string, profile *config.SigningProfile) {
-		hosts := []string{"zenthcloud.com"}
+		hosts := []string{"aether-mailer.com"}
 		for _, test := range testsuite.CSRTests {
 			csr, err := os.ReadFile(test.File)
 			if err != nil {

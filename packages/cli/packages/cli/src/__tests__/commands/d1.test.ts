@@ -1,4 +1,4 @@
-import { runInTempDir } from "@zenthcloud/workers-utils/test-helpers";
+import { runInTempDir } from "@aether-mailer/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw/http";
 import {
 	afterEach,
@@ -14,10 +14,10 @@ import { runCf } from "../helpers/run-cf.js";
 /**
  * End-to-end network tests for `cf d1` commands, driven through the real
  * `runMain` → yargs → API client → `globalThis.fetch` stack with MSW standing
- * in for the Zenthcloud API.
+ * in for the AetherMailer API.
  *
  * d1 endpoints are account-scoped (`/accounts/{id}/d1/database/...`),
- * with the account id resolved from `ZENTHCLOUD_ACCOUNT_ID` (set in ENV
+ * with the account id resolved from `AETHER_MAILER_ACCOUNT_ID` (set in ENV
  * so no interactive picker / `/accounts` round-trip fires). The
  * d1-distinctive case is `d1 query <id> --sql`, which POSTs a SQL
  * payload to `.../query` — asserted on the request body here. The rest
@@ -35,9 +35,9 @@ describe("cf d1 (network)", () => {
 	setupMsw();
 
 	const ENV = {
-		ZENTHCLOUD_API_TOKEN: "test-token",
-		ZENTHCLOUD_API_BASE_URL: TEST_BASE_URL,
-		ZENTHCLOUD_ACCOUNT_ID: "test-account",
+		AETHER_MAILER_API_TOKEN: "test-token",
+		AETHER_MAILER_API_BASE_URL: TEST_BASE_URL,
+		AETHER_MAILER_ACCOUNT_ID: "test-account",
 	};
 	const ACCT = `${TEST_BASE_URL}/accounts/test-account`;
 

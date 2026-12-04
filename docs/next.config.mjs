@@ -47,7 +47,7 @@ const config = {
 		remotePatterns: [
 			{
 				protocol: "https",
-				hostname: "templates.zenthcloud.com",
+				hostname: "templates.aether-mailer.com",
 			},
 		],
 	},

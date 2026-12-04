@@ -20,22 +20,22 @@ export function NavLinks() {
 	const links = [
 		{
 			text: "Login",
-			url: "https://dash.zenthcloud.com/",
+			url: "https://dash.aether-mailer.com/",
 			icon: LogIn,
 		},
 		{
 			text: "Sign Up",
-			url: "https://dash.zenthcloud.com/register",
+			url: "https://dash.aether-mailer.com/register",
 			icon: UserPlus,
 		},
 		{
 			text: "Website",
-			url: "https://zenthcloud.com",
+			url: "https://aether-mailer.com",
 			icon: Globe,
 		},
 		{
 			text: "Templates",
-			url: "https://templates.zenthcloud.com",
+			url: "https://templates.aether-mailer.com",
 			icon: LayoutGrid,
 		},
 		{
@@ -60,12 +60,12 @@ export function NavLinks() {
 		},
 		{
 			text: "Github",
-			url: "https://github.com/skygenesisenterprise/zenthcloud",
+			url: "https://github.com/skygenesisenterprise/aether-mailer",
 			icon: Github,
 		},
 		{
 			text: "Blog",
-			url: "https://zenthcloud.com/blog",
+			url: "https://aether-mailer.com/blog",
 			icon: Rss,
 		},
 	];

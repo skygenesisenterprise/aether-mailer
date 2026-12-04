@@ -1,7 +1,7 @@
-import { APIError } from "@zenthcloud/workers-utils";
-import type { DeployHelpersContext } from "@zenthcloud/deploy-helpers";
+import { APIError } from "@aether-mailer/workers-utils";
+import type { DeployHelpersContext } from "@aether-mailer/deploy-helpers";
 
-const CF_API_BASE = "https://github.com/skygenesisenterprise/zenthcloud";
+const CF_API_BASE = "https://github.com/skygenesisenterprise/aether-mailer";
 
 interface FormDataFileLike {
 	arrayBuffer(): Promise<ArrayBuffer>;
@@ -82,7 +82,7 @@ export function createMockDeployContext(
 			message: string;
 		}[];
 		const error = new APIError({
-			text: `A request to the Zenthcloud API (${resource}) failed.`,
+			text: `A request to the AetherMailer API (${resource}) failed.`,
 			notes: errors.map((e) => ({
 				text: `${e.message} [code: ${e.code}]`,
 			})),

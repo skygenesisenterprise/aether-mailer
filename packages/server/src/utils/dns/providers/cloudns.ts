@@ -1,4 +1,4 @@
-import type { cloudnsDnsConfigSchema } from "@zenthcloud/server/db/schema";
+import type { cloudnsDnsConfigSchema } from "@aether-mailer/server/db/schema";
 import type { z } from "zod";
 import { createDnsHttp, stripTrailingDot, toSubdomain } from "../http";
 import type { DnsClient } from "../types";

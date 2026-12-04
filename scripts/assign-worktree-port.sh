@@ -8,7 +8,7 @@ if [ -z "$WORKTREE_PATH" ]; then
 	exit 0
 fi
 
-ENV_FILE="$WORKTREE_PATH/apps/zenthcloud/.env"
+ENV_FILE="$WORKTREE_PATH/apps/aether-mailer/.env"
 if [ ! -f "$ENV_FILE" ]; then
 	exit 0
 fi
@@ -19,4 +19,4 @@ sed -i.bak "s/^PORT=.*/PORT=$FREE_PORT/" "$ENV_FILE"
 sed -i.bak -E "s#^(BETTER_AUTH_URL=https?://[^:/]+):[0-9]+#\1:$FREE_PORT#" "$ENV_FILE"
 rm -f "$ENV_FILE.bak"
 
-echo "Worktree $WORKTREE_PATH -> zenthcloud dev PORT=$FREE_PORT"
+echo "Worktree $WORKTREE_PATH -> aether-mailer dev PORT=$FREE_PORT"

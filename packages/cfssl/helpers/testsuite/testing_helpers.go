@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/config"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/csr"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/config"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/csr"
 )
 
 // CFSSLServerData is the data with which a server is initialized. These fields

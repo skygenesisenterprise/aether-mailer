@@ -142,7 +142,7 @@ function getMapName(geoJson: MapGeoJson, mapName?: string) {
   const existing = geoJsonMapNames.get(geoJson);
   if (existing) return existing;
 
-  const generated = `zenth-map-${hashString(JSON.stringify(geoJson))}`;
+  const generated = `aether-map-${hashString(JSON.stringify(geoJson))}`;
   geoJsonMapNames.set(geoJson, generated);
   return generated;
 }
@@ -447,12 +447,12 @@ function BubbleMapRoot<T>(
         ? {
             trigger: "item",
             triggerOn: "mousemove",
-            backgroundColor: "var(--color-zenth-base)",
-            borderColor: "var(--color-zenth-line)",
+            backgroundColor: "var(--color-aether-base)",
+            borderColor: "var(--color-aether-line)",
             borderWidth: 1,
             padding: 8,
             textStyle: {
-              color: "var(--text-color-zenth-default)",
+              color: "var(--text-color-aether-default)",
               fontSize: 13,
             },
             extraCssText: "border-radius: 0.5rem;",
@@ -474,7 +474,7 @@ function BubbleMapRoot<T>(
                 : "";
               const valueStr =
                 v !== undefined
-                  ? `<span style="color:var(--text-color-zenth-subtle)">${escapeHtml(valueFormat(v))}</span>`
+                  ? `<span style="color:var(--text-color-aether-subtle)">${escapeHtml(valueFormat(v))}</span>`
                   : "";
               return `<div style="display:flex;flex-direction:column;gap:2px;">${nameStr}${valueStr}</div>`;
             },
@@ -852,12 +852,12 @@ function ChoroplethMapRoot<T>(
         ? {
             trigger: "item",
             triggerOn: "mousemove",
-            backgroundColor: "var(--color-zenth-base)",
-            borderColor: "var(--color-zenth-line)",
+            backgroundColor: "var(--color-aether-base)",
+            borderColor: "var(--color-aether-line)",
             borderWidth: 1,
             padding: 8,
             textStyle: {
-              color: "var(--text-color-zenth-default)",
+              color: "var(--text-color-aether-default)",
               fontSize: 13,
             },
             extraCssText: "border-radius: 0.5rem;",
@@ -880,7 +880,7 @@ function ChoroplethMapRoot<T>(
                 : "";
               const valueStr =
                 v !== undefined
-                  ? `<span style="color:var(--text-color-zenth-subtle)">${escapeHtml(valueFormat(v))}</span>`
+                  ? `<span style="color:var(--text-color-aether-subtle)">${escapeHtml(valueFormat(v))}</span>`
                   : "";
               return `<div style="display:flex;flex-direction:column;gap:2px;">${nameStr}${valueStr}</div>`;
             },

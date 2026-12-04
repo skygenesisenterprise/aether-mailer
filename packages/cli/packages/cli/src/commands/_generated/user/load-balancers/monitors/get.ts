@@ -49,7 +49,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf user load-balancers monitors get",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${argv["monitor-id"] == null ? "<monitor-id>" : encodeURIComponent(String(argv["monitor-id"]))}`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${argv["monitor-id"] == null ? "<monitor-id>" : encodeURIComponent(String(argv["monitor-id"]))}`,
 						pathParams: { "monitor-id": String(argv["monitor-id"] ?? "") },
 						bodyKind: "none",
 					});

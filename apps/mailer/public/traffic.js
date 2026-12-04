@@ -2,13 +2,13 @@
 // written for evergreen browsers only (defer + fetch/sendBeacon), and it is not
 // part of the TypeScript build: tsconfig includes `*.js` with `checkJs`.
 /**
- * Zenthcloud Traffic Manager — web instrumentation.
+ * AetherMailer Traffic Manager — web instrumentation.
  *
  * First-party, dependency-free and deliberately small. Include it on a watched
  * property with its public key:
  *
- *   <script defer src="https://<zenthcloud-host>/traffic.js"
- *           data-property-key="pk_..." data-endpoint="https://<zenthcloud-host>"></script>
+ *   <script defer src="https://<aether-mailer-host>/traffic.js"
+ *           data-property-key="pk_..." data-endpoint="https://<aether-mailer-host>"></script>
  *
  * What it sends: the current path, the referrer host, an event name when one is
  * tracked, and two random identifiers kept in the browser (session in
@@ -19,13 +19,13 @@
  * Sessions: a session ends after 30 minutes without activity.
  * Visitors: the visitor identifier is reset after 180 days.
  * Opt-out: `navigator.doNotTrack === "1"`, `window.globalPrivacyControl`, or
- * `localStorage.zenthcloudtraffic_optout = "1"` disables everything.
+ * `localStorage.aether-mailertraffic_optout = "1"` disables everything.
  *
- * Public API: `window.zenthcloudTraffic.track("event_name")` and
- * `window.zenthcloudTraffic.pageview()`.
+ * Public API: `window.aether-mailerTraffic.track("event_name")` and
+ * `window.aether-mailerTraffic.pageview()`.
  */
 (() => {
-	if (window.zenthcloudTraffic?.version) {
+	if (window.aether-mailerTraffic?.version) {
 		return;
 	}
 
@@ -67,7 +67,7 @@
 
 	let optedOut = false;
 	try {
-		optedOut = window.localStorage.getItem("zenthcloudtraffic_optout") === "1";
+		optedOut = window.localStorage.getItem("aether-mailertraffic_optout") === "1";
 	} catch {
 		// Storage denied (private mode, cookie policy): stay quiet rather than
 		// degrade into a stateless ping for every page view.
@@ -126,27 +126,27 @@
 
 	const sessionId = () => {
 		const now = Date.now();
-		const stored = readJson("zenthcloudtraffic_session", window.sessionStorage);
+		const stored = readJson("aether-mailertraffic_session", window.sessionStorage);
 		if (
 			stored &&
 			typeof stored.id === "string" &&
 			typeof stored.at === "number" &&
 			now - stored.at < SESSION_TIMEOUT_MS
 		) {
-			writeJson("zenthcloudtraffic_session", window.sessionStorage, {
+			writeJson("aether-mailertraffic_session", window.sessionStorage, {
 				id: stored.id,
 				at: now,
 			});
 			return stored.id;
 		}
 		const created = { id: randomId(24), at: now };
-		writeJson("zenthcloudtraffic_session", window.sessionStorage, created);
+		writeJson("aether-mailertraffic_session", window.sessionStorage, created);
 		return created.id;
 	};
 
 	const visitorId = () => {
 		const now = Date.now();
-		const stored = readJson("zenthcloudtraffic_visitor", window.localStorage);
+		const stored = readJson("aether-mailertraffic_visitor", window.localStorage);
 		if (
 			stored &&
 			typeof stored.id === "string" &&
@@ -156,7 +156,7 @@
 			return stored.id;
 		}
 		const created = { id: randomId(24), at: now };
-		writeJson("zenthcloudtraffic_visitor", window.localStorage, created);
+		writeJson("aether-mailertraffic_visitor", window.localStorage, created);
 		return created.id;
 	};
 
@@ -256,7 +256,7 @@
 	const patchHistory = () => {
 		for (const method of ["pushState", "replaceState"]) {
 			const original = window.history[method];
-			if (typeof original !== "function" || original.__zenthcloudPatched) {
+			if (typeof original !== "function" || original.__aether-mailerPatched) {
 				continue;
 			}
 			const patched = (...args) => {
@@ -264,13 +264,13 @@
 				pageview();
 				return result;
 			};
-			patched.__zenthcloudPatched = true;
+			patched.__aether-mailerPatched = true;
 			window.history[method] = patched;
 		}
 		window.addEventListener("popstate", pageview);
 	};
 
-	window.zenthcloudTraffic = {
+	window.aether-mailerTraffic = {
 		version: "1.0.0",
 		track,
 		pageview,

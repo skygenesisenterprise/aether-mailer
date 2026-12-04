@@ -1,15 +1,15 @@
 /**
- * ZenthCloud — design tokens
+ * AetherMailer — design tokens
  *
  * Token-only entry point. Import this when the host application wants the
- * ZenthCloud variables without any component or utility CSS:
+ * AetherMailer variables without any component or utility CSS:
  *
- *   import "@zenthcloud/react/tokens.css";
+ *   import "@aether-mailer/react/tokens.css";
  *
  * Then import a theme layer:
  *
- *   import "@zenthcloud/react/themes/light.css";
- *   import "@zenthcloud/react/themes/dark.css";
+ *   import "@aether-mailer/react/themes/light.css";
+ *   import "@aether-mailer/react/themes/dark.css";
  */
 @import "./tokens/colors.css";
 @import "./tokens/typography.css";
@@ -18,5 +18,5 @@
 @import "./tokens/shadows.css";
 @import "./tokens/motion.css";
 @import "./tokens/z-index.css";
-@import "./theme-zenth.css";
+@import "./theme-aether.css";
 @import "./tokens/aliases.css";

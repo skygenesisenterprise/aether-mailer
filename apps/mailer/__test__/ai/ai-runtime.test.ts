@@ -4,13 +4,13 @@ import {
 	getCapabilityWarnings,
 	getModelCapabilities,
 	resolveAiProviderId,
-} from "@zenthcloud/server/utils/ai/contracts";
-import { toAiSettingView } from "@zenthcloud/server/services/ai";
+} from "@aether-mailer/server/utils/ai/contracts";
+import { toAiSettingView } from "@aether-mailer/server/services/ai";
 import {
 	AiRuntimeError,
 	normalizeAiError,
 	validateAiEndpointUrl,
-} from "@zenthcloud/server/utils/ai/runtime";
+} from "@aether-mailer/server/utils/ai/runtime";
 
 describe("resolveAiProviderId", () => {
 	it("resolves known provider hostnames", () => {

@@ -5,14 +5,14 @@ import (
 	"encoding/json"
 	"errors"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/api/generator"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/cli"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/cli/genkey"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/cli/sign"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/csr"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/initca"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/log"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/signer"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/api/generator"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli/genkey"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli/sign"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/csr"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/initca"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/signer"
 )
 
 var gencertUsageText = `cfssl gencert -- generate a new key and signed certificate

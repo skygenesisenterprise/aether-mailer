@@ -1,12 +1,12 @@
 import { listTunnels } from "../../../lib/api-operations.js";
 import { isUUID } from "../../../lib/resolve.js";
-import type { Zenthcloud } from "../../../lib/auth.js";
+import type { AetherMailer } from "../../../lib/auth.js";
 import getTunnelTokenOperation from "#operations/tunnels/token/get.js";
 
 const TUNNEL_LIST_PAGE_SIZE = 1000;
 
 export async function resolveTunnelId(
-	client: Zenthcloud,
+	client: AetherMailer,
 	accountId: string,
 	nameOrId: string
 ): Promise<string> {
@@ -62,7 +62,7 @@ export async function resolveTunnelId(
 }
 
 export async function getTunnelToken(
-	client: Zenthcloud,
+	client: AetherMailer,
 	accountId: string,
 	tunnelId: string
 ): Promise<string> {

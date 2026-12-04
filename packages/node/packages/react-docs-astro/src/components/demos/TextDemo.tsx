@@ -1,4 +1,4 @@
-import { Text } from "@zenthcloud/kumo";
+import { Text } from "@aether-mailer/kumo";
 
 export function TextVariantsDemo() {
   return (

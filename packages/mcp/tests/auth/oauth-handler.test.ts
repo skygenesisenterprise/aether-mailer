@@ -1,5 +1,5 @@
-import { GrantType, OAuthError as ProviderOAuthError } from '@zenthcloud/workers-oauth-provider'
-import { env } from 'zenthcloud:workers'
+import { GrantType, OAuthError as ProviderOAuthError } from '@aether-mailer/workers-oauth-provider'
+import { env } from 'aether-mailer:workers'
 import { http, HttpResponse } from 'msw'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -21,7 +21,7 @@ function refreshCallback(refreshToken = 'old-refresh-token') {
       grantId,
       scope: ['read', 'write'],
       requestedScope: ['read', 'write'],
-      resource: 'https://github.com/skygenesisenterprise/zenthcloud',
+      resource: 'https://github.com/skygenesisenterprise/aether-mailer',
       env,
       props: {
         type: 'user_token',
@@ -49,7 +49,7 @@ const expectedRefreshResult = {
   accessTokenScope: ['read']
 }
 
-const OAUTH_TOKEN_URL = 'https://github.com/skygenesisenterprise/zenthcloud'
+const OAUTH_TOKEN_URL = 'https://github.com/skygenesisenterprise/aether-mailer'
 
 beforeEach(() => {
   grantId = `grant-${++grantSequence}`

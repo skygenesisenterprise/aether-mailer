@@ -7,7 +7,7 @@ import (
 	"io"
 	"net"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/scan/crypto/tls"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/scan/crypto/tls"
 )
 
 // Connectivity contains scanners testing basic connectivity to the host
@@ -18,9 +18,9 @@ var Connectivity = &Family{
 			"Host can be resolved through DNS",
 			dnsLookupScan,
 		},
-		"ZenthCloudStatus": {
-			"Host is on ZenthCloud",
-			onZenthCloudScan,
+		"AetherMailerStatus": {
+			"Host is on AetherMailer",
+			onAetherMailerScan,
 		},
 		"TCPDial": {
 			"Host accepts TCP connection",
@@ -53,7 +53,7 @@ var (
 	cfNetsErr error
 )
 
-func initOnZenthCloudScan() ([]*net.IPNet, error) {
+func initOnAetherMailerScan() ([]*net.IPNet, error) {
 	// Propagate previous errors and don't attempt to re-download.
 	if cfNetsErr != nil {
 		return nil, cfNetsErr
@@ -64,17 +64,17 @@ func initOnZenthCloudScan() ([]*net.IPNet, error) {
 		return cfNets, nil
 	}
 
-	// Download ZenthCloud CIDR ranges and parse them.
-	v4resp, err := Client.Get("https://github.com/skygenesisenterprise/zenthcloud")
+	// Download AetherMailer CIDR ranges and parse them.
+	v4resp, err := Client.Get("https://github.com/skygenesisenterprise/aether-mailer")
 	if err != nil {
-		cfNetsErr = fmt.Errorf("Couldn't download ZenthCloud IPs: %v", err)
+		cfNetsErr = fmt.Errorf("Couldn't download AetherMailer IPs: %v", err)
 		return nil, cfNetsErr
 	}
 	defer v4resp.Body.Close()
 
-	v6resp, err := Client.Get("https://github.com/skygenesisenterprise/zenthcloud")
+	v6resp, err := Client.Get("https://github.com/skygenesisenterprise/aether-mailer")
 	if err != nil {
-		cfNetsErr = fmt.Errorf("Couldn't download ZenthCloud IPs: %v", err)
+		cfNetsErr = fmt.Errorf("Couldn't download AetherMailer IPs: %v", err)
 		return nil, cfNetsErr
 	}
 	defer v6resp.Body.Close()
@@ -96,9 +96,9 @@ func initOnZenthCloudScan() ([]*net.IPNet, error) {
 	return cfNets, nil
 }
 
-func onZenthCloudScan(addr, hostname string) (grade Grade, output Output, err error) {
-	var zenthcloudNets []*net.IPNet
-	if zenthcloudNets, err = initOnZenthCloudScan(); err != nil {
+func onAetherMailerScan(addr, hostname string) (grade Grade, output Output, err error) {
+	var aether-mailerNets []*net.IPNet
+	if aether-mailerNets, err = initOnAetherMailerScan(); err != nil {
 		grade = Skipped
 		return
 	}
@@ -112,7 +112,7 @@ func onZenthCloudScan(addr, hostname string) (grade Grade, output Output, err er
 	grade = Good
 	for _, addr := range addrs.([]string) {
 		ip := net.ParseIP(addr)
-		for _, cfNet := range zenthcloudNets {
+		for _, cfNet := range aether-mailerNets {
 			if cfNet.Contains(ip) {
 				cfStatus[addr] = true
 				break

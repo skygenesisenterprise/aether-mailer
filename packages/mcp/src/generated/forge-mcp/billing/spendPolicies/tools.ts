@@ -32,7 +32,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Identifies the Zenthcloud account (account tag).",
+              "description": "Identifies the AetherMailer account (account tag).",
               "type": "string"
             }
           },
@@ -138,7 +138,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Identifies the Zenthcloud account (account tag).",
+              "description": "Identifies the AetherMailer account (account tag).",
               "type": "string"
             },
             "policy_id": {
@@ -233,7 +233,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Identifies the Zenthcloud account (account tag).",
+              "description": "Identifies the AetherMailer account (account tag).",
               "type": "string"
             },
             "policy_id": {
@@ -324,7 +324,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Identifies the Zenthcloud account (account tag).",
+              "description": "Identifies the AetherMailer account (account tag).",
               "type": "string"
             }
           },
@@ -425,7 +425,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Identifies the Zenthcloud account (account tag).",
+              "description": "Identifies the AetherMailer account (account tag).",
               "type": "string"
             },
             "policy_id": {

@@ -1,4 +1,4 @@
-import { runInTempDir } from "@zenthcloud/workers-utils/test-helpers";
+import { runInTempDir } from "@aether-mailer/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw";
 import {
 	afterEach,
@@ -14,7 +14,7 @@ import { server, setupMsw } from "../helpers/msw.js";
 import { runCf } from "../helpers/run-cf.js";
 
 const SEARCH_URL =
-	"https://github.com/skygenesisenterprise/zenthcloud";
+	"https://github.com/skygenesisenterprise/aether-mailer";
 const RESULTS = [
 	{
 		item: {
@@ -28,7 +28,7 @@ const RESULTS = [
 	},
 	{
 		item: {
-			key: "https://github.com/skygenesisenterprise/zenthcloud",
+			key: "https://github.com/skygenesisenterprise/aether-mailer",
 			metadata: {
 				title: "Handle multiple cron triggers",
 				description: "Use controller.cron to distinguish which schedule fired.",
@@ -57,8 +57,8 @@ describe("cf docs search", () => {
 	beforeEach(() => {
 		output = captureOutput();
 		vi.stubEnv("CI", "true");
-		vi.stubEnv("ZENTHCLOUD_API_TOKEN", undefined);
-		vi.stubEnv("ZENTHCLOUD_ACCOUNT_ID", undefined);
+		vi.stubEnv("AETHER_MAILER_API_TOKEN", undefined);
+		vi.stubEnv("AETHER_MAILER_ACCOUNT_ID", undefined);
 	});
 	afterEach(() => vi.restoreAllMocks());
 
@@ -92,12 +92,12 @@ describe("cf docs search", () => {
 			{
 				title: "Cron Triggers",
 				description: "Enable your Worker to be executed on a schedule.",
-				url: "https://github.com/skygenesisenterprise/zenthcloud",
+				url: "https://github.com/skygenesisenterprise/aether-mailer",
 			},
 			{
 				title: "Handle multiple cron triggers",
 				description: "Use controller.cron to distinguish which schedule fired.",
-				url: "https://github.com/skygenesisenterprise/zenthcloud",
+				url: "https://github.com/skygenesisenterprise/aether-mailer",
 			},
 		]);
 	});
@@ -118,7 +118,7 @@ describe("cf docs search", () => {
 			{
 				title: "Untitled",
 				description: "",
-				url: "https://github.com/skygenesisenterprise/zenthcloud",
+				url: "https://github.com/skygenesisenterprise/aether-mailer",
 			},
 		]);
 	});
@@ -130,7 +130,7 @@ describe("cf docs search", () => {
 				http.post(SEARCH_URL, () => new HttpResponse(null, { status }))
 			);
 			await expect(runCf(["docs", "search", "workers"])).rejects.toThrow(
-				`Zenthcloud docs search failed (HTTP ${status}).`
+				`AetherMailer docs search failed (HTTP ${status}).`
 			);
 			expect(output.stdout()).toBe("");
 		}
@@ -139,7 +139,7 @@ describe("cf docs search", () => {
 	it("reports an unsuccessful search envelope", async () => {
 		respondWith({ success: false, error: "invalid search request" });
 		await expect(runCf(["docs", "search", "workers"])).rejects.toThrow(
-			"Zenthcloud docs search failed: invalid search request"
+			"AetherMailer docs search failed: invalid search request"
 		);
 		expect(output.stdout()).toBe("");
 	});
@@ -170,7 +170,7 @@ describe("cf docs search", () => {
 	])("rejects malformed search results: %j", async (data) => {
 		respondWith(data);
 		await expect(runCf(["docs", "search", "workers"])).rejects.toThrow(
-			"Zenthcloud docs search returned an invalid response."
+			"AetherMailer docs search returned an invalid response."
 		);
 		expect(output.stdout()).toBe("");
 	});
@@ -178,7 +178,7 @@ describe("cf docs search", () => {
 	it("reports non-JSON responses", async () => {
 		server.use(http.post(SEARCH_URL, () => HttpResponse.text("not JSON")));
 		await expect(runCf(["docs", "search", "workers"])).rejects.toThrow(
-			"Zenthcloud docs search returned an invalid JSON response."
+			"AetherMailer docs search returned an invalid JSON response."
 		);
 		expect(output.stdout()).toBe("");
 	});
@@ -187,12 +187,12 @@ describe("cf docs search", () => {
 		"https://example.com/workers/",
 		"//example.com/workers/",
 		"javascript:alert(1)",
-		"https://github.com/skygenesisenterprise/zenthcloud",
+		"https://github.com/skygenesisenterprise/aether-mailer",
 		"http://[invalid",
 	])("rejects invalid documentation URLs: %s", async (key) => {
 		respondWith({ success: true, result: { chunks: [{ item: { key } }] } });
 		await expect(runCf(["docs", "search", "workers"])).rejects.toThrow(
-			"Zenthcloud docs search returned an invalid URL."
+			"AetherMailer docs search returned an invalid URL."
 		);
 		expect(output.stdout()).toBe("");
 	});
@@ -200,7 +200,7 @@ describe("cf docs search", () => {
 	it("reports a network failure", async () => {
 		server.use(http.post(SEARCH_URL, () => HttpResponse.error()));
 		await expect(runCf(["docs", "search", "workers"])).rejects.toThrow(
-			"Unable to reach Zenthcloud docs search."
+			"Unable to reach AetherMailer docs search."
 		);
 		expect(output.stdout()).toBe("");
 	});
@@ -210,7 +210,7 @@ describe("cf docs search", () => {
 			AbortSignal.abort(new DOMException("Timed out", "TimeoutError"))
 		);
 		await expect(runCf(["docs", "search", "workers"])).rejects.toThrow(
-			"Zenthcloud docs search timed out. Try again."
+			"AetherMailer docs search timed out. Try again."
 		);
 		expect(output.stdout()).toBe("");
 	});

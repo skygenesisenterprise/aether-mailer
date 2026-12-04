@@ -11,7 +11,7 @@
         "name": "Autocomplete",
         "type": "component",
         "description": "Autocomplete — free-form text input with an optional filtered suggestion list.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Other",
         "props": {
           "items": {
@@ -67,13 +67,13 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-control",
-          "bg-zenth-line",
-          "bg-zenth-tint",
-          "border-zenth-line",
-          "ring-zenth-line",
-          "text-zenth-default",
-          "text-zenth-strong"
+          "bg-aether-control",
+          "bg-aether-line",
+          "bg-aether-tint",
+          "border-aether-line",
+          "ring-aether-line",
+          "text-aether-default",
+          "text-aether-strong"
         ],
         "subComponents": {
           "InputGroup": {
@@ -176,7 +176,7 @@
         "name": "Badge",
         "type": "component",
         "description": "Small status label for categorizing or highlighting content.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Display",
         "props": {
           "variant": {
@@ -222,23 +222,23 @@
               "blue": "Blue badge"
             },
             "classes": {
-              "primary": "bg-zenth-badge-inverted text-zenth-badge-inverted",
-              "secondary": "bg-zenth-fill text-zenth-badge-neutral-subtle",
-              "error": "bg-zenth-danger-tint text-zenth-danger",
-              "warning": "bg-zenth-warning-tint text-zenth-warning",
-              "success": "bg-zenth-success-tint text-zenth-success",
-              "destructive": "bg-zenth-badge-red text-white",
-              "info": "bg-zenth-info-tint text-zenth-info",
-              "beta": "border border-dashed border-zenth-brand bg-transparent text-zenth-link",
-              "outline": "border border-zenth-fill bg-zenth-base text-zenth-default",
-              "red": "bg-zenth-badge-red text-white",
-              "green": "bg-zenth-badge-green text-white",
-              "neutral": "bg-zenth-badge-neutral text-white",
-              "orange": "bg-zenth-badge-orange text-black",
-              "purple": "bg-zenth-badge-purple text-white",
-              "teal": "bg-zenth-badge-teal text-white",
-              "teal-subtle": "bg-zenth-badge-teal-subtle text-zenth-badge-teal-subtle",
-              "blue": "bg-zenth-badge-blue text-white"
+              "primary": "bg-aether-badge-inverted text-aether-badge-inverted",
+              "secondary": "bg-aether-fill text-aether-badge-neutral-subtle",
+              "error": "bg-aether-danger-tint text-aether-danger",
+              "warning": "bg-aether-warning-tint text-aether-warning",
+              "success": "bg-aether-success-tint text-aether-success",
+              "destructive": "bg-aether-badge-red text-white",
+              "info": "bg-aether-info-tint text-aether-info",
+              "beta": "border border-dashed border-aether-brand bg-transparent text-aether-link",
+              "outline": "border border-aether-fill bg-aether-base text-aether-default",
+              "red": "bg-aether-badge-red text-white",
+              "green": "bg-aether-badge-green text-white",
+              "neutral": "bg-aether-badge-neutral text-white",
+              "orange": "bg-aether-badge-orange text-black",
+              "purple": "bg-aether-badge-purple text-white",
+              "teal": "bg-aether-badge-teal text-white",
+              "teal-subtle": "bg-aether-badge-teal-subtle text-aether-badge-teal-subtle",
+              "blue": "bg-aether-badge-blue text-white"
             },
             "default": "primary"
           },
@@ -265,7 +265,7 @@
               "dot": "Outlined badge with a colored circle dot indicating status"
             },
             "classes": {
-              "dot": "gap-1.5 bg-transparent text-zenth-default ring ring-zenth-hairline"
+              "dot": "gap-1.5 bg-transparent text-aether-default ring ring-aether-hairline"
             },
             "default": "filled"
           },
@@ -277,34 +277,34 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-badge-blue",
-          "bg-zenth-badge-green",
-          "bg-zenth-badge-inverted",
-          "bg-zenth-badge-neutral",
-          "bg-zenth-badge-orange",
-          "bg-zenth-badge-purple",
-          "bg-zenth-badge-red",
-          "bg-zenth-badge-teal",
-          "bg-zenth-badge-teal-subtle",
-          "bg-zenth-base",
-          "bg-zenth-danger-tint",
-          "bg-zenth-fill",
-          "bg-zenth-info-tint",
-          "bg-zenth-success",
-          "bg-zenth-success-tint",
-          "bg-zenth-warning-tint",
-          "border-zenth-brand",
-          "border-zenth-fill",
-          "ring-zenth-hairline",
-          "text-zenth-badge-inverted",
-          "text-zenth-badge-neutral-subtle",
-          "text-zenth-badge-teal-subtle",
-          "text-zenth-danger",
-          "text-zenth-default",
-          "text-zenth-info",
-          "text-zenth-link",
-          "text-zenth-success",
-          "text-zenth-warning"
+          "bg-aether-badge-blue",
+          "bg-aether-badge-green",
+          "bg-aether-badge-inverted",
+          "bg-aether-badge-neutral",
+          "bg-aether-badge-orange",
+          "bg-aether-badge-purple",
+          "bg-aether-badge-red",
+          "bg-aether-badge-teal",
+          "bg-aether-badge-teal-subtle",
+          "bg-aether-base",
+          "bg-aether-danger-tint",
+          "bg-aether-fill",
+          "bg-aether-info-tint",
+          "bg-aether-success",
+          "bg-aether-success-tint",
+          "bg-aether-warning-tint",
+          "border-aether-brand",
+          "border-aether-fill",
+          "ring-aether-hairline",
+          "text-aether-badge-inverted",
+          "text-aether-badge-neutral-subtle",
+          "text-aether-badge-teal-subtle",
+          "text-aether-danger",
+          "text-aether-default",
+          "text-aether-info",
+          "text-aether-link",
+          "text-aether-success",
+          "text-aether-warning"
         ],
         "baseStyles": "inline-flex w-fit flex-none shrink-0 items-center justify-self-start gap-1 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap [a:hover_&]:ring [a:hover_&]:ring-current"
       }
@@ -319,7 +319,7 @@
         "name": "Banner",
         "type": "component",
         "description": "Full-width message bar with an optional trailing CTA slot.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Feedback",
         "props": {
           "className": {
@@ -380,10 +380,10 @@
               "secondary": "Neutral banner for secondary messages"
             },
             "classes": {
-              "default": "bg-zenth-info-tint text-zenth-info",
-              "alert": "bg-zenth-warning-tint text-zenth-warning",
-              "error": "bg-zenth-danger-tint text-zenth-danger",
-              "secondary": "bg-zenth-contrast/5 text-zenth-default/70"
+              "default": "bg-aether-info-tint text-aether-info",
+              "alert": "bg-aether-warning-tint text-aether-warning",
+              "error": "bg-aether-danger-tint text-aether-danger",
+              "secondary": "bg-aether-contrast/5 text-aether-default/70"
             },
             "default": "default"
           },
@@ -408,18 +408,18 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-contrast",
-          "bg-zenth-danger-tint",
-          "bg-zenth-info-tint",
-          "bg-zenth-warning-tint",
-          "fill-zenth-danger",
-          "fill-zenth-info",
-          "fill-zenth-interact",
-          "fill-zenth-warning",
-          "text-zenth-danger",
-          "text-zenth-default",
-          "text-zenth-info",
-          "text-zenth-warning"
+          "bg-aether-contrast",
+          "bg-aether-danger-tint",
+          "bg-aether-info-tint",
+          "bg-aether-warning-tint",
+          "fill-aether-danger",
+          "fill-aether-info",
+          "fill-aether-interact",
+          "fill-aether-warning",
+          "text-aether-danger",
+          "text-aether-default",
+          "text-aether-info",
+          "text-aether-warning"
         ],
         "baseStyles": "flex w-full",
         "subComponents": {
@@ -441,7 +441,7 @@
         "name": "Breadcrumbs",
         "type": "component",
         "description": "Breadcrumbs component",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Display",
         "props": {
           "size": {
@@ -474,9 +474,9 @@
         },
         "examples": [],
         "colors": [
-          "text-zenth-inactive",
-          "text-zenth-subtle",
-          "text-zenth-success"
+          "text-aether-inactive",
+          "text-aether-subtle",
+          "text-aether-success"
         ],
         "subComponents": {
           "Link": {
@@ -517,7 +517,7 @@
         "name": "BubbleMap",
         "type": "component",
         "description": "BubbleMap component",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Data Visualization",
         "props": {
           "className": {
@@ -543,7 +543,7 @@
         "name": "Button",
         "type": "component",
         "description": "Primary action trigger. Supports multiple variants, sizes, shapes, icons, and loading state.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Action",
         "props": {
           "shape": {
@@ -608,39 +608,39 @@
               "outline": "Bordered button with transparent background"
             },
             "classes": {
-              "primary": "relative overflow-hidden bg-(--zenth-button-emphasis-bg) !text-white ring ring-(--zenth-button-emphasis-ring) focus:ring-(--zenth-button-emphasis-ring) focus-visible:ring-(--zenth-button-emphasis-ring) active:ring-(--zenth-button-emphasis-ring) disabled:opacity-50",
-              "secondary": "bg-zenth-base !text-zenth-default ring not-disabled:hover:bg-zenth-tint disabled:bg-zenth-base/50 disabled:!text-zenth-default/70 ring-zenth-line data-[state=open]:bg-zenth-base",
-              "ghost": "text-zenth-default hover:bg-zenth-tint shadow-none bg-inherit",
-              "destructive": "relative overflow-hidden bg-(--zenth-button-emphasis-bg) !text-white ring ring-(--zenth-button-emphasis-ring) focus:ring-(--zenth-button-emphasis-ring) focus-visible:ring-(--zenth-button-emphasis-ring) active:ring-(--zenth-button-emphasis-ring) disabled:opacity-50",
-              "secondary-destructive": "bg-zenth-base !text-zenth-danger ring not-disabled:hover:!text-zenth-danger not-disabled:hover:ring-zenth-danger/30 disabled:bg-zenth-base/50 disabled:!text-zenth-danger/70 ring-zenth-line data-[state=open]:bg-zenth-base",
-              "outline": "bg-transparent text-zenth-default ring ring-zenth-line transition-colors not-disabled:hover:text-zenth-strong not-disabled:hover:ring-zenth-focus/25"
+              "primary": "relative overflow-hidden bg-(--aether-button-emphasis-bg) !text-white ring ring-(--aether-button-emphasis-ring) focus:ring-(--aether-button-emphasis-ring) focus-visible:ring-(--aether-button-emphasis-ring) active:ring-(--aether-button-emphasis-ring) disabled:opacity-50",
+              "secondary": "bg-aether-base !text-aether-default ring not-disabled:hover:bg-aether-tint disabled:bg-aether-base/50 disabled:!text-aether-default/70 ring-aether-line data-[state=open]:bg-aether-base",
+              "ghost": "text-aether-default hover:bg-aether-tint shadow-none bg-inherit",
+              "destructive": "relative overflow-hidden bg-(--aether-button-emphasis-bg) !text-white ring ring-(--aether-button-emphasis-ring) focus:ring-(--aether-button-emphasis-ring) focus-visible:ring-(--aether-button-emphasis-ring) active:ring-(--aether-button-emphasis-ring) disabled:opacity-50",
+              "secondary-destructive": "bg-aether-base !text-aether-danger ring not-disabled:hover:!text-aether-danger not-disabled:hover:ring-aether-danger/30 disabled:bg-aether-base/50 disabled:!text-aether-danger/70 ring-aether-line data-[state=open]:bg-aether-base",
+              "outline": "bg-transparent text-aether-default ring ring-aether-line transition-colors not-disabled:hover:text-aether-strong not-disabled:hover:ring-aether-focus/25"
             },
             "stateClasses": {
               "primary": {
-                "focus": "focus:ring-(--zenth-button-emphasis-ring) focus-visible:ring-(--zenth-button-emphasis-ring)",
-                "active": "active:ring-(--zenth-button-emphasis-ring)",
+                "focus": "focus:ring-(--aether-button-emphasis-ring) focus-visible:ring-(--aether-button-emphasis-ring)",
+                "active": "active:ring-(--aether-button-emphasis-ring)",
                 "disabled": "disabled:opacity-50"
               },
               "secondary": {
-                "not-disabled": "not-disabled:hover:bg-zenth-tint",
-                "disabled": "disabled:bg-zenth-base/50 disabled:!text-zenth-default/70",
-                "data-state": "data-[state=open]:bg-zenth-base"
+                "not-disabled": "not-disabled:hover:bg-aether-tint",
+                "disabled": "disabled:bg-aether-base/50 disabled:!text-aether-default/70",
+                "data-state": "data-[state=open]:bg-aether-base"
               },
               "ghost": {
-                "hover": "hover:bg-zenth-tint"
+                "hover": "hover:bg-aether-tint"
               },
               "destructive": {
-                "focus": "focus:ring-(--zenth-button-emphasis-ring) focus-visible:ring-(--zenth-button-emphasis-ring)",
-                "active": "active:ring-(--zenth-button-emphasis-ring)",
+                "focus": "focus:ring-(--aether-button-emphasis-ring) focus-visible:ring-(--aether-button-emphasis-ring)",
+                "active": "active:ring-(--aether-button-emphasis-ring)",
                 "disabled": "disabled:opacity-50"
               },
               "secondary-destructive": {
-                "not-disabled": "not-disabled:hover:!text-zenth-danger not-disabled:hover:ring-zenth-danger/30",
-                "disabled": "disabled:bg-zenth-base/50 disabled:!text-zenth-danger/70",
-                "data-state": "data-[state=open]:bg-zenth-base"
+                "not-disabled": "not-disabled:hover:!text-aether-danger not-disabled:hover:ring-aether-danger/30",
+                "disabled": "disabled:bg-aether-base/50 disabled:!text-aether-danger/70",
+                "data-state": "data-[state=open]:bg-aether-base"
               },
               "outline": {
-                "not-disabled": "not-disabled:hover:text-zenth-strong not-disabled:hover:ring-zenth-focus/25"
+                "not-disabled": "not-disabled:hover:text-aether-strong not-disabled:hover:ring-aether-focus/25"
               }
             },
             "default": "secondary"
@@ -699,16 +699,16 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-base",
-          "bg-zenth-tint",
-          "ring-zenth-brand",
-          "ring-zenth-danger",
-          "ring-zenth-focus",
-          "ring-zenth-line",
-          "text-zenth-danger",
-          "text-zenth-default",
-          "text-zenth-strong",
-          "text-zenth-subtle"
+          "bg-aether-base",
+          "bg-aether-tint",
+          "ring-aether-brand",
+          "ring-aether-danger",
+          "ring-aether-focus",
+          "ring-aether-line",
+          "text-aether-danger",
+          "text-aether-default",
+          "text-aether-strong",
+          "text-aether-subtle"
         ]
       }
     },
@@ -722,7 +722,7 @@
         "name": "ButtonGroup",
         "type": "component",
         "description": "Joins a small set of tightly-coupled buttons into a single control — most commonly a **split button**: a primary action next to a dropdown trigger for related, secondary actions.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Action",
         "props": {
           "className": {
@@ -762,7 +762,7 @@
         "name": "Chart",
         "type": "component",
         "description": "Chart — a low-level wrapper around [Apache ECharts](https://echarts.apache.org).",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Data Visualization",
         "props": {
           "className": {
@@ -788,7 +788,7 @@
         "name": "Checkbox",
         "type": "component",
         "description": "Checkbox component",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Input",
         "props": {
           "variant": {
@@ -804,13 +804,13 @@
               "error": "Error state for validation failures"
             },
             "classes": {
-              "default": "[&:focus-within>span]:ring-zenth-focus [&:hover>span]:ring-zenth-hairline",
-              "error": "[&>span]:ring-zenth-danger"
+              "default": "[&:focus-within>span]:ring-aether-focus [&:hover>span]:ring-aether-hairline",
+              "error": "[&>span]:ring-aether-danger"
             },
             "stateClasses": {
               "default": {
-                "focus": "[&:focus-within>span]:ring-zenth-focus",
-                "hover": "[&:hover>span]:ring-zenth-hairline"
+                "focus": "[&:focus-within>span]:ring-aether-focus",
+                "hover": "[&:hover>span]:ring-aether-hairline"
               }
             },
             "default": "default"
@@ -863,24 +863,24 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-base",
-          "bg-zenth-contrast",
-          "bg-zenth-elevated",
-          "bg-zenth-tint",
-          "border-zenth-danger",
-          "border-zenth-hairline",
-          "border-zenth-interact",
-          "border-zenth-line",
-          "ring-zenth-brand",
-          "ring-zenth-contrast",
-          "ring-zenth-danger",
-          "ring-zenth-focus",
-          "ring-zenth-hairline",
-          "ring-zenth-line",
-          "text-zenth-danger",
-          "text-zenth-default",
-          "text-zenth-inverse",
-          "text-zenth-subtle"
+          "bg-aether-base",
+          "bg-aether-contrast",
+          "bg-aether-elevated",
+          "bg-aether-tint",
+          "border-aether-danger",
+          "border-aether-hairline",
+          "border-aether-interact",
+          "border-aether-line",
+          "ring-aether-brand",
+          "ring-aether-contrast",
+          "ring-aether-danger",
+          "ring-aether-focus",
+          "ring-aether-hairline",
+          "ring-aether-line",
+          "text-aether-danger",
+          "text-aether-default",
+          "text-aether-inverse",
+          "text-aether-subtle"
         ],
         "subComponents": {
           "Item": {
@@ -954,7 +954,7 @@
         "name": "ChoroplethMap",
         "type": "component",
         "description": "ChoroplethMap component",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Data Visualization",
         "props": {
           "className": {
@@ -980,7 +980,7 @@
         "name": "ClipboardText",
         "type": "component",
         "description": "Read-only text field with a one-click copy-to-clipboard button.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Action",
         "props": {
           "size": {
@@ -1037,12 +1037,12 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-base",
-          "border-zenth-line",
-          "outline-zenth-line",
-          "ring-zenth-brand",
-          "ring-zenth-focus",
-          "text-zenth-default"
+          "bg-aether-base",
+          "border-aether-line",
+          "outline-aether-line",
+          "ring-aether-brand",
+          "ring-aether-focus",
+          "text-aether-default"
         ],
         "styling": {
           "baseTokens": [
@@ -1134,7 +1134,7 @@
         "name": "Code",
         "type": "component",
         "description": "Code component",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Display",
         "props": {
           "lang": {
@@ -1175,9 +1175,9 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-base",
-          "border-zenth-fill",
-          "text-zenth-subtle"
+          "bg-aether-base",
+          "border-aether-fill",
+          "text-aether-subtle"
         ],
         "subComponents": {
           "Block": {
@@ -1188,7 +1188,7 @@
         },
         "styling": {
           "baseTokens": [
-            "text-zenth-subtle"
+            "text-aether-subtle"
           ],
           "typography": {
             "fontFamily": "font-mono",
@@ -1218,7 +1218,7 @@
         "name": "Collapsible",
         "type": "component",
         "description": "Collapsible — a composable disclosure component for showing/hiding content.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Display",
         "props": {
           "className": {
@@ -1233,8 +1233,8 @@
         },
         "examples": [],
         "colors": [
-          "border-zenth-fill",
-          "text-zenth-default"
+          "border-aether-fill",
+          "text-aether-default"
         ],
         "subComponents": {
           "Root": {
@@ -1275,7 +1275,7 @@
         "name": "Combobox",
         "type": "component",
         "description": "Combobox — autocomplete input with filterable dropdown list.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Input",
         "props": {
           "size": {
@@ -1364,16 +1364,16 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-base",
-          "bg-zenth-fill-hover",
-          "bg-zenth-overlay",
-          "bg-zenth-tint",
-          "border-zenth-hairline",
-          "ring-zenth-hairline",
-          "ring-zenth-line",
-          "text-zenth-default",
-          "text-zenth-placeholder",
-          "text-zenth-subtle"
+          "bg-aether-base",
+          "bg-aether-fill-hover",
+          "bg-aether-overlay",
+          "bg-aether-tint",
+          "border-aether-hairline",
+          "ring-aether-hairline",
+          "ring-aether-line",
+          "text-aether-default",
+          "text-aether-placeholder",
+          "text-aether-subtle"
         ],
         "subComponents": {
           "Content": {
@@ -1534,7 +1534,7 @@
         "name": "CommandPalette",
         "type": "component",
         "description": "CommandPalette — accessible command palette / spotlight search overlay.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Navigation",
         "props": {
           "open": {
@@ -1555,14 +1555,14 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-base",
-          "bg-zenth-elevated",
-          "bg-zenth-overlay",
-          "bg-zenth-warning",
-          "ring-zenth-brand",
-          "ring-zenth-hairline",
-          "text-zenth-default",
-          "text-zenth-subtle"
+          "bg-aether-base",
+          "bg-aether-elevated",
+          "bg-aether-overlay",
+          "bg-aether-warning",
+          "ring-aether-brand",
+          "ring-aether-hairline",
+          "text-aether-default",
+          "text-aether-subtle"
         ]
       }
     },
@@ -1576,7 +1576,7 @@
         "name": "DatePicker",
         "type": "component",
         "description": "DatePicker — a date selection calendar.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Other",
         "props": {
           "className": {
@@ -1590,18 +1590,18 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-base",
-          "bg-zenth-contrast",
-          "bg-zenth-fill",
-          "bg-zenth-interact",
-          "bg-zenth-tint",
-          "ring-zenth-brand",
-          "ring-zenth-line",
-          "text-zenth-default",
-          "text-zenth-inactive",
-          "text-zenth-inverse",
-          "text-zenth-link",
-          "text-zenth-subtle"
+          "bg-aether-base",
+          "bg-aether-contrast",
+          "bg-aether-fill",
+          "bg-aether-interact",
+          "bg-aether-tint",
+          "ring-aether-brand",
+          "ring-aether-line",
+          "text-aether-default",
+          "text-aether-inactive",
+          "text-aether-inverse",
+          "text-aether-link",
+          "text-aether-subtle"
         ]
       }
     },
@@ -1615,7 +1615,7 @@
         "name": "DateRangePicker",
         "type": "component",
         "description": "DateRangePicker — dual-calendar date range selector.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Input",
         "props": {
           "size": {
@@ -1652,8 +1652,8 @@
               "subtle": "Subtle calendar with minimal background"
             },
             "classes": {
-              "default": "bg-zenth-overlay",
-              "subtle": "bg-zenth-base"
+              "default": "bg-aether-overlay",
+              "subtle": "bg-aether-base"
             },
             "default": "default"
           },
@@ -1678,15 +1678,15 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-base",
-          "bg-zenth-contrast",
-          "bg-zenth-fill",
-          "bg-zenth-interact",
-          "bg-zenth-overlay",
-          "ring-zenth-focus",
-          "text-zenth-default",
-          "text-zenth-inverse",
-          "text-zenth-subtle"
+          "bg-aether-base",
+          "bg-aether-contrast",
+          "bg-aether-fill",
+          "bg-aether-interact",
+          "bg-aether-overlay",
+          "ring-aether-focus",
+          "text-aether-default",
+          "text-aether-inverse",
+          "text-aether-subtle"
         ],
         "styling": {
           "sizeVariants": {
@@ -1743,7 +1743,7 @@
         "name": "Dialog",
         "type": "component",
         "description": "Dialog component",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Overlay",
         "props": {
           "className": {
@@ -1788,10 +1788,10 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-base",
-          "bg-zenth-recessed",
-          "ring-zenth-line",
-          "text-zenth-default"
+          "bg-aether-base",
+          "bg-aether-recessed",
+          "ring-aether-line",
+          "text-aether-default"
         ],
         "subComponents": {
           "Root": {
@@ -1903,7 +1903,7 @@
         "name": "DropdownMenu",
         "type": "component",
         "description": "DropdownMenu — accessible dropdown menu anchored to a trigger.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Overlay",
         "props": {
           "variant": {
@@ -1919,21 +1919,21 @@
               "danger": "Destructive action item"
             },
             "classes": {
-              "danger": "text-zenth-danger data-highlighted:bg-zenth-danger/5 data-highlighted:text-zenth-danger"
+              "danger": "text-aether-danger data-highlighted:bg-aether-danger/5 data-highlighted:text-aether-danger"
             },
             "default": "default"
           }
         },
         "examples": [],
         "colors": [
-          "bg-zenth-control",
-          "bg-zenth-danger",
-          "bg-zenth-hairline",
-          "bg-zenth-tint",
-          "ring-zenth-brand",
-          "ring-zenth-line",
-          "text-zenth-danger",
-          "text-zenth-default"
+          "bg-aether-control",
+          "bg-aether-danger",
+          "bg-aether-hairline",
+          "bg-aether-tint",
+          "ring-aether-brand",
+          "ring-aether-line",
+          "text-aether-danger",
+          "text-aether-default"
         ],
         "subComponents": {
           "Trigger": {
@@ -2189,7 +2189,7 @@
         "name": "Empty",
         "type": "component",
         "description": "Placeholder shown when a list, table, or page has no content to display.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Display",
         "props": {
           "size": {
@@ -2246,13 +2246,13 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-control",
-          "bg-zenth-overlay",
-          "border-zenth-fill",
-          "ring-zenth-line",
-          "text-zenth-default",
-          "text-zenth-subtle",
-          "text-zenth-success"
+          "bg-aether-control",
+          "bg-aether-overlay",
+          "border-aether-fill",
+          "ring-aether-line",
+          "text-aether-default",
+          "text-aether-subtle",
+          "text-aether-success"
         ]
       }
     },
@@ -2266,7 +2266,7 @@
         "name": "Field",
         "type": "component",
         "description": "Form field wrapper that provides a label, optional description, and error display around any form control. Built on Base UI Field primitives.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Input",
         "props": {
           "controlFirst": {
@@ -2312,9 +2312,9 @@
         },
         "examples": [],
         "colors": [
-          "text-zenth-danger",
-          "text-zenth-default",
-          "text-zenth-subtle"
+          "text-aether-danger",
+          "text-aether-default",
+          "text-aether-subtle"
         ]
       }
     },
@@ -2328,7 +2328,7 @@
         "name": "GlobeMap",
         "type": "component",
         "description": "GlobeMap — an SVG orthographic globe with hatched land and geographic markers. Rendering is SVG-only and does not use WebGL.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Data Visualization",
         "props": {
           "landColor": {
@@ -2402,10 +2402,10 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-base",
-          "border-zenth-line",
-          "text-zenth-default",
-          "text-zenth-subtle"
+          "bg-aether-base",
+          "border-aether-line",
+          "text-aether-default",
+          "text-aether-subtle"
         ]
       }
     },
@@ -2419,7 +2419,7 @@
         "name": "Grid",
         "type": "component",
         "description": "Responsive CSS grid layout container with preset column configurations.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Layout",
         "props": {
           "children": {
@@ -2514,7 +2514,7 @@
         },
         "examples": [],
         "colors": [
-          "border-zenth-hairline"
+          "border-aether-hairline"
         ]
       }
     },
@@ -2528,7 +2528,7 @@
         "name": "InlineCopyText",
         "type": "component",
         "description": "Compact, borderless copy control for IDs and other short values displayed inline or inside dense table cells.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Action",
         "props": {
           "labels": {
@@ -2639,11 +2639,11 @@
         },
         "examples": [],
         "colors": [
-          "ring-zenth-brand",
-          "text-zenth-default"
+          "ring-aether-brand",
+          "text-aether-default"
         ],
         "styling": {
-          "baseClasses": "group/inline-copy flex min-w-0 max-w-full cursor-pointer items-center gap-1 rounded-xs border-0 bg-transparent p-0 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-zenth-brand"
+          "baseClasses": "group/inline-copy flex min-w-0 max-w-full cursor-pointer items-center gap-1 rounded-xs border-0 bg-transparent p-0 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-aether-brand"
         }
       }
     },
@@ -2657,7 +2657,7 @@
         "name": "Input",
         "type": "component",
         "description": "Input component",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Input",
         "props": {
           "label": {
@@ -2722,15 +2722,15 @@
               "error": "Error state for validation failures"
             },
             "classes": {
-              "default": "focus:ring-zenth-focus/50 focus:ring-[1.5px]",
-              "error": "!ring-zenth-danger focus:ring-zenth-danger/50 focus:ring-[1.5px]"
+              "default": "focus:ring-aether-focus/50 focus:ring-[1.5px]",
+              "error": "!ring-aether-danger focus:ring-aether-danger/50 focus:ring-[1.5px]"
             },
             "stateClasses": {
               "default": {
-                "focus": "focus:ring-zenth-focus/50 focus:ring-[1.5px]"
+                "focus": "focus:ring-aether-focus/50 focus:ring-[1.5px]"
               },
               "error": {
-                "focus": "focus:ring-zenth-danger/50 focus:ring-[1.5px]"
+                "focus": "focus:ring-aether-danger/50 focus:ring-[1.5px]"
               }
             },
             "default": "default"
@@ -2738,12 +2738,12 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-control",
-          "ring-zenth-danger",
-          "ring-zenth-focus",
-          "ring-zenth-line",
-          "text-zenth-default",
-          "text-zenth-inactive"
+          "bg-aether-control",
+          "ring-aether-danger",
+          "ring-aether-focus",
+          "ring-aether-line",
+          "text-aether-default",
+          "text-aether-inactive"
         ],
         "styling": {
           "dimensions": {
@@ -2807,7 +2807,7 @@
         "name": "InputGroup",
         "type": "component",
         "description": "InputGroup component",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Input",
         "props": {
           "label": {
@@ -2885,11 +2885,11 @@
         },
         "examples": [],
         "colors": [
-          "border-zenth-focus",
-          "border-zenth-line",
-          "ring-zenth-danger",
-          "ring-zenth-focus",
-          "ring-zenth-line"
+          "border-aether-focus",
+          "border-aether-line",
+          "ring-aether-danger",
+          "ring-aether-focus",
+          "ring-aether-line"
         ],
         "subComponents": {
           "Input": {
@@ -2970,7 +2970,7 @@
         "name": "Label",
         "type": "component",
         "description": "Label component for form fields.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Other",
         "props": {
           "children": {
@@ -3016,8 +3016,8 @@
         },
         "examples": [],
         "colors": [
-          "text-zenth-default",
-          "text-zenth-subtle"
+          "text-aether-default",
+          "text-aether-subtle"
         ]
       }
     },
@@ -3031,7 +3031,7 @@
         "name": "LayerCard",
         "type": "component",
         "description": "LayerCard component",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Display",
         "props": {
           "render": {
@@ -3062,12 +3062,12 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-base",
-          "bg-zenth-elevated",
-          "ring-zenth-fill",
-          "ring-zenth-hairline",
-          "ring-zenth-line",
-          "text-zenth-subtle"
+          "bg-aether-base",
+          "bg-aether-elevated",
+          "ring-aether-fill",
+          "ring-aether-hairline",
+          "ring-aether-line",
+          "text-aether-subtle"
         ],
         "subComponents": {
           "Primary": {
@@ -3115,7 +3115,7 @@
         "name": "LayerDialog",
         "type": "component",
         "description": "LayerDialog component",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Overlay",
         "props": {
           "dismissDisabled": {
@@ -3126,13 +3126,13 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-base",
-          "bg-zenth-contrast",
-          "bg-zenth-elevated",
-          "bg-zenth-fill",
-          "bg-zenth-hairline",
-          "bg-zenth-recessed",
-          "border-zenth-hairline"
+          "bg-aether-base",
+          "bg-aether-contrast",
+          "bg-aether-elevated",
+          "bg-aether-fill",
+          "bg-aether-hairline",
+          "bg-aether-recessed",
+          "border-aether-hairline"
         ],
         "subComponents": {
           "Root": {
@@ -3198,7 +3198,7 @@
         "name": "Link",
         "type": "component",
         "description": "Link component",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Other",
         "props": {
           "variant": {
@@ -3216,7 +3216,7 @@
               "plain": "Link without underline decoration"
             },
             "classes": {
-              "current": "text-current underline underline-offset-[0.15em] decoration-[0.0625em] zenth-link-current transition-colors"
+              "current": "text-current underline underline-offset-[0.15em] decoration-[0.0625em] aether-link-current transition-colors"
             },
             "default": "inline"
           },
@@ -3295,7 +3295,7 @@
         },
         "examples": [],
         "colors": [
-          "text-zenth-link"
+          "text-aether-link"
         ],
         "subComponents": {
           "ExternalIcon": {
@@ -3316,7 +3316,7 @@
         "name": "Loader",
         "type": "component",
         "description": "Animated circular spinner for indicating loading states.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Feedback",
         "props": {
           "className": {
@@ -3355,7 +3355,7 @@
         "name": "MenuBar",
         "type": "component",
         "description": "MenuBar — horizontal icon-button toolbar with keyboard arrow-key navigation.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Navigation",
         "props": {
           "className": {
@@ -3381,12 +3381,12 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-base",
-          "bg-zenth-recessed",
-          "border-zenth-recessed",
-          "ring-zenth-brand",
-          "ring-zenth-focus",
-          "ring-zenth-line"
+          "bg-aether-base",
+          "bg-aether-recessed",
+          "border-aether-recessed",
+          "ring-aether-brand",
+          "ring-aether-focus",
+          "ring-aether-line"
         ],
         "styling": {
           "container": {
@@ -3413,7 +3413,7 @@
         "name": "Meter",
         "type": "component",
         "description": "Progress bar showing a measured value within a known range (e.g. quota usage).",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Display",
         "props": {
           "customValue": {
@@ -3456,9 +3456,9 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-fill",
-          "text-zenth-default",
-          "text-zenth-subtle"
+          "bg-aether-fill",
+          "text-aether-default",
+          "text-aether-subtle"
         ]
       }
     },
@@ -3472,7 +3472,7 @@
         "name": "Pagination",
         "type": "component",
         "description": "Pagination component",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Navigation",
         "props": {
           "setPage": {
@@ -3535,9 +3535,9 @@
         },
         "examples": [],
         "colors": [
-          "border-zenth-hairline",
-          "ring-zenth-hairline",
-          "text-zenth-subtle"
+          "border-aether-hairline",
+          "ring-aether-hairline",
+          "text-aether-subtle"
         ],
         "subComponents": {
           "Info": {
@@ -3583,7 +3583,7 @@
         "name": "Popover",
         "type": "component",
         "description": "Popover component for displaying accessible popup content anchored to a trigger.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Overlay",
         "props": {
           "side": {
@@ -3607,13 +3607,13 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-base",
-          "fill-zenth-arrow-edge",
-          "fill-zenth-arrow-stroke",
-          "fill-zenth-base",
-          "outline-zenth-line",
-          "text-zenth-default",
-          "text-zenth-subtle"
+          "bg-aether-base",
+          "fill-aether-arrow-edge",
+          "fill-aether-arrow-stroke",
+          "fill-aether-base",
+          "outline-aether-line",
+          "text-aether-default",
+          "text-aether-subtle"
         ],
         "subComponents": {
           "Root": {
@@ -3689,7 +3689,7 @@
         "name": "Radio",
         "type": "component",
         "description": "Radio — radio button group for single-select choices.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Input",
         "props": {
           "variant": {
@@ -3704,8 +3704,8 @@
               "error": "Error state for validation failures"
             },
             "classes": {
-              "default": "ring-zenth-hairline",
-              "error": "ring-zenth-danger"
+              "default": "ring-aether-hairline",
+              "error": "ring-aether-danger"
             }
           },
           "appearance": {
@@ -3722,15 +3722,15 @@
               "segmented": "Compact grouped-button appearance for short, mutually exclusive options"
             },
             "classes": {
-              "card": "rounded-lg border border-zenth-hairline bg-zenth-base p-3 hover:not-has-data-checked:bg-zenth-elevated has-data-checked:border-zenth-interact has-data-checked:bg-zenth-tint",
-              "segmented": "group relative z-0 my-0 mr-0 -ml-px first:ml-0 inline-flex h-8.5 shrink-0 cursor-pointer items-center border-r last:border-r-0 border-zenth-line/60 bg-transparent px-3 first:pl-2.75 last:pr-2.75 first:rounded-l-lg last:rounded-r-lg text-sm font-medium whitespace-nowrap text-zenth-default select-none has-data-checked:text-zenth-inverse has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-zenth-brand before:absolute before:-z-10 before:left-0 first:before:-left-px before:-right-px before:-inset-y-px first:before:rounded-l-[9px] last:before:rounded-r-[9px] hover:not-has-data-disabled:not-has-data-checked:before:bg-zenth-contrast/7 has-data-checked:before:bg-zenth-contrast"
+              "card": "rounded-lg border border-aether-hairline bg-aether-base p-3 hover:not-has-data-checked:bg-aether-elevated has-data-checked:border-aether-interact has-data-checked:bg-aether-tint",
+              "segmented": "group relative z-0 my-0 mr-0 -ml-px first:ml-0 inline-flex h-8.5 shrink-0 cursor-pointer items-center border-r last:border-r-0 border-aether-line/60 bg-transparent px-3 first:pl-2.75 last:pr-2.75 first:rounded-l-lg last:rounded-r-lg text-sm font-medium whitespace-nowrap text-aether-default select-none has-data-checked:text-aether-inverse has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-aether-brand before:absolute before:-z-10 before:left-0 first:before:-left-px before:-right-px before:-inset-y-px first:before:rounded-l-[9px] last:before:rounded-r-[9px] hover:not-has-data-disabled:not-has-data-checked:before:bg-aether-contrast/7 has-data-checked:before:bg-aether-contrast"
             },
             "stateClasses": {
               "card": {
-                "hover": "hover:not-has-data-checked:bg-zenth-elevated"
+                "hover": "hover:not-has-data-checked:bg-aether-elevated"
               },
               "segmented": {
-                "hover": "hover:not-has-data-disabled:not-has-data-checked:before:bg-zenth-contrast/7"
+                "hover": "hover:not-has-data-disabled:not-has-data-checked:before:bg-aether-contrast/7"
               }
             }
           },
@@ -3757,25 +3757,25 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-base",
-          "bg-zenth-contrast",
-          "bg-zenth-control",
-          "bg-zenth-elevated",
-          "bg-zenth-tint",
-          "border-zenth-danger",
-          "border-zenth-hairline",
-          "border-zenth-interact",
-          "border-zenth-line",
-          "outline-zenth-brand",
-          "ring-zenth-brand",
-          "ring-zenth-danger",
-          "ring-zenth-focus",
-          "ring-zenth-hairline",
-          "ring-zenth-line",
-          "text-zenth-danger",
-          "text-zenth-default",
-          "text-zenth-inverse",
-          "text-zenth-subtle"
+          "bg-aether-base",
+          "bg-aether-contrast",
+          "bg-aether-control",
+          "bg-aether-elevated",
+          "bg-aether-tint",
+          "border-aether-danger",
+          "border-aether-hairline",
+          "border-aether-interact",
+          "border-aether-line",
+          "outline-aether-brand",
+          "ring-aether-brand",
+          "ring-aether-danger",
+          "ring-aether-focus",
+          "ring-aether-hairline",
+          "ring-aether-line",
+          "text-aether-danger",
+          "text-aether-default",
+          "text-aether-inverse",
+          "text-aether-subtle"
         ],
         "subComponents": {
           "Item": {
@@ -3819,7 +3819,7 @@
         "name": "SankeyChart",
         "type": "component",
         "description": "SankeyChart component",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Data Visualization",
         "props": {
           "className": {
@@ -3845,7 +3845,7 @@
         "name": "Select",
         "type": "component",
         "description": "Select component",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Input",
         "props": {
           "align": {
@@ -4029,19 +4029,19 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-base",
-          "bg-zenth-control",
-          "bg-zenth-hairline",
-          "bg-zenth-tint",
-          "border-zenth-line",
-          "ring-zenth-brand",
-          "ring-zenth-danger",
-          "ring-zenth-focus",
-          "ring-zenth-line",
-          "text-zenth-danger",
-          "text-zenth-default",
-          "text-zenth-placeholder",
-          "text-zenth-subtle"
+          "bg-aether-base",
+          "bg-aether-control",
+          "bg-aether-hairline",
+          "bg-aether-tint",
+          "border-aether-line",
+          "ring-aether-brand",
+          "ring-aether-danger",
+          "ring-aether-focus",
+          "ring-aether-line",
+          "text-aether-danger",
+          "text-aether-default",
+          "text-aether-placeholder",
+          "text-aether-subtle"
         ],
         "subComponents": {
           "Option": {
@@ -4070,7 +4070,7 @@
             "height": 36,
             "paddingX": 12,
             "borderRadius": 8,
-            "background": "bg-zenth-control",
+            "background": "bg-aether-control",
             "text": "text-color-surface",
             "ring": "color-border",
             "fontSize": 16,
@@ -4095,8 +4095,8 @@
             }
           },
           "popup": {
-            "background": "bg-zenth-base",
-            "ring": "border-zenth-line",
+            "background": "bg-aether-base",
+            "ring": "border-aether-line",
             "borderRadius": 8,
             "padding": 6
           },
@@ -4120,7 +4120,7 @@
         "name": "SensitiveInput",
         "type": "component",
         "description": "Password/secret input that masks its value by default and reveals on click. Includes a built-in copy-to-clipboard button on hover.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Other",
         "props": {
           "alt": {
@@ -4237,13 +4237,13 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-brand",
-          "bg-zenth-control",
-          "outline-zenth-focus",
-          "ring-zenth-brand",
-          "ring-zenth-focus",
-          "text-zenth-default",
-          "text-zenth-subtle"
+          "bg-aether-brand",
+          "bg-aether-control",
+          "outline-aether-focus",
+          "ring-aether-brand",
+          "ring-aether-focus",
+          "text-aether-default",
+          "text-aether-subtle"
         ]
       }
     },
@@ -4257,7 +4257,7 @@
         "name": "Sidebar",
         "type": "component",
         "description": "Sidebar — responsive navigation panel with expand/collapse support.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Other",
         "props": {
           "defaultOpen": {
@@ -4368,15 +4368,15 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-brand",
-          "bg-zenth-hairline",
-          "bg-zenth-line",
-          "bg-zenth-recessed",
-          "border-zenth-line",
-          "ring-zenth-brand",
-          "text-zenth-default",
-          "text-zenth-strong",
-          "text-zenth-subtle"
+          "bg-aether-brand",
+          "bg-aether-hairline",
+          "bg-aether-line",
+          "bg-aether-recessed",
+          "border-aether-line",
+          "ring-aether-brand",
+          "text-aether-default",
+          "text-aether-strong",
+          "text-aether-subtle"
         ],
         "subComponents": {
           "Provider": {
@@ -4531,7 +4531,7 @@
         "name": "Slider",
         "type": "component",
         "description": "Slider component",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Input",
         "props": {
           "size": {
@@ -4593,15 +4593,15 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-contrast",
-          "bg-zenth-fill",
-          "bg-zenth-overlay",
-          "bg-zenth-recessed",
-          "ring-zenth-focus",
-          "ring-zenth-line",
-          "text-zenth-default",
-          "text-zenth-inverse",
-          "text-zenth-subtle"
+          "bg-aether-contrast",
+          "bg-aether-fill",
+          "bg-aether-overlay",
+          "bg-aether-recessed",
+          "ring-aether-focus",
+          "ring-aether-line",
+          "text-aether-default",
+          "text-aether-inverse",
+          "text-aether-subtle"
         ]
       }
     },
@@ -4615,7 +4615,7 @@
         "name": "Surface",
         "type": "component",
         "description": "Surface component",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Layout",
         "props": {
           "as": {
@@ -4662,7 +4662,7 @@
         "name": "Switch",
         "type": "component",
         "description": "Switch component",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Input",
         "props": {
           "variant": {
@@ -4772,13 +4772,13 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-base",
-          "ring-zenth-brand",
-          "ring-zenth-focus",
-          "ring-zenth-hairline",
-          "text-zenth-danger",
-          "text-zenth-default",
-          "text-zenth-subtle"
+          "bg-aether-base",
+          "ring-aether-brand",
+          "ring-aether-focus",
+          "ring-aether-hairline",
+          "text-aether-danger",
+          "text-aether-default",
+          "text-aether-subtle"
         ],
         "subComponents": {
           "Item": {
@@ -4809,7 +4809,7 @@
         "name": "Table",
         "type": "component",
         "description": "Table — semantic HTML table with styled rows, cells, and selection support.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Other",
         "props": {
           "layout": {
@@ -4839,8 +4839,8 @@
               "selected": "Selected row variant"
             },
             "classes": {
-              "default": "even:bg-zenth-elevated [--zenth-table-row-bg:var(--color-zenth-base)] even:[--zenth-table-row-bg:var(--color-zenth-elevated)]",
-              "selected": "bg-zenth-tint [--zenth-table-row-bg:var(--color-zenth-tint)]"
+              "default": "even:bg-aether-elevated [--aether-table-row-bg:var(--color-aether-base)] even:[--aether-table-row-bg:var(--color-aether-elevated)]",
+              "selected": "bg-aether-tint [--aether-table-row-bg:var(--color-aether-tint)]"
             }
           },
           "sticky": {
@@ -4869,14 +4869,14 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-base",
-          "bg-zenth-elevated",
-          "bg-zenth-hairline",
-          "bg-zenth-tint",
-          "border-zenth-fill",
-          "ring-zenth-brand",
-          "text-zenth-default",
-          "text-zenth-strong"
+          "bg-aether-base",
+          "bg-aether-elevated",
+          "bg-aether-hairline",
+          "bg-aether-tint",
+          "border-aether-fill",
+          "ring-aether-brand",
+          "text-aether-default",
+          "text-aether-strong"
         ],
         "subComponents": {
           "Header": {
@@ -4937,7 +4937,7 @@
         "name": "TableOfContents",
         "type": "component",
         "description": "TableOfContents — presentational compound component for section navigation.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Other",
         "props": {
           "children": {
@@ -4963,11 +4963,11 @@
         },
         "examples": [],
         "colors": [
-          "border-zenth-brand",
-          "border-zenth-hairline",
-          "border-zenth-line",
-          "text-zenth-default",
-          "text-zenth-subtle"
+          "border-aether-brand",
+          "border-aether-hairline",
+          "border-aether-line",
+          "text-aether-default",
+          "text-aether-subtle"
         ],
         "subComponents": {
           "Title": {
@@ -5003,7 +5003,7 @@
         "name": "Tabs",
         "type": "component",
         "description": "Tab navigation component with segmented or underline style. Built on Base UI Tabs with animated active indicator.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Navigation",
         "props": {
           "tabs": {
@@ -5073,17 +5073,17 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-base",
-          "bg-zenth-brand",
-          "bg-zenth-recessed",
-          "bg-zenth-tint",
-          "border-zenth-hairline",
-          "ring-zenth-brand",
-          "ring-zenth-focus",
-          "ring-zenth-hairline",
-          "ring-zenth-line",
-          "text-zenth-default",
-          "text-zenth-subtle"
+          "bg-aether-base",
+          "bg-aether-brand",
+          "bg-aether-recessed",
+          "bg-aether-tint",
+          "border-aether-hairline",
+          "ring-aether-brand",
+          "ring-aether-focus",
+          "ring-aether-hairline",
+          "ring-aether-line",
+          "text-aether-default",
+          "text-aether-subtle"
         ],
         "styling": {
           "container": {
@@ -5120,7 +5120,7 @@
         "name": "TagInput",
         "type": "component",
         "description": "TagInput component",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Other",
         "props": {
           "alt": {
@@ -5243,9 +5243,9 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-overlay",
-          "ring-zenth-hairline",
-          "text-zenth-default"
+          "bg-aether-overlay",
+          "ring-aether-hairline",
+          "text-aether-default"
         ],
         "styling": {
           "baseClasses": "flex flex-wrap items-center"
@@ -5262,7 +5262,7 @@
         "name": "Text",
         "type": "component",
         "description": "Text component",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Display",
         "props": {
           "variant": {
@@ -5298,12 +5298,12 @@
               "heading1": "text-3xl font-semibold",
               "heading2": "text-2xl font-semibold",
               "heading3": "text-lg font-semibold",
-              "body": "text-zenth-default",
-              "secondary": "text-zenth-subtle",
-              "success": "text-zenth-link",
-              "error": "text-zenth-danger",
+              "body": "text-aether-default",
+              "secondary": "text-aether-subtle",
+              "success": "text-aether-link",
+              "error": "text-aether-danger",
               "mono": "font-mono",
-              "mono-secondary": "font-mono text-zenth-subtle"
+              "mono-secondary": "font-mono text-aether-subtle"
             },
             "default": "body"
           },
@@ -5377,10 +5377,10 @@
         },
         "examples": [],
         "colors": [
-          "text-zenth-danger",
-          "text-zenth-default",
-          "text-zenth-link",
-          "text-zenth-subtle"
+          "text-aether-danger",
+          "text-aether-default",
+          "text-aether-link",
+          "text-aether-subtle"
         ],
         "styling": {
           "fontSizes": {
@@ -5397,14 +5397,14 @@
             "medium": 500,
             "semibold": 600
           },
-          "baseColor": "text-zenth-default",
+          "baseColor": "text-aether-default",
           "variantColors": {
-            "body": "text-zenth-default",
-            "secondary": "text-zenth-subtle",
-            "success": "text-zenth-link",
-            "error": "text-zenth-danger",
-            "mono": "text-zenth-default",
-            "mono-secondary": "text-zenth-subtle"
+            "body": "text-aether-default",
+            "secondary": "text-aether-subtle",
+            "success": "text-aether-link",
+            "error": "text-aether-danger",
+            "mono": "text-aether-default",
+            "mono-secondary": "text-aether-subtle"
           },
           "fontFamilies": {
             "default": "sans-serif",
@@ -5423,7 +5423,7 @@
         "name": "TimeseriesChart",
         "type": "component",
         "description": "TimeseriesChart — a time-series line or bar chart.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Data Visualization",
         "props": {
           "className": {
@@ -5437,8 +5437,8 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-base",
-          "outline-zenth-line"
+          "bg-aether-base",
+          "outline-aether-line"
         ]
       }
     },
@@ -5452,7 +5452,7 @@
         "name": "Toasty",
         "type": "component",
         "description": "Toasty — toast notification provider and viewport.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Feedback",
         "props": {
           "variant": {
@@ -5473,11 +5473,11 @@
               "info": "Info toast for neutral informational messages"
             },
             "classes": {
-              "default": "border-zenth-fill bg-zenth-base",
-              "success": "ring-[0.3px] ring-zenth-success bg-zenth-base [&_[data-toast-icon]]:text-zenth-success [&_[data-toast-title]]:text-zenth-success",
-              "error": "ring-[0.3px] ring-zenth-danger bg-zenth-base [&_[data-toast-icon]]:text-zenth-danger [&_[data-toast-title]]:text-zenth-danger",
-              "warning": "ring-[0.3px] ring-zenth-warning bg-zenth-base [&_[data-toast-icon]]:text-zenth-warning [&_[data-toast-title]]:text-zenth-warning",
-              "info": "ring-[0.3px] ring-zenth-info bg-zenth-control [&_[data-toast-icon]]:text-zenth-info [&_[data-toast-title]]:text-zenth-info"
+              "default": "border-aether-fill bg-aether-base",
+              "success": "ring-[0.3px] ring-aether-success bg-aether-base [&_[data-toast-icon]]:text-aether-success [&_[data-toast-title]]:text-aether-success",
+              "error": "ring-[0.3px] ring-aether-danger bg-aether-base [&_[data-toast-icon]]:text-aether-danger [&_[data-toast-title]]:text-aether-danger",
+              "warning": "ring-[0.3px] ring-aether-warning bg-aether-base [&_[data-toast-icon]]:text-aether-warning [&_[data-toast-title]]:text-aether-warning",
+              "info": "ring-[0.3px] ring-aether-info bg-aether-control [&_[data-toast-icon]]:text-aether-info [&_[data-toast-title]]:text-aether-info"
             }
           },
           "className": {
@@ -5491,33 +5491,33 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-base",
-          "bg-zenth-control",
-          "bg-zenth-danger-tint",
-          "bg-zenth-info-tint",
-          "bg-zenth-success-tint",
-          "bg-zenth-warning-tint",
-          "border-zenth-fill",
-          "ring-zenth-danger",
-          "ring-zenth-hairline",
-          "ring-zenth-info",
-          "ring-zenth-line",
-          "ring-zenth-success",
-          "ring-zenth-warning",
-          "text-zenth-danger",
-          "text-zenth-default",
-          "text-zenth-info",
-          "text-zenth-subtle",
-          "text-zenth-success",
-          "text-zenth-warning"
+          "bg-aether-base",
+          "bg-aether-control",
+          "bg-aether-danger-tint",
+          "bg-aether-info-tint",
+          "bg-aether-success-tint",
+          "bg-aether-warning-tint",
+          "border-aether-fill",
+          "ring-aether-danger",
+          "ring-aether-hairline",
+          "ring-aether-info",
+          "ring-aether-line",
+          "ring-aether-success",
+          "ring-aether-warning",
+          "text-aether-danger",
+          "text-aether-default",
+          "text-aether-info",
+          "text-aether-subtle",
+          "text-aether-success",
+          "text-aether-warning"
         ],
         "styling": {
           "container": {
             "width": 300,
             "padding": 16,
             "borderRadius": 8,
-            "background": "bg-zenth-base",
-            "border": "ring-[0.3px] ring-zenth-hairline",
+            "background": "bg-aether-base",
+            "border": "ring-[0.3px] ring-aether-hairline",
             "shadow": "shadow-lg",
             "gap": 4
           },
@@ -5553,7 +5553,7 @@
         "name": "Toolbar",
         "type": "component",
         "description": "Toolbar component",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Other",
         "props": {
           "disabled": {
@@ -5624,9 +5624,9 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-control",
-          "border-zenth-line",
-          "ring-zenth-line"
+          "bg-aether-control",
+          "border-aether-line",
+          "ring-aether-line"
         ],
         "subComponents": {
           "Button": {
@@ -5662,7 +5662,7 @@
         "name": "Tooltip",
         "type": "component",
         "description": "Accessible popup that shows additional information on hover/focus. Wrap your app or section with `<TooltipProvider>` to enable delay grouping.",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Overlay",
         "props": {
           "side": {
@@ -5697,12 +5697,12 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-base",
-          "fill-zenth-arrow-edge",
-          "fill-zenth-arrow-stroke",
-          "fill-zenth-base",
-          "outline-zenth-line",
-          "text-zenth-default"
+          "bg-aether-base",
+          "fill-aether-arrow-edge",
+          "fill-aether-arrow-stroke",
+          "fill-aether-base",
+          "outline-aether-line",
+          "text-aether-default"
         ],
         "subComponents": {
           "Provider": {
@@ -5734,17 +5734,17 @@
         }
       }
     },
-    "ZenthcloudLogo": {
-      "componentName": "ZenthcloudLogo",
+    "AetherMailerLogo": {
+      "componentName": "AetherMailerLogo",
       "sourceHash": "03577aed690a86787403e033020419ca1eef4f05ed80c93bdc6b289213b2a8b2",
       "storyHash": "",
       "cacheVersion": 4,
       "generatedAt": 1794239718800,
       "metadata": {
-        "name": "ZenthcloudLogo",
+        "name": "AetherMailerLogo",
         "type": "component",
-        "description": "Zenthcloud logo component.",
-        "importPath": "@zenthcloud/kumo",
+        "description": "AetherMailer logo component.",
+        "importPath": "@aether-mailer/kumo",
         "category": "Other",
         "props": {
           "children": {
@@ -6818,7 +6818,7 @@
           "variant": {
             "type": "enum",
             "optional": true,
-            "description": "Logo variant\n- `glyph`: Cloud icon only\n- `full`: Cloud icon with \"ZENTHCLOUD\" wordmark below",
+            "description": "Logo variant\n- `glyph`: Cloud icon only\n- `full`: Cloud icon with \"AETHER_MAILER\" wordmark below",
             "values": [
               "glyph",
               "full"
@@ -6832,9 +6832,9 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-base",
-          "ring-zenth-hairline",
-          "text-zenth-default"
+          "bg-aether-base",
+          "ring-aether-hairline",
+          "text-aether-default"
         ]
       }
     },
@@ -6848,7 +6848,7 @@
         "name": "DeleteResource",
         "type": "block",
         "description": "DeleteResource component",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Other",
         "props": {
           "size": {
@@ -6907,11 +6907,11 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-fill",
-          "bg-zenth-tint",
-          "border-zenth-line",
-          "text-zenth-default",
-          "text-zenth-subtle"
+          "bg-aether-fill",
+          "bg-aether-tint",
+          "border-aether-line",
+          "text-aether-default",
+          "text-aether-subtle"
         ]
       }
     },
@@ -6925,7 +6925,7 @@
         "name": "PageHeader",
         "type": "block",
         "description": "PageHeader component",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Layout",
         "props": {
           "spacing": {
@@ -6979,9 +6979,9 @@
         },
         "examples": [],
         "colors": [
-          "border-zenth-line",
-          "text-zenth-default",
-          "text-zenth-subtle"
+          "border-aether-line",
+          "text-aether-default",
+          "text-aether-subtle"
         ]
       }
     },
@@ -6995,7 +6995,7 @@
         "name": "ResourceListPage",
         "type": "block",
         "description": "ResourceListPage - A layout component for resource list pages",
-        "importPath": "@zenthcloud/kumo",
+        "importPath": "@aether-mailer/kumo",
         "category": "Layout",
         "props": {
           "title": {
@@ -7029,8 +7029,8 @@
         },
         "examples": [],
         "colors": [
-          "bg-zenth-overlay",
-          "text-zenth-subtle"
+          "bg-aether-overlay",
+          "text-aether-subtle"
         ]
       }
     }

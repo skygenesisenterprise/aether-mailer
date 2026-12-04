@@ -1,4 +1,4 @@
-import { Button, cn, LayerCard, Text } from "@zenthcloud/kumo";
+import { Button, cn, LayerCard, Text } from "@aether-mailer/kumo";
 import { motion } from "motion/react";
 import { useState } from "react";
 

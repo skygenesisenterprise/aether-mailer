@@ -13,11 +13,11 @@ export declare const KUMO_TABLE_VARIANTS: {
     };
     readonly variant: {
         readonly default: {
-            readonly classes: "even:bg-zenth-elevated [--zenth-table-row-bg:var(--color-zenth-base)] even:[--zenth-table-row-bg:var(--color-zenth-elevated)]";
+            readonly classes: "even:bg-aether-elevated [--aether-table-row-bg:var(--color-aether-base)] even:[--aether-table-row-bg:var(--color-aether-elevated)]";
             readonly description: "Default row variant";
         };
         readonly selected: {
-            readonly classes: "bg-zenth-tint [--zenth-table-row-bg:var(--color-zenth-tint)]";
+            readonly classes: "bg-aether-tint [--aether-table-row-bg:var(--color-aether-tint)]";
             readonly description: "Selected row variant";
         };
     };

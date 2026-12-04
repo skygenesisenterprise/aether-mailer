@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mockFetch = vi.fn();
 global.fetch = mockFetch as typeof fetch;
 
-import { porkbunClient } from "@zenthcloud/server/utils/dns/porkbun";
+import { porkbunClient } from "@aether-mailer/server/utils/dns/porkbun";
 
 const jsonResponse = (body: unknown, ok = true, status = 200) =>
 	({

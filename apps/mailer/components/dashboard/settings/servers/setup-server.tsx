@@ -189,7 +189,7 @@ export const SetupServer = ({ serverId, asButton = false }: Props) => {
 											Automatic process
 										</span>
 										<Link
-											href="https://docs.zenthcloud.com/docs/core/remote-servers/instructions#requirements"
+											href="https://docs.aether-mailer.com/docs/core/remote-servers/instructions#requirements"
 											target="_blank"
 											className="text-primary flex flex-row gap-2"
 										>

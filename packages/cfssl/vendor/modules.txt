@@ -12,25 +12,25 @@ github.com/beorn7/perks/quantile
 # github.com/cespare/xxhash/v2 v2.2.0
 ## explicit; go 1.11
 github.com/cespare/xxhash/v2
-# github.com/skygenesisenterprise/zenthcloud/backoff v0.0.0-20161212185259-647f3cdfc87a
+# github.com/skygenesisenterprise/aether-mailer/backoff v0.0.0-20161212185259-647f3cdfc87a
 ## explicit
-github.com/skygenesisenterprise/zenthcloud/backoff
-# github.com/skygenesisenterprise/zenthcloud/redoctober v0.0.0-20211013234631-6a74ccc611f6
+github.com/skygenesisenterprise/aether-mailer/backoff
+# github.com/skygenesisenterprise/aether-mailer/redoctober v0.0.0-20211013234631-6a74ccc611f6
 ## explicit; go 1.16
-github.com/skygenesisenterprise/zenthcloud/redoctober/client
-github.com/skygenesisenterprise/zenthcloud/redoctober/config
-github.com/skygenesisenterprise/zenthcloud/redoctober/core
-github.com/skygenesisenterprise/zenthcloud/redoctober/cryptor
-github.com/skygenesisenterprise/zenthcloud/redoctober/ecdh
-github.com/skygenesisenterprise/zenthcloud/redoctober/hipchat
-github.com/skygenesisenterprise/zenthcloud/redoctober/keycache
-github.com/skygenesisenterprise/zenthcloud/redoctober/msp
-github.com/skygenesisenterprise/zenthcloud/redoctober/order
-github.com/skygenesisenterprise/zenthcloud/redoctober/padding
-github.com/skygenesisenterprise/zenthcloud/redoctober/passvault
-github.com/skygenesisenterprise/zenthcloud/redoctober/persist
-github.com/skygenesisenterprise/zenthcloud/redoctober/report
-github.com/skygenesisenterprise/zenthcloud/redoctober/symcrypt
+github.com/skygenesisenterprise/aether-mailer/redoctober/client
+github.com/skygenesisenterprise/aether-mailer/redoctober/config
+github.com/skygenesisenterprise/aether-mailer/redoctober/core
+github.com/skygenesisenterprise/aether-mailer/redoctober/cryptor
+github.com/skygenesisenterprise/aether-mailer/redoctober/ecdh
+github.com/skygenesisenterprise/aether-mailer/redoctober/hipchat
+github.com/skygenesisenterprise/aether-mailer/redoctober/keycache
+github.com/skygenesisenterprise/aether-mailer/redoctober/msp
+github.com/skygenesisenterprise/aether-mailer/redoctober/order
+github.com/skygenesisenterprise/aether-mailer/redoctober/padding
+github.com/skygenesisenterprise/aether-mailer/redoctober/passvault
+github.com/skygenesisenterprise/aether-mailer/redoctober/persist
+github.com/skygenesisenterprise/aether-mailer/redoctober/report
+github.com/skygenesisenterprise/aether-mailer/redoctober/symcrypt
 # github.com/getsentry/sentry-go v0.11.0
 ## explicit; go 1.14
 github.com/getsentry/sentry-go

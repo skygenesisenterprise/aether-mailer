@@ -9,7 +9,7 @@ vi.mock("../../lib/context.js", () => ({
 	getComplianceRegion: mocks.getComplianceRegion,
 }));
 
-vi.mock("@zenthcloud/workers-auth/cf", () => ({
+vi.mock("@aether-mailer/workers-auth/cf", () => ({
 	createCfAuth: () => ({
 		getOrSelectAccountId: mocks.getOrSelectAccountId,
 	}),

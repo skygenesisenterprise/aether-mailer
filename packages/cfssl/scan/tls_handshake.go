@@ -7,8 +7,8 @@ import (
 	"net"
 	"strings"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/helpers"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/scan/crypto/tls"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/scan/crypto/tls"
 )
 
 // Sentinel for failures in sayHello. Should always be caught.

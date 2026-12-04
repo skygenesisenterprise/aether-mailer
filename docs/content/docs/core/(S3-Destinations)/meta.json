@@ -1,4 +1,4 @@
 {
 	"title": "S3 Destinations",
-	"pages": ["aws-s3", "zenthcloud-r2", "backblaze-b2", "cloud-storage", "actions"]
+	"pages": ["aws-s3", "aether-mailer-r2", "backblaze-b2", "cloud-storage", "actions"]
 }

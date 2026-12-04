@@ -22,7 +22,7 @@ import {
 } from "./pagination";
 
 // Import registry as source of truth
-import registry from "@zenthcloud/kumo/ai/component-registry.json";
+import registry from "@aether-mailer/kumo/ai/component-registry.json";
 
 const componentData = registry.components.Pagination;
 const props = componentData.props;

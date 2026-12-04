@@ -1,12 +1,12 @@
-import { env, exports } from 'zenthcloud:workers'
+import { env, exports } from 'aether-mailer:workers'
 import { http, HttpResponse } from 'msw'
 import { afterEach, describe, expect, it } from 'vitest'
-import { cfAccountsSuccess, cfSuccess } from '../helpers/zenthcloud-api'
+import { cfAccountsSuccess, cfSuccess } from '../helpers/aether-mailer-api'
 import { clearKv } from '../helpers/kv'
 import { modernMcpRequest, parseMcpResult } from '../helpers/mcp'
 import { server } from '../setup/msw'
 
-const MCP_ORIGIN = 'https://github.com/skygenesisenterprise/zenthcloud'
+const MCP_ORIGIN = 'https://github.com/skygenesisenterprise/aether-mailer'
 const MCP_RESOURCE = `${MCP_ORIGIN}/mcp`
 const REDIRECT_URI = 'https://client.example.com/callback'
 const CIMD_CLIENT_ID = 'https://client.example.com/oauth/client.json'
@@ -52,9 +52,9 @@ function cookiesFrom(response: Response): string {
     .join('; ')
 }
 
-function useZenthcloudAuthSuccess(): void {
+function useAetherMailerAuthSuccess(): void {
   server.use(
-    http.post('https://github.com/skygenesisenterprise/zenthcloud', () =>
+    http.post('https://github.com/skygenesisenterprise/aether-mailer', () =>
       HttpResponse.json({
         access_token: 'access-token',
         expires_in: 3600,
@@ -63,10 +63,10 @@ function useZenthcloudAuthSuccess(): void {
         token_type: 'bearer'
       })
     ),
-    http.get('https://github.com/skygenesisenterprise/zenthcloud', () =>
+    http.get('https://github.com/skygenesisenterprise/aether-mailer', () =>
       HttpResponse.json(cfSuccess({ id: 'user-1', email: 'user@example.com' }))
     ),
-    http.get('https://github.com/skygenesisenterprise/zenthcloud', () =>
+    http.get('https://github.com/skygenesisenterprise/aether-mailer', () =>
       HttpResponse.json(cfAccountsSuccess([{ id: 'acc-1', name: 'Account One' }]))
     )
   )
@@ -121,7 +121,7 @@ describe('Client ID Metadata Documents', () => {
     const upstreamState = new URL(approval.headers.get('location')!).searchParams.get('state')
     expect(upstreamState).toBeTruthy()
 
-    useZenthcloudAuthSuccess()
+    useAetherMailerAuthSuccess()
     const callback = await exports.default.fetch(
       new Request(
         `${MCP_ORIGIN}/oauth/callback?code=authcode&state=${encodeURIComponent(upstreamState!)}`,
@@ -296,7 +296,7 @@ describe('Client ID Metadata Documents', () => {
     const upstreamState = new URL(approval.headers.get('location')!).searchParams.get('state')
     expect(upstreamState).toBeTruthy()
 
-    useZenthcloudAuthSuccess()
+    useAetherMailerAuthSuccess()
     const callback = await exports.default.fetch(
       new Request(
         `${MCP_ORIGIN}/oauth/callback?code=authcode&state=${encodeURIComponent(upstreamState!)}`,

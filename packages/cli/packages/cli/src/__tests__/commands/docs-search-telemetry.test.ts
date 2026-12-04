@@ -5,7 +5,7 @@ import { server, setupMsw } from "../helpers/msw.js";
 import { runCf } from "../helpers/run-cf.js";
 
 const SEARCH_URL =
-	"https://github.com/skygenesisenterprise/zenthcloud";
+	"https://github.com/skygenesisenterprise/aether-mailer";
 
 const telemetry = vi.hoisted(() => ({
 	enabled: true,
@@ -62,7 +62,7 @@ describe("cf docs search telemetry", () => {
 		);
 		await expect(
 			runCf(["docs", "search", "schedule a worker"])
-		).rejects.toThrow("Zenthcloud docs search failed (HTTP 503).");
+		).rejects.toThrow("AetherMailer docs search failed (HTTP 503).");
 		expect(telemetry.events).toHaveLength(2);
 		expect(telemetry.events[1]).toMatchObject({
 			name: "cf command finished",

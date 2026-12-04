@@ -4,8 +4,8 @@ import {
 	generateSSHKey,
 	removeSSHKeyById,
 	updateSSHKeyById,
-} from "@zenthcloud/server";
-import { db } from "@zenthcloud/server/db";
+} from "@aether-mailer/server";
+import { db } from "@aether-mailer/server/db";
 import { TRPCError } from "@trpc/server";
 import { desc, eq } from "drizzle-orm";
 import {

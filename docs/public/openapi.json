@@ -1,21 +1,21 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "zenthcloud API",
-    "description": "Complete API documentation for zenthcloud - Deploy applications, manage databases, and orchestrate your infrastructure. This API allows you to programmatically manage all aspects of your zenthcloud instance.",
+    "title": "aether-mailer API",
+    "description": "Complete API documentation for aether-mailer - Deploy applications, manage databases, and orchestrate your infrastructure. This API allows you to programmatically manage all aspects of your aether-mailer instance.",
     "version": "1.0.0",
     "contact": {
-      "name": "zenthcloud Team",
-      "url": "https://zenthcloud.com"
+      "name": "aether-mailer Team",
+      "url": "https://aether-mailer.com"
     },
     "license": {
       "name": "Apache 2.0",
-      "url": "https://github.com/skygenesisenterprise/zenthcloud/blob/master/LICENSE"
+      "url": "https://github.com/skygenesisenterprise/aether-mailer/blob/master/LICENSE"
     }
   },
   "servers": [
     {
-      "url": "https://your-zenthcloud-instance.com/api"
+      "url": "https://your-aether-mailer-instance.com/api"
     }
   ],
   "tags": [
@@ -214,7 +214,7 @@
   ],
   "externalDocs": {
     "description": "Full documentation",
-    "url": "https://docs.zenthcloud.com"
+    "url": "https://docs.aether-mailer.com"
   },
   "paths": {
     "/admin.setupMonitoring": {
@@ -3406,7 +3406,7 @@
                       }
                     ]
                   },
-                  "detachzenthcloudNetwork": {
+                  "detachaether-mailerNetwork": {
                     "type": "boolean"
                   },
                   "isolatedNetwork": {
@@ -9871,7 +9871,7 @@
       "post": {
         "operationId": "cicd-deploy",
         "summary": "Deploy a commit",
-        "description": "Queues a deployment for an exact commit sha and returns the zenthcloud deployment id, which can be polled with the status endpoint.",
+        "description": "Queues a deployment for an exact commit sha and returns the aether-mailer deployment id, which can be polled with the status endpoint.",
         "tags": [
           "cicd"
         ],
@@ -10043,7 +10043,7 @@
       "get": {
         "operationId": "cicd-status",
         "summary": "Get a deployment status",
-        "description": "Returns the zenthcloud status, the GitHub Deployments state to publish, and the links to the deployment and its logs.",
+        "description": "Returns the aether-mailer status, the GitHub Deployments state to publish, and the links to the deployment and its logs.",
         "tags": [
           "cicd"
         ],
@@ -10133,7 +10133,7 @@
       "get": {
         "operationId": "cicd-logs",
         "summary": "Read deployment logs",
-        "description": "Returns the last lines of the build log, so a workflow can surface a failing build without asking the user to open zenthcloud.",
+        "description": "Returns the last lines of the build log, so a workflow can surface a failing build without asking the user to open aether-mailer.",
         "tags": [
           "cicd"
         ],
@@ -12737,14 +12737,14 @@
                                 "type": "string"
                               }
                             },
-                            "detachzenthcloudNetwork": {
+                            "detachaether-mailerNetwork": {
                               "type": "boolean"
                             }
                           },
                           "required": [
                             "serviceName",
                             "networkIds",
-                            "detachzenthcloudNetwork"
+                            "detachaether-mailerNetwork"
                           ]
                         }
                       },
@@ -17227,7 +17227,7 @@
                         "properties": {
                           "providerType": {
                             "type": "string",
-                            "const": "zenthcloud"
+                            "const": "aether-mailer"
                           },
                           "apiToken": {
                             "type": "string",
@@ -17779,7 +17779,7 @@
                         "properties": {
                           "providerType": {
                             "type": "string",
-                            "const": "zenthcloud-internal"
+                            "const": "aether-mailer-internal"
                           },
                           "defaultTtl": {
                             "default": 300,
@@ -17896,7 +17896,7 @@
                         "properties": {
                           "providerType": {
                             "type": "string",
-                            "const": "zenthcloud"
+                            "const": "aether-mailer"
                           },
                           "apiToken": {
                             "type": "string",
@@ -18448,7 +18448,7 @@
                         "properties": {
                           "providerType": {
                             "type": "string",
-                            "const": "zenthcloud-internal"
+                            "const": "aether-mailer-internal"
                           },
                           "defaultTtl": {
                             "default": 300,
@@ -18812,7 +18812,7 @@
                         "properties": {
                           "providerType": {
                             "type": "string",
-                            "const": "zenthcloud"
+                            "const": "aether-mailer"
                           },
                           "apiToken": {
                             "type": "string",
@@ -19364,7 +19364,7 @@
                         "properties": {
                           "providerType": {
                             "type": "string",
-                            "const": "zenthcloud-internal"
+                            "const": "aether-mailer-internal"
                           },
                           "defaultTtl": {
                             "default": 300,
@@ -28609,7 +28609,7 @@
                       }
                     ]
                   },
-                  "detachzenthcloudNetwork": {
+                  "detachaether-mailerNetwork": {
                     "type": "boolean"
                   },
                   "createdAt": {
@@ -30489,7 +30489,7 @@
                       }
                     ]
                   },
-                  "detachzenthcloudNetwork": {
+                  "detachaether-mailerNetwork": {
                     "type": "boolean"
                   }
                 },
@@ -32601,7 +32601,7 @@
                       }
                     ]
                   },
-                  "detachzenthcloudNetwork": {
+                  "detachaether-mailerNetwork": {
                     "type": "boolean"
                   }
                 },
@@ -35389,7 +35389,7 @@
                       }
                     ]
                   },
-                  "detachzenthcloudNetwork": {
+                  "detachaether-mailerNetwork": {
                     "type": "boolean"
                   }
                 },
@@ -36013,13 +36013,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudBackup": {
+                  "aether-mailerBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudRestart": {
+                  "aether-mailerRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -36045,9 +36045,9 @@
                 "required": [
                   "appBuildError",
                   "databaseBackup",
-                  "zenthcloudBackup",
+                  "aether-mailerBackup",
                   "volumeBackup",
-                  "zenthcloudRestart",
+                  "aether-mailerRestart",
                   "name",
                   "appDeploy",
                   "dockerCleanup",
@@ -36140,13 +36140,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudBackup": {
+                  "aether-mailerBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudRestart": {
+                  "aether-mailerRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -36359,13 +36359,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudBackup": {
+                  "aether-mailerBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudRestart": {
+                  "aether-mailerRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -36395,9 +36395,9 @@
                 "required": [
                   "appBuildError",
                   "databaseBackup",
-                  "zenthcloudBackup",
+                  "aether-mailerBackup",
                   "volumeBackup",
-                  "zenthcloudRestart",
+                  "aether-mailerRestart",
                   "name",
                   "appDeploy",
                   "dockerCleanup",
@@ -36491,13 +36491,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudBackup": {
+                  "aether-mailerBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudRestart": {
+                  "aether-mailerRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -36720,13 +36720,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudBackup": {
+                  "aether-mailerBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudRestart": {
+                  "aether-mailerRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -36752,9 +36752,9 @@
                 "required": [
                   "appBuildError",
                   "databaseBackup",
-                  "zenthcloudBackup",
+                  "aether-mailerBackup",
                   "volumeBackup",
-                  "zenthcloudRestart",
+                  "aether-mailerRestart",
                   "name",
                   "appDeploy",
                   "dockerCleanup",
@@ -36847,13 +36847,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudBackup": {
+                  "aether-mailerBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudRestart": {
+                  "aether-mailerRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -37066,13 +37066,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudBackup": {
+                  "aether-mailerBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudRestart": {
+                  "aether-mailerRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -37118,9 +37118,9 @@
                 "required": [
                   "appBuildError",
                   "databaseBackup",
-                  "zenthcloudBackup",
+                  "aether-mailerBackup",
                   "volumeBackup",
-                  "zenthcloudRestart",
+                  "aether-mailerRestart",
                   "name",
                   "appDeploy",
                   "dockerCleanup",
@@ -37217,13 +37217,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudBackup": {
+                  "aether-mailerBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudRestart": {
+                  "aether-mailerRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -37481,13 +37481,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudBackup": {
+                  "aether-mailerBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudRestart": {
+                  "aether-mailerRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -37521,9 +37521,9 @@
                 "required": [
                   "appBuildError",
                   "databaseBackup",
-                  "zenthcloudBackup",
+                  "aether-mailerBackup",
                   "volumeBackup",
-                  "zenthcloudRestart",
+                  "aether-mailerRestart",
                   "name",
                   "appDeploy",
                   "dockerCleanup",
@@ -37617,13 +37617,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudBackup": {
+                  "aether-mailerBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudRestart": {
+                  "aether-mailerRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -38101,10 +38101,10 @@
                 "type": "object",
                 "properties": {
                   "ServerType": {
-                    "default": "zenthcloud",
+                    "default": "aether-mailer",
                     "type": "string",
                     "enum": [
-                      "zenthcloud",
+                      "aether-mailer",
                       "Remote"
                     ]
                   },
@@ -38224,13 +38224,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudBackup": {
+                  "aether-mailerBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudRestart": {
+                  "aether-mailerRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -38264,9 +38264,9 @@
                 "required": [
                   "appBuildError",
                   "databaseBackup",
-                  "zenthcloudBackup",
+                  "aether-mailerBackup",
                   "volumeBackup",
-                  "zenthcloudRestart",
+                  "aether-mailerRestart",
                   "name",
                   "appDeploy",
                   "dockerCleanup",
@@ -38361,13 +38361,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudBackup": {
+                  "aether-mailerBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudRestart": {
+                  "aether-mailerRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -38598,13 +38598,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudBackup": {
+                  "aether-mailerBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudRestart": {
+                  "aether-mailerRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -38638,9 +38638,9 @@
                 "required": [
                   "appBuildError",
                   "databaseBackup",
-                  "zenthcloudBackup",
+                  "aether-mailerBackup",
                   "volumeBackup",
-                  "zenthcloudRestart",
+                  "aether-mailerRestart",
                   "name",
                   "appDeploy",
                   "dockerCleanup",
@@ -38735,13 +38735,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudBackup": {
+                  "aether-mailerBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudRestart": {
+                  "aether-mailerRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -38973,13 +38973,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudBackup": {
+                  "aether-mailerBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudRestart": {
+                  "aether-mailerRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -39008,9 +39008,9 @@
                 "required": [
                   "appBuildError",
                   "databaseBackup",
-                  "zenthcloudBackup",
+                  "aether-mailerBackup",
                   "volumeBackup",
-                  "zenthcloudRestart",
+                  "aether-mailerRestart",
                   "name",
                   "appDeploy",
                   "dockerCleanup",
@@ -39102,13 +39102,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudBackup": {
+                  "aether-mailerBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudRestart": {
+                  "aether-mailerRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -39327,13 +39327,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudBackup": {
+                  "aether-mailerBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudRestart": {
+                  "aether-mailerRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -39451,13 +39451,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudBackup": {
+                  "aether-mailerBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudRestart": {
+                  "aether-mailerRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -39682,13 +39682,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudBackup": {
+                  "aether-mailerBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudRestart": {
+                  "aether-mailerRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -39711,9 +39711,9 @@
                 "required": [
                   "appBuildError",
                   "databaseBackup",
-                  "zenthcloudBackup",
+                  "aether-mailerBackup",
                   "volumeBackup",
-                  "zenthcloudRestart",
+                  "aether-mailerRestart",
                   "name",
                   "appDeploy",
                   "dockerCleanup",
@@ -39805,13 +39805,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudBackup": {
+                  "aether-mailerBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudRestart": {
+                  "aether-mailerRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -40018,13 +40018,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudBackup": {
+                  "aether-mailerBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudRestart": {
+                  "aether-mailerRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -40047,9 +40047,9 @@
                 "required": [
                   "appBuildError",
                   "databaseBackup",
-                  "zenthcloudBackup",
+                  "aether-mailerBackup",
                   "volumeBackup",
-                  "zenthcloudRestart",
+                  "aether-mailerRestart",
                   "name",
                   "appDeploy",
                   "dockerCleanup",
@@ -40141,13 +40141,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudBackup": {
+                  "aether-mailerBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudRestart": {
+                  "aether-mailerRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -40354,13 +40354,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudBackup": {
+                  "aether-mailerBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudRestart": {
+                  "aether-mailerRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -40550,13 +40550,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudBackup": {
+                  "aether-mailerBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "zenthcloudRestart": {
+                  "aether-mailerRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -40863,7 +40863,7 @@
                     "type": "string",
                     "enum": [
                       "aws",
-                      "zenthcloud-r2",
+                      "aether-mailer-r2",
                       "scaleway",
                       "wasabi",
                       "digitalocean",
@@ -40878,7 +40878,7 @@
                       "seaweedfs",
                       "garage",
                       "s3-compatible",
-                      "zenthcloud-internal"
+                      "aether-mailer-internal"
                     ]
                   },
                   "category": {
@@ -41028,7 +41028,7 @@
                     "type": "string",
                     "enum": [
                       "aws",
-                      "zenthcloud-r2",
+                      "aether-mailer-r2",
                       "scaleway",
                       "wasabi",
                       "digitalocean",
@@ -41043,7 +41043,7 @@
                       "seaweedfs",
                       "garage",
                       "s3-compatible",
-                      "zenthcloud-internal"
+                      "aether-mailer-internal"
                     ]
                   },
                   "category": {
@@ -41613,7 +41613,7 @@
                     "type": "string",
                     "enum": [
                       "aws",
-                      "zenthcloud-r2",
+                      "aether-mailer-r2",
                       "scaleway",
                       "wasabi",
                       "digitalocean",
@@ -41628,7 +41628,7 @@
                       "seaweedfs",
                       "garage",
                       "s3-compatible",
-                      "zenthcloud-internal"
+                      "aether-mailer-internal"
                     ]
                   },
                   "category": {
@@ -45344,7 +45344,7 @@
                       }
                     ]
                   },
-                  "detachzenthcloudNetwork": {
+                  "detachaether-mailerNetwork": {
                     "type": "boolean"
                   }
                 },
@@ -49152,7 +49152,7 @@
                       }
                     ]
                   },
-                  "detachzenthcloudNetwork": {
+                  "detachaether-mailerNetwork": {
                     "type": "boolean"
                   }
                 },
@@ -56491,9 +56491,9 @@
         }
       }
     },
-    "/settings.getzenthcloudVersion": {
+    "/settings.getaether-mailerVersion": {
       "get": {
-        "operationId": "settings-getzenthcloudVersion",
+        "operationId": "settings-getaether-mailerVersion",
         "tags": [
           "settings"
         ],
@@ -58590,9 +58590,9 @@
         }
       }
     },
-    "/settings.getzenthcloudCloudIps": {
+    "/settings.getaether-mailerCloudIps": {
       "get": {
-        "operationId": "settings-getzenthcloudCloudIps",
+        "operationId": "settings-getaether-mailerCloudIps",
         "tags": [
           "settings"
         ],
@@ -74125,7 +74125,7 @@
                       "application",
                       "compose",
                       "server",
-                      "zenthcloud-server"
+                      "aether-mailer-server"
                     ]
                   },
                   "command": {
@@ -74296,7 +74296,7 @@
                       "application",
                       "compose",
                       "server",
-                      "zenthcloud-server"
+                      "aether-mailer-server"
                     ]
                   },
                   "command": {
@@ -74526,7 +74526,7 @@
                 "application",
                 "compose",
                 "server",
-                "zenthcloud-server"
+                "aether-mailer-server"
               ]
             },
             "required": true
@@ -79983,7 +79983,7 @@
         "type": "apiKey",
         "in": "header",
         "name": "x-api-key",
-        "description": "API key authentication. Generate an API key from your zenthcloud dashboard under Settings > API Keys."
+        "description": "API key authentication. Generate an API key from your aether-mailer dashboard under Settings > API Keys."
       }
     }
   },

@@ -8,7 +8,7 @@ export default [
 		fullPath: ["deploy"],
 		category: "action",
 		description:
-			"Deploy a Worker, static site, or full-stack application to Zenthcloud",
+			"Deploy a Worker, static site, or full-stack application to AetherMailer",
 		usage: "cf deploy [directory] [options]",
 		search: {
 			keywords: [

@@ -1,4 +1,4 @@
-import { dbUrl } from "@zenthcloud/server/db";
+import { dbUrl } from "@aether-mailer/server/db";
 import { drizzle } from "drizzle-orm/postgres-js";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 import postgres from "postgres";

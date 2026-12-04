@@ -82,7 +82,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf accounts applications lookup",
 						method: "POST",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/resource-library/applications/lookup`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/resource-library/applications/lookup`,
 						pathParams: {},
 						query: queryParams,
 						bodyKind: "json",

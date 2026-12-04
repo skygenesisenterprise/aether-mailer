@@ -2,7 +2,7 @@
 	"$schema": "https://unpkg.com/@changesets/config@3.1.1/schema.json",
 	"changelog": [
 		"@changesets/changelog-github",
-		{ "repo": "skygenesisenterprise/zenthcloud" }
+		{ "repo": "skygenesisenterprise/aether-mailer" }
 	],
 	"commit": false,
 	"fixed": [],
@@ -11,8 +11,8 @@
 	"baseBranch": "master",
 	"updateInternalDependencies": "patch",
 	"ignore": [
-		"@zenthcloud/api",
-		"@zenthcloud/schedules"
+		"@aether-mailer/api",
+		"@aether-mailer/schedules"
 	],
 	"privatePackages": {
 		"version": true,

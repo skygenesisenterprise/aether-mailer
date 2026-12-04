@@ -1,7 +1,7 @@
-import { env, exports } from 'zenthcloud:workers'
+import { env, exports } from 'aether-mailer:workers'
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { mockIdentityProbe } from './helpers/zenthcloud-api'
+import { mockIdentityProbe } from './helpers/aether-mailer-api'
 import { clearKv } from './helpers/kv'
 import { MCP_HOST, MCP_URL, MODERN_MCP_VERSION } from './helpers/mcp'
 import { clearSpec, seedSpec } from './helpers/spec'
@@ -48,7 +48,7 @@ describe('automatic protocol negotiation', () => {
     }
 
     const client = new Client(
-      { name: 'zenthcloud-mcp-modern-client-test', version: '1.0.0' },
+      { name: 'aether-mailer-mcp-modern-client-test', version: '1.0.0' },
       { versionNegotiation: { mode: 'auto' } }
     )
     const transport = new StreamableHTTPClientTransport(new URL(MCP_URL), {
@@ -60,7 +60,7 @@ describe('automatic protocol negotiation', () => {
 
       expect(client.getProtocolEra()).toBe('modern')
       expect(client.getNegotiatedProtocolVersion()).toBe(MODERN_MCP_VERSION)
-      expect(client.getServerVersion()).toEqual({ name: 'zenthcloud-api', version: '0.1.0' })
+      expect(client.getServerVersion()).toEqual({ name: 'aether-mailer-api', version: '0.1.0' })
       expect(client.getDiscoverResult()?.supportedVersions).toEqual([MODERN_MCP_VERSION])
 
       const listed = await client.listTools()

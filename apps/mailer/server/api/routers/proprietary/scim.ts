@@ -1,7 +1,7 @@
-import { db } from "@zenthcloud/server/db";
-import { scimProvider } from "@zenthcloud/server/db/schema";
-import { requestToHeaders } from "@zenthcloud/server/index";
-import { auth } from "@zenthcloud/server/lib/auth";
+import { db } from "@aether-mailer/server/db";
+import { scimProvider } from "@aether-mailer/server/db/schema";
+import { requestToHeaders } from "@aether-mailer/server/index";
+import { auth } from "@aether-mailer/server/lib/auth";
 import { TRPCError } from "@trpc/server";
 import { and, asc, eq } from "drizzle-orm";
 import { z } from "zod";

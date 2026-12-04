@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/api"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/helpers"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/ocsp"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/api"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/ocsp"
 
 	goocsp "golang.org/x/crypto/ocsp"
 )

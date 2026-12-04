@@ -30,7 +30,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		})
 		.option("identifier", {
 			type: "string",
-			description: "A Zenthcloud-generated unique identifier for a media item.",
+			description: "A AetherMailer-generated unique identifier for a media item.",
 			demandOption: true,
 		})
 		.option("dry-run", {
@@ -68,7 +68,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf stream videos audio-tracks delete",
 						method: "DELETE",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/stream/${argv["identifier"] == null ? "<identifier>" : encodeURIComponent(String(argv["identifier"]))}/audio/${argv["audio-identifier"] == null ? "<audio-identifier>" : encodeURIComponent(String(argv["audio-identifier"]))}`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/stream/${argv["identifier"] == null ? "<identifier>" : encodeURIComponent(String(argv["identifier"]))}/audio/${argv["audio-identifier"] == null ? "<audio-identifier>" : encodeURIComponent(String(argv["audio-identifier"]))}`,
 						pathParams: {
 							identifier: String(argv["identifier"] ?? ""),
 							"audio-identifier": String(argv["audio-identifier"] ?? ""),

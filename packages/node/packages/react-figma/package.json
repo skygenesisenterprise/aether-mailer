@@ -1,5 +1,5 @@
 {
-  "name": "@zenthcloud/react-figma",
+  "name": "@aether-mailer/react-figma",
   "version": "0.3.55",
   "private": true,
   "description": "Figma plugin for generating React UI Kit components",
@@ -14,11 +14,11 @@
     "clean": "rm -rf src/generated src/code.js",
     "test": "vp test run",
     "typecheck": "pnpm run build:data && tsc --noEmit",
-    "validate": "pnpm --filter @zenthcloud/react codegen:registry && pnpm run build:data && vp test run src/generators/drift-detection.test.ts",
+    "validate": "pnpm --filter @aether-mailer/react codegen:registry && pnpm run build:data && vp test run src/generators/drift-detection.test.ts",
     "figma:sync": "tsx scripts/sync-tokens-to-figma.ts"
   },
   "dependencies": {
-    "@zenthcloud/react": "workspace:*",
+    "@aether-mailer/react": "workspace:*",
     "culori": "^4.0.0"
   },
   "devDependencies": {

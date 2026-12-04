@@ -12,8 +12,8 @@ import {
 	readPatchRepoDirectory,
 	readPatchRepoFile,
 	updatePatch,
-} from "@zenthcloud/server";
-import { checkServicePermissionAndAccess } from "@zenthcloud/server/services/permission";
+} from "@aether-mailer/server";
+import { checkServicePermissionAndAccess } from "@aether-mailer/server/services/permission";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import {

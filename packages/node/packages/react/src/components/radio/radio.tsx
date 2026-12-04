@@ -28,11 +28,11 @@ export type RadioGroupChangeEventDetails =
 export const KUMO_RADIO_VARIANTS = {
   variant: {
     default: {
-      classes: "ring-zenth-hairline",
+      classes: "ring-aether-hairline",
       description: "Default radio appearance",
     },
     error: {
-      classes: "ring-zenth-danger",
+      classes: "ring-aether-danger",
       description: "Error state for validation failures",
     },
   },
@@ -43,13 +43,13 @@ export const KUMO_RADIO_VARIANTS = {
     },
     card: {
       classes:
-        "rounded-lg border border-zenth-hairline bg-zenth-base p-3 hover:not-has-data-checked:bg-zenth-elevated has-data-checked:border-zenth-interact has-data-checked:bg-zenth-tint",
+        "rounded-lg border border-aether-hairline bg-aether-base p-3 hover:not-has-data-checked:bg-aether-elevated has-data-checked:border-aether-interact has-data-checked:bg-aether-tint",
       description:
         "Choice card appearance with border, padding, and highlighted selection state",
     },
     segmented: {
       classes:
-        "group relative z-0 my-0 mr-0 -ml-px first:ml-0 inline-flex h-8.5 shrink-0 cursor-pointer items-center border-r last:border-r-0 border-zenth-line/60 bg-transparent px-3 first:pl-2.75 last:pr-2.75 first:rounded-l-lg last:rounded-r-lg text-sm font-medium whitespace-nowrap text-zenth-default select-none has-data-checked:text-zenth-inverse has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-zenth-brand before:absolute before:-z-10 before:left-0 first:before:-left-px before:-right-px before:-inset-y-px first:before:rounded-l-[9px] last:before:rounded-r-[9px] hover:not-has-data-disabled:not-has-data-checked:before:bg-zenth-contrast/7 has-data-checked:before:bg-zenth-contrast",
+        "group relative z-0 my-0 mr-0 -ml-px first:ml-0 inline-flex h-8.5 shrink-0 cursor-pointer items-center border-r last:border-r-0 border-aether-line/60 bg-transparent px-3 first:pl-2.75 last:pr-2.75 first:rounded-l-lg last:rounded-r-lg text-sm font-medium whitespace-nowrap text-aether-default select-none has-data-checked:text-aether-inverse has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-aether-brand before:absolute before:-z-10 before:left-0 first:before:-left-px before:-right-px before:-inset-y-px first:before:rounded-l-[9px] last:before:rounded-r-[9px] hover:not-has-data-disabled:not-has-data-checked:before:bg-aether-contrast/7 has-data-checked:before:bg-aether-contrast",
       description:
         "Compact grouped-button appearance for short, mutually exclusive options",
     },
@@ -348,22 +348,22 @@ function _RadioItem<T = string>(
   if (appearance === "segmented") {
     return (
       <label
-        data-zenth-component="Radio"
-        data-zenth-part="item-label"
+        data-aether-component="Radio"
+        data-aether-part="item-label"
         className={cn(
-          "group relative z-0 my-0 mr-0 -ml-px inline-flex h-8.5 shrink-0 cursor-pointer items-center border-r border-zenth-line/60 bg-transparent first:ml-0 last:border-r-0",
-          "px-3 text-sm font-medium whitespace-nowrap text-zenth-default select-none first:rounded-l-lg first:pl-2.75 last:rounded-r-lg last:pr-2.75 has-data-checked:text-zenth-inverse has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50",
-          "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-zenth-brand",
-          "before:absolute before:-inset-y-px before:-right-px before:left-0 before:-z-10 first:before:-left-px first:before:rounded-l-[9px] last:before:rounded-r-[9px] hover:not-has-data-disabled:not-has-data-checked:before:bg-zenth-contrast/7 has-data-checked:before:bg-zenth-contrast",
+          "group relative z-0 my-0 mr-0 -ml-px inline-flex h-8.5 shrink-0 cursor-pointer items-center border-r border-aether-line/60 bg-transparent first:ml-0 last:border-r-0",
+          "px-3 text-sm font-medium whitespace-nowrap text-aether-default select-none first:rounded-l-lg first:pl-2.75 last:rounded-r-lg last:pr-2.75 has-data-checked:text-aether-inverse has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50",
+          "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-aether-brand",
+          "before:absolute before:-inset-y-px before:-right-px before:left-0 before:-z-10 first:before:-left-px first:before:rounded-l-[9px] last:before:rounded-r-[9px] hover:not-has-data-disabled:not-has-data-checked:before:bg-aether-contrast/7 has-data-checked:before:bg-aether-contrast",
           variant === "error" &&
-            "ring ring-zenth-danger hover:not-has-data-disabled:ring-zenth-danger has-data-checked:ring-zenth-danger",
+            "ring ring-aether-danger hover:not-has-data-disabled:ring-aether-danger has-data-checked:ring-aether-danger",
           className,
         )}
       >
         <BaseRadio.Root
           ref={ref}
-          data-zenth-component="Radio"
-          data-zenth-part="item"
+          data-aether-component="Radio"
+          data-aether-part="item"
           value={value}
           disabled={disabled}
           className="sr-only"
@@ -377,28 +377,28 @@ function _RadioItem<T = string>(
     const controlAtStart = effectiveControlPosition === "start";
     return (
       <label
-        data-zenth-component="Radio"
-        data-zenth-part="item-label"
+        data-aether-component="Radio"
+        data-aether-part="item-label"
         className={cn(
-          "group relative m-0 flex items-start gap-3 bg-zenth-base p-3 has-data-checked:bg-zenth-tint",
+          "group relative m-0 flex items-start gap-3 bg-aether-base p-3 has-data-checked:bg-aether-tint",
           isJoined
             ? cn(
                 // bg-clip-padding keeps the checked tint from darkening the
                 // translucent dividers.
-                "border-b border-zenth-line bg-clip-padding last:border-b-0",
+                "border-b border-aether-line bg-clip-padding last:border-b-0",
                 // Two-column grid: the left column draws the column divider
                 // (unless it's a lone last item), and the last row drops its
                 // bottom divider.
                 orientation === "horizontal" &&
                   "odd:border-r [&:last-child:nth-child(odd)]:border-r-0 [&:nth-last-child(2):nth-child(odd)]:border-b-0",
               )
-            : "rounded-lg border border-zenth-hairline has-data-checked:border-zenth-interact",
+            : "rounded-lg border border-aether-hairline has-data-checked:border-aether-interact",
           controlAtStart && "flex-row-reverse",
           variant === "error" &&
             cn(
-              "has-data-checked:bg-zenth-base",
+              "has-data-checked:bg-aether-base",
               !isJoined &&
-                "border-zenth-danger has-data-checked:border-zenth-danger",
+                "border-aether-danger has-data-checked:border-aether-danger",
             ),
           disabled
             ? "cursor-not-allowed opacity-50"
@@ -406,44 +406,44 @@ function _RadioItem<T = string>(
                 "cursor-pointer has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50",
                 // The checked row keeps its tint while hovered.
                 variant !== "error" &&
-                  "hover:not-has-data-disabled:not-has-data-checked:bg-zenth-elevated",
+                  "hover:not-has-data-disabled:not-has-data-checked:bg-aether-elevated",
               ),
           className,
         )}
       >
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="text-base font-medium text-zenth-default">
+          <span className="text-base font-medium text-aether-default">
             {label}
           </span>
           {description && (
-            <span className="text-sm leading-snug text-pretty text-zenth-subtle">
+            <span className="text-sm leading-snug text-pretty text-aether-subtle">
               {description}
             </span>
           )}
         </div>
         <BaseRadio.Root
           ref={ref}
-          data-zenth-component="Radio"
-          data-zenth-part="item"
+          data-aether-component="Radio"
+          data-aether-part="item"
           value={value}
           disabled={disabled}
           className={cn(
-            "relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-0 bg-zenth-base ring focus:ring-zenth-focus focus:outline-hidden focus-visible:ring-2 focus-visible:ring-zenth-brand",
-            variant === "error" ? "ring-zenth-danger" : "ring-zenth-line",
+            "relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-0 bg-aether-base ring focus:ring-aether-focus focus:outline-hidden focus-visible:ring-2 focus-visible:ring-aether-brand",
+            variant === "error" ? "ring-aether-danger" : "ring-aether-line",
             !disabled &&
               variant !== "error" &&
-              "group-hover:ring-zenth-hairline focus-visible:outline-offset-3",
+              "group-hover:ring-aether-hairline focus-visible:outline-offset-3",
             !disabled &&
               variant === "error" &&
               "focus-visible:outline-offset-3",
-            "data-checked:bg-zenth-contrast",
+            "data-checked:bg-aether-contrast",
           )}
         >
           <BaseRadio.Indicator
             keepMounted
             className="flex items-center justify-center"
           >
-            <span className="h-2 w-2 rounded-full bg-zenth-base" />
+            <span className="h-2 w-2 rounded-full bg-aether-base" />
           </BaseRadio.Indicator>
         </BaseRadio.Root>
       </label>
@@ -452,8 +452,8 @@ function _RadioItem<T = string>(
 
   return (
     <label
-      data-zenth-component="Radio"
-      data-zenth-part="item-label"
+      data-aether-component="Radio"
+      data-aether-part="item-label"
       className={cn(
         "group relative m-0 inline-flex items-start gap-2",
         // "start" (default): radio before label
@@ -465,30 +465,30 @@ function _RadioItem<T = string>(
     >
       <BaseRadio.Root
         ref={ref}
-        data-zenth-component="Radio"
-        data-zenth-part="item"
+        data-aether-component="Radio"
+        data-aether-part="item"
         value={value}
         disabled={disabled}
         className={cn(
-          "relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-0 bg-zenth-base ring after:absolute after:-inset-x-3 after:-inset-y-2 focus:outline-hidden",
-          variant === "error" ? "ring-zenth-danger" : "ring-zenth-line",
+          "relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-0 bg-aether-base ring after:absolute after:-inset-x-3 after:-inset-y-2 focus:outline-hidden",
+          variant === "error" ? "ring-aether-danger" : "ring-aether-line",
           !disabled &&
             variant !== "error" &&
-            "group-hover:ring-zenth-hairline focus:ring-2 focus:ring-zenth-focus focus-visible:ring-2 focus-visible:ring-zenth-brand focus-visible:outline-offset-3",
+            "group-hover:ring-aether-hairline focus:ring-2 focus:ring-aether-focus focus-visible:ring-2 focus-visible:ring-aether-brand focus-visible:outline-offset-3",
           !disabled &&
             variant === "error" &&
-            "focus:ring-2 focus:ring-zenth-focus focus-visible:ring-2 focus-visible:ring-zenth-brand focus-visible:outline-offset-3",
-          "data-checked:bg-zenth-contrast",
+            "focus:ring-2 focus:ring-aether-focus focus-visible:ring-2 focus-visible:ring-aether-brand focus-visible:outline-offset-3",
+          "data-checked:bg-aether-contrast",
         )}
       >
         <BaseRadio.Indicator
           keepMounted
           className="flex items-center justify-center"
         >
-          <span className="h-2 w-2 rounded-full bg-zenth-base" />
+          <span className="h-2 w-2 rounded-full bg-aether-base" />
         </BaseRadio.Indicator>
       </BaseRadio.Root>
-      <span className="text-base text-zenth-default">{label}</span>
+      <span className="text-base text-aether-default">{label}</span>
     </label>
   );
 }
@@ -506,7 +506,7 @@ const RadioItem = forwardRef(_RadioItem) as <T = string>(
 function RadioLegend({ children, className }: RadioLegendProps) {
   return (
     <Fieldset.Legend
-      className={cn("text-base font-medium text-zenth-default", className)}
+      className={cn("text-base font-medium text-aether-default", className)}
     >
       {children}
     </Fieldset.Legend>
@@ -567,31 +567,31 @@ function RadioGroup<Value = string>({
           )}
         >
           {legend && (
-            <Fieldset.Legend className="text-base font-medium text-zenth-default">
+            <Fieldset.Legend className="text-base font-medium text-aether-default">
               {legend}
             </Fieldset.Legend>
           )}
           {composableLegends}
           <div
-            data-zenth-component="Radio"
-            data-zenth-part="items"
+            data-aether-component="Radio"
+            data-aether-part="items"
             className={cn(
               appearance === "segmented"
-                ? "inline-flex w-max flex-row flex-nowrap items-center self-start rounded-lg bg-zenth-control shadow-xs ring ring-zenth-line"
+                ? "inline-flex w-max flex-row flex-nowrap items-center self-start rounded-lg bg-aether-control shadow-xs ring ring-aether-line"
                 : orientation === "vertical"
                   ? appearance === "card"
-                    ? "flex flex-col overflow-hidden rounded-lg ring ring-zenth-line"
+                    ? "flex flex-col overflow-hidden rounded-lg ring ring-aether-line"
                     : "flex flex-col gap-2"
                   : appearance === "card"
-                    ? "grid grid-cols-2 overflow-hidden rounded-lg bg-zenth-base ring ring-zenth-line"
+                    ? "grid grid-cols-2 overflow-hidden rounded-lg bg-aether-base ring ring-aether-line"
                     : "flex flex-row flex-wrap gap-2",
             )}
           >
             {itemChildren}
           </div>
-          {error && <p className="text-sm text-zenth-danger">{error}</p>}
+          {error && <p className="text-sm text-aether-danger">{error}</p>}
           {description && (
-            <p className="text-sm leading-snug text-pretty text-zenth-subtle">
+            <p className="text-sm leading-snug text-pretty text-aether-subtle">
               {description}
             </p>
           )}

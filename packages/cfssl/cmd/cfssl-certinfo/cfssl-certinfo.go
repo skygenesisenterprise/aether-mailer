@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/cli"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/cli/certinfo"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/config"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli/certinfo"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/config"
 
 	_ "github.com/go-sql-driver/mysql" // import to support MySQL
 	_ "github.com/lib/pq"              // import to support Postgres

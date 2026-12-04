@@ -109,9 +109,9 @@ const packEntries = {
   ),
   "components/empty": resolve(__dirname, "src/components/empty/index.ts"),
   "components/grid": resolve(__dirname, "src/components/grid/index.ts"),
-  "components/zenthcloud-logo": resolve(
+  "components/aether-mailer-logo": resolve(
     __dirname,
-    "src/components/zenthcloud-logo/index.ts",
+    "src/components/aether-mailer-logo/index.ts",
   ),
   "components/date-picker": resolve(
     __dirname,

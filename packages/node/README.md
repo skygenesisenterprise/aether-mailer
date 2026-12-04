@@ -1,21 +1,21 @@
-# ZenthCloud React
+# AetherMailer React
 
-[![npm](https://img.shields.io/npm/v/@zenthcloud/kumo.svg)](https://www.npmjs.com/package/@zenthcloud/kumo)
+[![npm](https://img.shields.io/npm/v/@aether-mailer/kumo.svg)](https://www.npmjs.com/package/@aether-mailer/kumo)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://typescriptlang.org)
 
-> Zenthcloud's accessible component library for building modern web applications.
+> AetherMailer's accessible component library for building modern web applications.
 
-**React** provides accessible, design-system-compliant UI components built on [Documentation](https://docs.zenthcloud.com/). It handles keyboard navigation, focus management and ARIA attributes so you can build accessible applications without thinking through every detail.
+**React** provides accessible, design-system-compliant UI components built on [Documentation](https://docs.aether-mailer.com/). It handles keyboard navigation, focus management and ARIA attributes so you can build accessible applications without thinking through every detail.
 
-**Perfect for:** product teams building Zenthcloud surfaces, developers who want accessible React primitives with semantic theming, and anyone who needs a component library that works with an AI agent through a CLI.
+**Perfect for:** product teams building AetherMailer surfaces, developers who want accessible React primitives with semantic theming, and anyone who needs a component library that works with an AI agent through a CLI.
 
 <img width="2560" height="1456" alt="Kumo component showcase" src="https://github.com/user-attachments/assets/032f5a0e-b686-4440-b1ca-6182379479aa" />
 
 ## Contents
 
-- [ZenthCloud React](#zenthcloud-react)
+- [AetherMailer React](#aether-mailer-react)
   - [Contents](#contents)
   - [Why Kumo matters](#why-kumo-matters)
   - [What you can do](#what-you-can-do)
@@ -70,7 +70,7 @@
 ### Install
 
 ```bash
-pnpm add @zenthcloud/react
+pnpm add @aether-mailer/react
 ```
 
 ### Peer dependencies
@@ -82,14 +82,14 @@ pnpm add react react-dom @phosphor-icons/react
 ### Usage
 
 ```tsx
-import { Button, Input, Dialog } from "@zenthcloud/react";
-import "@zenthcloud/react/styles";
+import { Button, Input, Dialog } from "@aether-mailer/react";
+import "@aether-mailer/react/styles";
 ```
 
 ### Granular imports
 
 ```tsx
-import { Button } from "@zenthcloud/react";
+import { Button } from "@aether-mailer/react";
 ```
 
 ### Base UI primitives
@@ -97,7 +97,7 @@ import { Button } from "@zenthcloud/react";
 Kumo re-exports all Base UI primitives for advanced use cases:
 
 ```tsx
-import { Popover } from "@zenthcloud/react";
+import { Popover } from "@aether-mailer/react";
 ```
 
 ## How Kumo is built
@@ -108,7 +108,7 @@ Kumo is a pnpm monorepo with an ESM-only component library, an Astro documentati
 
 | Path | Package | Role |
 | --- | --- | --- |
-| `packages/kumo/` | `@zenthcloud/kumo` | Component library built on Base UI and Tailwind v4 |
+| `packages/kumo/` | `@aether-mailer/kumo` | Component library built on Base UI and Tailwind v4 |
 | `packages/kumo-docs-astro/` | — | Astro documentation site |
 | `packages/kumo-figma/` | — | Figma plugin and generators |
 | `packages/kumo-screenshot-worker/` | — | Visual regression worker |
@@ -124,9 +124,9 @@ Components use semantic tokens such as `bg-kumo-base`, `text-kumo-default` and `
 Query component documentation from the command line:
 
 ```bash
-npx @zenthcloud/react ls          # List all components
-npx @zenthcloud/react doc Button  # Get component docs
-npx @zenthcloud/react docs        # Get all docs
+npx @aether-mailer/react ls          # List all components
+npx @aether-mailer/react doc Button  # Get component docs
+npx @aether-mailer/react docs        # Get all docs
 ```
 
 ## Development
@@ -138,7 +138,7 @@ See [AGENTS.md](./AGENTS.md) for comprehensive development documentation includi
 ```bash
 pnpm install
 pnpm dev                    # Start docs site at localhost:4321
-pnpm --filter @zenthcloud/react test
+pnpm --filter @aether-mailer/react test
 ```
 
 ### Figma plugin
@@ -148,7 +148,7 @@ pnpm --filter @zenthcloud/react test
 # cp packages/react-figma/scripts/.env.example packages/react-figma/scripts/.env
 # $EDITOR packages/react-figma/scripts/.env  # set FIGMA_TOKEN (and optionally FIGMA_FILE_KEY)
 
-pnpm --filter @zenthcloud/react-figma build
+pnpm --filter @aether-mailer/react-figma build
 # In Figma: Plugins > Development > Import plugin from manifest...
 # Select: packages/react-figma/src/manifest.json
 ```
@@ -156,7 +156,7 @@ pnpm --filter @zenthcloud/react-figma build
 ### Creating components
 
 ```bash
-pnpm --filter @zenthcloud/react new-component
+pnpm --filter @aether-mailer/react new-component
 ```
 
 ## FAQ
@@ -171,7 +171,7 @@ No. Use semantic `kumo-*` tokens. Raw colors such as `bg-blue-500` fail lint.
 
 ### Are Base UI primitives available?
 
-Yes. react re-exports them under `@zenthcloud/react/*`.
+Yes. react re-exports them under `@aether-mailer/react/*`.
 
 ### Where is the component API registry?
 
@@ -179,18 +179,18 @@ The registry lives at `packages/react/ai/component-registry.json` and is the sou
 
 ## Related resources
 
-- Live docs: [docs.zenthcloud.com](https://docs.zenthcloud.com)
+- Live docs: [docs.aether-mailer.com](https://docs.aether-mailer.com)
 - Agent guide: [AGENTS.md](./AGENTS.md)
-- Base UI: [docs.zenthcloud.com](https://docs.zenthcloud.com/)
-- ZenthCloud repository: [github.com/skygenesisenterprise/zenthcloud](https://github.com/skygenesisenterprise/zenthcloud)
+- Base UI: [docs.aether-mailer.com](https://docs.aether-mailer.com/)
+- AetherMailer repository: [github.com/skygenesisenterprise/aether-mailer](https://github.com/skygenesisenterprise/aether-mailer)
 
 ## Contributing
 
-Contributions and suggestions are welcome. Read the repository [contribution guide](https://github.com/skygenesisenterprise/zenthcloud) before participating, and add a changeset for every user-facing change to the published package.
+Contributions and suggestions are welcome. Read the repository [contribution guide](https://github.com/skygenesisenterprise/aether-mailer) before participating, and add a changeset for every user-facing change to the published package.
 
 ## Security
 
-Never commit Figma tokens, npm tokens or API keys. `.env` files are gitignored. Do not report security vulnerabilities in public issues; follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/zenthcloud).
+Never commit Figma tokens, npm tokens or API keys. `.env` files are gitignored. Do not report security vulnerabilities in public issues; follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/aether-mailer).
 
 ## License
 

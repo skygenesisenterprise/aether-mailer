@@ -68,7 +68,7 @@ describe.skip("versions secret put", () => {
 			"should not warn if the wrangler config doesn't contain environments and none was specified in the command"
 		);
 		it.skip(
-			"should not warn if the wrangler config contains environments and ZENTHCLOUD_ENV is set"
+			"should not warn if the wrangler config contains environments and AETHER_MAILER_ENV is set"
 		);
 		it.skip(
 			'should not warn if --env="" is passed to explicitly target the top-level environment'

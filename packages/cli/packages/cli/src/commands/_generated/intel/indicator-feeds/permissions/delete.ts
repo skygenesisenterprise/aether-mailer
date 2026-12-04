@@ -28,7 +28,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		.option("account-tag", {
 			type: "string",
 			description:
-				"The Zenthcloud account tag of the account to change permissions on",
+				"The AetherMailer account tag of the account to change permissions on",
 		})
 		.option("feed-id", {
 			type: "number",
@@ -73,7 +73,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf intel indicator-feeds permissions delete",
 						method: "PUT",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/intel/indicator-feeds/permissions/remove`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/intel/indicator-feeds/permissions/remove`,
 						pathParams: {},
 						bodyKind: "json",
 						body:

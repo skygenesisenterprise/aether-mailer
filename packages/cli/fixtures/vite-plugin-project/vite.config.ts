@@ -1,9 +1,9 @@
-import { zenthcloud } from "@zenthcloud/vite-plugin";
+import { aether-mailer } from "@aether-mailer/vite-plugin";
 import { defineConfig } from "vite";
 
 export default defineConfig({
 	plugins: [
-		zenthcloud({
+		aether-mailer({
 			inspectorPort: false,
 			persistState: false,
 			types: { includeRuntime: false },

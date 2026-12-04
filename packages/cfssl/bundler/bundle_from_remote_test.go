@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/helpers"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/ubiquity"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/ubiquity"
 )
 
 const (
@@ -107,8 +107,8 @@ func TestBundleFromRemoteDialErrors(t *testing.T) {
 	}{
 		{
 			name:         "invalid host",
-			hostname:     "zenthcloud1337.invalid",
-			wantDialName: "zenthcloud1337.invalid:443",
+			hostname:     "aether-mailer1337.invalid",
+			wantDialName: "aether-mailer1337.invalid:443",
 		},
 		{
 			name:         "invalid address as hostname",

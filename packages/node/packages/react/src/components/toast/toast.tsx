@@ -27,48 +27,48 @@ import {
 export const KUMO_TOAST_VARIANTS = {
   root: {
     classes:
-      "rounded-lg border border-zenth-fill bg-zenth-control p-4 shadow-lg text-zenth-default",
+      "rounded-lg border border-aether-fill bg-aether-control p-4 shadow-lg text-aether-default",
     description: "Toast container with background, border, and shadow",
   },
   title: {
-    classes: "text-[0.975rem] leading-5 font-medium text-zenth-default",
+    classes: "text-[0.975rem] leading-5 font-medium text-aether-default",
     description: "Toast title with primary text color",
   },
   description: {
-    classes: "text-[0.925rem] leading-5 text-zenth-subtle",
+    classes: "text-[0.925rem] leading-5 text-aether-subtle",
     description: "Toast description with muted text color",
   },
   close: {
     classes:
-      "absolute top-2 right-2 size-5 rounded text-zenth-subtle hover:bg-current/15",
+      "absolute top-2 right-2 size-5 rounded text-aether-subtle hover:bg-current/15",
     description: "Button-based close control with variant-aware hover tint",
   },
   variant: {
     default: {
-      classes: "border-zenth-fill bg-zenth-base",
+      classes: "border-aether-fill bg-aether-base",
       description: "Default toast style",
     },
     success: {
       classes:
-        "ring-[0.3px] ring-zenth-success bg-zenth-base [&_[data-toast-icon]]:text-zenth-success [&_[data-toast-title]]:text-zenth-success",
+        "ring-[0.3px] ring-aether-success bg-aether-base [&_[data-toast-icon]]:text-aether-success [&_[data-toast-title]]:text-aether-success",
       description: "Success toast for confirmations and positive outcomes",
       icon: CheckCircleIcon,
     },
     error: {
       classes:
-        "ring-[0.3px] ring-zenth-danger bg-zenth-base [&_[data-toast-icon]]:text-zenth-danger [&_[data-toast-title]]:text-zenth-danger",
+        "ring-[0.3px] ring-aether-danger bg-aether-base [&_[data-toast-icon]]:text-aether-danger [&_[data-toast-title]]:text-aether-danger",
       description: "Error toast for critical issues",
       icon: WarningOctagonIcon,
     },
     warning: {
       classes:
-        "ring-[0.3px] ring-zenth-warning bg-zenth-base [&_[data-toast-icon]]:text-zenth-warning [&_[data-toast-title]]:text-zenth-warning",
+        "ring-[0.3px] ring-aether-warning bg-aether-base [&_[data-toast-icon]]:text-aether-warning [&_[data-toast-title]]:text-aether-warning",
       description: "Warning toast for cautionary messages",
       icon: WarningIcon,
     },
     info: {
       classes:
-        "ring-[0.3px] ring-zenth-info bg-zenth-control [&_[data-toast-icon]]:text-zenth-info [&_[data-toast-title]]:text-zenth-info",
+        "ring-[0.3px] ring-aether-info bg-aether-control [&_[data-toast-icon]]:text-aether-info [&_[data-toast-title]]:text-aether-info",
       description: "Info toast for neutral informational messages",
       icon: InfoIcon,
     },
@@ -88,8 +88,8 @@ export const KUMO_TOAST_STYLING = {
     width: 300,
     padding: 16,
     borderRadius: 8,
-    background: "bg-zenth-base",
-    border: "ring-[0.3px] ring-zenth-hairline",
+    background: "bg-aether-base",
+    border: "ring-[0.3px] ring-aether-hairline",
     shadow: "shadow-lg",
     gap: 4,
   },
@@ -126,7 +126,7 @@ export function toastVariants({
 }: KumoToastVariantsProps = {}) {
   return cn(
     // Base styles for the toast surface
-    "rounded-xl ring ring-zenth-line bg-clip-padding p-4 shadow-lg",
+    "rounded-xl ring ring-aether-line bg-clip-padding p-4 shadow-lg",
     // Apply variant styles from KUMO_TOAST_VARIANTS
     resolveVariant(
       KUMO_TOAST_VARIANTS.variant,
@@ -157,7 +157,7 @@ export function toastVariants({
  * @example Dispatching toasts from non-React-component code
  * ```tsx
  * // 1. Create a manager at module scope
- * import { createKumoToastManager } from "@zenthcloud/kumo";
+ * import { createKumoToastManager } from "@aether-mailer/kumo";
  * export const appToastManager = createKumoToastManager();
  *
  * // 2. Pass it to <Toasty>
@@ -202,7 +202,7 @@ type KumoToastOptionsBase = {
 // Set by every `add()` and cleared by `update()` and promise results.
 // `ToastList` only bumps when this is set and `updateKey > 0`, because Base UI
 // increments `updateKey` for duplicate adds and explicit updates alike.
-const KUMO_TOAST_AUTO_BUMP = Symbol("zenth-toast-auto-bump");
+const KUMO_TOAST_AUTO_BUMP = Symbol("aether-toast-auto-bump");
 
 type KumoToastInternalOptions = {
   [KUMO_TOAST_AUTO_BUMP]?: boolean;
@@ -380,7 +380,7 @@ function getBumpAnimation(toast: KumoToastOptions<any>) {
   // drop focus from a focused action or close button inside the toast.
   return (
     shouldBump &&
-    (updateKey % 2 === 0 ? "zenth-animate-toast-bump-alternate" : "zenth-animate-toast-bump")
+    (updateKey % 2 === 0 ? "aether-animate-toast-bump-alternate" : "aether-animate-toast-bump")
   );
 }
 
@@ -406,7 +406,7 @@ function ToastList() {
       )}
     >
       <div
-        data-zenth-part="surface"
+        data-aether-part="surface"
         className={cn(
           "relative h-full w-full",
           toastVariants({ variant: toast.variant }),
@@ -422,9 +422,9 @@ function ToastList() {
                 <div className="flex flex-col gap-1 overflow-hidden">
                   <Toast.Title
                     data-toast-title
-                    className="text-[0.975rem] leading-5 font-medium text-zenth-default"
+                    className="text-[0.975rem] leading-5 font-medium text-aether-default"
                   />
-                  <Toast.Description className="text-[0.925rem] leading-5 text-zenth-default/70" />
+                  <Toast.Description className="text-[0.925rem] leading-5 text-aether-default/70" />
 
                   {!!toast.actions && (
                     <div className="mt-2 flex min-w-0 flex-nowrap gap-2 overflow-x-auto p-px">
@@ -438,7 +438,7 @@ function ToastList() {
             </>
           )}
           <Toast.Close
-            data-zenth-part="close"
+            data-aether-part="close"
             aria-label="Close"
             render={
               <Button
@@ -447,7 +447,7 @@ function ToastList() {
                 shape="square"
                 aria-label="Close"
                 className={cn(
-                  "absolute top-2 right-2 size-5 rounded text-zenth-subtle hover:bg-current/15",
+                  "absolute top-2 right-2 size-5 rounded text-aether-subtle hover:bg-current/15",
                   toast.variant && TOAST_CLOSE_CLASSES[toast.variant],
                 )}
                 icon={<XIcon className="h-3 w-3" />}
@@ -461,17 +461,17 @@ function ToastList() {
 }
 
 const TOAST_CLOSE_CLASSES: Record<string, string> = {
-  success: "text-zenth-success",
-  error: "text-zenth-danger",
-  warning: "text-zenth-warning",
-  info: "text-zenth-info",
+  success: "text-aether-success",
+  error: "text-aether-danger",
+  warning: "text-aether-warning",
+  info: "text-aether-info",
 };
 
 const TOAST_BACKGROUND_CLASSES: Record<string, string> = {
-  success: "bg-zenth-success-tint/20",
-  error: "bg-zenth-danger-tint/50",
-  warning: "bg-zenth-warning-tint/50",
-  info: "bg-zenth-info-tint/50",
+  success: "bg-aether-success-tint/20",
+  error: "bg-aether-danger-tint/50",
+  warning: "bg-aether-warning-tint/50",
+  info: "bg-aether-info-tint/50",
 };
 
 function ToastBackground({ variant }: { variant?: KumoToastVariant }) {
@@ -479,7 +479,7 @@ function ToastBackground({ variant }: { variant?: KumoToastVariant }) {
   return (
     <div
       className={cn(
-        "absolute inset-0 rounded-xl bg-zenth-base/90",
+        "absolute inset-0 rounded-xl bg-aether-base/90",
         background,
       )}
     />

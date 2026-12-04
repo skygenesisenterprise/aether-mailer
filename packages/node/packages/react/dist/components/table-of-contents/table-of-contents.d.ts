@@ -2,11 +2,11 @@
 export declare const KUMO_TABLE_OF_CONTENTS_VARIANTS: {
     readonly state: {
         readonly default: {
-            readonly classes: "text-zenth-subtle hover:border-zenth-line hover:text-zenth-default hover:font-medium";
+            readonly classes: "text-aether-subtle hover:border-aether-line hover:text-aether-default hover:font-medium";
             readonly description: "Inactive section link";
         };
         readonly active: {
-            readonly classes: "border-zenth-brand font-medium text-zenth-default";
+            readonly classes: "border-aether-brand font-medium text-aether-default";
             readonly description: "Currently visible / active section";
         };
     };

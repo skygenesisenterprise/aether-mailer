@@ -53,7 +53,7 @@ function createRepositoryWithStaleMergeRef(): {
   writeFile(
     repository,
     ".changeset/new-on-main.md",
-    '---\n"@zenthcloud/kumo": patch\n---\n\nMain change.\n',
+    '---\n"@aether-mailer/kumo": patch\n---\n\nMain change.\n',
   );
   git(repository, "add", "packages/kumo/src/new-on-main.ts");
   git(repository, "add", ".changeset/new-on-main.md");

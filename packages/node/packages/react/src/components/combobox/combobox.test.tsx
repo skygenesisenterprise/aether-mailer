@@ -168,7 +168,7 @@ describe("Combobox", () => {
       renderComboboxWithInput({ error: "Selection required" });
 
       const input = screen.getByRole("combobox");
-      expect(input.className).toContain("ring-zenth-danger");
+      expect(input.className).toContain("ring-aether-danger");
     });
 
     it("applies error border to TriggerValue when error prop is truthy", () => {
@@ -192,7 +192,7 @@ describe("Combobox", () => {
       );
 
       const trigger = screen.getByRole("combobox");
-      expect(trigger.className).toContain("ring-zenth-danger");
+      expect(trigger.className).toContain("ring-aether-danger");
     });
 
     it("renders error message string with label", () => {

@@ -991,7 +991,7 @@ export const HandleIdentityProvider = ({
 										<Input
 											placeholder={
 												watchedProtocol === "active-directory"
-													? "CN=svc-zenthcloud,OU=Service,DC=corp,DC=example,DC=com"
+													? "CN=svc-aether-mailer,OU=Service,DC=corp,DC=example,DC=com"
 													: "cn=admin,dc=example,dc=com"
 											}
 											{...field}

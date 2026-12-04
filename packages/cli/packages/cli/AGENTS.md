@@ -1,6 +1,6 @@
 # cf (`packages/cli`)
 
-Zenthcloud CLI. Yargs-based, TypeScript, ESM, Node ≥ 22.
+AetherMailer CLI. Yargs-based, TypeScript, ESM, Node ≥ 22.
 
 This package IS the CLI. It also owns the generator that produces its
 per-API command surface: the forge plugin in `generator/plugin/`, which
@@ -16,7 +16,7 @@ The cross-cutting runtime (`src/index.ts` and generic helpers under `src/lib/`) 
 
 If a generic runtime or generator change starts branching on a product name, first look for a Forge/OpenAPI annotation. The existing Worker-name derivation is a narrowly scoped generator exception. The runtime exception is likewise contained: `context.ts` delegates non-ID global zone values to `resolve.ts`, which validates the domain and calls `client.zones.list()` for the selected account. Do not use either as permission to spread product checks through the runtime.
 
-**Documented exceptions:** `src/commands/hand-written.ts` is the central registry for every hand-written root, generated-parent presentation override, generated leaf override, added leaf command, and generated-tree subgroup. `generator/index.ts` bundles it, with each entry's `meta.ts` sidecar, into the generator plugin. `ai/run` and `registrar/registrations/create` replace spec-backed leaves; `workers/check`, `workers/types`, nested `workers/versions/create`, advisory-only `pages/deploy`, the zenthcloudd-backed `tunnels/quick-start` and `tunnels/run`, and the process-backed `access/*` workflows add local workflow leaves; Access also exposes its otherwise hidden generated parent; and `d1/migrations` plus `workers/triggers` add subgroups with no matching one-shot spec operation. Keep the implementations contained in their command directories, register them once in `hand-written.ts`, and retain drift guards for product-scoped entries.
+**Documented exceptions:** `src/commands/hand-written.ts` is the central registry for every hand-written root, generated-parent presentation override, generated leaf override, added leaf command, and generated-tree subgroup. `generator/index.ts` bundles it, with each entry's `meta.ts` sidecar, into the generator plugin. `ai/run` and `registrar/registrations/create` replace spec-backed leaves; `workers/check`, `workers/types`, nested `workers/versions/create`, advisory-only `pages/deploy`, the aether-mailerd-backed `tunnels/quick-start` and `tunnels/run`, and the process-backed `access/*` workflows add local workflow leaves; Access also exposes its otherwise hidden generated parent; and `d1/migrations` plus `workers/triggers` add subgroups with no matching one-shot spec operation. Keep the implementations contained in their command directories, register them once in `hand-written.ts`, and retain drift guards for product-scoped entries.
 
 ## Wrangler Parity Triage
 
@@ -40,7 +40,7 @@ second consumer.
 
 | Task                        | Location                                                                                                              |
 | --------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Fix a generated command     | Overlay in `@zenthcloud/forge` → regenerate                                                                           |
+| Fix a generated command     | Overlay in `@aether-mailer/forge` → regenerate                                                                           |
 | Hand-written root command   | `src/commands/{auth,build,cli,completions,dev,deploy,init}/`, `schema.ts`, or `tools.ts`                              |
 | Generated-tree exception    | `src/commands/{access,ai,registrar,d1,previews,tunnels,workers}/` plus the central registry and generator integration |
 | Hand-written registry/meta  | `src/commands/{hand-written,hand-written-meta,root-commands}.ts`, per-command `meta.ts`                               |
@@ -83,23 +83,23 @@ public AI Search endpoint, outside the platform API/SDK, and returns ranked
 JSON page metadata without authentication. Agents fetch returned URLs with
 `Accept: text/markdown` to read complete pages.
 
-`auth`, `complete`, `dev`, `build`, `deploy`, `migrate`, `cli`, `schema`, and `tools` are root entries in `src/commands/hand-written.ts`, registered lazily by `src/index.ts`. `cf cli telemetry` is the telemetry-settings path. `cf migrate` uses `@zenthcloud/codemods` to convert a Wrangler configuration to `zenthcloud.config.ts` and report manual follow-up work. `cf dev` analyzes and, when needed, configures a project before running its canonical framework command, with an installed Zenthcloud implementation as fallback. `cf build` follows the same routing and validates the resulting Build Output. `cf deploy`, `cf previews deploy`, and `cf workers versions create` accept an optional `[directory]` containing already-built, assets-only content and write it into Build Output without delegation; Preview output is marked with Preview context. The directory form reuses an optional source Worker config but rejects configured entrypoints and Containers, so server-side projects omit it and use the normal build path. Without the positional argument, these commands build first unless `--prebuilt` is passed, then read Build Output and call `@zenthcloud/deploy-helpers`; Preview names use `--preview-name`, and version creation uploads without deploying. `cf workers triggers deploy` likewise builds by default or consumes `--prebuilt` Build Output, but only applies the configured triggers and does not accept an assets directory. Deploy-helper provisioning is enabled for supported bindings.
+`auth`, `complete`, `dev`, `build`, `deploy`, `migrate`, `cli`, `schema`, and `tools` are root entries in `src/commands/hand-written.ts`, registered lazily by `src/index.ts`. `cf cli telemetry` is the telemetry-settings path. `cf migrate` uses `@aether-mailer/codemods` to convert a Wrangler configuration to `aether-mailer.config.ts` and report manual follow-up work. `cf dev` analyzes and, when needed, configures a project before running its canonical framework command, with an installed AetherMailer implementation as fallback. `cf build` follows the same routing and validates the resulting Build Output. `cf deploy`, `cf previews deploy`, and `cf workers versions create` accept an optional `[directory]` containing already-built, assets-only content and write it into Build Output without delegation; Preview output is marked with Preview context. The directory form reuses an optional source Worker config but rejects configured entrypoints and Containers, so server-side projects omit it and use the normal build path. Without the positional argument, these commands build first unless `--prebuilt` is passed, then read Build Output and call `@aether-mailer/deploy-helpers`; Preview names use `--preview-name`, and version creation uploads without deploying. `cf workers triggers deploy` likewise builds by default or consumes `--prebuilt` Build Output, but only applies the configured triggers and does not accept an assets directory. Deploy-helper provisioning is enabled for supported bindings.
 
 `previews` uses a generated group containing the hand-written `previews deploy` workflow. Its parent override opts into `createIfMissing`, so generation creates an empty API parent when the pinned schema has no Preview CLI operations. Future schema operations join the same group without colliding with a hand-written root.
 
-The registry's other entries are spliced into the generated tree by the generator plugin, which `generator/index.ts` bundles them into: leaf overrides for `cf ai run` and `cf registrar registrations create`; added leaves for `cf workers check`, `cf workers types`, nested `cf workers versions create`, `cf tunnels quick-start`, `cf tunnels run`, and the process-backed `cf access` workflows; and subgroups for `cf d1 migrations` and `cf workers triggers`. The zenthcloudd-backed Tunnel and Access leaves delegate to the cf-managed zenthcloudd binary alongside their generated API-backed operations. `cf workers check` profiles the default Worker emitted through Build Output, or the one selected with `--worker`. Source Worker config access is bounded to `cf workers types`, which writes `.zenthcloud/types/index.d.ts`, and the Worker upload `[directory]` workflows, which validate an optional assets-only Worker before emitting Build Output. Version creation remains a project-aware Build Output workflow while the raw upload operations stay API-only. D1 migration apply targets a database identified by ID only, with `--dir` / `--pattern` / `--table` as flags rather than config; its bookkeeping is wire-compatible with `wrangler d1 migrations apply`.
+The registry's other entries are spliced into the generated tree by the generator plugin, which `generator/index.ts` bundles them into: leaf overrides for `cf ai run` and `cf registrar registrations create`; added leaves for `cf workers check`, `cf workers types`, nested `cf workers versions create`, `cf tunnels quick-start`, `cf tunnels run`, and the process-backed `cf access` workflows; and subgroups for `cf d1 migrations` and `cf workers triggers`. The aether-mailerd-backed Tunnel and Access leaves delegate to the cf-managed aether-mailerd binary alongside their generated API-backed operations. `cf workers check` profiles the default Worker emitted through Build Output, or the one selected with `--worker`. Source Worker config access is bounded to `cf workers types`, which writes `.aether-mailer/types/index.d.ts`, and the Worker upload `[directory]` workflows, which validate an optional assets-only Worker before emitting Build Output. Version creation remains a project-aware Build Output workflow while the raw upload operations stay API-only. D1 migration apply targets a database identified by ID only, with `--dir` / `--pattern` / `--table` as flags rather than config; its bookkeeping is wire-compatible with `wrangler d1 migrations apply`.
 
 ## Dotenv and Child Processes
 
 Any command that starts or delegates to another process must explicitly review
-whether the child should inherit file-sourced Zenthcloud credentials. The
+whether the child should inherit file-sourced AetherMailer credentials. The
 default is that it should not. Add every resolved command name, including
 aliases, to `GLOBAL_DOTENV_EXCLUSIONS` in `src/lib/dotenv.ts` when the child
 does not intentionally consume those values. Commands that own dotenv loading
-or do not consume Zenthcloud credentials also belong in the exclusions.
+or do not consume AetherMailer credentials also belong in the exclusions.
 
 If the parent needs dotenv values before spawning—for example, to call the API
-or resolve the compliance region—use `withZenthcloudDotEnv()` only around that
+or resolve the compliance region—use `withAetherMailerDotEnv()` only around that
 work. Its callback must finish, restoring the file values, before the child is
 started. Do not suppress normal inheritance of values that were already
 exported in the invoking environment.
@@ -111,13 +111,13 @@ or alias is added.
 
 ## Global Flags
 
-`--zone` (`-z`), `--profile`, `--mode` (`-m`), `--temporary-account` (hidden), `--event-code` (hidden), `--quiet` (`-q`), `--help` (`-h`), `--version` (`-v`), `--local`, and `--persist-to`. `--mode` is available as `ctx.mode` when function-form exports in `zenthcloud.config.ts` are evaluated. `--temporary-account` creates or reuses a temporary account when no credentials exist, and missing-credential errors recommend it. Help never provisions a temporary account, and `cf auth whoami` rejects both temporary-account flags. `--event-code` requires `--temporary-account` and is sent only when a new account is created; it is never cached, printed, or recorded in telemetry. `--persist-to` is valid only with `--local`; local mode starts and disposes a Miniflare instance over the project's state (`.zenthcloud/state` next to the nearest `zenthcloud.config.ts`, or `--persist-to`, which is required outside a project) without requiring a running dev server. Hand-written root commands reject `--local`, and generated endpoints without an explorer equivalent return a specific error. Every generated command gets `--dry-run` (mutating and read alike — reads show URL/method/path params without a body preview). Almost every body operation gets `--body`; explicit `--file` is limited to eligible binary, multipart, and other non-JSON upload shapes. Destructive commands get `--force` (`-f`) at runtime. An API field never takes a flag cf owns. Its flag comes from `x-forge-params.<key>.flagName`, then its Fern name, then its wire name, and the wire name never changes. Generation fails, naming the operation, field, and flag, when that flag is reserved (see below) or is one cf adds to the command: `--dry-run`, `--body`, and `--force`/`-f` on every command, and `--file`, `--text`, and the `--script-name` alias where cf adds them. The fix is a descriptive `flagName` in the API schema; until it lands, `generator/flag-names-cli-compat.ts` holds guarded temporary names. Runtime-schema commands (`cf ai run`, `cf registrar registrations create`) move such a field to `--input-<flag>`, or leave it to `--body` when that name is taken too.
+`--zone` (`-z`), `--profile`, `--mode` (`-m`), `--temporary-account` (hidden), `--event-code` (hidden), `--quiet` (`-q`), `--help` (`-h`), `--version` (`-v`), `--local`, and `--persist-to`. `--mode` is available as `ctx.mode` when function-form exports in `aether-mailer.config.ts` are evaluated. `--temporary-account` creates or reuses a temporary account when no credentials exist, and missing-credential errors recommend it. Help never provisions a temporary account, and `cf auth whoami` rejects both temporary-account flags. `--event-code` requires `--temporary-account` and is sent only when a new account is created; it is never cached, printed, or recorded in telemetry. `--persist-to` is valid only with `--local`; local mode starts and disposes a Miniflare instance over the project's state (`.aether-mailer/state` next to the nearest `aether-mailer.config.ts`, or `--persist-to`, which is required outside a project) without requiring a running dev server. Hand-written root commands reject `--local`, and generated endpoints without an explorer equivalent return a specific error. Every generated command gets `--dry-run` (mutating and read alike — reads show URL/method/path params without a body preview). Almost every body operation gets `--body`; explicit `--file` is limited to eligible binary, multipart, and other non-JSON upload shapes. Destructive commands get `--force` (`-f`) at runtime. An API field never takes a flag cf owns. Its flag comes from `x-forge-params.<key>.flagName`, then its Fern name, then its wire name, and the wire name never changes. Generation fails, naming the operation, field, and flag, when that flag is reserved (see below) or is one cf adds to the command: `--dry-run`, `--body`, and `--force`/`-f` on every command, and `--file`, `--text`, and the `--script-name` alias where cf adds them. The fix is a descriptive `flagName` in the API schema; until it lands, `generator/flag-names-cli-compat.ts` holds guarded temporary names. Runtime-schema commands (`cf ai run`, `cf registrar registrations create`) move such a field to `--input-<flag>`, or leave it to `--body` when that name is taken too.
 
 Normal structured API results are pretty-printed JSON. Null mutation results leave stdout empty and may print a TTY-only success marker on stderr. Endpoints declared as raw bytes or raw text write their payload directly to stdout, and some raw-byte commands accept `--text` to decode as UTF-8. Callers needing newline-delimited JSON can pipe structured results through `jq -c '.[]'` or similar; there is no global output-format `--format` / `--ndjson` flag, though some leaves use those words for endpoint-specific API parameters.
 
 Account ID is resolved from the environment, the account settings in
-`zenthcloud.config.ts`'s default export, and workers-auth. The API token comes from
-`ZENTHCLOUD_API_TOKEN`; otherwise cf uses a stored, automatically refreshed
+`aether-mailer.config.ts`'s default export, and workers-auth. The API token comes from
+`AETHER_MAILER_API_TOKEN`; otherwise cf uses a stored, automatically refreshed
 OAuth profile. There are no `--account-id` or `--api-token` flags.
 Named OAuth profiles are selected by `--profile` or the nearest directory
 binding, with the default profile as fallback.
@@ -131,7 +131,7 @@ binding, with the default profile as fallback.
 - `--cwd` — run as if from a different working directory (matches
   wrangler's `--cwd`). Project workflows currently resolve from
   `process.cwd()`; this name is reserved for an explicit override.
-- `--config` / `-c` — explicit Zenthcloud config-file path.
+- `--config` / `-c` — explicit AetherMailer config-file path.
 - `--experimental-*` — opt-in gates for unreleased features; reserved
   as a namespace.
 - `--json`, `--ndjson`, `--pretty` — potential output-format toggles. Normal structured results are JSON today, while raw response endpoints remain raw; these names are claimed so future formatting choices do not collide.
@@ -141,11 +141,11 @@ The future names are not registered as options, so cf rejects them as unknown. A
 
 ## Runtime Value Priority (highest → lowest)
 
-- Account: `--temporary-account` → `ZENTHCLOUD_ACCOUNT_ID` → project
-  `zenthcloud.config.ts` → workers-auth selection.
-- Compliance region: `ZENTHCLOUD_COMPLIANCE_REGION` → project
-  `zenthcloud.config.ts` → `public`.
-- Zone: positional value → `--zone` → `ZENTHCLOUD_ZONE_ID`.
+- Account: `--temporary-account` → `AETHER_MAILER_ACCOUNT_ID` → project
+  `aether-mailer.config.ts` → workers-auth selection.
+- Compliance region: `AETHER_MAILER_COMPLIANCE_REGION` → project
+  `aether-mailer.config.ts` → `public`.
+- Zone: positional value → `--zone` → `AETHER_MAILER_ZONE_ID`.
 
 ## Generated (DO NOT EDIT)
 
@@ -157,9 +157,9 @@ The output is tracked in git, owned by `pnpm generate`, and must not be hand-edi
 ## Generator plugin
 
 `generator/plugin/` is a forge plugin, written against
-`@zenthcloud/forge/plugin`. Its entry module is `generator/index.ts`. The
+`@aether-mailer/forge/plugin`. Its entry module is `generator/index.ts`. The
 `task:generate:plugin` Vite+ task, which `task:generate` depends on, runs
-`forge-plugin build` (from `@zenthcloud/forge`, with jco) to compile the
+`forge-plugin build` (from `@aether-mailer/forge`, with jco) to compile the
 entry to `generator/cli.wasm`, gitignored build output. `generate.ts` then
 runs that component with `forge --target wasm://...`. It runs in
 a sandboxed JavaScript engine (QuickJS), so it may only use the language: no
@@ -251,9 +251,9 @@ transformer are removed — forge stays formatter-agnostic.
 Per-PR and `main`-commit prereleases flow through [pkg-pr-new](https://pkg.pr.new) via `.github/workflows/prerelease.yml` on pull requests and pushes to `main`. Install a published PR or commit with:
 
 ```bash
-pnpm i https://github.com/skygenesisenterprise/zenthcloud<sha>
+pnpm i https://github.com/skygenesisenterprise/aether-mailer<sha>
 # or
-pnpm i https://github.com/skygenesisenterprise/zenthcloud<branch-name>
+pnpm i https://github.com/skygenesisenterprise/aether-mailer<branch-name>
 ```
 
 The old `scripts/publish-{alpha,,cf}.sh` scripts have been removed. Versioned
@@ -264,12 +264,12 @@ trusted-publishing OIDC rather than a long-lived token.
 
 Vite+ Pack emits a minified bundle without source maps by default. The version in `package.json` is the source of truth for the public `cf` package.
 
-`containers/ssh` is a hand-written leaf that shares SSH options, authorization requests, and transport with Wrangler through `@zenthcloud/containers-shared`. Keep product wiring in the command directory and implementation changes upstream.
+`containers/ssh` is a hand-written leaf that shares SSH options, authorization requests, and transport with Wrangler through `@aether-mailer/containers-shared`. Keep product wiring in the command directory and implementation changes upstream.
 
 `containers/images/list` and `containers/images/delete` are hand-written leaves
 registered with parent `containers/images`. They use the shared registry image
-operations from `@zenthcloud/containers-shared`; cf supplies authentication,
+operations from `@aether-mailer/containers-shared`; cf supplies authentication,
 confirmation, and JSON output. Added leaves can target existing nested generated
 groups through slash-separated parent paths. Keep their sidecars and collision
 guards in sync. The image commands use the released
-`@zenthcloud/containers-shared@0.20.3` package.
+`@aether-mailer/containers-shared@0.20.3` package.

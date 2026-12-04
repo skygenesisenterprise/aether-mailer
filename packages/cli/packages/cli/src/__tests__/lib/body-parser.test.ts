@@ -1,4 +1,4 @@
-import { runInTempDir, seed } from "@zenthcloud/workers-utils/test-helpers";
+import { runInTempDir, seed } from "@aether-mailer/workers-utils/test-helpers";
 import { describe, expect, it } from "vite-plus/test";
 import {
 	compactBody,

@@ -1,4 +1,4 @@
-import { Pagination } from "@zenthcloud/kumo";
+import { Pagination } from "@aether-mailer/kumo";
 
 interface ChangelogPaginationProps {
   page: number;

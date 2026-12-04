@@ -1,8 +1,8 @@
-import type { ComposeSpecification } from "@zenthcloud/server";
+import type { ComposeSpecification } from "@aether-mailer/server";
 import {
 	addSuffixToServiceNetworks,
 	generateRandomHash,
-} from "@zenthcloud/server";
+} from "@aether-mailer/server";
 import { expect, test } from "vitest";
 import { parse } from "yaml";
 
@@ -192,10 +192,10 @@ services:
   web:
     image: nginx:latest
     networks:
-      - zenthcloud-network
+      - aether-mailer-network
 `;
 
-test("It shouldn't add suffix to zenthcloud-network in services", () => {
+test("It shouldn't add suffix to aether-mailer-network in services", () => {
 	const composeData = parse(composeFile7) as ComposeSpecification;
 
 	const suffix = generateRandomHash();
@@ -207,7 +207,7 @@ test("It shouldn't add suffix to zenthcloud-network in services", () => {
 	const service = networks.web;
 
 	expect(service).toBeDefined();
-	expect(service?.networks).toContain("zenthcloud-network");
+	expect(service?.networks).toContain("aether-mailer-network");
 });
 
 const composeFile8 = `
@@ -219,7 +219,7 @@ services:
     networks:
       - frontend
       - backend
-      - zenthcloud-network
+      - aether-mailer-network
 
 
   api:
@@ -228,23 +228,23 @@ services:
       frontend:
         aliases:
           - api
-      zenthcloud-network:
+      aether-mailer-network:
         aliases:
           - api
   redis:
     image: redis:alpine
     networks:
-      zenthcloud-network:
+      aether-mailer-network:
   db:
     image: myapi:latest
     networks:
-      zenthcloud-network:
+      aether-mailer-network:
         aliases:
           - apid
 
 `;
 
-test("It shouldn't add suffix to zenthcloud-network in services multiples cases", () => {
+test("It shouldn't add suffix to aether-mailer-network in services multiples cases", () => {
 	const composeData = parse(composeFile8) as ComposeSpecification;
 
 	const suffix = generateRandomHash();
@@ -267,9 +267,9 @@ test("It shouldn't add suffix to zenthcloud-network in services multiples cases"
 	};
 
 	expect(service).toBeDefined();
-	expect(service?.networks).toContain("zenthcloud-network");
+	expect(service?.networks).toContain("aether-mailer-network");
 
-	expect(redis?.networks).toHaveProperty("zenthcloud-network");
-	expect(dbNetworks["zenthcloud-network"]).toBeDefined();
-	expect(apiNetworks["zenthcloud-network"]).toBeDefined();
+	expect(redis?.networks).toHaveProperty("aether-mailer-network");
+	expect(dbNetworks["aether-mailer-network"]).toBeDefined();
+	expect(apiNetworks["aether-mailer-network"]).toBeDefined();
 });

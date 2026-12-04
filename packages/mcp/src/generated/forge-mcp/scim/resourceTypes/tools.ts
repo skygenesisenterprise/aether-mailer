@@ -76,7 +76,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.account.member.list"
+            "com.aether-mailer.api.account.member.list"
           ]
         },
         "x-cfPlanAvailability": {
@@ -107,7 +107,7 @@ export const tools: readonly Tool[] = [
   {
     name: "scim_resourceTypes_list",
     title: "List SCIM Resource Types",
-    description: "Returns the list of SCIM resource types supported by the Zenthcloud SCIM service (RFC 7643 Section 6, RFC 7644 Section 4). Clients use this to discover available resource categories (e.g. Users, Groups) and their associated schemas. Query parameters are not supported on this endpoint.\n\nGET /accounts/{account_id}/scim/v2/ResourceTypes",
+    description: "Returns the list of SCIM resource types supported by the AetherMailer SCIM service (RFC 7643 Section 6, RFC 7644 Section 4). Clients use this to discover available resource categories (e.g. Users, Groups) and their associated schemas. Query parameters are not supported on this endpoint.\n\nGET /accounts/{account_id}/scim/v2/ResourceTypes",
     inputSchema: {
       type: "object",
       properties: {
@@ -158,7 +158,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.account.member.list"
+            "com.aether-mailer.api.account.member.list"
           ]
         },
         "x-cfPlanAvailability": {

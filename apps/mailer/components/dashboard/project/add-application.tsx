@@ -80,8 +80,8 @@ export const AddApplication = ({ environmentId, projectName }: Props) => {
 
 	const hasServers = servers && servers.length > 0;
 	// Show dropdown logic based on cloud environment
-	// Cloud: show only if there are remote servers (no zenthcloud option)
-	// Self-hosted: show only if there are remote servers (zenthcloud is default, hide if no remote servers)
+	// Cloud: show only if there are remote servers (no aether-mailer option)
+	// Self-hosted: show only if there are remote servers (aether-mailer is default, hide if no remote servers)
 	const shouldShowServerDropdown = hasServers;
 
 	const { mutateAsync, isPending, error, isError } =
@@ -101,7 +101,7 @@ export const AddApplication = ({ environmentId, projectName }: Props) => {
 			name: data.name,
 			appName: data.appName,
 			description: data.description,
-			serverId: data.serverId === "zenthcloud" ? undefined : data.serverId,
+			serverId: data.serverId === "aether-mailer" ? undefined : data.serverId,
 			environmentId,
 		})
 			.then(async () => {
@@ -195,22 +195,22 @@ export const AddApplication = ({ environmentId, projectName }: Props) => {
 										<Select
 											onValueChange={field.onChange}
 											defaultValue={
-												field.value || (showLocalOption ? "zenthcloud" : undefined)
+												field.value || (showLocalOption ? "aether-mailer" : undefined)
 											}
 										>
 											<SelectTrigger>
 												<SelectValue
 													placeholder={
-														showLocalOption ? "zenthcloud" : "Select a Server"
+														showLocalOption ? "aether-mailer" : "Select a Server"
 													}
 												/>
 											</SelectTrigger>
 											<SelectContent>
 												<SelectGroup>
 													{showLocalOption && (
-														<SelectItem value="zenthcloud">
+														<SelectItem value="aether-mailer">
 															<span className="flex items-center gap-2 justify-between w-full">
-																<span>zenthcloud</span>
+																<span>aether-mailer</span>
 																<span className="text-muted-foreground text-xs self-center">
 																	Default
 																</span>

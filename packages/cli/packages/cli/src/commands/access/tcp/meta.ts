@@ -27,7 +27,7 @@ export default {
 			name: "url",
 			type: "string",
 			required: false,
-			description: "Local host and port to forward to the Zenthcloud edge",
+			description: "Local host and port to forward to the AetherMailer edge",
 		},
 		{
 			name: "header",
@@ -52,7 +52,7 @@ export default {
 			alias: "loglevel",
 			type: "string",
 			required: false,
-			description: "zenthcloudd log level",
+			description: "aether-mailerd log level",
 			enum: [
 				"trace",
 				"debug",

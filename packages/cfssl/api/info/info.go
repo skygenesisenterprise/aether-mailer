@@ -6,11 +6,11 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/api"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/errors"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/info"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/log"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/signer"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/api"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/errors"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/info"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/signer"
 )
 
 // Handler is a type that contains the root certificates for the CA,

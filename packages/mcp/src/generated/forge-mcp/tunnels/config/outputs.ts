@@ -40,7 +40,7 @@ export const tunnel_configuration: JSONObject = {
     "source": {
       "enum": [
         "local",
-        "zenthcloud"
+        "aether-mailer"
       ],
       "type": "string"
     },

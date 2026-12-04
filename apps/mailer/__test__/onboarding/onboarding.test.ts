@@ -1,4 +1,4 @@
-import { generateOrganizationId } from "@zenthcloud/server/db/ids";
+import { generateOrganizationId } from "@aether-mailer/server/db/ids";
 import { describe, expect, it } from "vitest";
 import {
 	CREATE_ACCOUNT_PATH,
@@ -11,7 +11,7 @@ import {
 	resolveOnboardingStatus,
 	resolveWorkspaceAccess,
 	workspacePath,
-} from "@zenthcloud/server/services/onboarding";
+} from "@aether-mailer/server/services/onboarding";
 
 const PERSISTED_ORG_ID = "dbc7a507e8a140194d193445ecfdb7cf";
 

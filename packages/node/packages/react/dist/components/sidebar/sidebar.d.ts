@@ -230,7 +230,7 @@ declare const SidebarRoot: React.ForwardRefExoticComponent<SidebarRootProps & Re
  * @example
  * ```tsx
  * <Sidebar.Header>
- *   <ZenthcloudLogo />
+ *   <AetherMailerLogo />
  *   <span>Design Engineering</span>
  *   <Button shape="square" icon={CaretUpDownIcon} aria-label="Switch" />
  * </Sidebar.Header>
@@ -393,7 +393,7 @@ export interface SidebarMenuButtonProps extends Omit<React.ButtonHTMLAttributes<
 declare const SidebarMenuButton: React.ForwardRefExoticComponent<SidebarMenuButtonProps & React.RefAttributes<HTMLButtonElement>>;
 /**
  * Badge pill displayed inside a menu button (e.g., "Beta", "New").
- * Uses dashed border styling matching the Zenthcloud design system.
+ * Uses dashed border styling matching the AetherMailer design system.
  *
  * @example
  * ```tsx

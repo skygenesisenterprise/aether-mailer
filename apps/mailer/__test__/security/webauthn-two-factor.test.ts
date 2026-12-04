@@ -2,18 +2,18 @@ import {
 	parseCredentialTransports,
 	resolveWebAuthnRequestContext,
 	toSecurityKeySummary,
-} from "@zenthcloud/server/lib/plugins/webauthn-two-factor";
+} from "@aether-mailer/server/lib/plugins/webauthn-two-factor";
 import { describe, expect, it } from "vitest";
 
 describe("resolveWebAuthnRequestContext", () => {
 	it("derives the relying party from the request origin", () => {
 		expect(
 			resolveWebAuthnRequestContext({
-				requestOrigin: "https://zenthcloud.example.com",
+				requestOrigin: "https://aether-mailer.example.com",
 			}),
 		).toEqual({
-			rpID: "zenthcloud.example.com",
-			origin: "https://zenthcloud.example.com",
+			rpID: "aether-mailer.example.com",
+			origin: "https://aether-mailer.example.com",
 		});
 	});
 
@@ -30,11 +30,11 @@ describe("resolveWebAuthnRequestContext", () => {
 		// runs the ceremony on that host, so it is the relying party.
 		expect(
 			resolveWebAuthnRequestContext({
-				requestOrigin: "https://zenthcloud.ngrok-free.app",
+				requestOrigin: "https://aether-mailer.ngrok-free.app",
 			}),
 		).toEqual({
-			rpID: "zenthcloud.ngrok-free.app",
-			origin: "https://zenthcloud.ngrok-free.app",
+			rpID: "aether-mailer.ngrok-free.app",
+			origin: "https://aether-mailer.ngrok-free.app",
 		});
 		expect(
 			resolveWebAuthnRequestContext({
@@ -46,31 +46,31 @@ describe("resolveWebAuthnRequestContext", () => {
 	it("keeps an explicitly configured relying party ID", () => {
 		expect(
 			resolveWebAuthnRequestContext({
-				configuredRpID: "zenthcloud.example.com",
-				requestOrigin: "https://zenthcloud.example.com",
+				configuredRpID: "aether-mailer.example.com",
+				requestOrigin: "https://aether-mailer.example.com",
 			}),
 		).toEqual({
-			rpID: "zenthcloud.example.com",
-			origin: "https://zenthcloud.example.com",
+			rpID: "aether-mailer.example.com",
+			origin: "https://aether-mailer.example.com",
 		});
 	});
 
 	it("accepts a pinned relying party that covers a subdomain", () => {
 		expect(
 			resolveWebAuthnRequestContext({
-				configuredRpID: "zenthcloud.example.com",
-				requestOrigin: "https://app.zenthcloud.example.com",
+				configuredRpID: "aether-mailer.example.com",
+				requestOrigin: "https://app.aether-mailer.example.com",
 			}),
 		).toEqual({
-			rpID: "zenthcloud.example.com",
-			origin: "https://app.zenthcloud.example.com",
+			rpID: "aether-mailer.example.com",
+			origin: "https://app.aether-mailer.example.com",
 		});
 	});
 
 	it("rejects a pinned relying party that does not cover the origin", () => {
 		expect(
 			resolveWebAuthnRequestContext({
-				configuredRpID: "zenthcloud.example.com",
+				configuredRpID: "aether-mailer.example.com",
 				requestOrigin: "https://evil.example.net",
 			}),
 		).toBeNull();
@@ -79,7 +79,7 @@ describe("resolveWebAuthnRequestContext", () => {
 	it("rejects plain HTTP outside loopback", () => {
 		expect(
 			resolveWebAuthnRequestContext({
-				requestOrigin: "http://zenthcloud.example.com",
+				requestOrigin: "http://aether-mailer.example.com",
 			}),
 		).toBeNull();
 	});

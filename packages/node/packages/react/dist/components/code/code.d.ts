@@ -32,7 +32,7 @@ export declare const KUMO_CODE_DEFAULT_VARIANTS: {
  */
 export declare const KUMO_CODE_STYLING: {
     /** Base semantic tokens used */
-    readonly baseTokens: readonly ["text-zenth-subtle"];
+    readonly baseTokens: readonly ["text-aether-subtle"];
     /** Typography and layout */
     readonly typography: {
         readonly fontFamily: "font-mono";
@@ -57,13 +57,13 @@ export declare const KUMO_CODE_STYLING: {
  */
 export declare const KUMO_CODEBLOCK_STYLING: {
     /** Base semantic tokens used */
-    readonly baseTokens: readonly ["bg-zenth-base", "border-zenth-fill"];
+    readonly baseTokens: readonly ["bg-aether-base", "border-aether-fill"];
     /** Container styling */
     readonly container: {
         readonly minWidth: "min-w-0";
         readonly borderRadius: "rounded-md";
-        readonly border: "border border-zenth-fill";
-        readonly background: "bg-zenth-base";
+        readonly border: "border border-aether-fill";
+        readonly background: "bg-aether-base";
     };
     /** Inner code element padding */
     readonly innerPadding: "[&>pre]:p-2.5";
@@ -122,21 +122,21 @@ export interface CodeProps extends KumoCodeVariantsProps {
  *
  * **Styling:**
  * - Typography: `font-mono text-sm leading-[20px]`
- * - Colors: `text-zenth-subtle` with `bg-transparent`
+ * - Colors: `text-aether-subtle` with `bg-transparent`
  * - No borders or padding (use CodeBlock for styled container)
  * - Supports all semantic tokens via className prop
  *
- * @deprecated Use `CodeHighlighted` from `@zenthcloud/kumo/code` for syntax highlighting.
+ * @deprecated Use `CodeHighlighted` from `@aether-mailer/kumo/code` for syntax highlighting.
  * This component will be removed in v2.0.
  *
  * @example Migration:
  * ```tsx
  * // Before
- * import { Code } from "@zenthcloud/kumo";
+ * import { Code } from "@aether-mailer/kumo";
  * <Code code="const x = 1;" lang="ts" />
  *
  * // After
- * import { ShikiProvider, CodeHighlighted } from "@zenthcloud/kumo/code";
+ * import { ShikiProvider, CodeHighlighted } from "@aether-mailer/kumo/code";
  * <ShikiProvider engine="javascript" languages={['tsx']} themes={{ light: 'github-light', dark: 'github-dark' }}>
  *   <CodeHighlighted code="const x = 1;" lang="tsx" />
  * </ShikiProvider>
@@ -167,11 +167,11 @@ export interface CodeBlockProps {
  * Useful for displaying code snippets with visual separation from surrounding content.
  *
  * **Styling:**
- * - Container: `min-w-0 rounded-md border border-zenth-fill bg-zenth-base`
+ * - Container: `min-w-0 rounded-md border border-aether-fill bg-aether-base`
  * - Inner padding: `p-2.5` (10px)
- * - Uses semantic tokens: `bg-zenth-base`, `border-zenth-fill`
+ * - Uses semantic tokens: `bg-aether-base`, `border-aether-fill`
  *
- * @deprecated Use `CodeHighlighted` from `@zenthcloud/kumo/code` for syntax highlighting.
+ * @deprecated Use `CodeHighlighted` from `@aether-mailer/kumo/code` for syntax highlighting.
  * This component will be removed in v2.0.
  */
 declare function CodeBlockComponent({ code, lang }: CodeBlockProps): import("react/jsx-runtime").JSX.Element;

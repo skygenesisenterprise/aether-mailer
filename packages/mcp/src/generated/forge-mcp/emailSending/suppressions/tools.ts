@@ -86,7 +86,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID.",
+              "description": "AetherMailer account ID.",
               "type": "string"
             }
           },
@@ -458,7 +458,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID.",
+              "description": "AetherMailer account ID.",
               "type": "string"
             },
             "suppression_id": {
@@ -860,7 +860,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID.",
+              "description": "AetherMailer account ID.",
               "type": "string"
             },
             "suppression_id": {
@@ -1271,7 +1271,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID.",
+              "description": "AetherMailer account ID.",
               "type": "string"
             },
             "suppression_id": {
@@ -1672,7 +1672,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID.",
+              "description": "AetherMailer account ID.",
               "type": "string"
             }
           },
@@ -2017,7 +2017,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID.",
+              "description": "AetherMailer account ID.",
               "type": "string"
             }
           },

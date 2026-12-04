@@ -1,4 +1,4 @@
-import { runInTempDir } from "@zenthcloud/workers-utils/test-helpers";
+import { runInTempDir } from "@aether-mailer/workers-utils/test-helpers";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { runCf } from "../helpers/run-cf.js";
 
@@ -20,8 +20,8 @@ describe("non-interactive destructive confirmation", () => {
 		const stdout = vi.spyOn(console, "log").mockImplementation(() => {});
 
 		const result = await runCf(args, {
-			ZENTHCLOUD_API_TOKEN: "test-token",
-			ZENTHCLOUD_ACCOUNT_ID: "test-account",
+			AETHER_MAILER_API_TOKEN: "test-token",
+			AETHER_MAILER_ACCOUNT_ID: "test-account",
 			DO_NOT_TRACK: "1",
 		});
 

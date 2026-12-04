@@ -41,7 +41,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 			type: "string",
 			array: true,
 			description:
-				"Filters by the actor context.\n- `api`: The action was performed through the API. The specific credential type was not recorded.\n- `api_key`: The action was authenticated with a Zenthcloud Global API Key.\n- `api_token`: The action was authenticated with an API token.\n- `dash`: The action was performed through the Zenthcloud dashboard.\n- `oauth`: The action was authenticated with an OAuth token.\n- `origin_ca_key`: The action was authenticated with an Origin CA key.",
+				"Filters by the actor context.\n- `api`: The action was performed through the API. The specific credential type was not recorded.\n- `api_key`: The action was authenticated with a AetherMailer Global API Key.\n- `api_token`: The action was authenticated with an API token.\n- `dash`: The action was performed through the AetherMailer dashboard.\n- `oauth`: The action was authenticated with an OAuth token.\n- `origin_ca_key`: The action was authenticated with an Origin CA key.",
 		})
 		.option("actor-email", {
 			type: "string",
@@ -115,7 +115,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 			type: "string",
 			array: true,
 			description:
-				"Filters audit logs by the Zenthcloud product associated with the changed resource.",
+				"Filters audit logs by the AetherMailer product associated with the changed resource.",
 		})
 		.option("resource-type", {
 			type: "string",
@@ -165,7 +165,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 			type: "string",
 			array: true,
 			description:
-				"Filters out audit logs by the actor context.\n- `api`: The action was performed through the API. The specific credential type was not recorded.\n- `api_key`: The action was authenticated with a Zenthcloud Global API Key.\n- `api_token`: The action was authenticated with an API token.\n- `dash`: The action was performed through the Zenthcloud dashboard.\n- `oauth`: The action was authenticated with an OAuth token.\n- `origin_ca_key`: The action was authenticated with an Origin CA key.",
+				"Filters out audit logs by the actor context.\n- `api`: The action was performed through the API. The specific credential type was not recorded.\n- `api_key`: The action was authenticated with a AetherMailer Global API Key.\n- `api_token`: The action was authenticated with an API token.\n- `dash`: The action was performed through the AetherMailer dashboard.\n- `oauth`: The action was authenticated with an OAuth token.\n- `origin_ca_key`: The action was authenticated with an Origin CA key.",
 		})
 		.option("actor-email-not", {
 			type: "string",
@@ -242,7 +242,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 			type: "string",
 			array: true,
 			description:
-				"Filters out audit logs by the Zenthcloud product associated with the changed resource.",
+				"Filters out audit logs by the AetherMailer product associated with the changed resource.",
 		})
 		.option("resource-type-not", {
 			type: "string",
@@ -374,7 +374,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf accounts logs audit list",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/logs/audit`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/logs/audit`,
 						pathParams: {},
 						query: queryParams,
 						bodyKind: "none",

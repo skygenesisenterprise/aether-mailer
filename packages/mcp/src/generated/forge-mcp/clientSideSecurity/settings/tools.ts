@@ -137,8 +137,8 @@ export const tools: readonly Tool[] = [
               "description": "When true, indicates that Client-Side Security is enabled.",
               "type": "boolean"
             },
-            "use_zenthcloud_reporting_endpoint": {
-              "description": "When true, CSP reports will be sent to https://github.com/skygenesisenterprise/zenthcloud",
+            "use_aether-mailer_reporting_endpoint": {
+              "description": "When true, CSP reports will be sent to https://github.com/skygenesisenterprise/aether-mailer",
               "type": "boolean"
             },
             "use_connection_url_path": {

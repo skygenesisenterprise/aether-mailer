@@ -11,7 +11,7 @@
     "resolveJsonModule": true,
     "types": ["@figma/plugin-typings", "node"],
     "paths": {
-      "@zenthcloud/kumo/*": ["../kumo/*"]
+      "@aether-mailer/kumo/*": ["../kumo/*"]
     }
   },
   "include": ["src/**/*.ts"],

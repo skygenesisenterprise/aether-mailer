@@ -1,37 +1,37 @@
 /**
- * ZenthCloud — typography tokens
+ * AetherMailer — typography tokens
  *
- * `--text-zenth-*` sizes are the public API. The legacy `--text-xs/sm/base/lg`
+ * `--text-aether-*` sizes are the public API. The legacy `--text-xs/sm/base/lg`
  * scale stays available for backward compatibility with existing components.
  */
 @theme {
-  --font-zenth-sans:
+  --font-aether-sans:
     "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
-  --font-zenth-mono:
+  --font-aether-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     "Courier New", monospace;
 
-  --text-zenth-xs: 12px;
-  --text-zenth-xs--line-height: 1.333;
-  --text-zenth-sm: 13px;
-  --text-zenth-sm--line-height: 1.5;
-  --text-zenth-base: 14px;
-  --text-zenth-base--line-height: 1.5;
-  --text-zenth-lg: 16px;
-  --text-zenth-lg--line-height: 1.5;
-  --text-zenth-xl: 20px;
-  --text-zenth-xl--line-height: 1.4;
-  --text-zenth-2xl: 24px;
-  --text-zenth-2xl--line-height: 1.3;
+  --text-aether-xs: 12px;
+  --text-aether-xs--line-height: 1.333;
+  --text-aether-sm: 13px;
+  --text-aether-sm--line-height: 1.5;
+  --text-aether-base: 14px;
+  --text-aether-base--line-height: 1.5;
+  --text-aether-lg: 16px;
+  --text-aether-lg--line-height: 1.5;
+  --text-aether-xl: 20px;
+  --text-aether-xl--line-height: 1.4;
+  --text-aether-2xl: 24px;
+  --text-aether-2xl--line-height: 1.3;
 
-  --font-weight-zenth-regular: 400;
-  --font-weight-zenth-medium: 500;
-  --font-weight-zenth-semibold: 600;
-  --font-weight-zenth-bold: 700;
+  --font-weight-aether-regular: 400;
+  --font-weight-aether-medium: 500;
+  --font-weight-aether-semibold: 600;
+  --font-weight-aether-bold: 700;
 
-  --tracking-zenth-tighter: -0.02em;
-  --tracking-zenth-tight: -0.01em;
-  --tracking-zenth-normal: 0em;
-  --tracking-zenth-wide: 0.01em;
+  --tracking-aether-tighter: -0.02em;
+  --tracking-aether-tight: -0.01em;
+  --tracking-aether-normal: 0em;
+  --tracking-aether-wide: 0.01em;
 }

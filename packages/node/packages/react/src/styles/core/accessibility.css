@@ -1,5 +1,5 @@
 /**
- * ZenthCloud — accessibility guarantees
+ * AetherMailer — accessibility guarantees
  *
  * These rules stay effective even when the host application ships its own
  * styles, because they are scoped to library-owned data attributes.
@@ -27,7 +27,7 @@
       [role="checkbox"],
       [role="radio"],
       [role="switch"]
-    ):where([data-zenth-component], [data-zenth-part]):where(
+    ):where([data-aether-component], [data-aether-part]):where(
       :not(:disabled)
     ):where(:not([disabled])):where(:not([aria-disabled="true"])):where(
       :not([data-disabled])
@@ -35,21 +35,21 @@
     cursor: pointer;
   }
 
-  /* Keyboard focus is always visible and uses the ZenthCloud focus token. */
-  :where([data-zenth-component], [data-zenth-part]):focus-visible,
-  :where(.zenth-root, [data-zenth-root]) :focus-visible {
-    outline: 2px solid var(--color-zenth-focus);
+  /* Keyboard focus is always visible and uses the AetherMailer focus token. */
+  :where([data-aether-component], [data-aether-part]):focus-visible,
+  :where(.aether-root, [data-aether-root]) :focus-visible {
+    outline: 2px solid var(--color-aether-focus);
     outline-offset: 2px;
   }
 
   /* Components that draw their own ring can opt out of the base outline. */
-  :where([data-zenth-component], [data-zenth-part])[data-zenth-focus-ring="none"]:focus-visible {
+  :where([data-aether-component], [data-aether-part])[data-aether-focus-ring="none"]:focus-visible {
     outline: none;
   }
 }
 
 @layer utilities {
-  .zenth-sr-only {
+  .aether-sr-only {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -61,7 +61,7 @@
     border-width: 0;
   }
 
-  .zenth-not-sr-only {
+  .aether-not-sr-only {
     position: static;
     width: auto;
     height: auto;
@@ -74,8 +74,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :where(.zenth-root, [data-zenth-root]) *,
-  :where([data-zenth-component], [data-zenth-part]) * {
+  :where(.aether-root, [data-aether-root]) *,
+  :where([data-aether-component], [data-aether-part]) * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
@@ -84,7 +84,7 @@
 }
 
 @media (forced-colors: active) {
-  :where([data-zenth-component], [data-zenth-part]):focus-visible {
+  :where([data-aether-component], [data-aether-part]):focus-visible {
     outline: 2px solid canvasText;
   }
 }

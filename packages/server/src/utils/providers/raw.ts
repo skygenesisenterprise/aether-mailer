@@ -1,6 +1,6 @@
 import { join } from "node:path";
-import { paths } from "@zenthcloud/server/constants";
-import type { Compose } from "@zenthcloud/server/services/compose";
+import { paths } from "@aether-mailer/server/constants";
+import type { Compose } from "@aether-mailer/server/services/compose";
 import { encodeBase64 } from "../docker/utils";
 
 export const getCreateComposeFileCommand = (compose: Compose) => {

@@ -9,11 +9,11 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/api"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/errors"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/helpers"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/log"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/ocsp"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/api"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/errors"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/ocsp"
 )
 
 // A Handler accepts requests with a certficate parameter

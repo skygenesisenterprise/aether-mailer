@@ -32,7 +32,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID",
+              "description": "AetherMailer account ID",
               "type": "string"
             },
             "tunnel_id": {
@@ -80,10 +80,10 @@ export const tools: readonly Tool[] = [
       pathOf: encodePath`/accounts/${"account_id"}/warp_connector/${"tunnel_id"}/connections`,
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud One Connectors Write",
-          "Zenthcloud One Connectors Read",
-          "Zenthcloud One Connector: WARP Write",
-          "Zenthcloud One Connector: WARP Read"
+          "AetherMailer One Connectors Write",
+          "AetherMailer One Connectors Read",
+          "AetherMailer One Connector: WARP Write",
+          "AetherMailer One Connector: WARP Read"
         ]
       },
       responses: {

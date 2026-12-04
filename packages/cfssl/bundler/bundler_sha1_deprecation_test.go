@@ -7,12 +7,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/config"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/errors"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/helpers"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/signer"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/signer/local"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/ubiquity"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/config"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/errors"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/signer"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/signer/local"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/ubiquity"
 )
 
 const (

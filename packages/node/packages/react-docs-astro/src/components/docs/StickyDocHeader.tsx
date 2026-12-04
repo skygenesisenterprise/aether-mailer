@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { cn } from "@zenthcloud/kumo";
+import { cn } from "@aether-mailer/kumo";
 import { GithubLogoIcon } from "@phosphor-icons/react";
 import { ThemeToggle } from "../ThemeToggle";
 import { BaseUIIcon } from "./icons/BaseUIIcon";
@@ -151,12 +151,12 @@ export function StickyDocHeader({
             )}
           </div>
           <a
-            href="https://github.com/skygenesisenterprise/zenthcloud"
+            href="https://github.com/skygenesisenterprise/aether-mailer"
             target="_blank"
             rel="noopener noreferrer"
             className="font-mono text-sm text-kumo-subtle transition-colors hover:text-kumo-default"
           >
-            @zenthcloud/kumo
+            @aether-mailer/kumo
           </a>
         </div>
         <div className="hidden w-12 shrink-0 items-center justify-center lg:flex">

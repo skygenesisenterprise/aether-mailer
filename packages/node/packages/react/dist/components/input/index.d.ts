@@ -10,7 +10,7 @@ export type KumoInputGroupFocusMode = "container" | "individual";
 /**
  * @deprecated `focusMode` is no longer a public prop — it is auto-detected by
  * `InputGroup` based on its children. Use `InputGroupRootProps` from
- * `@zenthcloud/kumo` instead. This type will be removed in a future major
+ * `@aether-mailer/kumo` instead. This type will be removed in a future major
  * version.
  */
 export interface KumoInputGroupVariantsProps {

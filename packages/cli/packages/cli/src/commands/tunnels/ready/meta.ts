@@ -6,7 +6,7 @@ export default {
 	fullPath: ["tunnels", "ready"],
 	category: "action",
 	description:
-		"Check the /ready endpoint exposed by a local zenthcloudd instance.",
+		"Check the /ready endpoint exposed by a local aether-mailerd instance.",
 	usage: "cf tunnels ready --metrics <address>",
 	arguments: [],
 	options: [
@@ -14,7 +14,7 @@ export default {
 			name: "metrics",
 			type: "string",
 			required: true,
-			description: "Metrics server address for the zenthcloudd instance",
+			description: "Metrics server address for the aether-mailerd instance",
 		},
 		{
 			name: "dry-run",

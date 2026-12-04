@@ -1,11 +1,11 @@
-import { IS_CLOUD } from "@zenthcloud/server/constants";
-import { db } from "@zenthcloud/server/db";
+import { IS_CLOUD } from "@aether-mailer/server/constants";
+import { db } from "@aether-mailer/server/db";
 import {
 	forwardAuthSettings,
 	server,
 	ssoProvider,
-} from "@zenthcloud/server/db/schema";
-import { checkServicePermissionAndAccess } from "@zenthcloud/server/services/permission";
+} from "@aether-mailer/server/db/schema";
+import { checkServicePermissionAndAccess } from "@aether-mailer/server/services/permission";
 import {
 	deriveBaseDomain,
 	deriveCookieSecret,
@@ -14,13 +14,13 @@ import {
 	isForwardAuthRunning,
 	removeForwardAuth,
 	setupForwardAuth,
-} from "@zenthcloud/server/setup/forward-auth-setup";
-import { manageDomain } from "@zenthcloud/server/utils/traefik/domain";
+} from "@aether-mailer/server/setup/forward-auth-setup";
+import { manageDomain } from "@aether-mailer/server/utils/traefik/domain";
 import {
 	manageForwardAuthDomain,
 	removeForwardAuthDomain,
 	removeForwardAuthMiddleware,
-} from "@zenthcloud/server/utils/traefik/forward-auth";
+} from "@aether-mailer/server/utils/traefik/forward-auth";
 import { TRPCError } from "@trpc/server";
 import { and, asc, desc, eq, isNotNull, isNull } from "drizzle-orm";
 import { findApplicationById } from "../application";
@@ -264,7 +264,7 @@ export const getForwardAuthServerStatus = async (organizationId: string) => {
 			: [
 					{
 						serverId: null,
-						name: "Zenthcloud Server (local)",
+						name: "AetherMailer Server (local)",
 						ipAddress: null,
 					},
 				]),

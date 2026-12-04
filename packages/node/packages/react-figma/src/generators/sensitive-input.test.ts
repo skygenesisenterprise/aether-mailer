@@ -20,7 +20,7 @@ import {
 } from "./sensitive-input";
 
 // Import registry as source of truth (uses Input's configuration)
-import registry from "@zenthcloud/kumo/ai/component-registry.json";
+import registry from "@aether-mailer/kumo/ai/component-registry.json";
 
 const inputComponent = registry.components.Input;
 const inputProps = inputComponent.props;

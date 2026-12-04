@@ -56,7 +56,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID",
+              "description": "AetherMailer account ID",
               "type": "string"
             }
           },
@@ -96,7 +96,7 @@ export const tools: readonly Tool[] = [
       body: { mediaTypes: ["application/json"] },
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud One Networks Write"
+          "AetherMailer One Networks Write"
         ]
       },
       responses: {
@@ -137,7 +137,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID",
+              "description": "AetherMailer account ID",
               "type": "string"
             },
             "subnet_id": {
@@ -180,7 +180,7 @@ export const tools: readonly Tool[] = [
       pathOf: encodePath`/accounts/${"account_id"}/zerotrust/subnets/warp/${"subnet_id"}`,
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud One Networks Write"
+          "AetherMailer One Networks Write"
         ]
       },
       responses: {
@@ -243,7 +243,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID",
+              "description": "AetherMailer account ID",
               "type": "string"
             },
             "subnet_id": {
@@ -289,7 +289,7 @@ export const tools: readonly Tool[] = [
       body: { mediaTypes: ["application/json"] },
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud One Networks Write"
+          "AetherMailer One Networks Write"
         ]
       },
       responses: {
@@ -330,7 +330,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID",
+              "description": "AetherMailer account ID",
               "type": "string"
             },
             "subnet_id": {
@@ -374,8 +374,8 @@ export const tools: readonly Tool[] = [
       pathOf: encodePath`/accounts/${"account_id"}/zerotrust/subnets/warp/${"subnet_id"}`,
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud One Networks Write",
-          "Zenthcloud One Networks Read"
+          "AetherMailer One Networks Write",
+          "AetherMailer One Networks Read"
         ]
       },
       responses: {

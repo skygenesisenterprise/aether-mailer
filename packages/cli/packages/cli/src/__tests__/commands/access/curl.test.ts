@@ -1,14 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import { runZenthcloudd } from "../../../commands/zenthcloudd.js";
+import { runAetherMailerd } from "../../../commands/aether-mailerd.js";
 import { runCf } from "../../helpers/run-cf.js";
 
 const telemetryEvents = vi.hoisted(
 	() => [] as Array<{ name: string; properties: Record<string, unknown> }>
 );
 
-vi.mock("../../../commands/zenthcloudd.js", async (importOriginal) => ({
+vi.mock("../../../commands/aether-mailerd.js", async (importOriginal) => ({
 	...(await importOriginal<Record<string, unknown>>()),
-	runZenthcloudd: vi.fn(),
+	runAetherMailerd: vi.fn(),
 }));
 
 vi.mock("../../../lib/telemetry/dispatcher.js", () => ({
@@ -22,14 +22,14 @@ vi.mock("../../../lib/telemetry/dispatcher.js", () => ({
 
 describe("cf access curl", () => {
 	beforeEach(() => {
-		vi.stubEnv("ZENTHCLOUD_COMPLIANCE_REGION", undefined);
-		vi.mocked(runZenthcloudd).mockReset();
-		vi.mocked(runZenthcloudd).mockResolvedValue(0);
+		vi.stubEnv("AETHER_MAILER_COMPLIANCE_REGION", undefined);
+		vi.mocked(runAetherMailerd).mockReset();
+		vi.mocked(runAetherMailerd).mockResolvedValue(0);
 		telemetryEvents.length = 0;
 	});
 
 	it.each(["--allow-request", "-ar"])(
-		"places %s before the application URL for zenthcloudd",
+		"places %s before the application URL for aether-mailerd",
 		async (allowRequest) => {
 			const result = await runCf([
 				"access",
@@ -39,7 +39,7 @@ describe("cf access curl", () => {
 			]);
 
 			expect(result.exitCode).toBe(0);
-			expect(runZenthcloudd).toHaveBeenCalledWith([
+			expect(runAetherMailerd).toHaveBeenCalledWith([
 				"access",
 				"curl",
 				"--allow-request",
@@ -49,7 +49,7 @@ describe("cf access curl", () => {
 	);
 
 	it("uses the FedRAMP Access flow for FedRAMP projects", async () => {
-		vi.stubEnv("ZENTHCLOUD_COMPLIANCE_REGION", "fedramp_high");
+		vi.stubEnv("AETHER_MAILER_COMPLIANCE_REGION", "fedramp_high");
 
 		const result = await runCf([
 			"access",
@@ -58,7 +58,7 @@ describe("cf access curl", () => {
 		]);
 
 		expect(result.exitCode).toBe(0);
-		expect(runZenthcloudd).toHaveBeenCalledWith([
+		expect(runAetherMailerd).toHaveBeenCalledWith([
 			"access",
 			"--fedramp",
 			"curl",
@@ -78,7 +78,7 @@ describe("cf access curl", () => {
 		]);
 
 		expect(result.exitCode).toBe(0);
-		expect(runZenthcloudd).toHaveBeenCalledWith([
+		expect(runAetherMailerd).toHaveBeenCalledWith([
 			"access",
 			"curl",
 			"https://app.example.com/path",
@@ -131,7 +131,7 @@ describe("cf access curl", () => {
 		]);
 
 		expect(result.exitCode).toBe(0);
-		expect(runZenthcloudd).toHaveBeenCalledWith([
+		expect(runAetherMailerd).toHaveBeenCalledWith([
 			"access",
 			"curl",
 			"https://app.example.com/path",
@@ -140,10 +140,10 @@ describe("cf access curl", () => {
 		]);
 	});
 
-	it("rejects local mode before starting zenthcloudd", async () => {
+	it("rejects local mode before starting aether-mailerd", async () => {
 		await expect(
 			runCf(["access", "curl", "https://app.example.com", "--local"])
 		).rejects.toThrow("--local is not supported by cf access curl.");
-		expect(runZenthcloudd).not.toHaveBeenCalled();
+		expect(runAetherMailerd).not.toHaveBeenCalled();
 	});
 });

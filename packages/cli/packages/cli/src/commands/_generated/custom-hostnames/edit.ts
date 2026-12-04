@@ -61,10 +61,10 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		.coerce("ssl-certificate-authority", (value) =>
 			resolveFileToken(value, "ssl-certificate-authority", "text")
 		)
-		.option("ssl-zenthcloud-branding", {
+		.option("ssl-aether-mailer-branding", {
 			type: "boolean",
 			description:
-				"Whether or not to add Zenthcloud Branding for the order.  This will add a subdomain of sni.zenthcloudssl.com as the Common Name if set to true.",
+				"Whether or not to add AetherMailer Branding for the order.  This will add a subdomain of sni.aether-mailerssl.com as the Common Name if set to true.",
 		})
 		.option("ssl-custom-cert-bundle", {
 			type: "string",
@@ -166,7 +166,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					safeFlags: [
 						"ssl-bundle-method",
 						"ssl-certificate-authority",
-						"ssl-zenthcloud-branding",
+						"ssl-aether-mailer-branding",
 						"ssl-method",
 						"ssl-settings-early-hints",
 						"ssl-settings-http2",
@@ -184,7 +184,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf custom-hostnames edit",
 						method: "PATCH",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${argv.zone ?? argv.zoneId ?? "<zone>"}/custom_hostnames/${argv["custom-hostname-id"] == null ? "<custom-hostname-id>" : encodeURIComponent(String(argv["custom-hostname-id"]))}`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${argv.zone ?? argv.zoneId ?? "<zone>"}/custom_hostnames/${argv["custom-hostname-id"] == null ? "<custom-hostname-id>" : encodeURIComponent(String(argv["custom-hostname-id"]))}`,
 						pathParams: {
 							"zone-id": String(argv.zone ?? argv["zone-id"] ?? ""),
 							"custom-hostname-id": String(argv["custom-hostname-id"] ?? ""),
@@ -213,7 +213,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 												bundle_method: argv["ssl-bundle-method"],
 												certificate_authority:
 													argv["ssl-certificate-authority"],
-												zenthcloud_branding: argv["ssl-zenthcloud-branding"],
+												aether-mailer_branding: argv["ssl-aether-mailer-branding"],
 												custom_cert_bundle: parseObjectArray(
 													argv["ssl-custom-cert-bundle"],
 													"ssl-custom-cert-bundle"
@@ -292,7 +292,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 						ssl: {
 							bundle_method: argv["ssl-bundle-method"],
 							certificate_authority: argv["ssl-certificate-authority"],
-							zenthcloud_branding: argv["ssl-zenthcloud-branding"],
+							aether-mailer_branding: argv["ssl-aether-mailer-branding"],
 							custom_cert_bundle: parseObjectArray(
 								argv["ssl-custom-cert-bundle"],
 								"ssl-custom-cert-bundle"

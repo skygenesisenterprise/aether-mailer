@@ -1,12 +1,12 @@
-# ZenthCloud CFSSL
+# AetherMailer CFSSL
 
 [![Go](https://img.shields.io/badge/Go-1.27%2B-00ADD8?logo=go&logoColor=white)](https://go.dev)
 [![License: BSD-3-Clause](https://img.shields.io/badge/License-BSD%203--Clause-blue.svg)](LICENSE)
-[![Build Status](https://github.com/skygenesisenterprise/zenthcloud)](https://github.com/skygenesisenterprise/zenthcloud)
+[![Build Status](https://github.com/skygenesisenterprise/aether-mailer)](https://github.com/skygenesisenterprise/aether-mailer)
 
-> ZenthCloud's PKI/TLS toolkit for signing, verifying and bundling certificates.
+> AetherMailer's PKI/TLS toolkit for signing, verifying and bundling certificates.
 
-**CFSSL** is ZenthCloud's PKI/TLS swiss army knife. It is both a command-line tool and an HTTP API server for signing, verifying and bundling TLS certificates. It requires Go 1.27+ to build.
+**CFSSL** is AetherMailer's PKI/TLS swiss army knife. It is both a command-line tool and an HTTP API server for signing, verifying and bundling TLS certificates. It requires Go 1.27+ to build.
 
 **Perfect for:** platform teams operating an internal certificate authority, services that need certificate automation, and tooling that must build certificate pools or inspect existing certificates.
 
@@ -14,7 +14,7 @@
 
 ## Contents
 
-- [ZenthCloud CFSSL](#zenthcloud-cfssl)
+- [AetherMailer CFSSL](#aether-mailer-cfssl)
   - [Contents](#contents)
   - [Why CFSSL matters](#why-cfssl-matters)
   - [What you can do](#what-you-can-do)
@@ -73,7 +73,7 @@
 Building CFSSL requires a [working Go 1.27+ installation](http://golang.org/doc/install).
 
 ```bash
-git clone git@github.com:zenthcloud/cfssl.git
+git clone git@github.com:aether-mailer/cfssl.git
 cd cfssl
 make
 make install
@@ -99,10 +99,10 @@ You can set the `GOOS` and `GOARCH` environment variables to have Go cross compi
 
 ### Installation
 
-Installation requires a [working Go 1.27+ installation](http://golang.org/doc/install). Alternatively, [prebuilt binaries are available](https://github.com/skygenesisenterprise/zenthcloud).
+Installation requires a [working Go 1.27+ installation](http://golang.org/doc/install). Alternatively, [prebuilt binaries are available](https://github.com/skygenesisenterprise/aether-mailer).
 
 ```bash
-go install github.com/skygenesisenterprise/zenthcloud/cfssl/cmd/...@latest
+go install github.com/skygenesisenterprise/aether-mailer/cfssl/cmd/...@latest
 ```
 
 This downloads, builds and installs all of the utility programs, including `cfssl`, `cfssljson` and `mkbundle`.
@@ -151,13 +151,13 @@ cfssl sign [-ca cert] [-ca-key key] [-hostname comma,separated,hostnames] csr [s
 
 The `csr` is the client's certificate request. The `-ca` and `-ca-key` flags are the CA's certificate and private key, respectively. By default, they are `ca.pem` and `ca_key.pem`. The `-hostname` is a comma-separated hostname list that overrides the DNS names and IP address in the certificate SAN extension.
 
-For example, assuming the CA's private key is in `/etc/ssl/private/cfssl_key.pem` and the CA's certificate is in `/etc/ssl/certs/cfssl.pem`, sign the `zenthcloud.pem` certificate for `zenthcloud.com`:
+For example, assuming the CA's private key is in `/etc/ssl/private/cfssl_key.pem` and the CA's certificate is in `/etc/ssl/certs/cfssl.pem`, sign the `aether-mailer.pem` certificate for `aether-mailer.com`:
 
 ```bash
 cfssl sign -ca     /etc/ssl/certs/cfssl.pem       \
            -ca-key /etc/ssl/private/cfssl_key.pem \
-           -hostname zenthcloud.com               \
-           ./zenthcloud.pem
+           -hostname aether-mailer.com               \
+           ./aether-mailer.pem
 ```
 
 It is also possible to specify a CSR with the `-csr` flag. By doing so, flag values take precedence and will overwrite the argument.
@@ -189,7 +189,7 @@ cfssl bundle [-ca-bundle bundle] [-int-bundle bundle] \
              -cert certificate_file [-key key_file]
 ```
 
-The bundles are used for the root and intermediate certificate pools. In addition, platform metadata is specified through `-metadata`. The bundle files, metadata file and auxiliary files can be found at [github.com/skygenesisenterprise/zenthcloud](https://github.com/skygenesisenterprise/zenthcloud).
+The bundles are used for the root and intermediate certificate pools. In addition, platform metadata is specified through `-metadata`. The bundle files, metadata file and auxiliary files can be found at [github.com/skygenesisenterprise/aether-mailer](https://github.com/skygenesisenterprise/aether-mailer).
 
 Specify a PEM-encoded client certificate and key through `-cert` and `-key` respectively. If a key is specified, the bundle will be built and verified with the key. Otherwise the bundle will be built without a private key. Instead of a file path, use `-` to read certificate PEM from stdin. The certificate file may also contain a (partial) certificate bundle.
 
@@ -341,7 +341,7 @@ The `cfssl` program can act as an online certificate authority, but it only uses
 `mkbundle` is used to build the root and intermediate bundles used in verifying certificates. It can be installed with:
 
 ```bash
-go install github.com/skygenesisenterprise/zenthcloud/cfssl/cmd/mkbundle@latest
+go install github.com/skygenesisenterprise/aether-mailer/cfssl/cmd/mkbundle@latest
 ```
 
 It takes a collection of certificates, checks for CRL revocation (OCSP support is planned for the next release) and expired certificates, and bundles them into one file. It takes directories of certificates and certificate files (which may contain multiple certificates).
@@ -410,15 +410,15 @@ Pipe the output through `cfssljson` with a base name, or use `-stdout` to keep i
 
 - API endpoint documentation: [`doc/api/intro.txt`](doc/api/intro.txt)
 - Go downloads: [golang.org/dl](//golang.org/dl)
-- ZenthCloud repository: [github.com/skygenesisenterprise/zenthcloud](https://github.com/skygenesisenterprise/zenthcloud)
+- AetherMailer repository: [github.com/skygenesisenterprise/aether-mailer](https://github.com/skygenesisenterprise/aether-mailer)
 
 ## Contributing
 
-Contributions and suggestions are welcome. Read the repository [contribution guide](https://github.com/skygenesisenterprise/zenthcloud) before participating.
+Contributions and suggestions are welcome. Read the repository [contribution guide](https://github.com/skygenesisenterprise/aether-mailer) before participating.
 
 ## Security
 
-Do not report security vulnerabilities in public issues. Follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/zenthcloud).
+Do not report security vulnerabilities in public issues. Follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/aether-mailer).
 
 ## License
 

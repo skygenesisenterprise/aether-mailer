@@ -73,7 +73,7 @@ export const ServerStep = ({ onNext, plainTitle }: Props) => {
 	const hasCreatedKey = useRef(false);
 
 	const cloudSSHKey = sshKeys?.find(
-		(sshKey) => sshKey.name === "zenthcloud-onboarding-ssh-key",
+		(sshKey) => sshKey.name === "aether-mailer-onboarding-ssh-key",
 	);
 
 	useEffect(() => {
@@ -83,7 +83,7 @@ export const ServerStep = ({ onNext, plainTitle }: Props) => {
 			try {
 				const keys = await generateSSHKey.mutateAsync({ type: "rsa" });
 				await createSSHKey.mutateAsync({
-					name: "zenthcloud-onboarding-ssh-key",
+					name: "aether-mailer-onboarding-ssh-key",
 					description: "Used during onboarding",
 					privateKey: keys.privateKey,
 					publicKey: keys.publicKey,
@@ -112,9 +112,9 @@ export const ServerStep = ({ onNext, plainTitle }: Props) => {
 		api.server.create.useMutation();
 	const checkIsReady = (validation?: {
 		docker?: { enabled?: boolean };
-		iszenthcloudNetworkInstalled?: boolean;
+		isaether-mailerNetworkInstalled?: boolean;
 	}) =>
-		!!validation?.docker?.enabled && !!validation?.iszenthcloudNetworkInstalled;
+		!!validation?.docker?.enabled && !!validation?.isaether-mailerNetworkInstalled;
 
 	const {
 		data: validation,
@@ -206,7 +206,7 @@ export const ServerStep = ({ onNext, plainTitle }: Props) => {
 				</span>
 				<h1 className={titleClassName}>Connect a server.</h1>
 				<p className="text-muted-foreground text-lg max-w-md leading-relaxed">
-					zenthcloud deploys to servers you own. Buy one from any VPS provider
+					aether-mailer deploys to servers you own. Buy one from any VPS provider
 					(Hetzner, DigitalOcean, Hostinger...) and paste its IP below.
 				</p>
 				<div className="flex items-start gap-2.5 rounded-lg border p-3 max-w-md">
@@ -214,7 +214,7 @@ export const ServerStep = ({ onNext, plainTitle }: Props) => {
 					<div className="flex flex-col gap-0.5">
 						<span className="text-sm font-medium">Requirements</span>
 						<span className="text-sm text-muted-foreground">
-							To ensure a smooth experience with zenthcloud, your server should
+							To ensure a smooth experience with aether-mailer, your server should
 							have at least 1GB of RAM and 30GB of disk space.
 						</span>
 					</div>
@@ -231,7 +231,7 @@ export const ServerStep = ({ onNext, plainTitle }: Props) => {
 					)}
 					<div className="flex flex-col gap-2 rounded-lg border p-3">
 						<span className="text-xs font-medium text-muted-foreground">
-							1. Run this on your server to authorize zenthcloud
+							1. Run this on your server to authorize aether-mailer
 						</span>
 						<div className="flex items-center gap-2">
 							<code className="flex-1 min-w-0 truncate rounded bg-muted px-2 py-1.5 text-xs">
@@ -318,9 +318,9 @@ export const ServerStep = ({ onNext, plainTitle }: Props) => {
 									pending={!validation?.docker?.enabled && !isReady}
 								/>
 								<StatusRow
-									label="zenthcloud network created"
-									ok={validation?.iszenthcloudNetworkInstalled}
-									pending={!validation?.iszenthcloudNetworkInstalled && !isReady}
+									label="aether-mailer network created"
+									ok={validation?.isaether-mailerNetworkInstalled}
+									pending={!validation?.isaether-mailerNetworkInstalled && !isReady}
 								/>
 							</>
 						)}

@@ -33,25 +33,25 @@ import {
 	stopCompose,
 	updateCompose,
 	updateDeploymentStatus,
-} from "@zenthcloud/server";
-import { paths } from "@zenthcloud/server/constants";
-import { db } from "@zenthcloud/server/db";
-import { canEditDeployGitSource } from "@zenthcloud/server/services/git-provider";
+} from "@aether-mailer/server";
+import { paths } from "@aether-mailer/server/constants";
+import { db } from "@aether-mailer/server/db";
+import { canEditDeployGitSource } from "@aether-mailer/server/services/git-provider";
 import {
 	addNewService,
 	checkServiceAccess,
 	checkServicePermissionAndAccess,
 	findMemberByUserId,
-} from "@zenthcloud/server/services/permission";
-import { assertServiceMoveAllowed } from "@zenthcloud/server/services/service-move";
-import { processTemplate } from "@zenthcloud/server/templates/processors";
+} from "@aether-mailer/server/services/permission";
+import { assertServiceMoveAllowed } from "@aether-mailer/server/services/service-move";
+import { processTemplate } from "@aether-mailer/server/templates/processors";
 import {
 	type CompleteTemplate,
 	getTemplatesLogoBaseUrl,
 	resolveTemplateFiles,
 	resolveTemplateLogo,
 	resolveTemplatesList,
-} from "@zenthcloud/server/templates/resolver";
+} from "@aether-mailer/server/templates/resolver";
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq, ilike, or, sql } from "drizzle-orm";
 import _ from "lodash";
@@ -81,7 +81,7 @@ import {
 	myQueue,
 } from "@/server/queues/queueSetup";
 import { cancelDeployment, deploy } from "@/server/utils/deploy";
-import { generatePassword } from "@zenthcloud/server/templates";
+import { generatePassword } from "@aether-mailer/server/templates";
 import { createTRPCRouter, protectedProcedure } from "../trpc";
 import { audit } from "../utils/audit";
 

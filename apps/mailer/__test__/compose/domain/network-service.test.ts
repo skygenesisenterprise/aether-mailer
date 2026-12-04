@@ -1,33 +1,33 @@
-import { addZenthcloudNetworkToService } from "@zenthcloud/server";
+import { addAetherMailerNetworkToService } from "@aether-mailer/server";
 import { describe, expect, it } from "vitest";
 
-describe("addZenthcloudNetworkToService", () => {
+describe("addAetherMailerNetworkToService", () => {
 	it("should add network to an empty array", () => {
-		const result = addZenthcloudNetworkToService([]);
-		expect(result).toEqual(["zenthcloud-network", "default"]);
+		const result = addAetherMailerNetworkToService([]);
+		expect(result).toEqual(["aether-mailer-network", "default"]);
 	});
 
 	it("should not add duplicate network to an array", () => {
-		const result = addZenthcloudNetworkToService(["zenthcloud-network"]);
-		expect(result).toEqual(["zenthcloud-network", "default"]);
+		const result = addAetherMailerNetworkToService(["aether-mailer-network"]);
+		expect(result).toEqual(["aether-mailer-network", "default"]);
 	});
 
 	it("should add network to an existing array with other networks", () => {
-		const result = addZenthcloudNetworkToService(["other-network"]);
-		expect(result).toEqual(["other-network", "zenthcloud-network", "default"]);
+		const result = addAetherMailerNetworkToService(["other-network"]);
+		expect(result).toEqual(["other-network", "aether-mailer-network", "default"]);
 	});
 
 	it("should add network to an object if networks is an object", () => {
-		const result = addZenthcloudNetworkToService({ "other-network": {} });
+		const result = addAetherMailerNetworkToService({ "other-network": {} });
 		expect(result).toEqual({
 			"other-network": {},
-			"zenthcloud-network": {},
+			"aether-mailer-network": {},
 			default: {},
 		});
 	});
 
 	it("should not duplicate default network when already present", () => {
-		const result = addZenthcloudNetworkToService(["default", "zenthcloud-network"]);
-		expect(result).toEqual(["default", "zenthcloud-network"]);
+		const result = addAetherMailerNetworkToService(["default", "aether-mailer-network"]);
+		expect(result).toEqual(["default", "aether-mailer-network"]);
 	});
 });

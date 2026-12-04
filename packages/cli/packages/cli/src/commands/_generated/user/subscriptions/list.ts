@@ -42,7 +42,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf user subscriptions list",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer`,
 						pathParams: {},
 						bodyKind: "none",
 					});

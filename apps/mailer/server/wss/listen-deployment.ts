@@ -4,13 +4,13 @@ import {
 	findServerById,
 	isManagedCloud,
 	validateRequest,
-} from "@zenthcloud/server";
-import { encodeBase64 } from "@zenthcloud/server/utils/docker/utils";
+} from "@aether-mailer/server";
+import { encodeBase64 } from "@aether-mailer/server/utils/docker/utils";
 import {
 	createRedactingLineBuffer,
 	safeErrorMessage,
-} from "@zenthcloud/server/utils/security/redact";
-import { readValidDirectory } from "@zenthcloud/server/wss/utils";
+} from "@aether-mailer/server/utils/security/redact";
+import { readValidDirectory } from "@aether-mailer/server/wss/utils";
 import { Client, type ClientChannel } from "ssh2";
 import { WebSocketServer } from "ws";
 import { createCleanup } from "./cleanup";

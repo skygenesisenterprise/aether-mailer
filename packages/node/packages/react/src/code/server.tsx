@@ -9,7 +9,7 @@
  * @example
  * ```tsx
  * // Next.js RSC
- * import { highlightCode, CodeBlock } from "@zenthcloud/kumo/code/server";
+ * import { highlightCode, CodeBlock } from "@aether-mailer/kumo/code/server";
  *
  * export default async function Page() {
  *   const html = await highlightCode(`const x = 1;`, "tsx");
@@ -219,7 +219,7 @@ export interface CodeBlockProps {
  *
  * @example
  * ```tsx
- * import { highlightCode, CodeBlock } from "@zenthcloud/kumo/code/server";
+ * import { highlightCode, CodeBlock } from "@aether-mailer/kumo/code/server";
  *
  * export default async function Page() {
  *   const html = await highlightCode(`const x = 1;`, "tsx");
@@ -244,14 +244,14 @@ export interface CodeBlockProps {
  */
 export function CodeBlock({ html, className }: CodeBlockProps): ReactNode {
   const containerClass = className
-    ? `group relative w-full min-w-0 rounded-md border border-zenth-fill bg-zenth-base ${className}`
-    : "group relative w-full min-w-0 rounded-md border border-zenth-fill bg-zenth-base";
+    ? `group relative w-full min-w-0 rounded-md border border-aether-fill bg-aether-base ${className}`
+    : "group relative w-full min-w-0 rounded-md border border-aether-fill bg-aether-base";
 
   return (
     <div className={containerClass}>
       <div className="overflow-x-auto">
         <div
-          className="zenth-shiki [&>pre]:p-4 [&>pre]:font-mono [&>pre]:text-sm [&>pre]:leading-relaxed"
+          className="aether-shiki [&>pre]:p-4 [&>pre]:font-mono [&>pre]:text-sm [&>pre]:leading-relaxed"
           dangerouslySetInnerHTML={{ __html: html }}
         />
       </div>

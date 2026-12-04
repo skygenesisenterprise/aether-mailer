@@ -74,7 +74,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf security-insights partners shadow-zone-hosts list",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/security-center/partners/${argv["partner"] == null ? "<partner>" : encodeURIComponent(String(argv["partner"]))}/shadow-zones/${argv["domain"] == null ? "<domain>" : encodeURIComponent(String(argv["domain"]))}/hosts`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/security-center/partners/${argv["partner"] == null ? "<partner>" : encodeURIComponent(String(argv["partner"]))}/shadow-zones/${argv["domain"] == null ? "<domain>" : encodeURIComponent(String(argv["domain"]))}/hosts`,
 						pathParams: {
 							partner: String(argv["partner"] ?? ""),
 							domain: String(argv["domain"] ?? ""),

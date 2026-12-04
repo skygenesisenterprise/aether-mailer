@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { writeAppTraefikConfig } from "@zenthcloud/server/utils/traefik/application";
+import { writeAppTraefikConfig } from "@aether-mailer/server/utils/traefik/application";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -9,10 +9,10 @@ const mocks = vi.hoisted(() => ({
 	writeFileRemote: vi.fn(),
 }));
 
-vi.mock("@zenthcloud/server/utils/process/execAsync", async (importOriginal) => {
+vi.mock("@aether-mailer/server/utils/process/execAsync", async (importOriginal) => {
 	const actual =
 		await importOriginal<
-			typeof import("@zenthcloud/server/utils/process/execAsync")
+			typeof import("@aether-mailer/server/utils/process/execAsync")
 		>();
 	return {
 		...actual,
@@ -26,7 +26,7 @@ describe("writeAppTraefikConfig", () => {
 	let dynamicPath: string;
 
 	beforeEach(() => {
-		cwd = fs.mkdtempSync(path.join(os.tmpdir(), "zenthcloud-traefik-"));
+		cwd = fs.mkdtempSync(path.join(os.tmpdir(), "aether-mailer-traefik-"));
 		dynamicPath = path.join(cwd, ".docker", "traefik", "dynamic");
 		fs.mkdirSync(dynamicPath, { recursive: true });
 		vi.spyOn(process, "cwd").mockReturnValue(cwd);

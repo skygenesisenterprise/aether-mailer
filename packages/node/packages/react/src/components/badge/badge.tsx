@@ -13,75 +13,75 @@ export const KUMO_BADGE_VARIANTS = {
   variant: {
     /** Semantic token badges */
     primary: {
-      classes: "bg-zenth-badge-inverted text-zenth-badge-inverted",
+      classes: "bg-aether-badge-inverted text-aether-badge-inverted",
       description: "Primary badge",
     },
     secondary: {
-      classes: "bg-zenth-fill text-zenth-badge-neutral-subtle",
+      classes: "bg-aether-fill text-aether-badge-neutral-subtle",
       description: "Secondary badge",
     },
     error: {
-      classes: "bg-zenth-danger-tint text-zenth-danger",
+      classes: "bg-aether-danger-tint text-aether-danger",
       description: "Error badge",
     },
     warning: {
-      classes: "bg-zenth-warning-tint text-zenth-warning",
+      classes: "bg-aether-warning-tint text-aether-warning",
       description: "Warning badge",
     },
     success: {
-      classes: "bg-zenth-success-tint text-zenth-success",
+      classes: "bg-aether-success-tint text-aether-success",
       description: "Success badge",
     },
     destructive: {
-      classes: "bg-zenth-badge-red text-white",
+      classes: "bg-aether-badge-red text-white",
       description: "Deprecated. Use red instead.",
     },
     info: {
-      classes: "bg-zenth-info-tint text-zenth-info",
+      classes: "bg-aether-info-tint text-aether-info",
       description: "Info badge",
     },
     beta: {
       classes:
-        "border border-dashed border-zenth-brand bg-transparent text-zenth-link",
+        "border border-dashed border-aether-brand bg-transparent text-aether-link",
       description: "Indicates beta or experimental features",
     },
     outline: {
-      classes: "border border-zenth-fill bg-zenth-base text-zenth-default",
+      classes: "border border-aether-fill bg-aether-base text-aether-default",
       description: "Bordered badge with base background",
     },
 
     /** Other color token variants */
 
     red: {
-      classes: "bg-zenth-badge-red text-white",
+      classes: "bg-aether-badge-red text-white",
       description: "Red badge",
     },
     green: {
-      classes: "bg-zenth-badge-green text-white",
+      classes: "bg-aether-badge-green text-white",
       description: "Green badge",
     },
     neutral: {
-      classes: "bg-zenth-badge-neutral text-white",
+      classes: "bg-aether-badge-neutral text-white",
       description: "Neutral badge",
     },
     orange: {
-      classes: "bg-zenth-badge-orange text-black",
+      classes: "bg-aether-badge-orange text-black",
       description: "Orange badge",
     },
     purple: {
-      classes: "bg-zenth-badge-purple text-white",
+      classes: "bg-aether-badge-purple text-white",
       description: "Purple badge",
     },
     teal: {
-      classes: "bg-zenth-badge-teal text-white",
+      classes: "bg-aether-badge-teal text-white",
       description: "Teal badge",
     },
     "teal-subtle": {
-      classes: "bg-zenth-badge-teal-subtle text-zenth-badge-teal-subtle",
+      classes: "bg-aether-badge-teal-subtle text-aether-badge-teal-subtle",
       description: "Subtle teal badge",
     },
     blue: {
-      classes: "bg-zenth-badge-blue text-white",
+      classes: "bg-aether-badge-blue text-white",
       description: "Blue badge",
     },
   },
@@ -92,7 +92,7 @@ export const KUMO_BADGE_VARIANTS = {
     },
     dot: {
       classes:
-        "gap-1.5 bg-transparent text-zenth-default ring ring-zenth-hairline",
+        "gap-1.5 bg-transparent text-aether-default ring ring-aether-hairline",
       description: "Outlined badge with a colored circle dot indicating status",
     },
   },
@@ -103,19 +103,19 @@ export const KUMO_BADGE_VARIANTS = {
         "No dot indicator (used when appearance is not dot, or variant has no dot color)",
     },
     success: {
-      classes: "bg-zenth-success",
+      classes: "bg-aether-success",
       description: "Green dot for success status",
     },
     warning: {
-      classes: "bg-zenth-badge-orange",
+      classes: "bg-aether-badge-orange",
       description: "Orange dot for warning status",
     },
     error: {
-      classes: "bg-zenth-badge-red",
+      classes: "bg-aether-badge-red",
       description: "Red dot for error status",
     },
     neutral: {
-      classes: "bg-zenth-badge-neutral",
+      classes: "bg-aether-badge-neutral",
       description: "Neutral dot for informational status",
     },
   },
@@ -278,7 +278,7 @@ export function Badge({
       : "";
   return (
     <span
-      data-zenth-component="Badge"
+      data-aether-component="Badge"
       className={cn(
         badgeVariants({ variant, appearance }),
         icon && "pl-1.5",

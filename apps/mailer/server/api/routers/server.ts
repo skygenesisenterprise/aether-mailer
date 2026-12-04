@@ -23,10 +23,10 @@ import {
 	setupMonitoring,
 	updateServerById,
 	verifySshKeyConnection,
-} from "@zenthcloud/server";
-import { db } from "@zenthcloud/server/db";
-import { findMemberByUserId } from "@zenthcloud/server/services/permission";
-import { getWebServerSettings } from "@zenthcloud/server/services/web-server-settings";
+} from "@aether-mailer/server";
+import { db } from "@aether-mailer/server/db";
+import { findMemberByUserId } from "@aether-mailer/server/services/permission";
+import { getWebServerSettings } from "@aether-mailer/server/services/web-server-settings";
 import { TRPCError } from "@trpc/server";
 import { observable } from "@trpc/server/observable";
 import { and, desc, eq, getTableColumns, isNotNull, sql } from "drizzle-orm";
@@ -131,8 +131,8 @@ const toServerOnboardingError = (
 		code: "BAD_REQUEST",
 		message:
 			phase === "provision"
-				? "Could not connect to the server or install Zenthcloud's SSH key. Check the address, port, credentials, and that this account has root or passwordless sudo access."
-				: "Zenthcloud's SSH key was installed but could not be verified. Ensure public key authentication is enabled for this account.",
+				? "Could not connect to the server or install AetherMailer's SSH key. Check the address, port, credentials, and that this account has root or passwordless sudo access."
+				: "AetherMailer's SSH key was installed but could not be verified. Ensure public key authentication is enabled for this account.",
 		cause: error,
 	});
 };
@@ -220,7 +220,7 @@ export const serverRouter = createTRPCRouter({
 				}
 			};
 
-			// 1. Reach the server, authenticate, and install Zenthcloud's public key.
+			// 1. Reach the server, authenticate, and install AetherMailer's public key.
 			// Connectivity, authentication, authorization and host-key failures are
 			// distinguished so the error shown to the user is actionable.
 			try {
@@ -546,8 +546,8 @@ export const serverRouter = createTRPCRouter({
 				const webServerSettings = await getWebServerSettings();
 				if (webServerSettings) {
 					metricTargets.unshift({
-						serverId: "zenthcloud-instance",
-						name: "Zenthcloud instance",
+						serverId: "aether-mailer-instance",
+						name: "AetherMailer instance",
 						ipAddress: webServerSettings.serverIp ?? "",
 						metricsConfig: webServerSettings.metricsConfig,
 					});
@@ -691,7 +691,7 @@ export const serverRouter = createTRPCRouter({
 						enabled: boolean;
 						version: string;
 					};
-					isZenthcloudNetworkInstalled: boolean;
+					isAetherMailerNetworkInstalled: boolean;
 					isSwarmInstalled: boolean;
 					isMainDirectoryInstalled: boolean;
 					privilegeMode: string;

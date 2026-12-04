@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/certdb"
-	cferr "github.com/skygenesisenterprise/zenthcloud/cfssl/errors"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb"
+	cferr "github.com/skygenesisenterprise/aether-mailer/cfssl/errors"
 
 	"github.com/jmoiron/sqlx"
 	"github.com/kisielk/sqlstruct"

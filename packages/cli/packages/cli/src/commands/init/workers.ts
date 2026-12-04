@@ -10,7 +10,7 @@ import {
 import {
 	DEFAULT_COMPAT_DATE,
 	toValidWorkerName,
-} from "@zenthcloud/workers-utils";
+} from "@aether-mailer/workers-utils";
 import { CliExit } from "../../index.js";
 import {
 	analyzeProject,
@@ -20,7 +20,7 @@ import {
 import { isEphemeralExecRun } from "../../lib/delegate.js";
 import { prompt, select } from "../../lib/dialog.js";
 import { withProgress } from "../../lib/progress.js";
-import { ZENTHCLOUD_CONFIG_FILENAME } from "../../lib/project-settings.js";
+import { AETHER_MAILER_CONFIG_FILENAME } from "../../lib/project-settings.js";
 import { theme } from "../../lib/ui/index.js";
 import { GUIDE_WIDTH, log } from "../../lib/ui/log.js";
 import { VERSION } from "../../version.js";
@@ -172,7 +172,7 @@ async function createWorkerProject(
 			);
 			throw new CliExit(result.exitCode, { signal: result.signal });
 		}
-		// Loading zenthcloud.config.ts resolves `cf/config` from the project,
+		// Loading aether-mailer.config.ts resolves `cf/config` from the project,
 		// so types can only be generated once dependencies are installed.
 		await generateProjectTypes(target, options.mode);
 	}
@@ -200,7 +200,7 @@ async function generateProjectTypes(
 			await import("../workers/types/generate.js");
 		const outputPath = await withProgress("Generating types", () =>
 			generateWorkerTypes({
-				configPath: join(target, ZENTHCLOUD_CONFIG_FILENAME),
+				configPath: join(target, AETHER_MAILER_CONFIG_FILENAME),
 				mode,
 				includeRuntime: true,
 			})
@@ -266,9 +266,9 @@ async function setUpExistingProject(
 	}
 
 	if (alreadyConfigured) {
-		log.info(`Found an existing Zenthcloud configuration in ${description}.`);
+		log.info(`Found an existing AetherMailer configuration in ${description}.`);
 	} else {
-		log.success(`Set up ${description} for Zenthcloud.`);
+		log.success(`Set up ${description} for AetherMailer.`);
 	}
 	logNextSteps(target, projectSteps());
 }
@@ -284,7 +284,7 @@ function projectSteps(): NextStep[] {
 			command: `${cf} dev`,
 			description: "Start a local development server",
 		},
-		{ command: `${cf} deploy`, description: "Deploy to Zenthcloud" },
+		{ command: `${cf} deploy`, description: "Deploy to AetherMailer" },
 	];
 }
 

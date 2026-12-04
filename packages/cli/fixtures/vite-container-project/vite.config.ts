@@ -1,4 +1,4 @@
-import { zenthcloud } from "@zenthcloud/vite-plugin";
+import { aether-mailer } from "@aether-mailer/vite-plugin";
 
 export default {
 	run: {
@@ -13,7 +13,7 @@ export default {
 		},
 	},
 	plugins: [
-		zenthcloud({
+		aether-mailer({
 			inspectorPort: false,
 			persistState: false,
 			types: { includeRuntime: false },

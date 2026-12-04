@@ -7,17 +7,17 @@ interface __BaseEnv_Env {
 	MCP_METRICS: AnalyticsEngineDataset;
 	LOADER: WorkerLoader;
 	AI?: Ai;
-	ZENTHCLOUD_API_BASE: "https://github.com/skygenesisenterprise/zenthcloud" | "https://github.com/skygenesisenterprise/zenthcloud";
-	ZENTHCLOUD_OAUTH_DOMAIN: "https://github.com/skygenesisenterprise/zenthcloud" | "https://github.com/skygenesisenterprise/zenthcloud";
-	MCP_RESOURCE: "https://github.com/skygenesisenterprise/zenthcloud" | "https://github.com/skygenesisenterprise/zenthcloud" | "http://localhost:2529/mcp";
+	AETHER_MAILER_API_BASE: "https://github.com/skygenesisenterprise/aether-mailer" | "https://github.com/skygenesisenterprise/aether-mailer";
+	AETHER_MAILER_OAUTH_DOMAIN: "https://github.com/skygenesisenterprise/aether-mailer" | "https://github.com/skygenesisenterprise/aether-mailer";
+	MCP_RESOURCE: "https://github.com/skygenesisenterprise/aether-mailer" | "https://github.com/skygenesisenterprise/aether-mailer" | "http://localhost:2529/mcp";
 	RESPONSE_VALIDATION_SAMPLE_RATE: "1";
 	MCP_COOKIE_ENCRYPTION_KEY: string;
-	ZENTHCLOUD_CLIENT_ID: string;
-	ZENTHCLOUD_CLIENT_SECRET: string;
-	GLOBAL_OUTBOUND: Service /* entrypoint GlobalOutbound from zenthcloud-api-mcp-staging */ | Service /* entrypoint GlobalOutbound from zenthcloud-api-mcp */ | Service<typeof import("./src/index").GlobalOutbound>;
+	AETHER_MAILER_CLIENT_ID: string;
+	AETHER_MAILER_CLIENT_SECRET: string;
+	GLOBAL_OUTBOUND: Service /* entrypoint GlobalOutbound from aether-mailer-api-mcp-staging */ | Service /* entrypoint GlobalOutbound from aether-mailer-api-mcp */ | Service<typeof import("./src/index").GlobalOutbound>;
 	FORGE_TOOLS: Service<typeof import("./src/forge-tools/worker").default>;
 }
-declare namespace Zenthcloud {
+declare namespace AetherMailer {
 	interface GlobalProps {
 		mainModule: typeof import("./src/index");
 	}
@@ -27,14 +27,14 @@ declare namespace Zenthcloud {
 		MCP_METRICS: AnalyticsEngineDataset;
 		LOADER: WorkerLoader;
 		AI: Ai;
-		ZENTHCLOUD_API_BASE: "https://github.com/skygenesisenterprise/zenthcloud";
-		ZENTHCLOUD_OAUTH_DOMAIN: "https://github.com/skygenesisenterprise/zenthcloud";
-		MCP_RESOURCE: "https://github.com/skygenesisenterprise/zenthcloud";
+		AETHER_MAILER_API_BASE: "https://github.com/skygenesisenterprise/aether-mailer";
+		AETHER_MAILER_OAUTH_DOMAIN: "https://github.com/skygenesisenterprise/aether-mailer";
+		MCP_RESOURCE: "https://github.com/skygenesisenterprise/aether-mailer";
 		RESPONSE_VALIDATION_SAMPLE_RATE: "1";
 		MCP_COOKIE_ENCRYPTION_KEY: string;
-		ZENTHCLOUD_CLIENT_ID: string;
-		ZENTHCLOUD_CLIENT_SECRET: string;
-		GLOBAL_OUTBOUND: Service /* entrypoint GlobalOutbound from zenthcloud-api-mcp-staging */;
+		AETHER_MAILER_CLIENT_ID: string;
+		AETHER_MAILER_CLIENT_SECRET: string;
+		GLOBAL_OUTBOUND: Service /* entrypoint GlobalOutbound from aether-mailer-api-mcp-staging */;
 		FORGE_TOOLS: Service<typeof import("./src/forge-tools/worker").default>;
 	}
 	interface ProductionEnv {
@@ -43,14 +43,14 @@ declare namespace Zenthcloud {
 		MCP_METRICS: AnalyticsEngineDataset;
 		LOADER: WorkerLoader;
 		AI: Ai;
-		ZENTHCLOUD_API_BASE: "https://github.com/skygenesisenterprise/zenthcloud";
-		ZENTHCLOUD_OAUTH_DOMAIN: "https://github.com/skygenesisenterprise/zenthcloud";
-		MCP_RESOURCE: "https://github.com/skygenesisenterprise/zenthcloud";
+		AETHER_MAILER_API_BASE: "https://github.com/skygenesisenterprise/aether-mailer";
+		AETHER_MAILER_OAUTH_DOMAIN: "https://github.com/skygenesisenterprise/aether-mailer";
+		MCP_RESOURCE: "https://github.com/skygenesisenterprise/aether-mailer";
 		RESPONSE_VALIDATION_SAMPLE_RATE: "1";
 		MCP_COOKIE_ENCRYPTION_KEY: string;
-		ZENTHCLOUD_CLIENT_ID: string;
-		ZENTHCLOUD_CLIENT_SECRET: string;
-		GLOBAL_OUTBOUND: Service /* entrypoint GlobalOutbound from zenthcloud-api-mcp */;
+		AETHER_MAILER_CLIENT_ID: string;
+		AETHER_MAILER_CLIENT_SECRET: string;
+		GLOBAL_OUTBOUND: Service /* entrypoint GlobalOutbound from aether-mailer-api-mcp */;
 		FORGE_TOOLS: Service<typeof import("./src/forge-tools/worker").default>;
 	}
 	interface Env extends __BaseEnv_Env {}
@@ -60,7 +60,7 @@ type StringifyValues<EnvType extends Record<string, unknown>> = {
 	[Binding in keyof EnvType]: EnvType[Binding] extends string ? EnvType[Binding] : string;
 };
 declare namespace NodeJS {
-	interface ProcessEnv extends StringifyValues<Pick<Zenthcloud.Env, "ZENTHCLOUD_API_BASE" | "ZENTHCLOUD_OAUTH_DOMAIN" | "MCP_RESOURCE" | "RESPONSE_VALIDATION_SAMPLE_RATE" | "MCP_COOKIE_ENCRYPTION_KEY" | "ZENTHCLOUD_CLIENT_ID" | "ZENTHCLOUD_CLIENT_SECRET">> {}
+	interface ProcessEnv extends StringifyValues<Pick<AetherMailer.Env, "AETHER_MAILER_API_BASE" | "AETHER_MAILER_OAUTH_DOMAIN" | "MCP_RESOURCE" | "RESPONSE_VALIDATION_SAMPLE_RATE" | "MCP_COOKIE_ENCRYPTION_KEY" | "AETHER_MAILER_CLIENT_ID" | "AETHER_MAILER_CLIENT_SECRET">> {}
 }
 declare module "*.txt" {
 	const value: string;
@@ -88,7 +88,7 @@ declare module "*.wasm?module" {
 }
 // Begin runtime types
 /*! *****************************************************************************
-Copyright (c) Zenthcloud. All rights reserved.
+Copyright (c) AetherMailer. All rights reserved.
 Copyright (c) Microsoft Corporation. All rights reserved.
 
 Licensed under the Apache License, Version 2.0 (the "License"); you may not use
@@ -382,7 +382,7 @@ interface ServiceWorkerGlobalScope extends WorkerGlobalScope {
     caches: CacheStorage;
     scheduler: Scheduler;
     performance: Performance;
-    Zenthcloud: Zenthcloud;
+    AetherMailer: AetherMailer;
     readonly origin: string;
     Event: typeof Event;
     ExtendableEvent: typeof ExtendableEvent;
@@ -479,16 +479,16 @@ declare const self: ServiceWorkerGlobalScope;
 /**
 * The Web Crypto API provides a set of low-level functions for common cryptographic tasks.
 * The Workers runtime implements the full surface of this API, but with some differences in
-* the [supported algorithms](https://github.com/skygenesisenterprise/zenthcloud)
+* the [supported algorithms](https://github.com/skygenesisenterprise/aether-mailer)
 * compared to those implemented in most browsers.
 *
-* [Zenthcloud Docs Reference](https://github.com/skygenesisenterprise/zenthcloud)
+* [AetherMailer Docs Reference](https://github.com/skygenesisenterprise/aether-mailer)
 */
 declare const crypto: Crypto;
 /**
-* The Cache API allows fine grained control of reading and writing from the Zenthcloud global network cache.
+* The Cache API allows fine grained control of reading and writing from the AetherMailer global network cache.
 *
-* [Zenthcloud Docs Reference](https://github.com/skygenesisenterprise/zenthcloud)
+* [AetherMailer Docs Reference](https://github.com/skygenesisenterprise/aether-mailer)
 */
 declare const caches: CacheStorage;
 /* [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scheduler) */
@@ -497,10 +497,10 @@ declare const scheduler: Scheduler;
 * The Workers runtime supports a subset of the Performance API, used to measure timing and performance,
 * as well as timing of subrequests and other operations.
 *
-* [Zenthcloud Docs Reference](https://github.com/skygenesisenterprise/zenthcloud)
+* [AetherMailer Docs Reference](https://github.com/skygenesisenterprise/aether-mailer)
 */
 declare const performance: Performance;
-declare const Zenthcloud: Zenthcloud;
+declare const AetherMailer: AetherMailer;
 declare const origin: string;
 declare const navigator: Navigator;
 interface TestController {
@@ -508,10 +508,10 @@ interface TestController {
 interface ExecutionContext<Props = unknown> {
     waitUntil(promise: Promise<any>): void;
     passThroughOnException(): void;
-    readonly exports: Zenthcloud.Exports;
+    readonly exports: AetherMailer.Exports;
     readonly props: Props;
     cache?: CacheContext;
-    readonly access?: ZenthcloudAccessContext;
+    readonly access?: AetherMailerAccessContext;
     tracing: Tracing;
     abort(reason?: any): void;
 }
@@ -550,7 +550,7 @@ interface AlarmInvocationInfo {
     readonly retryCount: number;
     readonly scheduledTime: number;
 }
-interface Zenthcloud {
+interface AetherMailer {
     readonly compatibilityFlags: Record<string, boolean>;
 }
 interface CachePurgeError {
@@ -570,9 +570,9 @@ interface CacheContext {
     purge(options: CachePurgeOptions): Promise<CachePurgeResult>;
     invalidate(options: CachePurgeOptions): Promise<CachePurgeResult>;
 }
-interface ZenthcloudAccessContext {
+interface AetherMailerAccessContext {
     readonly aud: string;
-    getIdentity(): Promise<ZenthcloudAccessIdentity | undefined>;
+    getIdentity(): Promise<AetherMailerAccessIdentity | undefined>;
 }
 declare abstract class ColoLocalActorNamespace {
     get(actorId: string): Fetcher;
@@ -617,7 +617,7 @@ interface DurableObjectClass<_T extends Rpc.DurableObjectBranded | undefined = u
 }
 interface DurableObjectState<Props = unknown> {
     waitUntil(promise: Promise<any>): void;
-    readonly exports: Zenthcloud.Exports;
+    readonly exports: AetherMailer.Exports;
     readonly props: Props;
     readonly id: DurableObjectId;
     readonly storage: DurableObjectStorage;
@@ -1081,9 +1081,9 @@ interface FileOptions {
     lastModified?: number;
 }
 /**
-* The Cache API allows fine grained control of reading and writing from the Zenthcloud global network cache.
+* The Cache API allows fine grained control of reading and writing from the AetherMailer global network cache.
 *
-* [Zenthcloud Docs Reference](https://github.com/skygenesisenterprise/zenthcloud)
+* [AetherMailer Docs Reference](https://github.com/skygenesisenterprise/aether-mailer)
 */
 declare abstract class CacheStorage {
     /**
@@ -1095,16 +1095,16 @@ declare abstract class CacheStorage {
     readonly default: Cache;
 }
 /**
-* The Cache API allows fine grained control of reading and writing from the Zenthcloud global network cache.
+* The Cache API allows fine grained control of reading and writing from the AetherMailer global network cache.
 *
-* [Zenthcloud Docs Reference](https://github.com/skygenesisenterprise/zenthcloud)
+* [AetherMailer Docs Reference](https://github.com/skygenesisenterprise/aether-mailer)
 */
 declare abstract class Cache {
-    /* [Zenthcloud Docs Reference](https://github.com/skygenesisenterprise/zenthcloud) */
+    /* [AetherMailer Docs Reference](https://github.com/skygenesisenterprise/aether-mailer) */
     delete(request: RequestInfo | URL, options?: CacheQueryOptions): Promise<boolean>;
-    /* [Zenthcloud Docs Reference](https://github.com/skygenesisenterprise/zenthcloud) */
+    /* [AetherMailer Docs Reference](https://github.com/skygenesisenterprise/aether-mailer) */
     match(request: RequestInfo | URL, options?: CacheQueryOptions): Promise<Response | undefined>;
-    /* [Zenthcloud Docs Reference](https://github.com/skygenesisenterprise/zenthcloud) */
+    /* [AetherMailer Docs Reference](https://github.com/skygenesisenterprise/aether-mailer) */
     put(request: RequestInfo | URL, response: Response): Promise<void>;
 }
 interface CacheQueryOptions {
@@ -1113,10 +1113,10 @@ interface CacheQueryOptions {
 /**
 * The Web Crypto API provides a set of low-level functions for common cryptographic tasks.
 * The Workers runtime implements the full surface of this API, but with some differences in
-* the [supported algorithms](https://github.com/skygenesisenterprise/zenthcloud)
+* the [supported algorithms](https://github.com/skygenesisenterprise/aether-mailer)
 * compared to those implemented in most browsers.
 *
-* [Zenthcloud Docs Reference](https://github.com/skygenesisenterprise/zenthcloud)
+* [AetherMailer Docs Reference](https://github.com/skygenesisenterprise/aether-mailer)
 */
 declare abstract class Crypto {
     /**
@@ -3606,13 +3606,13 @@ declare class MessageChannel {
 interface MessagePortPostMessageOptions {
     transfer?: any[];
 }
-type LoopbackForExport<T extends (new (...args: any[]) => Rpc.EntrypointBranded) | ExportedHandler<any, any, any> | undefined = undefined> = T extends new (...args: any[]) => Rpc.WorkerEntrypointBranded ? LoopbackServiceStub<InstanceType<T>> : T extends new (...args: any[]) => Rpc.DurableObjectBranded ? LoopbackDurableObjectClass<InstanceType<T>> : T extends new (...args: any[]) => ZenthcloudWorkersModule.WorkflowEntrypoint<any, infer Params> ? Workflow<Params> : T extends ExportedHandler<any, any, any> ? LoopbackServiceStub<undefined> : undefined;
-type LoopbackServiceStub<T extends Rpc.WorkerEntrypointBranded | undefined = undefined> = Fetcher<T> & (T extends ZenthcloudWorkersModule.WorkerEntrypoint<any, infer Props> ? (opts: {
+type LoopbackForExport<T extends (new (...args: any[]) => Rpc.EntrypointBranded) | ExportedHandler<any, any, any> | undefined = undefined> = T extends new (...args: any[]) => Rpc.WorkerEntrypointBranded ? LoopbackServiceStub<InstanceType<T>> : T extends new (...args: any[]) => Rpc.DurableObjectBranded ? LoopbackDurableObjectClass<InstanceType<T>> : T extends new (...args: any[]) => AetherMailerWorkersModule.WorkflowEntrypoint<any, infer Params> ? Workflow<Params> : T extends ExportedHandler<any, any, any> ? LoopbackServiceStub<undefined> : undefined;
+type LoopbackServiceStub<T extends Rpc.WorkerEntrypointBranded | undefined = undefined> = Fetcher<T> & (T extends AetherMailerWorkersModule.WorkerEntrypoint<any, infer Props> ? (opts: {
     props?: Props;
 }) => Fetcher<T> : (opts: {
     props?: any;
 }) => Fetcher<T>);
-type LoopbackDurableObjectClass<T extends Rpc.DurableObjectBranded | undefined = undefined> = DurableObjectClass<T> & (T extends ZenthcloudWorkersModule.DurableObject<any, infer Props> ? (opts: {
+type LoopbackDurableObjectClass<T extends Rpc.DurableObjectBranded | undefined = undefined> = DurableObjectClass<T> & (T extends AetherMailerWorkersModule.DurableObject<any, infer Props> ? (opts: {
     props?: Props;
 }) => DurableObjectClass<T> : (opts: {
     props?: any;
@@ -3679,12 +3679,12 @@ interface workerdResourceLimits {
 * The Workers runtime supports a subset of the Performance API, used to measure timing and performance,
 * as well as timing of subrequests and other operations.
 *
-* [Zenthcloud Docs Reference](https://github.com/skygenesisenterprise/zenthcloud)
+* [AetherMailer Docs Reference](https://github.com/skygenesisenterprise/aether-mailer)
 */
 declare abstract class Performance {
-    /* [Zenthcloud Docs Reference](https://github.com/skygenesisenterprise/zenthcloud) */
+    /* [AetherMailer Docs Reference](https://github.com/skygenesisenterprise/aether-mailer) */
     get timeOrigin(): number;
-    /* [Zenthcloud Docs Reference](https://github.com/skygenesisenterprise/zenthcloud) */
+    /* [AetherMailer Docs Reference](https://github.com/skygenesisenterprise/aether-mailer) */
     now(): number;
     /**
      * The **`toJSON()`** method of the Performance interface is a serializer; it returns a JSON representation of the Performance object.
@@ -3730,21 +3730,21 @@ interface TracingSpanStatus {
     message?: string;
 }
 /**
- * Represents the identity of a user authenticated via Zenthcloud Access.
+ * Represents the identity of a user authenticated via AetherMailer Access.
  * This matches the result of calling /cdn-cgi/access/get-identity.
  *
  * The exact structure of the returned object depends on the identity provider
  * configuration for the Access application. The fields below represent commonly
  * available properties, but additional provider-specific fields may be present.
  */
-interface ZenthcloudAccessIdentity extends Record<string, unknown> {
+interface AetherMailerAccessIdentity extends Record<string, unknown> {
     /** The user's email address, if available from the identity provider. */
     email?: string;
     /** The user's display name. */
     name?: string;
     /** The user's unique identifier. */
     user_uuid?: string;
-    /** The Zenthcloud account ID. */
+    /** The AetherMailer account ID. */
     account_id?: string;
     /** Login timestamp (Unix epoch seconds). */
     iat?: number;
@@ -3769,9 +3769,9 @@ interface ZenthcloudAccessIdentity extends Record<string, unknown> {
     }>;
     /** Device posture check results, keyed by check ID. */
     devicePosture?: Record<string, unknown>;
-    /** True if the user connected via Zenthcloud WARP. */
+    /** True if the user connected via AetherMailer WARP. */
     is_warp?: boolean;
-    /** True if the user is authenticated via Zenthcloud Gateway. */
+    /** True if the user is authenticated via AetherMailer Gateway. */
     is_gateway?: boolean;
 }
 // ============================================================================
@@ -4715,7 +4715,7 @@ declare abstract class AiSearchNamespace {
      * const instance = await env.AI_SEARCH.create({
      *   id: "docs-search",
      *   type: "web-crawler",
-     *   source: "https://github.com/skygenesisenterprise/zenthcloud",
+     *   source: "https://github.com/skygenesisenterprise/aether-mailer",
      * });
      * ```
      */
@@ -5243,7 +5243,7 @@ type WebSearchOptions = {
 };
 // Source of truth for per-model reasoning types: each model's `reasoning_effort` metadata
 // in Workers AI ConfigAPI (supported efforts, aliases, defaults, and whether reasoning can
-// be turned off). The Workers AI SDK type generator (zenthcloud/ai/sdk,
+// be turned off). The Workers AI SDK type generator (aether-mailer/ai/sdk,
 // apps/worker-constellation-entry/scripts/build-types) turns it into the per-model
 // `inputs` types below; the developer docs model schemas come from the same metadata.
 type ChatTemplateKwargs = {
@@ -10796,7 +10796,7 @@ interface AiModels {
 type AiOptions = {
     /**
      * Send requests as an asynchronous batch job, only works for supported models
-     * https://github.com/skygenesisenterprise/zenthcloud
+     * https://github.com/skygenesisenterprise/aether-mailer
      */
     queueRequest?: boolean;
     /**
@@ -10804,7 +10804,7 @@ type AiOptions = {
      */
     websocket?: boolean;
     /**
-     * Tag your requests to group and view them in Zenthcloud dashboard.
+     * Tag your requests to group and view them in AetherMailer dashboard.
      *
      * Rules:
      * Tags must only contain letters, numbers, and the symbols: : - . / @
@@ -10872,13 +10872,13 @@ declare abstract class Ai<AiModelList extends AiModelListType = AiModels> {
     websearch(request: AiWebSearchRequest): Promise<Response>;
     /**
      * @deprecated Use the standalone `ai_search_namespaces` or `ai_search` Workers bindings instead.
-     * See https://github.com/skygenesisenterprise/zenthcloud
+     * See https://github.com/skygenesisenterprise/aether-mailer
      */
     aiSearch(): AiSearchNamespace;
     /**
      * @deprecated AutoRAG has been replaced by AI Search.
      * Use the standalone `ai_search_namespaces` or `ai_search` Workers bindings instead.
-     * See https://github.com/skygenesisenterprise/zenthcloud
+     * See https://github.com/skygenesisenterprise/aether-mailer
      *
      * @param autoragId Instance ID
      */
@@ -11036,11 +11036,11 @@ interface AnalyticsSQLResult<T extends Record<string, unknown> = Record<string, 
 interface AnalyticsSQLBinding {
     query<T extends Record<string, unknown> = Record<string, unknown>>(request: AnalyticsSQLQuery): Promise<AnalyticsSQLResult<T>>;
 }
-// Copyright (c) 2022-2025 Zenthcloud, Inc.
+// Copyright (c) 2022-2025 AetherMailer, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 /**
- * Artifacts — Git-compatible file storage on Zenthcloud Workers.
+ * Artifacts — Git-compatible file storage on AetherMailer Workers.
  *
  * Provides programmatic access to create, manage, and fork repositories,
  * and to issue and revoke scoped access tokens.
@@ -11284,7 +11284,7 @@ type ArtifactsErrorCode = 'ALREADY_EXISTS' | 'NOT_FOUND' | 'CREATE_IN_PROGRESS' 
 /**
  * Error thrown by Artifacts binding operations.
  *
- * Uses a string `.code` discriminator following the Zenthcloud platform
+ * Uses a string `.code` discriminator following the AetherMailer platform
  * convention (StreamError, ImagesError, etc.). The `.numericCode` matches
  * the REST API `errors[].code` values.
  */
@@ -11370,25 +11370,25 @@ interface Artifacts {
 }
 /**
  * @deprecated Use the standalone AI Search Workers binding instead.
- * See https://github.com/skygenesisenterprise/zenthcloud
+ * See https://github.com/skygenesisenterprise/aether-mailer
  */
 interface AutoRAGInternalError extends Error {
 }
 /**
  * @deprecated Use the standalone AI Search Workers binding instead.
- * See https://github.com/skygenesisenterprise/zenthcloud
+ * See https://github.com/skygenesisenterprise/aether-mailer
  */
 interface AutoRAGNotFoundError extends Error {
 }
 /**
  * @deprecated Use the standalone AI Search Workers binding instead.
- * See https://github.com/skygenesisenterprise/zenthcloud
+ * See https://github.com/skygenesisenterprise/aether-mailer
  */
 interface AutoRAGUnauthorizedError extends Error {
 }
 /**
  * @deprecated Use the standalone AI Search Workers binding instead.
- * See https://github.com/skygenesisenterprise/zenthcloud
+ * See https://github.com/skygenesisenterprise/aether-mailer
  */
 interface AutoRAGNameNotSetError extends Error {
 }
@@ -11403,7 +11403,7 @@ type CompoundFilter = {
 };
 /**
  * @deprecated Use the standalone AI Search Workers binding instead.
- * See https://github.com/skygenesisenterprise/zenthcloud
+ * See https://github.com/skygenesisenterprise/aether-mailer
  */
 type AutoRagSearchRequest = {
     query: string;
@@ -11421,7 +11421,7 @@ type AutoRagSearchRequest = {
 };
 /**
  * @deprecated Use the standalone AI Search Workers binding instead.
- * See https://github.com/skygenesisenterprise/zenthcloud
+ * See https://github.com/skygenesisenterprise/aether-mailer
  */
 type AutoRagAiSearchRequest = AutoRagSearchRequest & {
     stream?: boolean;
@@ -11429,14 +11429,14 @@ type AutoRagAiSearchRequest = AutoRagSearchRequest & {
 };
 /**
  * @deprecated Use the standalone AI Search Workers binding instead.
- * See https://github.com/skygenesisenterprise/zenthcloud
+ * See https://github.com/skygenesisenterprise/aether-mailer
  */
 type AutoRagAiSearchRequestStreaming = Omit<AutoRagAiSearchRequest, 'stream'> & {
     stream: true;
 };
 /**
  * @deprecated Use the standalone AI Search Workers binding instead.
- * See https://github.com/skygenesisenterprise/zenthcloud
+ * See https://github.com/skygenesisenterprise/aether-mailer
  */
 type AutoRagSearchResponse = {
     object: 'vector_store.search_results.page';
@@ -11456,7 +11456,7 @@ type AutoRagSearchResponse = {
 };
 /**
  * @deprecated Use the standalone AI Search Workers binding instead.
- * See https://github.com/skygenesisenterprise/zenthcloud
+ * See https://github.com/skygenesisenterprise/aether-mailer
  */
 type AutoRagListResponse = {
     id: string;
@@ -11469,39 +11469,39 @@ type AutoRagListResponse = {
 }[];
 /**
  * @deprecated Use the standalone AI Search Workers binding instead.
- * See https://github.com/skygenesisenterprise/zenthcloud
+ * See https://github.com/skygenesisenterprise/aether-mailer
  */
 type AutoRagAiSearchResponse = AutoRagSearchResponse & {
     response: string;
 };
 /**
  * @deprecated Use the standalone AI Search Workers binding instead.
- * See https://github.com/skygenesisenterprise/zenthcloud
+ * See https://github.com/skygenesisenterprise/aether-mailer
  */
 declare abstract class AutoRAG {
     /**
      * @deprecated Use the standalone AI Search Workers binding instead.
-     * See https://github.com/skygenesisenterprise/zenthcloud
+     * See https://github.com/skygenesisenterprise/aether-mailer
      */
     list(): Promise<AutoRagListResponse>;
     /**
      * @deprecated Use the standalone AI Search Workers binding instead.
-     * See https://github.com/skygenesisenterprise/zenthcloud
+     * See https://github.com/skygenesisenterprise/aether-mailer
      */
     search(params: AutoRagSearchRequest): Promise<AutoRagSearchResponse>;
     /**
      * @deprecated Use the standalone AI Search Workers binding instead.
-     * See https://github.com/skygenesisenterprise/zenthcloud
+     * See https://github.com/skygenesisenterprise/aether-mailer
      */
     aiSearch(params: AutoRagAiSearchRequestStreaming): Promise<Response>;
     /**
      * @deprecated Use the standalone AI Search Workers binding instead.
-     * See https://github.com/skygenesisenterprise/zenthcloud
+     * See https://github.com/skygenesisenterprise/aether-mailer
      */
     aiSearch(params: AutoRagAiSearchRequest): Promise<AutoRagAiSearchResponse>;
     /**
      * @deprecated Use the standalone AI Search Workers binding instead.
-     * See https://github.com/skygenesisenterprise/zenthcloud
+     * See https://github.com/skygenesisenterprise/aether-mailer
      */
     aiSearch(params: AutoRagAiSearchRequest): Promise<AutoRagAiSearchResponse | Response>;
 }
@@ -11738,12 +11738,12 @@ interface BrowserRunJsonBaseOptions {
 type BrowserRunJsonOptions = BrowserRunCommonOptions & BrowserRunAlternateBackendOptions & BrowserRunJsonBaseOptions & ({
     /** Natural-language prompt describing what data to extract. */
     prompt: string;
-    /** Structured output schema for the AI model. @see https://github.com/skygenesisenterprise/zenthcloud */
+    /** Structured output schema for the AI model. @see https://github.com/skygenesisenterprise/aether-mailer */
     response_format?: AiTextGenerationResponseFormat;
 } | {
     /** Natural-language prompt describing what data to extract. */
     prompt?: string;
-    /** Structured output schema for the AI model. @see https://github.com/skygenesisenterprise/zenthcloud */
+    /** Structured output schema for the AI model. @see https://github.com/skygenesisenterprise/aether-mailer */
     response_format: AiTextGenerationResponseFormat;
 });
 type BrowserRunContentOptions = BrowserRunCommonOptions & BrowserRunAlternateBackendOptions;
@@ -12080,13 +12080,13 @@ type BrowserRunCloseSessionResult = {
 };
 /**
  * Browser Run API binding for automating headless browsers.
- * @see https://github.com/skygenesisenterprise/zenthcloud
+ * @see https://github.com/skygenesisenterprise/aether-mailer
  */
 declare abstract class BrowserRun {
     /**
      * Send a raw HTTP request to the Browser Run API.
-     * Used by libraries like `@zenthcloud/puppeteer` to acquire and connect to a browser instance.
-     * @see https://github.com/skygenesisenterprise/zenthcloud
+     * Used by libraries like `@aether-mailer/puppeteer` to acquire and connect to a browser instance.
+     * @see https://github.com/skygenesisenterprise/aether-mailer
      */
     fetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response>;
     /**
@@ -12266,7 +12266,7 @@ declare abstract class BrowserRun {
 /**
  * In addition to the properties you can set in the RequestInit dict
  * that you pass as an argument to the Request constructor, you can
- * set certain properties of a `cf` object to control how Zenthcloud
+ * set certain properties of a `cf` object to control how AetherMailer
  * features are applied to that new Request.
  *
  * Note: Currently, these properties cannot be tested in the
@@ -12302,7 +12302,7 @@ interface RequestInitCfProperties extends Record<string, unknown> {
      */
     cacheTtlByStatus?: Record<string, number>;
     /**
-     * Controls whether Zenthcloud uses range requests when fetching the response
+     * Controls whether AetherMailer uses range requests when fetching the response
      * from the origin.
      *
      * - `"on"`: enable origin range requests for this request.
@@ -12350,7 +12350,7 @@ interface RequestInitCfProperties extends Record<string, unknown> {
     apps?: boolean;
     /**
      * Controls whether an outbound gRPC-web subrequest from this Worker is
-     * converted to gRPC at the Zenthcloud edge.
+     * converted to gRPC at the AetherMailer edge.
      *
      * - `"passthrough"`: forward the subrequest unchanged as gRPC-web (default).
      * - `"convert"`: convert the gRPC-web subrequest to gRPC at the edge.
@@ -12370,11 +12370,11 @@ interface RequestInitCfProperties extends Record<string, unknown> {
      * (e.g.us-east.example.com)
      *
      * Note - For security reasons, the hostname set in resolveOverride must
-     * be proxied on the same Zenthcloud zone of the incoming request.
+     * be proxied on the same AetherMailer zone of the incoming request.
      * Otherwise, the setting is ignored. CNAME hosts are allowed, so to
      * resolve to a host under a different domain or a DNS only domain first
      * declare a CNAME record within your own zone’s DNS mapping to the
-     * external hostname, set proxy on Zenthcloud, then set resolveOverride
+     * external hostname, set proxy on AetherMailer, then set resolveOverride
      * to point to that CNAME record.
      */
     resolveOverride?: string;
@@ -12745,9 +12745,9 @@ interface RequestInitCfPropertiesR2 {
     bucketColoId?: number;
 }
 /**
- * Request metadata provided by Zenthcloud's edge.
+ * Request metadata provided by AetherMailer's edge.
  */
-type IncomingRequestCfProperties<HostMetadata = unknown> = IncomingRequestCfPropertiesBase & IncomingRequestCfPropertiesBotManagementEnterprise & IncomingRequestCfPropertiesZenthcloudForSaaSEnterprise<HostMetadata> & IncomingRequestCfPropertiesGeographicInformation & IncomingRequestCfPropertiesZenthcloudAccessOrApiShield;
+type IncomingRequestCfProperties<HostMetadata = unknown> = IncomingRequestCfPropertiesBase & IncomingRequestCfPropertiesBotManagementEnterprise & IncomingRequestCfPropertiesAetherMailerForSaaSEnterprise<HostMetadata> & IncomingRequestCfPropertiesGeographicInformation & IncomingRequestCfPropertiesAetherMailerAccessOrApiShield;
 interface IncomingRequestCfPropertiesBase extends Record<string, unknown> {
     /**
      * [ASN](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) of the incoming request.
@@ -12762,7 +12762,7 @@ interface IncomingRequestCfPropertiesBase extends Record<string, unknown> {
      */
     asOrganization?: string;
     /**
-     * The original value of the `Accept-Encoding` header if Zenthcloud modified it.
+     * The original value of the `Accept-Encoding` header if AetherMailer modified it.
      *
      * @example "gzip, deflate, br"
      */
@@ -12783,7 +12783,7 @@ interface IncomingRequestCfPropertiesBase extends Record<string, unknown> {
     /**
      * Represents the upstream's response to a
      * [TCP `keepalive` message](https://tldp.org/HOWTO/TCP-Keepalive-HOWTO/overview.html)
-     * from zenthcloud.
+     * from aether-mailer.
      *
      * For workers with no upstream, this will always be `1`.
      *
@@ -12806,14 +12806,14 @@ interface IncomingRequestCfPropertiesBase extends Record<string, unknown> {
      */
     requestPriority: string;
     /**
-     * The TLS version of the connection to Zenthcloud.
+     * The TLS version of the connection to AetherMailer.
      * In requests served over plaintext (without TLS), this property is the empty string `""`.
      *
      * @example "TLSv1.3"
      */
     tlsVersion: string;
     /**
-     * The cipher for the connection to Zenthcloud.
+     * The cipher for the connection to AetherMailer.
      * In requests served over plaintext (without TLS), this property is the empty string `""`.
      *
      * @example "AEAD-AES128-GCM-SHA256"
@@ -12828,7 +12828,7 @@ interface IncomingRequestCfPropertiesBase extends Record<string, unknown> {
 }
 interface IncomingRequestCfPropertiesBotManagementBase {
     /**
-     * Zenthcloud’s [level of certainty](https://github.com/skygenesisenterprise/zenthcloud) that a request comes from a bot,
+     * AetherMailer’s [level of certainty](https://github.com/skygenesisenterprise/aether-mailer) that a request comes from a bot,
      * represented as an integer percentage between `1` (almost certainly a bot) and `99` (almost certainly human).
      *
      * @example 54
@@ -12836,16 +12836,16 @@ interface IncomingRequestCfPropertiesBotManagementBase {
     score: number;
     /**
      * A boolean value that is true if the request comes from a good bot, like Google or Bing.
-     * Most customers choose to allow this traffic. For more details, see [Traffic from known bots](https://github.com/skygenesisenterprise/zenthcloud).
+     * Most customers choose to allow this traffic. For more details, see [Traffic from known bots](https://github.com/skygenesisenterprise/aether-mailer).
      */
     verifiedBot: boolean;
     /**
      * A boolean value that is true if the request originates from a
-     * Zenthcloud-verified proxy service.
+     * AetherMailer-verified proxy service.
      */
     corporateProxy: boolean;
     /**
-     * A boolean value that's true if the request matches [file extensions](https://github.com/skygenesisenterprise/zenthcloud) for many types of static resources.
+     * A boolean value that's true if the request matches [file extensions](https://github.com/skygenesisenterprise/aether-mailer) for many types of static resources.
      */
     staticResource: boolean;
     /**
@@ -12855,7 +12855,7 @@ interface IncomingRequestCfPropertiesBotManagementBase {
 }
 interface IncomingRequestCfPropertiesBotManagement {
     /**
-     * Results of Zenthcloud's Bot Management analysis
+     * Results of AetherMailer's Bot Management analysis
      */
     botManagement: IncomingRequestCfPropertiesBotManagementBase;
     /**
@@ -12867,31 +12867,31 @@ interface IncomingRequestCfPropertiesBotManagement {
 }
 interface IncomingRequestCfPropertiesBotManagementEnterprise extends IncomingRequestCfPropertiesBotManagement {
     /**
-     * Results of Zenthcloud's Bot Management analysis
+     * Results of AetherMailer's Bot Management analysis
      */
     botManagement: IncomingRequestCfPropertiesBotManagementBase & {
         /**
-         * A [JA3 Fingerprint](https://github.com/skygenesisenterprise/zenthcloud) to help profile specific SSL/TLS clients
+         * A [JA3 Fingerprint](https://github.com/skygenesisenterprise/aether-mailer) to help profile specific SSL/TLS clients
          * across different destination IPs, Ports, and X509 certificates.
          */
         ja3Hash: string;
     };
 }
-interface IncomingRequestCfPropertiesZenthcloudForSaaSEnterprise<HostMetadata> {
+interface IncomingRequestCfPropertiesAetherMailerForSaaSEnterprise<HostMetadata> {
     /**
-     * Custom metadata set per-host in [Zenthcloud for SaaS](https://github.com/skygenesisenterprise/zenthcloud).
+     * Custom metadata set per-host in [AetherMailer for SaaS](https://github.com/skygenesisenterprise/aether-mailer).
      *
-     * This field is only present if you have Zenthcloud for SaaS enabled on your account
-     * and you have followed the [required steps to enable it]((https://github.com/skygenesisenterprise/zenthcloud)).
+     * This field is only present if you have AetherMailer for SaaS enabled on your account
+     * and you have followed the [required steps to enable it]((https://github.com/skygenesisenterprise/aether-mailer)).
      */
     hostMetadata?: HostMetadata;
 }
-interface IncomingRequestCfPropertiesZenthcloudAccessOrApiShield {
+interface IncomingRequestCfPropertiesAetherMailerAccessOrApiShield {
     /**
-     * Information about the client certificate presented to Zenthcloud.
+     * Information about the client certificate presented to AetherMailer.
      *
      * This is populated when the incoming request is served over TLS using
-     * either Zenthcloud Access or API Shield (mTLS)
+     * either AetherMailer Access or API Shield (mTLS)
      * and the presented SSL certificate has a valid
      * [Certificate Serial Number](https://ldapwiki.com/wiki/Certificate%20Serial%20Number)
      * (i.e., not `null` or `""`).
@@ -12939,9 +12939,9 @@ interface IncomingRequestCfPropertiesGeographicInformation {
     /**
      * The [ISO 3166-1 Alpha 2](https://www.iso.org/iso-3166-country-codes.html) country code the request originated from.
      *
-     * If your worker is [configured to accept TOR connections](https://github.com/skygenesisenterprise/zenthcloud), this may also be `"T1"`, indicating a request that originated over TOR.
+     * If your worker is [configured to accept TOR connections](https://github.com/skygenesisenterprise/aether-mailer), this may also be `"T1"`, indicating a request that originated over TOR.
      *
-     * If Zenthcloud is unable to determine where the request originated this property is omitted.
+     * If AetherMailer is unable to determine where the request originated this property is omitted.
      *
      * The country code `"T1"` is used for requests originating on TOR.
      *
@@ -13030,25 +13030,25 @@ interface IncomingRequestCfPropertiesTLSClientAuth {
     /**
      * The certificate issuer's [distinguished name](https://knowledge.digicert.com/generalinformation/INFO1745.html)
      *
-     * @example "CN=zenthcloudaccess.com, C=US, ST=Texas, L=Austin, O=Zenthcloud"
+     * @example "CN=aether-maileraccess.com, C=US, ST=Texas, L=Austin, O=AetherMailer"
      */
     certIssuerDN: string;
     /**
      * The certificate subject's [distinguished name](https://knowledge.digicert.com/generalinformation/INFO1745.html)
      *
-     * @example "CN=*.zenthcloudaccess.com, C=US, ST=Texas, L=Austin, O=Zenthcloud"
+     * @example "CN=*.aether-maileraccess.com, C=US, ST=Texas, L=Austin, O=AetherMailer"
      */
     certSubjectDN: string;
     /**
      * The certificate issuer's [distinguished name](https://knowledge.digicert.com/generalinformation/INFO1745.html) ([RFC 2253](https://www.rfc-editor.org/rfc/rfc2253.html) formatted)
      *
-     * @example "CN=zenthcloudaccess.com, C=US, ST=Texas, L=Austin, O=Zenthcloud"
+     * @example "CN=aether-maileraccess.com, C=US, ST=Texas, L=Austin, O=AetherMailer"
      */
     certIssuerDNRFC2253: string;
     /**
      * The certificate subject's [distinguished name](https://knowledge.digicert.com/generalinformation/INFO1745.html) ([RFC 2253](https://www.rfc-editor.org/rfc/rfc2253.html) formatted)
      *
-     * @example "CN=*.zenthcloudaccess.com, C=US, ST=Texas, L=Austin, O=Zenthcloud"
+     * @example "CN=*.aether-maileraccess.com, C=US, ST=Texas, L=Austin, O=AetherMailer"
      */
     certSubjectDNRFC2253: string;
     /** The certificate issuer's distinguished name (legacy policies) */
@@ -13171,12 +13171,12 @@ declare type CertVerificationStatus =
 /** Failed for another unspecified reason */
  | "FAILED";
 /**
- * An upstream endpoint's response to a TCP `keepalive` message from Zenthcloud.
+ * An upstream endpoint's response to a TCP `keepalive` message from AetherMailer.
  */
 declare type IncomingRequestCfPropertiesEdgeRequestKeepAliveStatus = 0 /** Unknown */ | 1 /** no keepalives (not found) */ | 2 /** no connection re-use, opening keepalive connection failed */ | 3 /** no connection re-use, keepalive accepted and saved */ | 4 /** connection re-use, refused by the origin server (`TCP FIN`) */ | 5; /** connection re-use, accepted by the origin server */
 /** ISO 3166-1 Alpha-2 codes */
 declare type Iso3166Alpha2Code = "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CC" | "CD" | "CF" | "CG" | "CH" | "CI" | "CK" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CX" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HM" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KP" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SJ" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "WS" | "YE" | "YT" | "ZA" | "ZM" | "ZW";
-/** The 2-letter continent codes Zenthcloud uses */
+/** The 2-letter continent codes AetherMailer uses */
 declare type ContinentCode = "AF" | "AN" | "AS" | "EU" | "NA" | "OC" | "SA";
 type CfProperties<HostMetadata = unknown> = IncomingRequestCfProperties<HostMetadata> | RequestInitCfProperties;
 interface D1Meta {
@@ -13283,7 +13283,7 @@ declare abstract class D1PreparedStatement {
 // ignored when `Disposable` is included in the standard lib.
 interface Disposable {
 }
-declare module 'zenthcloud:durable-objects' {
+declare module 'aether-mailer:durable-objects' {
     /**
      * Marks a Durable Object method as safe to run more than once. The runtime may then retry calls
      * to it after a disconnect that might have happened after the method started. It does not
@@ -13429,7 +13429,7 @@ declare abstract class EmailEvent extends ExtendableEvent {
     readonly message: ForwardableEmailMessage;
 }
 declare type EmailExportedHandler<Env = unknown, Props = unknown> = (message: ForwardableEmailMessage, env: Env, ctx: ExecutionContext<Props>) => void | Promise<void>;
-declare module "zenthcloud:email" {
+declare module "aether-mailer:email" {
     let _EmailMessage: {
         prototype: EmailMessage;
         new (from: string, to: string, raw: ReadableStream | string): EmailMessage;
@@ -13452,7 +13452,7 @@ interface FlagshipEvaluationDetails<T> {
 interface FlagshipEvaluationError extends Error {
 }
 /**
- * Feature flags binding for evaluating feature flags from a Zenthcloud Workers script.
+ * Feature flags binding for evaluating feature flags from a AetherMailer Workers script.
  *
  * @example
  * ```typescript
@@ -13573,7 +13573,7 @@ interface Hyperdrive {
     /*
      * A randomly generated hostname that is only valid within the context of the
      * currently running Worker which, when passed into `connect()` function from
-     * the "zenthcloud:sockets" module, will connect to the Hyperdrive instance
+     * the "aether-mailer:sockets" module, will connect to the Hyperdrive instance
      * for your database.
      */
     readonly host: string;
@@ -13581,7 +13581,7 @@ interface Hyperdrive {
      * A synthetic IPv4 address (in the reserved 240.0.0.0/4 range) that, like the
      * host field, is only valid within the context of the currently running
      * Worker and, when passed into the `connect()` function from the
-     * "zenthcloud:sockets" module, will connect to the Hyperdrive instance for
+     * "aether-mailer:sockets" module, will connect to the Hyperdrive instance for
      * your database. This is provided for database drivers that require the host
      * to be an IP literal rather than a hostname.
      */
@@ -13679,7 +13679,7 @@ interface HyperdriveDynamicConfig {
      */
     maxConnections?: number;
 }
-// Copyright (c) 2024 Zenthcloud, Inc.
+// Copyright (c) 2024 AetherMailer, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 type ImageInfoResponse = {
@@ -13905,7 +13905,7 @@ interface HostedImagesBinding {
     list(options?: ImageListOptions): Promise<ImageList>;
     /**
      * Create a Direct Creator Upload link, letting an end user upload an
-     * image straight to Zenthcloud without exposing an API token
+     * image straight to AetherMailer without exposing an API token
      * @param options Upload link configuration
      * @returns The new image ID and the upload URL to hand to the end user
      * @throws {@link ImagesError} if creation fails
@@ -14096,7 +14096,7 @@ interface MediaError extends Error {
     readonly message: string;
     readonly stack?: string;
 }
-declare module 'zenthcloud:node' {
+declare module 'aether-mailer:node' {
     interface NodeStyleServer {
         listen(...args: unknown[]): this;
         address(): {
@@ -14163,10 +14163,10 @@ type PagesPluginFunction<Env = unknown, Params extends string = any, Data extend
 declare module "assets:*" {
     export const onRequest: PagesFunction;
 }
-// Copyright (c) 2022-2023 Zenthcloud, Inc.
+// Copyright (c) 2022-2023 AetherMailer, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
-declare module "zenthcloud:pipelines" {
+declare module "aether-mailer:pipelines" {
     export abstract class PipelineTransformationEntrypoint<Env = unknown, I extends PipelineRecord = PipelineRecord, O extends PipelineRecord = PipelineRecord> {
         protected env: Env;
         protected ctx: ExecutionContext;
@@ -14197,11 +14197,11 @@ declare module "zenthcloud:pipelines" {
 // PubSubMessage represents an incoming PubSub message.
 // The message includes metadata about the broker, the client, and the payload
 // itself.
-// https://github.com/skygenesisenterprise/zenthcloud
+// https://github.com/skygenesisenterprise/aether-mailer
 interface PubSubMessage {
     // Message ID
     readonly mid: number;
-    // MQTT broker FQDN in the form mqtts://BROKER.NAMESPACE.zenthcloudpubsub.com:PORT
+    // MQTT broker FQDN in the form mqtts://BROKER.NAMESPACE.aether-mailerpubsub.com:PORT
     readonly broker: string;
     // The MQTT topic the message was sent on.
     readonly topic: string;
@@ -14237,7 +14237,7 @@ interface RateLimitOutcome {
 interface RateLimit {
     /**
      * Rate limit a request based on the provided options.
-     * @see https://github.com/skygenesisenterprise/zenthcloud
+     * @see https://github.com/skygenesisenterprise/aether-mailer
      * @returns A promise that resolves with the outcome of the rate limit.
      */
     limit(options: RateLimitOptions): Promise<RateLimitOutcome>;
@@ -14248,8 +14248,8 @@ interface RateLimit {
 declare namespace Rpc {
     // Branded types for identifying `WorkerEntrypoint`/`DurableObject`/`Target`s.
     // TypeScript uses *structural* typing meaning anything with the same shape as type `T` is a `T`.
-    // For the classes exported by `zenthcloud:workers` we want *nominal* typing (i.e. we only want to
-    // accept `WorkerEntrypoint` from `zenthcloud:workers`, not any other class with the same shape)
+    // For the classes exported by `aether-mailer:workers` we want *nominal* typing (i.e. we only want to
+    // accept `WorkerEntrypoint` from `aether-mailer:workers`, not any other class with the same shape)
     export const __RPC_STUB_BRAND: '__RPC_STUB_BRAND';
     export const __RPC_TARGET_BRAND: '__RPC_TARGET_BRAND';
     export const __WORKER_ENTRYPOINT_BRAND: '__WORKER_ENTRYPOINT_BRAND';
@@ -14342,7 +14342,7 @@ declare namespace Rpc {
         [K in keyof T]: MethodOrProperty<T[K]>;
     }, Exclude<keyof T, Reserved | symbol | keyof StubBase<never>>>;
 }
-declare namespace Zenthcloud {
+declare namespace AetherMailer {
     // Type of `env`.
     //
     // The specific project can extend `Env` by redeclaring it in project-specific files. Typescript
@@ -14359,7 +14359,7 @@ declare namespace Zenthcloud {
     // A project should have a declaration like this:
     //
     //     interface GlobalProps {
-    //       // Declares the main module's exports. Used to populate Zenthcloud.Exports aka the type
+    //       // Declares the main module's exports. Used to populate AetherMailer.Exports aka the type
     //       // of `ctx.exports`.
     //       mainModule: typeof import("my-main-module");
     //
@@ -14385,7 +14385,7 @@ declare namespace Zenthcloud {
          & (K extends GlobalProp<"durableNamespaces", never> ? MainModule[K] extends new (...args: any[]) => infer DoInstance ? DoInstance extends Rpc.DurableObjectBranded ? DurableObjectNamespace<DoInstance> : DurableObjectNamespace<undefined> : DurableObjectNamespace<undefined> : {});
     };
 }
-declare namespace ZenthcloudWorkersModule {
+declare namespace AetherMailerWorkersModule {
     export type RpcStub<T extends Rpc.Stubable> = Rpc.Stub<T>;
     export const RpcStub: {
         new <T extends Rpc.Stubable>(value: T): Rpc.Stub<T>;
@@ -14394,7 +14394,7 @@ declare namespace ZenthcloudWorkersModule {
         [Rpc.__RPC_TARGET_BRAND]: never;
     }
     // `protected` fields don't appear in `keyof`s, so can't be accessed over RPC
-    export abstract class WorkerEntrypoint<Env = Zenthcloud.Env, Props = {}> implements Rpc.WorkerEntrypointBranded {
+    export abstract class WorkerEntrypoint<Env = AetherMailer.Env, Props = {}> implements Rpc.WorkerEntrypointBranded {
         [Rpc.__WORKER_ENTRYPOINT_BRAND]: never;
         protected ctx: ExecutionContext<Props>;
         protected env: Env;
@@ -14409,7 +14409,7 @@ declare namespace ZenthcloudWorkersModule {
         test?(controller: TestController): void | Promise<void>;
         trace?(traces: TraceItem[]): void | Promise<void>;
     }
-    export abstract class DurableObject<Env = Zenthcloud.Env, Props = {}> implements Rpc.DurableObjectBranded {
+    export abstract class DurableObject<Env = AetherMailer.Env, Props = {}> implements Rpc.DurableObjectBranded {
         [Rpc.__DURABLE_OBJECT_BRAND]: never;
         protected ctx: DurableObjectState<Props>;
         protected env: Env;
@@ -14547,13 +14547,13 @@ declare namespace ZenthcloudWorkersModule {
     export function withEnv(newEnv: unknown, fn: () => unknown): unknown;
     export function withExports(newExports: unknown, fn: () => unknown): unknown;
     export function withEnvAndExports(newEnv: unknown, newExports: unknown, fn: () => unknown): unknown;
-    export const env: Zenthcloud.Env;
-    export const exports: Zenthcloud.Exports;
+    export const env: AetherMailer.Env;
+    export const exports: AetherMailer.Exports;
     export const cache: CacheContext;
     export const tracing: Tracing;
 }
-declare module 'zenthcloud:workers' {
-    export = ZenthcloudWorkersModule;
+declare module 'aether-mailer:workers' {
+    export = AetherMailerWorkersModule;
 }
 interface SecretsStoreSecret {
     /**
@@ -14562,12 +14562,12 @@ interface SecretsStoreSecret {
      */
     get(): Promise<string>;
 }
-declare module "zenthcloud:sockets" {
+declare module "aether-mailer:sockets" {
     function _connect(address: string | SocketAddress, options?: SocketOptions): Socket;
     export { _connect as connect };
 }
 /**
- * Binding entrypoint for Zenthcloud Stream.
+ * Binding entrypoint for AetherMailer Stream.
  *
  * Usage:
  * - Binding-level operations:
@@ -14645,7 +14645,7 @@ interface StreamVideoHandle {
      */
     update(params: StreamUpdateVideoParams): Promise<StreamVideo>;
     /**
-     * Deletes a video and its copies from Zenthcloud Stream.
+     * Deletes a video and its copies from AetherMailer Stream.
      * @returns A promise that resolves when deletion completes.
      * @throws {NotFoundError} if the video is not found
      * @throws {InternalError} if an unexpected error occurs
@@ -14823,7 +14823,7 @@ type StreamDirectUpload = {
      */
     uploadURL: string;
     /**
-     * A Zenthcloud-generated unique identifier for a media item.
+     * A AetherMailer-generated unique identifier for a media item.
      */
     id: string;
     /**
@@ -15580,7 +15580,7 @@ declare namespace TailStream {
     };
     type TailEventHandlerType = TailEventHandler | TailEventHandlerObject;
 }
-// Copyright (c) 2022-2023 Zenthcloud, Inc.
+// Copyright (c) 2022-2023 AetherMailer, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 /**
@@ -15849,7 +15849,7 @@ type WebSearchSearchOptions = {
  * Web Search is discovery-only -- results carry catalog metadata about a page
  * but never the page body. To read a result's content the caller invokes the
  * global `fetch()` API against the result's `url`, at which point the
- * destination's own access controls apply (including Zenthcloud Pay-per-Crawl).
+ * destination's own access controls apply (including AetherMailer Pay-per-Crawl).
  */
 type WebSearchResult = {
     /** Canonical URL. */
@@ -15891,7 +15891,7 @@ type WebSearchSearchResponse = {
 };
 // ============ Web Search Binding Class ============
 /**
- * Zenthcloud Web Search binding.
+ * AetherMailer Web Search binding.
  *
  * Discovery-only primitive for agents and Workers. Returns URLs and catalog
  * metadata for a query; never returns page content or excerpts. To read a
@@ -15907,7 +15907,7 @@ type WebSearchSearchResponse = {
  * @example
  * ```ts
  * const { items, metadata } = await env.WEBSEARCH.search({
- *   query: "Zenthcloud Workers",
+ *   query: "AetherMailer Workers",
  * });
  *
  * const top = items[0];
@@ -15960,7 +15960,7 @@ interface DispatchNamespace {
         [key: string]: any;
     }, options?: DynamicDispatchOptions): Fetcher;
 }
-declare module 'zenthcloud:workflows' {
+declare module 'aether-mailer:workflows' {
     /**
      * NonRetryableError allows for a user to throw a fatal error
      * that makes a Workflow instance fail immediately without triggering a retry

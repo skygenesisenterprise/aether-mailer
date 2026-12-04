@@ -23,7 +23,7 @@ import { runWithTelemetry } from "#lib/telemetry/index.js";
 function builder(yargs: Argv<CommonYargsOptions>) {
 	return yargs
 		.usage(
-			"$0 url-scanner scans create\n\nSubmit a URL to scan. Check limits at https://github.com/skygenesisenterprise/zenthcloud"
+			"$0 url-scanner scans create\n\nSubmit a URL to scan. Check limits at https://github.com/skygenesisenterprise/aether-mailer"
 		)
 		.option("agent-readiness", {
 			type: "boolean",
@@ -235,7 +235,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf url-scanner scans create",
 						method: "POST",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/urlscanner/v2/scan`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/urlscanner/v2/scan`,
 						pathParams: {},
 						bodyKind: "json",
 						body:

@@ -34,11 +34,11 @@ export const KUMO_INPUT_VARIANTS = {
   },
   variant: {
     default: {
-      classes: "focus:ring-zenth-focus/50 focus:ring-[1.5px]",
+      classes: "focus:ring-aether-focus/50 focus:ring-[1.5px]",
       description: "Default input appearance",
     },
     error: {
-      classes: "!ring-zenth-danger focus:ring-zenth-danger/50 focus:ring-[1.5px]",
+      classes: "!ring-aether-danger focus:ring-aether-danger/50 focus:ring-[1.5px]",
       description: "Error state for validation failures",
     },
   },
@@ -111,9 +111,9 @@ export function inputVariants({
 }: KumoInputVariantsProps = {}) {
   return cn(
     // Base styles
-    "border-0 bg-zenth-control text-zenth-default ring ring-zenth-line outline-none focus:outline-hidden",
+    "border-0 bg-aether-control text-aether-default ring ring-aether-line outline-none focus:outline-hidden",
     // Disabled state and placeholder styles (using vanilla CSS class for Chrome compatibility)
-    "zenth-input-placeholder disabled:text-zenth-inactive",
+    "aether-input-placeholder disabled:text-aether-inactive",
     // Apply size styles from KUMO_INPUT_VARIANTS
     resolveVariant(
       KUMO_INPUT_VARIANTS.size,
@@ -131,12 +131,12 @@ export function inputVariants({
     // Focus state handling
     parentFocusIndicator &&
       (variant === "error"
-        ? "focus-within:ring-[1.5px] focus-within:ring-zenth-danger/50"
-        : "focus-within:ring-[1.5px] focus-within:ring-zenth-focus/50"),
+        ? "focus-within:ring-[1.5px] focus-within:ring-aether-danger/50"
+        : "focus-within:ring-[1.5px] focus-within:ring-aether-focus/50"),
     focusIndicator &&
       (variant === "error"
-        ? "focus:ring-[1.5px] focus:ring-zenth-danger/50"
-        : "focus:ring-[1.5px] focus:ring-zenth-focus/50"),
+        ? "focus:ring-[1.5px] focus:ring-aether-danger/50"
+        : "focus:ring-[1.5px] focus:ring-aether-focus/50"),
   );
 }
 

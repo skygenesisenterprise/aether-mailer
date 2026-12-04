@@ -32,15 +32,15 @@ would otherwise have to reverse-engineer from the diff.
 ## API surface
 
 <!--
-zenthcloud's public interface is generated from the tRPC routers in
-`apps/zenthcloud/server/api/routers/`. If you touched them, say what changed and
+aether-mailer's public interface is generated from the tRPC routers in
+`apps/aether-mailer/server/api/routers/`. If you touched them, say what changed and
 confirm the generated artifacts were refreshed:
 
   pnpm generate:openapi        # regenerates openapi.json at the repository root
   # then refresh the copies consumed by:
-  #   packages/cli/openapi.json                        (pnpm --filter @zenthcloud/cli build)
-  #   packages/sdk/openapi.json                       (pnpm --filter @zenthcloud/sdk generate)
-  #   packages/mcp/src/generated/openapi.json         (pnpm --filter @zenthcloud/mcp generate:all)
+  #   packages/cli/openapi.json                        (pnpm --filter @aether-mailer/cli build)
+  #   packages/sdk/openapi.json                       (pnpm --filter @aether-mailer/sdk generate)
+  #   packages/mcp/src/generated/openapi.json         (pnpm --filter @aether-mailer/mcp generate:all)
   #   web/apps/docs/public/openapi.json               (API reference, web/apps/docs build:docs)
 
 Do not hand-edit generated files — packages/sdk/src, packages/cli/src/generated,
@@ -56,14 +56,14 @@ web/apps/docs/content/docs/api, and packages/mcp/src/generated are all produced.
 
 <!--
 New or updated tests, and what they cover. `pnpm test` runs the vitest suite in
-apps/zenthcloud/__test__. Add a test even if the change looks UI-only when it
+apps/aether-mailer/__test__. Add a test even if the change looks UI-only when it
 touches routing, services, or builders.
 -->
 
 ## Breaking changes and migration
 
 <!--
-What breaks for existing self-hosted instances and zenthcloud Cloud users, and what
+What breaks for existing self-hosted instances and aether-mailer Cloud users, and what
 they must do. Include new environment variables, renamed configuration keys, or
 database migrations. Write "None" if there are none.
 -->

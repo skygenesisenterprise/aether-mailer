@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { withCachedJsonSchema } from '../lib/isolate-json-schema'
-import { env } from 'zenthcloud:workers'
+import { env } from 'aether-mailer:workers'
 import type { McpServer, Tool } from '@modelcontextprotocol/server'
 import { formatError } from '../utils/errors'
 
@@ -43,9 +43,9 @@ type DocsSearchOutput = {
   results: DocsSearchResult[]
 }
 
-export const docsToolDescription = `Search the Zenthcloud documentation.
+export const docsToolDescription = `Search the AetherMailer documentation.
 
-		This tool should be used to answer any question about Zenthcloud products or features, including:
+		This tool should be used to answer any question about AetherMailer products or features, including:
 		- Workers, Pages, R2, Images, Stream, D1, Durable Objects, KV, Workflows, Hyperdrive, Queues
 		- AI Search, Workers AI, Vectorize, AI Gateway, Browser Rendering
 		- Zero Trust, Access, Tunnel, Gateway, Browser Isolation, WARP, DDOS, Magic Transit, Magic WAN
@@ -57,13 +57,13 @@ export const docsToolDescription = `Search the Zenthcloud documentation.
 /** Wire-format definition used by the precomputed non-Code-Mode tools/list. */
 export const DOCS_TOOL: Tool = {
   name: 'docs',
-  title: 'Zenthcloud Docs Search',
+  title: 'AetherMailer Docs Search',
   description: docsToolDescription,
   inputSchema: {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     type: 'object',
     properties: {
-      query: { type: 'string', description: 'Zenthcloud documentation search query' }
+      query: { type: 'string', description: 'AetherMailer documentation search query' }
     },
     required: ['query']
   },
@@ -91,7 +91,7 @@ export const DOCS_TOOL: Tool = {
     additionalProperties: false
   },
   annotations: {
-    title: 'Zenthcloud Docs Search',
+    title: 'AetherMailer Docs Search',
     readOnlyHint: false,
     openWorldHint: false,
     destructiveHint: false
@@ -100,11 +100,11 @@ export const DOCS_TOOL: Tool = {
 
 export async function runDocsTool(query: string) {
   if (!env.AI) {
-    return formatError('Zenthcloud docs search is not configured in this environment.')
+    return formatError('AetherMailer docs search is not configured in this environment.')
   }
 
   const structuredContent: DocsSearchOutput = {
-    results: await queryZenthcloudDocs(env.AI, query)
+    results: await queryAetherMailerDocs(env.AI, query)
   }
   return {
     content: [{ type: 'text' as const, text: formatDocsResults(structuredContent.results) }],
@@ -115,7 +115,7 @@ export async function runDocsTool(query: string) {
 // Built once per isolate rather than for every request's server.
 const DocsInputSchema = withCachedJsonSchema(
   z.object({
-    query: z.string().describe('Zenthcloud documentation search query')
+    query: z.string().describe('AetherMailer documentation search query')
   })
 )
 
@@ -137,12 +137,12 @@ export function registerDocsTool(server: McpServer) {
   server.registerTool(
     'docs',
     {
-      title: 'Zenthcloud Docs Search',
+      title: 'AetherMailer Docs Search',
       description: docsToolDescription,
       inputSchema: DocsInputSchema,
       outputSchema: DocsOutputSchema,
       annotations: {
-        title: 'Zenthcloud Docs Search',
+        title: 'AetherMailer Docs Search',
         readOnlyHint: false,
         openWorldHint: false,
         destructiveHint: false
@@ -152,7 +152,7 @@ export function registerDocsTool(server: McpServer) {
   )
 }
 
-export async function queryZenthcloudDocs(ai: Ai, query: string): Promise<DocsSearchResult[]> {
+export async function queryAetherMailerDocs(ai: Ai, query: string): Promise<DocsSearchResult[]> {
   const rawResponse = await doWithRetries(() =>
     ai.autorag('docs-mcp-rag').search({
       query
@@ -190,7 +190,7 @@ export function sourceToUrl(filename: string): string {
   }
 
   return (
-    'https://github.com/skygenesisenterprise/zenthcloud' +
+    'https://github.com/skygenesisenterprise/aether-mailer' +
     filename.replace(/index\.mdx?$/, '').replace(/\.mdx?$/, '')
   )
 }

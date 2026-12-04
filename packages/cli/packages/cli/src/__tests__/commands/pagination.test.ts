@@ -1,4 +1,4 @@
-import { runInTempDir } from "@zenthcloud/workers-utils/test-helpers";
+import { runInTempDir } from "@aether-mailer/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw/http";
 import { describe, expect, it } from "vite-plus/test";
 import { mockOutputStreams } from "../helpers/capture-output.js";
@@ -10,9 +10,9 @@ describe("pagination metadata (network)", () => {
 	setupMsw();
 	const output = mockOutputStreams();
 	const env = {
-		ZENTHCLOUD_API_TOKEN: "test-token",
-		ZENTHCLOUD_ACCOUNT_ID: "test-account",
-		ZENTHCLOUD_API_BASE_URL: TEST_BASE_URL,
+		AETHER_MAILER_API_TOKEN: "test-token",
+		AETHER_MAILER_ACCOUNT_ID: "test-account",
+		AETHER_MAILER_API_BASE_URL: TEST_BASE_URL,
 	};
 	const accountUrl = `${TEST_BASE_URL}/accounts/test-account`;
 	const findings = {

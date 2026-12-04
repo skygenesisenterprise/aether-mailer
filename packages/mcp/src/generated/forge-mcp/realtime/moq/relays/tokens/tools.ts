@@ -5,8 +5,8 @@ import { OPERATION, type Tool, encodePath } from "../../../../_/tool.js";
 import {
   moq_api$$response$$common,
   moq_api$$response$$error,
-  moq_zenthcloud_jwt_issuer,
-  moq_zenthcloud_jwt_token,
+  moq_aether-mailer_jwt_issuer,
+  moq_aether-mailer_jwt_token,
   moq_issuer,
 } from "../outputs.js";
 import { moq_tokens_envelope } from "./outputs.js";
@@ -55,7 +55,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account identifier.",
+              "description": "AetherMailer account identifier.",
               "type": "string"
             },
             "relay_id": {
@@ -92,8 +92,8 @@ export const tools: readonly Tool[] = [
       ],
       $defs: {
         "moq_api-response-common": moq_api$$response$$common,
-        "moq_zenthcloud_jwt_issuer": moq_zenthcloud_jwt_issuer,
-        "moq_zenthcloud_jwt_token": moq_zenthcloud_jwt_token,
+        "moq_aether-mailer_jwt_issuer": moq_aether-mailer_jwt_issuer,
+        "moq_aether-mailer_jwt_token": moq_aether-mailer_jwt_token,
         "moq_issuer": moq_issuer,
         "moq_tokens_envelope": moq_tokens_envelope,
       },
@@ -146,8 +146,8 @@ export const tools: readonly Tool[] = [
         $defs: {
           "moq_api-response-common": moq_api$$response$$common,
           "moq_api-response-error": moq_api$$response$$error,
-          "moq_zenthcloud_jwt_issuer": moq_zenthcloud_jwt_issuer,
-          "moq_zenthcloud_jwt_token": moq_zenthcloud_jwt_token,
+          "moq_aether-mailer_jwt_issuer": moq_aether-mailer_jwt_issuer,
+          "moq_aether-mailer_jwt_token": moq_aether-mailer_jwt_token,
           "moq_issuer": moq_issuer,
           "moq_tokens_envelope": moq_tokens_envelope,
         },
@@ -165,7 +165,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account identifier.",
+              "description": "AetherMailer account identifier.",
               "type": "string"
             },
             "jti": {
@@ -243,7 +243,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account identifier.",
+              "description": "AetherMailer account identifier.",
               "type": "string"
             },
             "relay_id": {
@@ -279,8 +279,8 @@ export const tools: readonly Tool[] = [
       ],
       $defs: {
         "moq_api-response-common": moq_api$$response$$common,
-        "moq_zenthcloud_jwt_issuer": moq_zenthcloud_jwt_issuer,
-        "moq_zenthcloud_jwt_token": moq_zenthcloud_jwt_token,
+        "moq_aether-mailer_jwt_issuer": moq_aether-mailer_jwt_issuer,
+        "moq_aether-mailer_jwt_token": moq_aether-mailer_jwt_token,
         "moq_issuer": moq_issuer,
         "moq_tokens_envelope": moq_tokens_envelope,
       },
@@ -329,8 +329,8 @@ export const tools: readonly Tool[] = [
         $defs: {
           "moq_api-response-common": moq_api$$response$$common,
           "moq_api-response-error": moq_api$$response$$error,
-          "moq_zenthcloud_jwt_issuer": moq_zenthcloud_jwt_issuer,
-          "moq_zenthcloud_jwt_token": moq_zenthcloud_jwt_token,
+          "moq_aether-mailer_jwt_issuer": moq_aether-mailer_jwt_issuer,
+          "moq_aether-mailer_jwt_token": moq_aether-mailer_jwt_token,
           "moq_issuer": moq_issuer,
           "moq_tokens_envelope": moq_tokens_envelope,
         },

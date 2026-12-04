@@ -15,13 +15,13 @@ import (
 	"errors"
 	"time"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/config"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/csr"
-	cferr "github.com/skygenesisenterprise/zenthcloud/cfssl/errors"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/helpers"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/log"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/signer"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/signer/local"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/config"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/csr"
+	cferr "github.com/skygenesisenterprise/aether-mailer/cfssl/errors"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/signer"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/signer/local"
 )
 
 // validator contains the default validation logic for certificate

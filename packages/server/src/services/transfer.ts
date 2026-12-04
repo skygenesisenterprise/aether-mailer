@@ -1,37 +1,37 @@
 import path from "node:path";
-import { paths } from "@zenthcloud/server/constants";
-import { db } from "@zenthcloud/server/db";
+import { paths } from "@aether-mailer/server/constants";
+import { db } from "@aether-mailer/server/db";
 import {
 	type apiTransferService,
 	deployments,
 	network,
 	type ServiceType,
-} from "@zenthcloud/server/db/schema";
-import { removeService } from "@zenthcloud/server/utils/docker/utils";
+} from "@aether-mailer/server/db/schema";
+import { removeService } from "@aether-mailer/server/utils/docker/utils";
 import {
 	removeDirectoryCode,
 	removeMonitoringDirectory,
-} from "@zenthcloud/server/utils/filesystem/directory";
+} from "@aether-mailer/server/utils/filesystem/directory";
 import {
 	execAsync,
 	execAsyncRemote,
-} from "@zenthcloud/server/utils/process/execAsync";
-import { pipeBetweenServers } from "@zenthcloud/server/utils/process/remoteStream";
+} from "@aether-mailer/server/utils/process/execAsync";
+import { pipeBetweenServers } from "@aether-mailer/server/utils/process/remoteStream";
 import {
 	readConfig,
 	readRemoteConfig,
 	removeTraefikConfig,
 	writeConfig,
 	writeConfigRemote,
-} from "@zenthcloud/server/utils/traefik/application";
-import { manageDomain } from "@zenthcloud/server/utils/traefik/domain";
-import { removeForwardAuthMiddleware } from "@zenthcloud/server/utils/traefik/forward-auth";
+} from "@aether-mailer/server/utils/traefik/application";
+import { manageDomain } from "@aether-mailer/server/utils/traefik/domain";
+import { removeForwardAuthMiddleware } from "@aether-mailer/server/utils/traefik/forward-auth";
 import {
 	deleteAllMiddlewares,
 	removePathMiddlewares,
-} from "@zenthcloud/server/utils/traefik/middleware";
-import { createRedirectMiddleware } from "@zenthcloud/server/utils/traefik/redirect";
-import { createSecurityMiddleware } from "@zenthcloud/server/utils/traefik/security";
+} from "@aether-mailer/server/utils/traefik/middleware";
+import { createRedirectMiddleware } from "@aether-mailer/server/utils/traefik/redirect";
+import { createSecurityMiddleware } from "@aether-mailer/server/utils/traefik/security";
 import { TRPCError } from "@trpc/server";
 import { eq, inArray, sql } from "drizzle-orm";
 import { quote } from "shell-quote";
@@ -487,8 +487,8 @@ export const transferService = async (
 		}
 	}
 
-	const sourceName = service.server?.name ?? "Zenthcloud Server";
-	const targetName = targetServer?.name ?? "Zenthcloud Server";
+	const sourceName = service.server?.name ?? "AetherMailer Server";
+	const targetName = targetServer?.name ?? "AetherMailer Server";
 	const originalNetworkIds =
 		"networkIds" in service ? service.networkIds : undefined;
 	let switched = false;

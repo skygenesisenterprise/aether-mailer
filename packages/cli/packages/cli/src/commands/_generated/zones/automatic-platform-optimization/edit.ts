@@ -16,7 +16,7 @@ import { runWithTelemetry } from "#lib/telemetry/index.js";
 function builder(yargs: Argv<CommonYargsOptions>) {
 	return yargs
 		.usage(
-			"$0 zones automatic-platform-optimization edit\n\nAutomatic Platform Optimization (APO) for WordPress is a performance feature that serves your WordPress site from Zenthcloud's edge network, reducing load times for visitors. Refer to the APO documentation for more information."
+			"$0 zones automatic-platform-optimization edit\n\nAutomatic Platform Optimization (APO) for WordPress is a performance feature that serves your WordPress site from AetherMailer's edge network, reducing load times for visitors. Refer to the APO documentation for more information."
 		)
 		.option("value-cache-by-device-type", {
 			type: "boolean",
@@ -24,7 +24,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		})
 		.option("value-cf", {
 			type: "boolean",
-			description: "Whether the zone is proxied through Zenthcloud.",
+			description: "Whether the zone is proxied through AetherMailer.",
 		})
 		.option("value-enabled", {
 			type: "boolean",
@@ -45,7 +45,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		})
 		.option("value-wp-plugin", {
 			type: "boolean",
-			description: "Whether the Zenthcloud WordPress plugin is installed.",
+			description: "Whether the AetherMailer WordPress plugin is installed.",
 		})
 		.option("dry-run", {
 			type: "boolean",
@@ -124,7 +124,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf zones automatic-platform-optimization edit",
 						method: "PATCH",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${argv.zone ?? argv.zoneId ?? "<zone>"}/settings/automatic_platform_optimization`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${argv.zone ?? argv.zoneId ?? "<zone>"}/settings/automatic_platform_optimization`,
 						pathParams: {
 							"zone-id": String(argv.zone ?? argv["zone-id"] ?? ""),
 						},

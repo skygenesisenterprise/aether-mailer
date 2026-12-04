@@ -88,7 +88,7 @@ export const redis = pgTable("redis", {
 		onDelete: "cascade",
 	}),
 	networkIds: text("networkIds").array().default([]),
-	detachZenthcloudNetwork: boolean("detachZenthcloudNetwork")
+	detachAetherMailerNetwork: boolean("detachAetherMailerNetwork")
 		.notNull()
 		.default(false),
 });
@@ -141,7 +141,7 @@ const createSchema = createInsertSchema(redis, {
 	endpointSpecSwarm: EndpointSpecSwarmSchema.nullable(),
 	ulimitsSwarm: UlimitsSwarmSchema.nullable(),
 	networkIds: z.array(z.string()).optional(),
-	detachZenthcloudNetwork: z.boolean().optional(),
+	detachAetherMailerNetwork: z.boolean().optional(),
 });
 
 export const apiCreateRedis = createSchema.pick({

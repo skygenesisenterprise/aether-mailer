@@ -10,13 +10,13 @@ import {
 	latencyBucketIndex,
 	mergeHistograms,
 	percentileFromHistogram,
-} from "@zenthcloud/server/utils/traffic/aggregate";
-import type { TrafficHttpEvent } from "@zenthcloud/server/utils/traffic/parse";
+} from "@aether-mailer/server/utils/traffic/aggregate";
+import type { TrafficHttpEvent } from "@aether-mailer/server/utils/traffic/parse";
 import { describe, expect, it } from "vitest";
 
 const event = (overrides: Partial<TrafficHttpEvent> = {}): TrafficHttpEvent => ({
 	timestamp: new Date("2026-10-12T09:04:05.000Z"),
-	host: "zenthcloud.com",
+	host: "aether-mailer.com",
 	route: "/pricing",
 	method: "GET",
 	status: 200,

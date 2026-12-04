@@ -26,7 +26,7 @@ export const client$$side$$security_policy: JSONObject = {
       "type": "boolean"
     },
     "expression": {
-      "description": "The expression which must match for the policy to be applied, using the Zenthcloud Firewall rule expression syntax",
+      "description": "The expression which must match for the policy to be applied, using the AetherMailer Firewall rule expression syntax",
       "type": "string"
     },
     "value": {

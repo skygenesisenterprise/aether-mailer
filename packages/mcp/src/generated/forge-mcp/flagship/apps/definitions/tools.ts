@@ -46,7 +46,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID that owns the Flagship app.",
+              "description": "AetherMailer account ID that owns the Flagship app.",
               "type": "string"
             },
             "app_id": {
@@ -104,7 +104,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.account.flagship.app.read"
+            "com.aether-mailer.api.account.flagship.app.read"
           ]
         },
         "x-cfPlanAvailability": {

@@ -1,6 +1,6 @@
 {
 	"$schema": "./node_modules/wrangler/config-schema.json",
-	"name": "zenthcloud-api-mcp-dev",
+	"name": "aether-mailer-api-mcp-dev",
 	"account_id": "6702657b6aa048cf3081ff3ff3c9c52f",
 	"main": "src/index.ts",
 	"compatibility_date": "2026-06-17",
@@ -20,8 +20,8 @@
 		}
 	},
 	"vars": {
-		"ZENTHCLOUD_API_BASE": "https://github.com/skygenesisenterprise/zenthcloud",
-		"ZENTHCLOUD_OAUTH_DOMAIN": "https://github.com/skygenesisenterprise/zenthcloud",
+		"AETHER_MAILER_API_BASE": "https://github.com/skygenesisenterprise/aether-mailer",
+		"AETHER_MAILER_OAUTH_DOMAIN": "https://github.com/skygenesisenterprise/aether-mailer",
 		"MCP_RESOURCE": "http://localhost:2529/mcp",
 		"RESPONSE_VALIDATION_SAMPLE_RATE": "1"
 	},
@@ -33,12 +33,12 @@
 	"services": [
 		{
 			"binding": "GLOBAL_OUTBOUND",
-			"service": "zenthcloud-api-mcp-dev",
+			"service": "aether-mailer-api-mcp-dev",
 			"entrypoint": "GlobalOutbound"
 		},
 		{
 			"binding": "FORGE_TOOLS",
-			"service": "zenthcloud-api-mcp-forge-tools-dev"
+			"service": "aether-mailer-api-mcp-forge-tools-dev"
 		}
 	],
 	"kv_namespaces": [
@@ -66,13 +66,13 @@
 	},
 	"env": {
 		"staging": {
-			"name": "zenthcloud-api-mcp-staging",
+			"name": "aether-mailer-api-mcp-staging",
 			"ai": {
 				"binding": "AI"
 			},
 			"routes": [
 				{
-					"pattern": "staging.mcp.zenthcloud.com",
+					"pattern": "staging.mcp.aether-mailer.com",
 					"custom_domain": true
 				}
 			],
@@ -84,12 +84,12 @@
 			"services": [
 				{
 					"binding": "GLOBAL_OUTBOUND",
-					"service": "zenthcloud-api-mcp-staging",
+					"service": "aether-mailer-api-mcp-staging",
 					"entrypoint": "GlobalOutbound"
 				},
 				{
 					"binding": "FORGE_TOOLS",
-					"service": "zenthcloud-api-mcp-forge-tools-staging"
+					"service": "aether-mailer-api-mcp-forge-tools-staging"
 				}
 			],
 			"kv_namespaces": [
@@ -114,20 +114,20 @@
 				"crons": ["0 */6 * * *"]
 			},
 			"vars": {
-				"ZENTHCLOUD_API_BASE": "https://github.com/skygenesisenterprise/zenthcloud",
-				"ZENTHCLOUD_OAUTH_DOMAIN": "https://github.com/skygenesisenterprise/zenthcloud",
-				"MCP_RESOURCE": "https://github.com/skygenesisenterprise/zenthcloud",
+				"AETHER_MAILER_API_BASE": "https://github.com/skygenesisenterprise/aether-mailer",
+				"AETHER_MAILER_OAUTH_DOMAIN": "https://github.com/skygenesisenterprise/aether-mailer",
+				"MCP_RESOURCE": "https://github.com/skygenesisenterprise/aether-mailer",
 				"RESPONSE_VALIDATION_SAMPLE_RATE": "1"
 			}
 		},
 		"production": {
-			"name": "zenthcloud-api-mcp",
+			"name": "aether-mailer-api-mcp",
 			"ai": {
 				"binding": "AI"
 			},
 			"routes": [
 				{
-					"pattern": "mcp.zenthcloud.com",
+					"pattern": "mcp.aether-mailer.com",
 					"custom_domain": true
 				}
 			],
@@ -139,12 +139,12 @@
 			"services": [
 				{
 					"binding": "GLOBAL_OUTBOUND",
-					"service": "zenthcloud-api-mcp",
+					"service": "aether-mailer-api-mcp",
 					"entrypoint": "GlobalOutbound"
 				},
 				{
 					"binding": "FORGE_TOOLS",
-					"service": "zenthcloud-api-mcp-forge-tools"
+					"service": "aether-mailer-api-mcp-forge-tools"
 				}
 			],
 			"kv_namespaces": [
@@ -169,9 +169,9 @@
 				"crons": ["0 */6 * * *"]
 			},
 			"vars": {
-				"ZENTHCLOUD_API_BASE": "https://github.com/skygenesisenterprise/zenthcloud",
-				"ZENTHCLOUD_OAUTH_DOMAIN": "https://github.com/skygenesisenterprise/zenthcloud",
-				"MCP_RESOURCE": "https://github.com/skygenesisenterprise/zenthcloud",
+				"AETHER_MAILER_API_BASE": "https://github.com/skygenesisenterprise/aether-mailer",
+				"AETHER_MAILER_OAUTH_DOMAIN": "https://github.com/skygenesisenterprise/aether-mailer",
+				"MCP_RESOURCE": "https://github.com/skygenesisenterprise/aether-mailer",
 				"RESPONSE_VALIDATION_SAMPLE_RATE": "1"
 			}
 		}

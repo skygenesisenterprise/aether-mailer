@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { getCfConfigPath } from "@zenthcloud/workers-auth/cf";
-import { runInTempDir } from "@zenthcloud/workers-utils/test-helpers";
+import { getCfConfigPath } from "@aether-mailer/workers-auth/cf";
+import { runInTempDir } from "@aether-mailer/workers-utils/test-helpers";
 import { describe, expect, it } from "vite-plus/test";
 import { readState, updateState } from "../../lib/state.js";
 

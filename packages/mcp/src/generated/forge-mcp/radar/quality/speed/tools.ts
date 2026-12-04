@@ -10,7 +10,7 @@ export const tools: readonly Tool[] = [
   {
     name: "radar_quality_speed_histogram",
     title: "Get speed tests histogram",
-    description: "Retrieves a histogram from the previous 90 days of Zenthcloud Speed Test data, split into fixed bandwidth (Mbps), latency (ms), or jitter (ms) buckets.\n\nGET /radar/quality/speed/histogram",
+    description: "Retrieves a histogram from the previous 90 days of AetherMailer Speed Test data, split into fixed bandwidth (Mbps), latency (ms), or jitter (ms) buckets.\n\nGET /radar/quality/speed/histogram",
     inputSchema: {
       type: "object",
       properties: {
@@ -591,7 +591,7 @@ export const tools: readonly Tool[] = [
   {
     name: "radar_quality_speed_summary",
     title: "Get speed tests summary",
-    description: "Retrieves a summary of bandwidth, latency, jitter, and packet loss, from the previous 90 days of Zenthcloud Speed Test data.\n\nGET /radar/quality/speed/summary",
+    description: "Retrieves a summary of bandwidth, latency, jitter, and packet loss, from the previous 90 days of AetherMailer Speed Test data.\n\nGET /radar/quality/speed/summary",
     inputSchema: {
       type: "object",
       properties: {

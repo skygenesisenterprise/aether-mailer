@@ -36,7 +36,7 @@ import {
 } from "./shared";
 import themeData from "../generated/theme-data.json";
 import { logComplete } from "../logger";
-import registry from "@zenthcloud/kumo/ai/component-registry.json";
+import registry from "@aether-mailer/kumo/ai/component-registry.json";
 
 /**
  * Extract Input component from registry (InputArea uses Input's inputVariants)

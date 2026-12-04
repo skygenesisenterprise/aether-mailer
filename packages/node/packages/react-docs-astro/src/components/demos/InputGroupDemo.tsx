@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { InputGroup, Loader } from "@zenthcloud/kumo";
+import { InputGroup, Loader } from "@aether-mailer/kumo";
 import {
   MagnifyingGlassIcon,
   CheckCircleIcon,

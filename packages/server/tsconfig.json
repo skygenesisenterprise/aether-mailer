@@ -22,7 +22,7 @@
 		"outDir": "./dist",
 		/* Path Aliases */
 		"paths": {
-			"@zenthcloud/server/*": ["./src/*"]
+			"@aether-mailer/server/*": ["./src/*"]
 		}
 	},
 	"include": ["next-env.d.ts", "./src/**/*.ts"],
@@ -30,7 +30,7 @@
 	"exclude": [
 		"tsup.ts",
 		"node_modules",
-		"zenthcloud",
+		"aether-mailer",
 		"config",
 		"dist",
 		".next",

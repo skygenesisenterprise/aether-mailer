@@ -1,9 +1,9 @@
-import type { ComposeSpecification } from "@zenthcloud/server";
+import type { ComposeSpecification } from "@aether-mailer/server";
 import {
 	addSuffixToAllVolumes,
 	addSuffixToVolumesRoot,
 	generateRandomHash,
-} from "@zenthcloud/server";
+} from "@aether-mailer/server";
 import { expect, test } from "vitest";
 import { parse } from "yaml";
 

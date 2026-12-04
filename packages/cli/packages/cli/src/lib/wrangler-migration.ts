@@ -5,7 +5,7 @@ import {
 	type MigrationFollowUp,
 	type WranglerToCfMigrationOptions,
 	type WranglerToCfMigrationResult,
-} from "@zenthcloud/codemods";
+} from "@aether-mailer/codemods";
 import { CliExit } from "./cli-exit.js";
 import { success, theme, warning } from "./ui/index.js";
 
@@ -97,7 +97,7 @@ export async function detectWranglerMigrationBundler(
 ): Promise<MigrationBundler> {
 	const { discoverImpls } = await import("../commands/dev/discover.js");
 	return discoverImpls(path.dirname(configPath)).some(
-		({ impl }) => impl.pkg === "@zenthcloud/vite-plugin"
+		({ impl }) => impl.pkg === "@aether-mailer/vite-plugin"
 	)
 		? "vite"
 		: "wrangler";

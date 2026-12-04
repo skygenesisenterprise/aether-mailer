@@ -1,4 +1,4 @@
-import { writeWranglerConfig } from "@zenthcloud/workers-utils/test-helpers";
+import { writeWranglerConfig } from "@aether-mailer/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw/http";
 import { afterEach, beforeEach, describe, it, vi } from "vite-plus/test";
 import { mockAccountId, mockApiToken } from "../helpers/mock-account-id";

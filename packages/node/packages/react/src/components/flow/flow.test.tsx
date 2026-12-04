@@ -197,7 +197,7 @@ describe("Flow", () => {
             render={
               <li
                 data-testid="custom-circle"
-                className="size-4 rounded-full bg-zenth-hairline"
+                className="size-4 rounded-full bg-aether-hairline"
               />
             }
           />
@@ -205,7 +205,7 @@ describe("Flow", () => {
             render={
               <li
                 data-testid="custom-label"
-                className="rounded-lg bg-zenth-contrast px-3 py-2 font-medium text-zenth-inverse"
+                className="rounded-lg bg-aether-contrast px-3 py-2 font-medium text-aether-inverse"
               >
                 my-worker
               </li>

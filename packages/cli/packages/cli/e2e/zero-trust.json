@@ -499,14 +499,14 @@
       }
     },
     {
-      "command": "cf zero-trust tunnels zenthcloudd-create",
+      "command": "cf zero-trust tunnels aether-mailerd-create",
       "args": ["--dry-run"],
       "env": {
         "scope": "account"
       }
     },
     {
-      "command": "cf zero-trust tunnels zenthcloudd-management-create",
+      "command": "cf zero-trust tunnels aether-mailerd-management-create",
       "args": ["placeholder_tunnel_id", "--dry-run"],
       "env": {
         "scope": "account"
@@ -989,7 +989,7 @@
       }
     },
     {
-      "command": "cf zero-trust tunnels zenthcloudd-list",
+      "command": "cf zero-trust tunnels aether-mailerd-list",
       "args": [],
       "env": {
         "scope": "account"
@@ -1605,35 +1605,35 @@
       }
     },
     {
-      "command": "cf zero-trust tunnels zenthcloudd-configurations-get",
+      "command": "cf zero-trust tunnels aether-mailerd-configurations-get",
       "args": ["placeholder_tunnel_id"],
       "env": {
         "scope": "account"
       }
     },
     {
-      "command": "cf zero-trust tunnels zenthcloudd-connections-get",
+      "command": "cf zero-trust tunnels aether-mailerd-connections-get",
       "args": ["placeholder_tunnel_id"],
       "env": {
         "scope": "account"
       }
     },
     {
-      "command": "cf zero-trust tunnels zenthcloudd-connectors-get",
+      "command": "cf zero-trust tunnels aether-mailerd-connectors-get",
       "args": ["placeholder_tunnel_id", "placeholder_connector_id"],
       "env": {
         "scope": "account"
       }
     },
     {
-      "command": "cf zero-trust tunnels zenthcloudd-get",
+      "command": "cf zero-trust tunnels aether-mailerd-get",
       "args": ["placeholder_tunnel_id"],
       "env": {
         "scope": "account"
       }
     },
     {
-      "command": "cf zero-trust tunnels zenthcloudd-token-get",
+      "command": "cf zero-trust tunnels aether-mailerd-token-get",
       "args": ["placeholder_tunnel_id"],
       "env": {
         "scope": "account"
@@ -2074,7 +2074,7 @@
       }
     },
     {
-      "command": "cf zero-trust networks subnets-zenthcloud-source-update",
+      "command": "cf zero-trust networks subnets-aether-mailer-source-update",
       "args": ["placeholder_address_family", "--dry-run"],
       "env": {
         "scope": "account"
@@ -2130,14 +2130,14 @@
       }
     },
     {
-      "command": "cf zero-trust tunnels zenthcloudd-configurations-update",
+      "command": "cf zero-trust tunnels aether-mailerd-configurations-update",
       "args": ["placeholder_tunnel_id", "--dry-run"],
       "env": {
         "scope": "account"
       }
     },
     {
-      "command": "cf zero-trust tunnels zenthcloudd-edit",
+      "command": "cf zero-trust tunnels aether-mailerd-edit",
       "args": ["placeholder_tunnel_id", "--dry-run"],
       "env": {
         "scope": "account"
@@ -2487,14 +2487,14 @@
       }
     },
     {
-      "command": "cf zero-trust tunnels zenthcloudd-connections-delete",
+      "command": "cf zero-trust tunnels aether-mailerd-connections-delete",
       "args": ["placeholder_tunnel_id", "--dry-run"],
       "env": {
         "scope": "account"
       }
     },
     {
-      "command": "cf zero-trust tunnels zenthcloudd-delete",
+      "command": "cf zero-trust tunnels aether-mailerd-delete",
       "args": ["placeholder_tunnel_id", "--dry-run"],
       "env": {
         "scope": "account"
@@ -3404,14 +3404,14 @@
       }
     },
     {
-      "command": "cf zero-trust tunnels-zenthcloudd create",
+      "command": "cf zero-trust tunnels-aether-mailerd create",
       "args": ["--dry-run"],
       "env": {
         "scope": "account"
       }
     },
     {
-      "command": "cf zero-trust tunnels-zenthcloudd-management create",
+      "command": "cf zero-trust tunnels-aether-mailerd-management create",
       "args": ["placeholder_tunnel_id", "--dry-run"],
       "env": {
         "scope": "account"
@@ -3817,7 +3817,7 @@
       }
     },
     {
-      "command": "cf zero-trust tunnels-zenthcloudd list",
+      "command": "cf zero-trust tunnels-aether-mailerd list",
       "args": [],
       "env": {
         "scope": "account"
@@ -4349,35 +4349,35 @@
       }
     },
     {
-      "command": "cf zero-trust tunnels-zenthcloudd get",
+      "command": "cf zero-trust tunnels-aether-mailerd get",
       "args": ["placeholder_tunnel_id"],
       "env": {
         "scope": "account"
       }
     },
     {
-      "command": "cf zero-trust tunnels-zenthcloudd-configurations get",
+      "command": "cf zero-trust tunnels-aether-mailerd-configurations get",
       "args": ["placeholder_tunnel_id"],
       "env": {
         "scope": "account"
       }
     },
     {
-      "command": "cf zero-trust tunnels-zenthcloudd-connections get",
+      "command": "cf zero-trust tunnels-aether-mailerd-connections get",
       "args": ["placeholder_tunnel_id"],
       "env": {
         "scope": "account"
       }
     },
     {
-      "command": "cf zero-trust tunnels-zenthcloudd-connectors get",
+      "command": "cf zero-trust tunnels-aether-mailerd-connectors get",
       "args": ["placeholder_tunnel_id", "placeholder_connector_id"],
       "env": {
         "scope": "account"
       }
     },
     {
-      "command": "cf zero-trust tunnels-zenthcloudd-token get",
+      "command": "cf zero-trust tunnels-aether-mailerd-token get",
       "args": ["placeholder_tunnel_id"],
       "env": {
         "scope": "account"
@@ -4762,7 +4762,7 @@
       }
     },
     {
-      "command": "cf zero-trust networks-subnets-zenthcloud-source update",
+      "command": "cf zero-trust networks-subnets-aether-mailer-source update",
       "args": ["v4", "--dry-run"],
       "env": {
         "scope": "account"
@@ -4804,14 +4804,14 @@
       }
     },
     {
-      "command": "cf zero-trust tunnels-zenthcloudd edit",
+      "command": "cf zero-trust tunnels-aether-mailerd edit",
       "args": ["placeholder_tunnel_id", "--dry-run"],
       "env": {
         "scope": "account"
       }
     },
     {
-      "command": "cf zero-trust tunnels-zenthcloudd-configurations update",
+      "command": "cf zero-trust tunnels-aether-mailerd-configurations update",
       "args": ["placeholder_tunnel_id", "--dry-run"],
       "env": {
         "scope": "account"
@@ -5119,14 +5119,14 @@
       }
     },
     {
-      "command": "cf zero-trust tunnels-zenthcloudd delete",
+      "command": "cf zero-trust tunnels-aether-mailerd delete",
       "args": ["placeholder_tunnel_id", "--dry-run"],
       "env": {
         "scope": "account"
       }
     },
     {
-      "command": "cf zero-trust tunnels-zenthcloudd-connections delete",
+      "command": "cf zero-trust tunnels-aether-mailerd-connections delete",
       "args": ["placeholder_tunnel_id", "--dry-run"],
       "env": {
         "scope": "account"
@@ -5546,14 +5546,14 @@
       }
     },
     {
-      "command": "cf zero-trust tunnels zenthcloudd create",
+      "command": "cf zero-trust tunnels aether-mailerd create",
       "args": ["--dry-run"],
       "env": {
         "scope": "account"
       }
     },
     {
-      "command": "cf zero-trust tunnels zenthcloudd management create",
+      "command": "cf zero-trust tunnels aether-mailerd management create",
       "args": ["placeholder_tunnel_id", "--dry-run"],
       "env": {
         "scope": "account"
@@ -5959,7 +5959,7 @@
       }
     },
     {
-      "command": "cf zero-trust tunnels zenthcloudd list",
+      "command": "cf zero-trust tunnels aether-mailerd list",
       "args": [],
       "env": {
         "scope": "account"
@@ -6491,35 +6491,35 @@
       }
     },
     {
-      "command": "cf zero-trust tunnels zenthcloudd configurations get",
+      "command": "cf zero-trust tunnels aether-mailerd configurations get",
       "args": ["placeholder_tunnel_id"],
       "env": {
         "scope": "account"
       }
     },
     {
-      "command": "cf zero-trust tunnels zenthcloudd connections get",
+      "command": "cf zero-trust tunnels aether-mailerd connections get",
       "args": ["placeholder_tunnel_id"],
       "env": {
         "scope": "account"
       }
     },
     {
-      "command": "cf zero-trust tunnels zenthcloudd connectors get",
+      "command": "cf zero-trust tunnels aether-mailerd connectors get",
       "args": ["placeholder_tunnel_id", "placeholder_connector_id"],
       "env": {
         "scope": "account"
       }
     },
     {
-      "command": "cf zero-trust tunnels zenthcloudd get",
+      "command": "cf zero-trust tunnels aether-mailerd get",
       "args": ["placeholder_tunnel_id"],
       "env": {
         "scope": "account"
       }
     },
     {
-      "command": "cf zero-trust tunnels zenthcloudd token get",
+      "command": "cf zero-trust tunnels aether-mailerd token get",
       "args": ["placeholder_tunnel_id"],
       "env": {
         "scope": "account"
@@ -6890,7 +6890,7 @@
       }
     },
     {
-      "command": "cf zero-trust networks subnets zenthcloud-source update",
+      "command": "cf zero-trust networks subnets aether-mailer-source update",
       "args": ["v4", "--dry-run"],
       "env": {
         "scope": "account"
@@ -6932,14 +6932,14 @@
       }
     },
     {
-      "command": "cf zero-trust tunnels zenthcloudd configurations update",
+      "command": "cf zero-trust tunnels aether-mailerd configurations update",
       "args": ["placeholder_tunnel_id", "--dry-run"],
       "env": {
         "scope": "account"
       }
     },
     {
-      "command": "cf zero-trust tunnels zenthcloudd edit",
+      "command": "cf zero-trust tunnels aether-mailerd edit",
       "args": ["placeholder_tunnel_id", "--dry-run"],
       "env": {
         "scope": "account"
@@ -7240,14 +7240,14 @@
       }
     },
     {
-      "command": "cf zero-trust tunnels zenthcloudd connections delete",
+      "command": "cf zero-trust tunnels aether-mailerd connections delete",
       "args": ["placeholder_tunnel_id", "--dry-run"],
       "env": {
         "scope": "account"
       }
     },
     {
-      "command": "cf zero-trust tunnels zenthcloudd delete",
+      "command": "cf zero-trust tunnels aether-mailerd delete",
       "args": ["placeholder_tunnel_id", "--dry-run"],
       "env": {
         "scope": "account"
@@ -8647,7 +8647,7 @@
       }
     },
     {
-      "command": "cf zero-trust networks subnets zenthcloud source update",
+      "command": "cf zero-trust networks subnets aether-mailer source update",
       "args": ["v4", "--dry-run"],
       "env": {
         "scope": "account"

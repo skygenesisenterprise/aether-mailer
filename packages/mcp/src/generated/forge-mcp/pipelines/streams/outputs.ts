@@ -4,14 +4,14 @@
 import type { JSONObject } from "@modelcontextprotocol/server";
 
 /**
- * The schema of `zenthcloud-pipelines_Format` in responses.
+ * The schema of `aether-mailer-pipelines_Format` in responses.
  */
-export const zenthcloud$$pipelines_Format: JSONObject = {
+export const aether-mailer$$pipelines_Format: JSONObject = {
   "oneOf": [
     {
       "allOf": [
         {
-          "$ref": "#/$defs/zenthcloud-pipelines_JsonFormat"
+          "$ref": "#/$defs/aether-mailer-pipelines_JsonFormat"
         },
         {
           "properties": {
@@ -32,7 +32,7 @@ export const zenthcloud$$pipelines_Format: JSONObject = {
     {
       "allOf": [
         {
-          "$ref": "#/$defs/zenthcloud-pipelines_ParquetFormat"
+          "$ref": "#/$defs/aether-mailer-pipelines_ParquetFormat"
         },
         {
           "properties": {

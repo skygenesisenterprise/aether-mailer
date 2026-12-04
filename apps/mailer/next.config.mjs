@@ -20,8 +20,8 @@ const __dirname = fileURLToPath(new URL(".", import.meta.url));
 // design system's React hit a null dispatcher (`Cannot read properties of null
 // (reading 'useId')`).
 const turbopackAliases = {
-	"@zenthcloud/status": "../../packages/status/src",
-	"@zenthcloud/server": "../../packages/server/src",
+	"@aether-mailer/status": "../../packages/status/src",
+	"@aether-mailer/server": "../../packages/server/src",
 	react: "./node_modules/react",
 	"react-dom": "./node_modules/react-dom",
 };
@@ -29,8 +29,8 @@ const turbopackAliases = {
 // Webpack (production build) takes absolute paths and pins React explicitly.
 const webpackAliases = {
 	...turbopackAliases,
-	"@zenthcloud/status": path.resolve(__dirname, "../../packages/status/src"),
-	"@zenthcloud/server": path.resolve(__dirname, "../../packages/server/src"),
+	"@aether-mailer/status": path.resolve(__dirname, "../../packages/status/src"),
+	"@aether-mailer/server": path.resolve(__dirname, "../../packages/server/src"),
 	react: path.resolve(__dirname, "node_modules/react"),
 	"react-dom": path.resolve(__dirname, "node_modules/react-dom"),
 };
@@ -51,7 +51,7 @@ const nextConfig = {
 	typescript: {
 		ignoreBuildErrors: true,
 	},
-	transpilePackages: ["@zenthcloud/server", "@zenthcloud/status"],
+	transpilePackages: ["@aether-mailer/server", "@aether-mailer/status"],
 	/**
 	 * The client container only serves the frontend: every `/api/*` call is proxied
 	 * to the API service (GROUP 4), which owns authentication, tRPC/OpenAPI, the
@@ -68,7 +68,7 @@ const nextConfig = {
 		// Applying the client proxy there rewrites `/api/*` to `http://api:4000`
 		// again, so every request loops back into the same server until the socket
 		// is reset (and `/api/health` never answers).
-		if (process.env.ZENTHCLOUD_ROLE === "api") return [];
+		if (process.env.AETHER_MAILER_ROLE === "api") return [];
 
 		const apiInternalUrl = process.env.API_INTERNAL_URL ?? "http://api:4000";
 		return {

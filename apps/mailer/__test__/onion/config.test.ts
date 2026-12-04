@@ -8,7 +8,7 @@ import {
 	renderTorrc,
 	sanitizeOnionError,
 	toContainerSafeName,
-} from "@zenthcloud/server/utils/onion/config";
+} from "@aether-mailer/server/utils/onion/config";
 import { describe, expect, it } from "vitest";
 
 describe("renderTorrc", () => {
@@ -156,10 +156,10 @@ describe("getOnionServicePaths", () => {
 
 	it("derives a docker-safe container name", () => {
 		expect(getOnionServicePaths("abc123").containerName).toBe(
-			"zenthcloud-onion-abc123",
+			"aether-mailer-onion-abc123",
 		);
-		expect(toContainerSafeName("zenthcloud-onion-a b/c")).toBe(
-			"zenthcloud-onion-a-b-c",
+		expect(toContainerSafeName("aether-mailer-onion-a b/c")).toBe(
+			"aether-mailer-onion-a-b-c",
 		);
 		expect(toContainerSafeName("-leading")).toBe("n-leading");
 	});

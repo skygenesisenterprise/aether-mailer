@@ -31,11 +31,11 @@ export declare const KUMO_DATE_RANGE_PICKER_VARIANTS: {
     };
     readonly variant: {
         readonly default: {
-            readonly classes: "bg-zenth-overlay";
+            readonly classes: "bg-aether-overlay";
             readonly description: "Default calendar appearance";
         };
         readonly subtle: {
-            readonly classes: "bg-zenth-base";
+            readonly classes: "bg-aether-base";
             readonly description: "Subtle calendar with minimal background";
         };
     };

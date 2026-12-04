@@ -1,6 +1,6 @@
-import type { Schema } from "@zenthcloud/server/templates";
-import type { CompleteTemplate } from "@zenthcloud/server/templates/processors";
-import { processTemplate } from "@zenthcloud/server/templates/processors";
+import type { Schema } from "@aether-mailer/server/templates";
+import type { CompleteTemplate } from "@aether-mailer/server/templates/processors";
+import { processTemplate } from "@aether-mailer/server/templates/processors";
 import { describe, expect, it } from "vitest";
 
 describe("processTemplate", () => {
@@ -210,7 +210,7 @@ describe("processTemplate", () => {
 				config: {
 					domains: [],
 					env: [
-						'ZENTHCLOUD_TUNNEL_TOKEN="<INSERT TOKEN>"',
+						'AETHER_MAILER_TUNNEL_TOKEN="<INSERT TOKEN>"',
 						'ANOTHER_VAR="some value"',
 						"DOMAIN=${domain}",
 					],
@@ -222,7 +222,7 @@ describe("processTemplate", () => {
 			expect(result.envs).toHaveLength(3);
 
 			// Should preserve exact format for static values
-			expect(result.envs[0]).toBe('ZENTHCLOUD_TUNNEL_TOKEN="<INSERT TOKEN>"');
+			expect(result.envs[0]).toBe('AETHER_MAILER_TUNNEL_TOKEN="<INSERT TOKEN>"');
 			expect(result.envs[1]).toBe('ANOTHER_VAR="some value"');
 
 			// Should process variables in array items

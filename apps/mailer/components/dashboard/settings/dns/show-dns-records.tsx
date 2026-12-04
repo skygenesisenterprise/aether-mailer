@@ -134,7 +134,7 @@ const StaticHeader = ({ title }: { title: string }) => (
 	<span className="text-xs font-medium text-muted-foreground">{title}</span>
 );
 
-/** Zenthcloud-style relative owner name (`@` for the apex). */
+/** AetherMailer-style relative owner name (`@` for the apex). */
 const relativeName = (name: string, zoneName: string) => {
 	if (!zoneName) return name;
 	if (name === zoneName || name === "@") return "@";
@@ -177,7 +177,7 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 	);
 
 	const zoneName = zones?.find((zone) => zone.id === zoneId)?.name ?? "";
-	const isZenthcloud = provider?.providerType === "zenthcloud";
+	const isAetherMailer = provider?.providerType === "aether-mailer";
 	const canWrite = !!permissions?.dnsProvider.update;
 	const canDelete = !!permissions?.dnsProvider.delete;
 
@@ -300,7 +300,7 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 					</span>
 				),
 			},
-			...(isZenthcloud
+			...(isAetherMailer
 				? [
 						{
 							accessorKey: "proxied",
@@ -428,11 +428,11 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 				},
 			},
 		],
-		[canWrite, canDelete, deletingId, editing?.id, isZenthcloud, zoneName],
+		[canWrite, canDelete, deletingId, editing?.id, isAetherMailer, zoneName],
 	);
 
 	const visibleDisplayColumns = DISPLAY_COLUMNS.filter(
-		(column) => column.id !== "proxied" || isZenthcloud,
+		(column) => column.id !== "proxied" || isAetherMailer,
 	);
 
 	const pageCount = Math.max(

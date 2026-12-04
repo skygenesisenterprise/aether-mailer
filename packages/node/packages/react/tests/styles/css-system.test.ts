@@ -26,7 +26,7 @@ describe.skipIf(!isBuilt)("CSS design system (post-build)", () => {
       "tailwind.css",
       "themes/light.css",
       "themes/dark.css",
-      "theme-zenth.css",
+      "theme-aether.css",
       "theme-fedramp.css",
       "theme-kumo.css",
       "kumo.css",
@@ -83,19 +83,19 @@ describe.skipIf(!isBuilt)("CSS design system (post-build)", () => {
       expect(css).not.toContain("@apply");
     });
 
-    it("contains the ZenthCloud semantic tokens", () => {
+    it("contains the AetherMailer semantic tokens", () => {
       const css = read("styles.css");
       for (const token of [
-        "--color-zenth-base",
-        "--color-zenth-canvas",
-        "--color-zenth-elevated",
-        "--color-zenth-line",
-        "--color-zenth-brand",
-        "--text-color-zenth-default",
-        "--text-color-zenth-subtle",
-        "--text-color-zenth-danger",
-        "--radius-zenth-md",
-        "--shadow-zenth-sm",
+        "--color-aether-base",
+        "--color-aether-canvas",
+        "--color-aether-elevated",
+        "--color-aether-line",
+        "--color-aether-brand",
+        "--text-color-aether-default",
+        "--text-color-aether-subtle",
+        "--text-color-aether-danger",
+        "--radius-aether-md",
+        "--shadow-aether-sm",
       ]) {
         expect(css).toContain(token);
       }
@@ -104,12 +104,12 @@ describe.skipIf(!isBuilt)("CSS design system (post-build)", () => {
     it("contains the utilities used by library components", () => {
       const css = read("styles.css");
       for (const utility of [
-        ".bg-zenth-base",
-        ".text-zenth-default",
-        ".ring-zenth-line",
+        ".bg-aether-base",
+        ".text-aether-default",
+        ".ring-aether-line",
         ".h-6\\.5",
         ".size-1\\.75",
-        ".bg-\\(--zenth-button-emphasis-bg\\)",
+        ".bg-\\(--aether-button-emphasis-bg\\)",
       ]) {
         expect(css).toContain(utility);
       }
@@ -117,16 +117,16 @@ describe.skipIf(!isBuilt)("CSS design system (post-build)", () => {
 
     it("ships light and dark mode selectors", () => {
       const css = read("styles.css");
-      expect(css).toMatch(/\[data-zenth-mode=(?:"dark"|dark)\]/);
+      expect(css).toMatch(/\[data-aether-mode=(?:"dark"|dark)\]/);
       expect(css).toMatch(/\[data-mode=(?:"dark"|dark)\]/);
       expect(css).toContain("color-scheme:dark");
     });
 
     it("keeps the deprecated kumo aliases for migration", () => {
       const css = read("styles.css");
-      expect(css).toContain("--color-kumo-base:var(--color-zenth-base)");
+      expect(css).toContain("--color-kumo-base:var(--color-aether-base)");
       expect(css).toContain(
-        "--text-color-kumo-default:var(--text-color-zenth-default)",
+        "--text-color-kumo-default:var(--text-color-aether-default)",
       );
     });
   });
@@ -134,10 +134,10 @@ describe.skipIf(!isBuilt)("CSS design system (post-build)", () => {
   describe("Theme entry points", () => {
     it("tokens.css exposes variables without component styles", () => {
       const css = read("tokens.css");
-      expect(css).toContain("--color-zenth-base");
-      expect(css).toContain("--text-color-zenth-default");
+      expect(css).toContain("--color-aether-base");
+      expect(css).toContain("--text-color-aether-default");
       expect(css).not.toContain('@import "tailwindcss"');
-      expect(css).not.toContain(".bg-zenth-base");
+      expect(css).not.toContain(".bg-aether-base");
     });
 
     it("light and dark theme files contain their own values", () => {
@@ -145,17 +145,17 @@ describe.skipIf(!isBuilt)("CSS design system (post-build)", () => {
       const dark = read("themes/dark.css");
 
       expect(light).toContain(":root");
-      expect(light).toContain("--color-zenth-base");
-      expect(dark).toMatch(/\[data-zenth-mode=(?:"dark"|dark)\]/);
-      expect(dark).toContain("--color-zenth-base");
+      expect(light).toContain("--color-aether-base");
+      expect(dark).toMatch(/\[data-aether-mode=(?:"dark"|dark)\]/);
+      expect(dark).toContain("--color-aether-base");
     });
 
     it("raw Tailwind entry keeps @theme and does not ship preflight", () => {
       const entry = read("tailwind.css");
-      const theme = read("theme-zenth.css");
+      const theme = read("theme-aether.css");
       expect(theme).toContain("@theme");
-      expect(entry).toContain("theme-zenth.css");
-      expect(theme).toContain("--color-zenth-base");
+      expect(entry).toContain("theme-aether.css");
+      expect(theme).toContain("--color-aether-base");
       expect(entry).not.toContain("@import \"tailwindcss\"");
     });
   });

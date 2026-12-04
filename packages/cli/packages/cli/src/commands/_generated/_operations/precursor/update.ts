@@ -5,6 +5,6 @@ export default {
 	method: "PUT",
 	path: (request: Record<string, unknown>) =>
 		path`/zones/${request.zone_id}/precursor`,
-	headers: ["Zenthcloud-Version"],
+	headers: ["AetherMailer-Version"],
 	body: "json",
 } as const;

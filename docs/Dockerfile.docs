@@ -11,15 +11,15 @@ COPY . /usr/src/app
 WORKDIR /usr/src/app
 
 # Install dependencies (docs + its workspace deps only)
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --filter=@zenthcloud/docs... --frozen-lockfile
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --filter=@aether-mailer/docs... --frozen-lockfile
 
 # Generate OpenAPI documentation from web/apps/docs/public/openapi.json
-RUN pnpm --filter=@zenthcloud/docs run build:docs
+RUN pnpm --filter=@aether-mailer/docs run build:docs
 
 ENV NODE_ENV=production
-RUN pnpm --filter=@zenthcloud/docs run build
+RUN pnpm --filter=@aether-mailer/docs run build
 
-FROM base AS zenthcloud
+FROM base AS aether-mailer
 WORKDIR /app
 
 # Set production

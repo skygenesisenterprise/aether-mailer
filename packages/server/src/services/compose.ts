@@ -1,43 +1,43 @@
 import { join } from "node:path";
-import { paths } from "@zenthcloud/server/constants";
-import { db } from "@zenthcloud/server/db";
+import { paths } from "@aether-mailer/server/constants";
+import { db } from "@aether-mailer/server/db";
 import {
 	type apiCreateCompose,
 	buildAppName,
 	cleanAppName,
 	compose,
-} from "@zenthcloud/server/db/schema";
-import { getBuildComposeCommand } from "@zenthcloud/server/utils/builders/compose";
-import { randomizeSpecificationFile } from "@zenthcloud/server/utils/docker/compose";
+} from "@aether-mailer/server/db/schema";
+import { getBuildComposeCommand } from "@aether-mailer/server/utils/builders/compose";
+import { randomizeSpecificationFile } from "@aether-mailer/server/utils/docker/compose";
 import {
 	cloneCompose,
 	loadDockerCompose,
 	loadDockerComposeRemote,
-} from "@zenthcloud/server/utils/docker/domain";
-import type { ComposeSpecification } from "@zenthcloud/server/utils/docker/types";
-import { sendBuildErrorNotifications } from "@zenthcloud/server/utils/notifications/build-error";
-import { sendBuildSuccessNotifications } from "@zenthcloud/server/utils/notifications/build-success";
+} from "@aether-mailer/server/utils/docker/domain";
+import type { ComposeSpecification } from "@aether-mailer/server/utils/docker/types";
+import { sendBuildErrorNotifications } from "@aether-mailer/server/utils/notifications/build-error";
+import { sendBuildSuccessNotifications } from "@aether-mailer/server/utils/notifications/build-success";
 import {
 	ExecError,
 	execAsync,
 	execAsyncRemote,
-} from "@zenthcloud/server/utils/process/execAsync";
-import { cloneBitbucketRepository } from "@zenthcloud/server/utils/providers/bitbucket";
+} from "@aether-mailer/server/utils/process/execAsync";
+import { cloneBitbucketRepository } from "@aether-mailer/server/utils/providers/bitbucket";
 import {
 	cloneGitRepository,
 	getGitCommitInfo,
-} from "@zenthcloud/server/utils/providers/git";
-import { cloneGiteaRepository } from "@zenthcloud/server/utils/providers/gitea";
-import { cloneGithubRepository } from "@zenthcloud/server/utils/providers/github";
-import { cloneGitlabRepository } from "@zenthcloud/server/utils/providers/gitlab";
-import { getCreateComposeFileCommand } from "@zenthcloud/server/utils/providers/raw";
-import { redactSecrets } from "@zenthcloud/server/utils/security/redact";
+} from "@aether-mailer/server/utils/providers/git";
+import { cloneGiteaRepository } from "@aether-mailer/server/utils/providers/gitea";
+import { cloneGithubRepository } from "@aether-mailer/server/utils/providers/github";
+import { cloneGitlabRepository } from "@aether-mailer/server/utils/providers/gitlab";
+import { getCreateComposeFileCommand } from "@aether-mailer/server/utils/providers/raw";
+import { redactSecrets } from "@aether-mailer/server/utils/security/redact";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import { quote } from "shell-quote";
 import type { z } from "zod";
 import { encodeBase64 } from "../utils/docker/utils";
-import { getZenthcloudUrl } from "./admin";
+import { getAetherMailerUrl } from "./admin";
 import {
 	createDeploymentCompose,
 	updateDeployment,
@@ -239,7 +239,7 @@ export const deployCompose = async ({
 }) => {
 	const compose = await findComposeById(composeId);
 
-	const buildLink = `${await getZenthcloudUrl()}/dashboard/project/${
+	const buildLink = `${await getAetherMailerUrl()}/dashboard/project/${
 		compose.environment.projectId
 	}/environment/${compose.environmentId}/services/compose/${compose.composeId}?tab=deployments`;
 	const deployment = await createDeploymentCompose({
@@ -474,7 +474,7 @@ export const removeCompose = async (
 
 		if (compose.composeType === "stack") {
 			const command = `
-			docker network disconnect ${compose.appName} zenthcloud-traefik;
+			docker network disconnect ${compose.appName} aether-mailer-traefik;
 			docker stack rm ${compose.appName};
 			rm -rf ${projectPath}`;
 
@@ -485,7 +485,7 @@ export const removeCompose = async (
 			}
 		} else {
 			const command = `
-			docker network disconnect ${compose.appName} zenthcloud-traefik;
+			docker network disconnect ${compose.appName} aether-mailer-traefik;
 			env -i PATH="$PATH" docker compose -p ${compose.appName} down ${
 				deleteVolumes ? "--volumes" : ""
 			};

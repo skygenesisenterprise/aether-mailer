@@ -53,7 +53,7 @@ export const AssignNetworks = ({ id, type }: Props) => {
 		service,
 		serverId,
 		networkIds,
-		detachzenthcloudNetwork,
+		detachaether-mailerNetwork,
 		isolatedNetwork,
 		updateAsync,
 		isUpdating,
@@ -73,9 +73,9 @@ export const AssignNetworks = ({ id, type }: Props) => {
 
 	useEffect(() => {
 		setSelected(networkIds ?? []);
-		setDetached(detachzenthcloudNetwork ?? false);
+		setDetached(detachaether-mailerNetwork ?? false);
 		setIsolated(isolatedNetwork ?? false);
-	}, [networkIds, detachzenthcloudNetwork, isolatedNetwork]);
+	}, [networkIds, detachaether-mailerNetwork, isolatedNetwork]);
 
 	const availableNetworks = (networks ?? []).filter(
 		(n) => n.driver === "overlay",
@@ -86,7 +86,7 @@ export const AssignNetworks = ({ id, type }: Props) => {
 	const isDirty =
 		selected.length !== (networkIds?.length ?? 0) ||
 		selected.some((networkId) => !networkIds?.includes(networkId)) ||
-		detached !== detachzenthcloudNetwork ||
+		detached !== detachaether-mailerNetwork ||
 		(type === "application" && isolated !== isolatedNetwork);
 
 	const toggle = (networkId: string) => {
@@ -101,7 +101,7 @@ export const AssignNetworks = ({ id, type }: Props) => {
 		try {
 			await updateAsync({
 				networkIds: selected,
-				detachzenthcloudNetwork: detached,
+				detachaether-mailerNetwork: detached,
 				// Only applications can own a dedicated network today.
 				...(type === "application" && { isolatedNetwork: isolated }),
 			});
@@ -132,11 +132,11 @@ export const AssignNetworks = ({ id, type }: Props) => {
 						<div className="space-y-1 pr-1">
 							<div className="flex items-center gap-2">
 								<span className="text-sm font-medium">Isolated network</span>
-								<Badge variant="secondary">{"zenthcloud-iso-<app>"}</Badge>
+								<Badge variant="secondary">{"aether-mailer-iso-<app>"}</Badge>
 							</div>
 							<p className="text-sm text-muted-foreground">
 								Give this application its own dedicated overlay network so it is
-								isolated from other services. It still joins zenthcloud-network, so
+								isolated from other services. It still joins aether-mailer-network, so
 								its domains keep working through Traefik.
 							</p>
 						</div>
@@ -147,7 +147,7 @@ export const AssignNetworks = ({ id, type }: Props) => {
 				{isolated && detached && (
 					<AlertBlock type="warning">
 						A detached service keeps only its dedicated network, which Traefik
-						cannot reach. Leave zenthcloud-network attached so the domain stays
+						cannot reach. Leave aether-mailer-network attached so the domain stays
 						accessible.
 					</AlertBlock>
 				)}
@@ -156,12 +156,12 @@ export const AssignNetworks = ({ id, type }: Props) => {
 					<div className="space-y-1 pr-1">
 						<div className="flex items-center gap-2">
 							<span className="text-sm font-medium">
-								Detach from zenthcloud-network
+								Detach from aether-mailer-network
 							</span>
-							<Badge variant="secondary">zenthcloud-network</Badge>
+							<Badge variant="secondary">aether-mailer-network</Badge>
 						</div>
 						<p className="text-sm text-muted-foreground">
-							By default the service joins the shared zenthcloud-network. Detach it
+							By default the service joins the shared aether-mailer-network. Detach it
 							to keep it reachable only through the networks you attach below.
 						</p>
 					</div>
@@ -170,15 +170,15 @@ export const AssignNetworks = ({ id, type }: Props) => {
 
 				{detached && hasDomains && (
 					<AlertBlock type="warning">
-						Warning: this service has domains. Detaching it from zenthcloud-network
+						Warning: this service has domains. Detaching it from aether-mailer-network
 						will break Traefik routing, and its domains will stop working.
 					</AlertBlock>
 				)}
 
 				{detached && !hasDomains && selected.length === 0 && (
 					<AlertBlock type="warning">
-						This service is detached from zenthcloud-network but has no other
-						network attached. It would be unreachable, so zenthcloud-network will
+						This service is detached from aether-mailer-network but has no other
+						network attached. It would be unreachable, so aether-mailer-network will
 						be kept until you attach a network below.
 					</AlertBlock>
 				)}
@@ -374,7 +374,7 @@ const useServiceNetworks = (id: string, type: ServiceType) => {
 		service,
 		serverId: service?.serverId ?? null,
 		networkIds: service?.networkIds ?? [],
-		detachzenthcloudNetwork: service?.detachzenthcloudNetwork ?? false,
+		detachaether-mailerNetwork: service?.detachaether-mailerNetwork ?? false,
 		isolatedNetwork:
 			(service as { isolatedNetwork?: boolean } | undefined)?.isolatedNetwork ??
 			false,
@@ -386,6 +386,6 @@ const useServiceNetworks = (id: string, type: ServiceType) => {
 
 type SavePayload = {
 	networkIds: string[];
-	detachzenthcloudNetwork: boolean;
+	detachaether-mailerNetwork: boolean;
 	isolatedNetwork?: boolean;
 };

@@ -10,10 +10,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/api"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/auth"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/config"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/signer"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/api"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/auth"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/config"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/signer"
 )
 
 const (
@@ -267,7 +267,7 @@ func testSignFile(t *testing.T, hosts []string, subject *signer.Subject, csrFile
 
 const (
 	testHostName   = "localhost"
-	testDomainName = "zenthcloud.com"
+	testDomainName = "aether-mailer.com"
 )
 
 type signTest struct {

@@ -8,7 +8,7 @@ import {
 	StarIcon,
 	UserIcon,
 } from "@phosphor-icons/react";
-import { Button, DropdownMenu, LinkButton } from "@zenthcloud/react";
+import { Button, DropdownMenu, LinkButton } from "@aether-mailer/react";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { useTheme } from "next-themes";
@@ -26,7 +26,7 @@ export interface PanelHeaderUser {
 }
 
 /** Public support entry point, shared with the rest of the product. */
-export const SUPPORT_URL = "https://zenthcloud.com/community";
+export const SUPPORT_URL = "https://aether-mailer.com/community";
 
 /**
  * Quiet text action of the top bar. The header carries secondary,
@@ -35,12 +35,12 @@ export const SUPPORT_URL = "https://zenthcloud.com/community";
  * them.
  */
 const ACTION_CLASSES =
-	"gap-2 px-2 text-[13px] font-normal text-zenth-subtle not-disabled:hover:bg-zenth-tint not-disabled:hover:text-zenth-default";
+	"gap-2 px-2 text-[13px] font-normal text-aether-subtle not-disabled:hover:bg-aether-tint not-disabled:hover:text-aether-default";
 
 /**
  * Top bar of the panel, spanning the workspace column.
  *
- * It is built from the same `@zenthcloud/react` primitives as the rest of the
+ * It is built from the same `@aether-mailer/react` primitives as the rest of the
  * shell — `Button`, `LinkButton` and `DropdownMenu` — so focus rings, disabled
  * states, tooltips and tokens are the design system's, not local styling.
  *
@@ -110,11 +110,11 @@ export function PanelHeader({
 	};
 
 	// The height and the bottom border repeat `Sidebar.Header`'s own values
-	// (`h-[58px]` + `border-b border-zenth-line`). Sharing them means the two
+	// (`h-[58px]` + `border-b border-aether-line`). Sharing them means the two
 	// rules sit on the same line, so the separator reads as one continuous
 	// line from the sidebar to the right edge of the window.
 	return (
-		<header className="flex h-[58px] shrink-0 items-center justify-between gap-0.5 border-b border-zenth-line bg-zenth-base px-4 sm:pr-6">
+		<header className="flex h-[58px] shrink-0 items-center justify-between gap-0.5 border-b border-aether-line bg-aether-base px-4 sm:pr-6">
 			{domainName && (
 				<div className="flex min-w-0 max-w-[calc(100%-190px)] items-center gap-1">
 					<Button
@@ -130,7 +130,7 @@ export function PanelHeader({
 						icon={
 							<StarIcon
 								weight={isFavorite ? "fill" : "regular"}
-								className={`size-4 ${isFavorite ? "text-amber-500" : "text-zenth-subtle"}`}
+								className={`size-4 ${isFavorite ? "text-amber-500" : "text-aether-subtle"}`}
 								aria-hidden
 							/>
 						}
@@ -256,7 +256,7 @@ export function PanelHeader({
 						{/* Base UI group labels must live inside a group, otherwise the
 					    menu throws when it opens. */}
 						<DropdownMenu.Group>
-							<DropdownMenu.Label className="truncate text-xs font-normal text-zenth-subtle">
+							<DropdownMenu.Label className="truncate text-xs font-normal text-aether-subtle">
 								{user.email}
 							</DropdownMenu.Label>
 						</DropdownMenu.Group>

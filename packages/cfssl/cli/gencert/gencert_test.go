@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/cli"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli"
 )
 
 func TestGencertMain(t *testing.T) {

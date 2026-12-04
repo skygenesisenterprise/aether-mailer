@@ -53,7 +53,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf dns zone-transfers tsigs get",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/secondary_dns/tsigs/${argv["tsig-id"] == null ? "<tsig-id>" : encodeURIComponent(String(argv["tsig-id"]))}`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/secondary_dns/tsigs/${argv["tsig-id"] == null ? "<tsig-id>" : encodeURIComponent(String(argv["tsig-id"]))}`,
 						pathParams: { "tsig-id": String(argv["tsig-id"] ?? "") },
 						bodyKind: "none",
 					});

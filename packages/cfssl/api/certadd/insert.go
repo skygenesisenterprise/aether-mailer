@@ -11,18 +11,18 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/api"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/certdb"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/errors"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/helpers"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/ocsp"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/api"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/errors"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/ocsp"
 	"github.com/jmoiron/sqlx/types"
 
 	stdocsp "golang.org/x/crypto/ocsp"
 )
 
 // This is patterned on
-// https://github.com/skygenesisenterprise/zenthcloud This
+// https://github.com/skygenesisenterprise/aether-mailer This
 // file defines an HTTP endpoint handler that accepts certificates and
 // inserts them into a certdb, optionally also creating an OCSP
 // response for them. If so, it will also return the OCSP response as

@@ -146,7 +146,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf user load-balancers pools preview create",
 						method: "POST",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${argv["pool-id"] == null ? "<pool-id>" : encodeURIComponent(String(argv["pool-id"]))}/preview`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${argv["pool-id"] == null ? "<pool-id>" : encodeURIComponent(String(argv["pool-id"]))}/preview`,
 						pathParams: { "pool-id": String(argv["pool-id"] ?? "") },
 						bodyKind: "json",
 						body:

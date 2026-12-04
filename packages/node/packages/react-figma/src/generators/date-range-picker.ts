@@ -1,5 +1,5 @@
 import { logComplete } from "../logger";
-import registry from "@zenthcloud/kumo/ai/component-registry.json";
+import registry from "@aether-mailer/kumo/ai/component-registry.json";
 
 /**
  * DateRangePicker Component Generator

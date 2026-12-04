@@ -2,11 +2,11 @@ import {
 	configureOpenAPIForContainerPull,
 	initContainersSharedContext,
 	pushCommand,
-} from "@zenthcloud/containers-shared";
+} from "@aether-mailer/containers-shared";
 import {
 	mockConsoleMethods,
 	runInTempDir,
-} from "@zenthcloud/workers-utils/test-helpers";
+} from "@aether-mailer/workers-utils/test-helpers";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { generateResourceIndexFile } from "../helpers/forge-cli.js";
 import {
@@ -15,7 +15,7 @@ import {
 } from "../helpers/forge-cli.js";
 import { runCf } from "../helpers/run-cf.js";
 
-vi.mock("@zenthcloud/containers-shared", async (importOriginal) => {
+vi.mock("@aether-mailer/containers-shared", async (importOriginal) => {
 	const actual = (await importOriginal()) as Record<string, unknown>;
 	return {
 		...actual,
@@ -31,10 +31,10 @@ describe("cf containers push", () => {
 
 	beforeEach(() => {
 		vi.clearAllMocks();
-		vi.stubEnv("ZENTHCLOUD_API_TOKEN", "test-api-token");
-		vi.stubEnv("ZENTHCLOUD_ACCOUNT_ID", "test-account-id");
-		vi.stubEnv("ZENTHCLOUD_API_BASE_URL", undefined);
-		vi.stubEnv("ZENTHCLOUD_COMPLIANCE_REGION", undefined);
+		vi.stubEnv("AETHER_MAILER_API_TOKEN", "test-api-token");
+		vi.stubEnv("AETHER_MAILER_ACCOUNT_ID", "test-account-id");
+		vi.stubEnv("AETHER_MAILER_API_BASE_URL", undefined);
+		vi.stubEnv("AETHER_MAILER_COMPLIANCE_REGION", undefined);
 		vi.mocked(pushCommand).mockResolvedValue(undefined);
 	});
 
@@ -51,7 +51,7 @@ describe("cf containers push", () => {
 		expect(configureOpenAPIForContainerPull).toHaveBeenCalledWith(
 			"test-account-id",
 			"test-api-token",
-			"https://github.com/skygenesisenterprise/zenthcloud"
+			"https://github.com/skygenesisenterprise/aether-mailer"
 		);
 		expect(pushCommand).toHaveBeenCalledWith(
 			{ TAG: "example/image:tag", pathToDocker: undefined },

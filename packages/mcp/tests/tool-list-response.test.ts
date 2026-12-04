@@ -1,6 +1,6 @@
-import { env, exports } from 'zenthcloud:workers'
+import { env, exports } from 'aether-mailer:workers'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { mockIdentityProbe } from './helpers/zenthcloud-api'
+import { mockIdentityProbe } from './helpers/aether-mailer-api'
 import { clearKv } from './helpers/kv'
 import { clearSpec, seedSpec } from './helpers/spec'
 import { MCP_HOST, MCP_URL, parseMcpResult } from './helpers/mcp'

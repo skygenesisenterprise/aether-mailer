@@ -1,4 +1,4 @@
-import { createMetricUsage } from "@zenthcloud/server/monitoring/status";
+import { createMetricUsage } from "@aether-mailer/server/monitoring/status";
 import { Clock, Cpu, HardDrive, Loader2, MemoryStick } from "lucide-react";
 import { useEffect, useState } from "react";
 import { MetricUsage } from "@/components/dashboard/monitoring/metric-usage";

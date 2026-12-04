@@ -121,7 +121,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.account.brapi.read"
+            "com.aether-mailer.api.account.brapi.read"
           ],
           "type": "string"
         },

@@ -21,7 +21,7 @@ import {
 } from "./switch";
 
 // Import registry as source of truth
-import registry from "@zenthcloud/kumo/ai/component-registry.json";
+import registry from "@aether-mailer/kumo/ai/component-registry.json";
 
 const componentData = registry.components.Switch;
 const props = componentData.props;

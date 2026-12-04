@@ -56,8 +56,8 @@ type PermissionsOutput =
 /**
  * Deployment environments a navigation node can target.
  *
- * - `self`    self-hosted Zenthcloud
- * - `cloud`   managed Zenthcloud Cloud
+ * - `self`    self-hosted AetherMailer
+ * - `cloud`   managed AetherMailer Cloud
  * - `console` platform operator console
  */
 export type NavigationEnvironment = "self" | "cloud" | "console";
@@ -732,12 +732,12 @@ type ExternalNavigationDestination = {
 const EXTERNAL_DESTINATIONS = {
 	documentation: {
 		label: "Documentation",
-		href: "https://docs.zenthcloud.com/docs/core",
+		href: "https://docs.aether-mailer.com/docs/core",
 		icon: BookIcon,
 	},
 	support: {
 		label: "Support",
-		href: "https://zenthcloud.com/community",
+		href: "https://aether-mailer.com/community",
 		icon: CircleHelp,
 	},
 } satisfies Record<string, ExternalNavigationDestination>;

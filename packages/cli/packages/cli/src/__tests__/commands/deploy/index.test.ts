@@ -4,7 +4,7 @@ import {
 	mockConsoleMethods,
 	runInTempDir,
 	seed,
-} from "@zenthcloud/workers-utils/test-helpers";
+} from "@aether-mailer/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw/http";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { createMockDeployContext } from "../../helpers/mock-deploy-context.js";
@@ -38,8 +38,8 @@ describe("cf deploy", () => {
 	const std = mockConsoleMethods();
 
 	beforeEach(async () => {
-		vi.stubEnv("ZENTHCLOUD_API_TOKEN", "test-api-token");
-		vi.stubEnv("ZENTHCLOUD_ACCOUNT_ID", ACCOUNT_ID);
+		vi.stubEnv("AETHER_MAILER_API_TOKEN", "test-api-token");
+		vi.stubEnv("AETHER_MAILER_ACCOUNT_ID", ACCOUNT_ID);
 		mockDefaultHandlers();
 		await seedBuildDelegate();
 	});
@@ -54,10 +54,10 @@ describe("cf deploy", () => {
 				const requests = recordRequests();
 				const upload = mockWorkerUpload();
 				await seed({
-					".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-					".zenthcloud/output/v0/workers/default/worker.config.json":
+					".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+					".aether-mailer/output/v0/workers/default/worker.config.json":
 						workerConfig({ env: { MY_BINDING: binding } }),
-					".zenthcloud/output/v0/workers/default/bundle/index.js":
+					".aether-mailer/output/v0/workers/default/bundle/index.js":
 						"export default {}",
 				});
 
@@ -77,14 +77,14 @@ describe("cf deploy", () => {
 			const requests = recordRequests();
 			const upload = mockWorkerUpload();
 			await seed({
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig({
 						env: {
 							MY_DB: { type: "d1", name: "my-db", id: "d1-db-id-123" },
 						},
 					}),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export default {}",
 			});
 
@@ -106,15 +106,15 @@ describe("cf deploy", () => {
 		});
 
 		it("loads dotenv values after the delegated build", async () => {
-			vi.stubEnv("ZENTHCLOUD_API_TOKEN", undefined);
-			vi.stubEnv("ZENTHCLOUD_ACCOUNT_ID", undefined);
+			vi.stubEnv("AETHER_MAILER_API_TOKEN", undefined);
+			vi.stubEnv("AETHER_MAILER_ACCOUNT_ID", undefined);
 			let valueDuringApiRequest: string | undefined;
 			let authorizationDuringApiRequest: string | null = null;
 			mockWorkerUpload(
 				{},
 				{
 					onRequest: (request) => {
-						valueDuringApiRequest = process.env.ZENTHCLOUD_ACCOUNT_ID;
+						valueDuringApiRequest = process.env.AETHER_MAILER_ACCOUNT_ID;
 						authorizationDuringApiRequest =
 							request.headers.get("authorization");
 					},
@@ -122,13 +122,13 @@ describe("cf deploy", () => {
 			);
 			await seed({
 				".env": [
-					"ZENTHCLOUD_API_TOKEN=file-token",
-					`ZENTHCLOUD_ACCOUNT_ID=${ACCOUNT_ID}`,
+					"AETHER_MAILER_API_TOKEN=file-token",
+					`AETHER_MAILER_ACCOUNT_ID=${ACCOUNT_ID}`,
 				].join("\n"),
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig(),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export default { fetch() { return new Response('ok'); } }",
 			});
 
@@ -138,16 +138,16 @@ describe("cf deploy", () => {
 			expect(readBuildDelegateEnvironment()).toBe("");
 			expect(valueDuringApiRequest).toBe(ACCOUNT_ID);
 			expect(authorizationDuringApiRequest).toBe("Bearer file-token");
-			expect(process.env.ZENTHCLOUD_ACCOUNT_ID).toBeUndefined();
+			expect(process.env.AETHER_MAILER_ACCOUNT_ID).toBeUndefined();
 		});
 
 		it("deploys a single ESM module", async () => {
 			const upload = mockWorkerUpload();
 			await seed({
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig(),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export default { fetch() { return new Response('ok'); } }",
 			});
 
@@ -166,10 +166,10 @@ describe("cf deploy", () => {
 			async (initialExitCode) => {
 				const upload = mockWorkerUpload({}, { deploymentId: null });
 				await seed({
-					".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-					".zenthcloud/output/v0/workers/default/worker.config.json":
+					".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+					".aether-mailer/output/v0/workers/default/worker.config.json":
 						workerConfig(),
-					".zenthcloud/output/v0/workers/default/bundle/index.js":
+					".aether-mailer/output/v0/workers/default/bundle/index.js":
 						"export default { fetch() { return new Response('ok'); } }",
 				});
 
@@ -236,8 +236,8 @@ describe("cf deploy", () => {
 			);
 
 			await seed({
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig({
 						exports: {
 							ContainerDO: {
@@ -247,12 +247,12 @@ describe("cf deploy", () => {
 							},
 						},
 					}),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export class ContainerDO {}; export default {};",
-				".zenthcloud/output/v0/containers/api/container.config.json":
+				".aether-mailer/output/v0/containers/api/container.config.json":
 					JSON.stringify({
 						name: "api-container",
-						image: { reference: "registry.zenthcloud.com/api:latest" },
+						image: { reference: "registry.aether-mailer.com/api:latest" },
 						maxInstances: 2,
 					}),
 			});
@@ -307,7 +307,7 @@ describe("cf deploy", () => {
 					return HttpResponse.json(
 						createFetchResult({
 							account_id: ACCOUNT_ID,
-							registry_host: "registry.zenthcloud.com",
+							registry_host: "registry.aether-mailer.com",
 							username: "v1",
 							password: "test-password",
 						})
@@ -323,10 +323,10 @@ describe("cf deploy", () => {
 			);
 
 			await seed({
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig({
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig({
 					complianceRegion: "fedramp-high",
 				}),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig({
 						exports: {
 							ContainerDO: {
@@ -336,9 +336,9 @@ describe("cf deploy", () => {
 							},
 						},
 					}),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export class ContainerDO {}; export default {};",
-				".zenthcloud/output/v0/containers/api/container.config.json":
+				".aether-mailer/output/v0/containers/api/container.config.json":
 					JSON.stringify({
 						name: "api-container",
 						image: { localReference: "api-container:built-by-wrangler" },
@@ -357,21 +357,21 @@ describe("cf deploy", () => {
 				"image inspect api-container:built-by-wrangler --format {{ json .RepoDigests }}"
 			);
 			expect(dockerCommands).toContain(
-				`tag api-container:built-by-wrangler registry.fed.zenthcloud.com/${ACCOUNT_ID}/api-container:test`
+				`tag api-container:built-by-wrangler registry.fed.aether-mailer.com/${ACCOUNT_ID}/api-container:test`
 			);
 			expect(dockerCommands).toContain(
-				`push registry.fed.zenthcloud.com/${ACCOUNT_ID}/api-container:test`
+				`push registry.fed.aether-mailer.com/${ACCOUNT_ID}/api-container:test`
 			);
 			expect(dockerCommands).toContain(
 				"image rm api-container:built-by-wrangler"
 			);
 			expect(registryCredentialUrl).toMatch(
-				/^https:\/\/api\.fed\.zenthcloud\.com\/client\/v4\//
+				/^https:\/\/api\.fed\.aether-mailer\.com\/client\/v4\//
 			);
 			expect(application).toMatchObject({
 				name: "api-container",
 				configuration: {
-					image: `registry.fed.zenthcloud.com/${ACCOUNT_ID}/api-container@sha256:${"d".repeat(64)}`,
+					image: `registry.fed.aether-mailer.com/${ACCOUNT_ID}/api-container@sha256:${"d".repeat(64)}`,
 				},
 			});
 		});
@@ -412,7 +412,7 @@ describe("cf deploy", () => {
 					HttpResponse.json(
 						createFetchResult({
 							account_id: ACCOUNT_ID,
-							registry_host: "registry.zenthcloud.com",
+							registry_host: "registry.aether-mailer.com",
 							username: "v1",
 							password: "test-password",
 						})
@@ -421,8 +421,8 @@ describe("cf deploy", () => {
 			);
 
 			await seed({
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig({
 						exports: {
 							ContainerDO: {
@@ -432,9 +432,9 @@ describe("cf deploy", () => {
 							},
 						},
 					}),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export class ContainerDO {}; export default {};",
-				".zenthcloud/output/v0/containers/api/container.config.json":
+				".aether-mailer/output/v0/containers/api/container.config.json":
 					JSON.stringify({
 						name: "api-container",
 						image: { localReference: "api-container:built-by-vite" },
@@ -445,10 +445,10 @@ describe("cf deploy", () => {
 			await expect(runCf(["deploy", "--prebuilt"])).rejects.toThrow();
 			const dockerCommands = readDockerCommands();
 			expect(dockerCommands).toContain(
-				`tag api-container:built-by-vite registry.zenthcloud.com/${ACCOUNT_ID}/api-container:test`
+				`tag api-container:built-by-vite registry.aether-mailer.com/${ACCOUNT_ID}/api-container:test`
 			);
 			expect(dockerCommands).toContain(
-				`push registry.zenthcloud.com/${ACCOUNT_ID}/api-container:test`
+				`push registry.aether-mailer.com/${ACCOUNT_ID}/api-container:test`
 			);
 			expect(dockerCommands).not.toContain(
 				"image rm api-container:built-by-vite"
@@ -496,7 +496,7 @@ describe("cf deploy", () => {
 						HttpResponse.json(
 							createFetchResult({
 								account_id: ACCOUNT_ID,
-								registry_host: "registry.zenthcloud.com",
+								registry_host: "registry.aether-mailer.com",
 								username: "v1",
 								password: "test-password",
 							})
@@ -513,8 +513,8 @@ describe("cf deploy", () => {
 				);
 
 				await seed({
-					".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-					".zenthcloud/output/v0/workers/default/worker.config.json":
+					".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+					".aether-mailer/output/v0/workers/default/worker.config.json":
 						workerConfig({
 							exports: {
 								ContainerDO: {
@@ -524,9 +524,9 @@ describe("cf deploy", () => {
 								},
 							},
 						}),
-					".zenthcloud/output/v0/workers/default/bundle/index.js":
+					".aether-mailer/output/v0/workers/default/bundle/index.js":
 						"export class ContainerDO {}; export default {};",
-					".zenthcloud/output/v0/containers/api/container.config.json":
+					".aether-mailer/output/v0/containers/api/container.config.json":
 						JSON.stringify({
 							name: "api-container",
 							image: { localReference: "api-container:built-by-vite" },
@@ -538,11 +538,11 @@ describe("cf deploy", () => {
 				const dockerCommands = readDockerCommands();
 				if (remoteImageExists) {
 					expect(dockerCommands).not.toContain(
-						`push registry.zenthcloud.com/${ACCOUNT_ID}/api-container:test`
+						`push registry.aether-mailer.com/${ACCOUNT_ID}/api-container:test`
 					);
 				} else {
 					expect(dockerCommands).toContain(
-						`push registry.zenthcloud.com/${ACCOUNT_ID}/api-container:test`
+						`push registry.aether-mailer.com/${ACCOUNT_ID}/api-container:test`
 					);
 				}
 				expect(dockerCommands).not.toContain(
@@ -566,8 +566,8 @@ describe("cf deploy", () => {
 			);
 
 			await seed({
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig({
 						exports: {
 							ContainerDO: {
@@ -577,9 +577,9 @@ describe("cf deploy", () => {
 							},
 						},
 					}),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export class ContainerDO {}; export default {};",
-				".zenthcloud/output/v0/containers/api/container.config.json":
+				".aether-mailer/output/v0/containers/api/container.config.json":
 					JSON.stringify({
 						name: "api-container",
 						image: { localReference: "api-container:built-by-vite" },
@@ -588,7 +588,7 @@ describe("cf deploy", () => {
 			});
 
 			await expect(runCf(["deploy", "--prebuilt"])).rejects.toThrow(
-				"A request to the Zenthcloud API"
+				"A request to the AetherMailer API"
 			);
 			expect(readDockerCommands()).toEqual([]);
 		});
@@ -605,8 +605,8 @@ describe("cf deploy", () => {
 			);
 
 			await seed({
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig({
 						exports: {
 							ContainerDO: {
@@ -616,9 +616,9 @@ describe("cf deploy", () => {
 							},
 						},
 					}),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export class ContainerDO {}; export default {};",
-				".zenthcloud/output/v0/containers/api/container.config.json":
+				".aether-mailer/output/v0/containers/api/container.config.json":
 					JSON.stringify({
 						name: "api-container",
 						image: { localReference: "api-container:built-by-vite" },
@@ -643,12 +643,12 @@ describe("cf deploy", () => {
 		it("runs build before deploying and forwards mode", async () => {
 			mockWorkerUpload();
 			await seed({
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig({
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig({
 					buildContext: { isPreview: false, mode: "staging" },
 				}),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig(),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export default { fetch() { return new Response('ok'); } }",
 			});
 
@@ -667,12 +667,12 @@ describe("cf deploy", () => {
 				})
 			);
 			await seed({
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig({
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig({
 					buildContext: { isPreview: false, mode: "production" },
 				}),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig(),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export default { fetch() { return new Response('ok'); } }",
 			});
 
@@ -688,14 +688,14 @@ describe("cf deploy", () => {
 			const requests = recordRequests();
 			mockWorkerUpload();
 			await seed({
-				"zenthcloud.config.ts": `export default () => { throw new Error("Project config should not be reevaluated"); };`,
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig({
+				"aether-mailer.config.ts": `export default () => { throw new Error("Project config should not be reevaluated"); };`,
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig({
 					accountId: "built-account",
 					complianceRegion: "fedramp-high",
 				}),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig(),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export default { fetch() { return new Response('ok'); } }",
 			});
 
@@ -709,18 +709,18 @@ describe("cf deploy", () => {
 		});
 
 		it("selects an account without rereading config when output omits it", async () => {
-			vi.stubEnv("ZENTHCLOUD_ACCOUNT_ID", "env-account");
+			vi.stubEnv("AETHER_MAILER_ACCOUNT_ID", "env-account");
 			const requests = recordRequests();
 			const upload = mockWorkerUpload();
 			await seed({
-				"zenthcloud.config.ts": `export default () => { throw new Error("Project config should not be reevaluated"); };`,
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig({
+				"aether-mailer.config.ts": `export default () => { throw new Error("Project config should not be reevaluated"); };`,
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig({
 					complianceRegion: "fedramp-high",
 					buildContext: { isPreview: false, mode: "staging" },
 				}),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig(),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export default { fetch() { return new Response('ok'); } }",
 			});
 
@@ -736,12 +736,12 @@ describe("cf deploy", () => {
 
 		it("rejects Preview Build Output", async () => {
 			await seed({
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig({
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig({
 					buildContext: { isPreview: true, mode: "staging" },
 				}),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig(),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export default { fetch() { return new Response('ok'); } }",
 			});
 
@@ -753,17 +753,17 @@ describe("cf deploy", () => {
 		it("deploys the Worker selected by --worker", async () => {
 			const upload = mockWorkerUpload();
 			await seed({
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig(),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export default { fetch() { return new Response('ok'); } }",
-				".zenthcloud/output/v0/workers/api/worker.config.json": workerConfig({
+				".aether-mailer/output/v0/workers/api/worker.config.json": workerConfig({
 					name: "api",
 					mainModule: "api.js",
 					modules: { "api.js": { type: "esm" } },
 				}),
-				".zenthcloud/output/v0/workers/api/bundle/api.js":
+				".aether-mailer/output/v0/workers/api/bundle/api.js":
 					"export default { fetch() { return new Response('api'); } }",
 			});
 
@@ -823,28 +823,28 @@ describe("cf deploy", () => {
 				container,
 			});
 			await seed({
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig({
 						exports: { WebContainer: containerExport("web-container") },
 					}),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export class WebContainer {}; export default {};",
-				".zenthcloud/output/v0/workers/api/worker.config.json": workerConfig({
+				".aether-mailer/output/v0/workers/api/worker.config.json": workerConfig({
 					name: "api",
 					exports: { ApiContainer: containerExport("api-container") },
 				}),
-				".zenthcloud/output/v0/workers/api/bundle/index.js":
+				".aether-mailer/output/v0/workers/api/bundle/index.js":
 					"export class ApiContainer {}; export default {};",
-				".zenthcloud/output/v0/containers/web/container.config.json":
+				".aether-mailer/output/v0/containers/web/container.config.json":
 					JSON.stringify({
 						name: "web-container",
-						image: { reference: "registry.zenthcloud.com/web:latest" },
+						image: { reference: "registry.aether-mailer.com/web:latest" },
 					}),
-				".zenthcloud/output/v0/containers/api/container.config.json":
+				".aether-mailer/output/v0/containers/api/container.config.json":
 					JSON.stringify({
 						name: "api-container",
-						image: { reference: "registry.zenthcloud.com/api:latest" },
+						image: { reference: "registry.aether-mailer.com/api:latest" },
 					}),
 			});
 
@@ -883,10 +883,10 @@ describe("cf deploy", () => {
 				})
 			);
 			await seed({
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig(),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export default { fetch() { return new Response('ok'); } }",
 			});
 
@@ -901,10 +901,10 @@ describe("cf deploy", () => {
 		it("deploys to a dispatch namespace", async () => {
 			const upload = mockWorkerUpload({}, { dispatchNamespace: "test-ns" });
 			await seed({
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig(),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export default { fetch() { return new Response('ok'); } }",
 			});
 
@@ -922,10 +922,10 @@ describe("cf deploy", () => {
 		it("uploads secrets from a secrets file", async () => {
 			const upload = mockWorkerUpload();
 			await seed({
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig(),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export default { fetch() { return new Response('ok'); } }",
 				"secrets.json": JSON.stringify({ API_TOKEN: "secret-value" }),
 			});
@@ -965,22 +965,22 @@ describe("cf deploy", () => {
 			};
 
 			await seed({
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig({
 						modules,
 					}),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export default {}",
-				".zenthcloud/output/v0/workers/default/bundle/lib.cjs":
+				".aether-mailer/output/v0/workers/default/bundle/lib.cjs":
 					"module.exports = {}",
-				".zenthcloud/output/v0/workers/default/bundle/data.bin": "\x00\x01\x02",
-				".zenthcloud/output/v0/workers/default/bundle/text.txt": "hello",
-				".zenthcloud/output/v0/workers/default/bundle/helper.wasm":
+				".aether-mailer/output/v0/workers/default/bundle/data.bin": "\x00\x01\x02",
+				".aether-mailer/output/v0/workers/default/bundle/text.txt": "hello",
+				".aether-mailer/output/v0/workers/default/bundle/helper.wasm":
 					"wasm-bytes",
-				".zenthcloud/output/v0/workers/default/bundle/config.json":
+				".aether-mailer/output/v0/workers/default/bundle/config.json":
 					'{"key":"value"}',
-				".zenthcloud/output/v0/workers/default/bundle/app.py": "pass",
+				".aether-mailer/output/v0/workers/default/bundle/app.py": "pass",
 			});
 
 			const { exitCode } = await runCf(["deploy"]);
@@ -1083,8 +1083,8 @@ describe("cf deploy", () => {
 			);
 
 			await seed({
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig({
 						compatibilityFlags: ["nodejs_compat"],
 						env: {
@@ -1132,7 +1132,7 @@ describe("cf deploy", () => {
 						placement: { mode: "smart" },
 						limits: { cpuMs: 50 },
 					}),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export default { fetch() { return new Response('ok'); } }",
 			});
 
@@ -1186,10 +1186,10 @@ describe("cf deploy", () => {
 					const upload = mockWorkerUpload();
 					mockExistingWorker({ lastDeployedFrom: "api" });
 					await seed({
-						".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-						".zenthcloud/output/v0/workers/default/worker.config.json":
+						".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+						".aether-mailer/output/v0/workers/default/worker.config.json":
 							workerConfig(),
-						".zenthcloud/output/v0/workers/default/bundle/index.js":
+						".aether-mailer/output/v0/workers/default/bundle/index.js":
 							"export default { fetch() { return new Response('ok'); } }",
 					});
 
@@ -1243,8 +1243,8 @@ describe("cf deploy", () => {
 				);
 
 				await seed({
-					".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-					".zenthcloud/output/v0/workers/default/worker.config.json":
+					".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+					".aether-mailer/output/v0/workers/default/worker.config.json":
 						workerConfig({
 							exports: {
 								ContainerDO: {
@@ -1254,9 +1254,9 @@ describe("cf deploy", () => {
 								},
 							},
 						}),
-					".zenthcloud/output/v0/workers/default/bundle/index.js":
+					".aether-mailer/output/v0/workers/default/bundle/index.js":
 						"export class ContainerDO {}; export default {};",
-					".zenthcloud/output/v0/containers/api/container.config.json":
+					".aether-mailer/output/v0/containers/api/container.config.json":
 						JSON.stringify({
 							name: "api-container",
 							image: { localReference: "api-container:built-by-vite" },
@@ -1304,7 +1304,7 @@ describe("cf deploy", () => {
 				scripts: { deploy: "astro build && wrangler deploy" },
 				dependencies: {
 					astro: "7.3.5",
-					"@astrojs/zenthcloud": "14.3.3",
+					"@astrojs/aether-mailer": "14.3.3",
 				},
 				devDependencies: { cf: "1.0.0-beta.6", wrangler: "^4.142.0" },
 			});
@@ -1339,10 +1339,10 @@ describe("cf deploy", () => {
 			try {
 				const upload = mockWorkerUpload();
 				await seed({
-					".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-					".zenthcloud/output/v0/workers/default/worker.config.json":
+					".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+					".aether-mailer/output/v0/workers/default/worker.config.json":
 						workerConfig(),
-					".zenthcloud/output/v0/workers/default/bundle/index.js":
+					".aether-mailer/output/v0/workers/default/bundle/index.js":
 						"export default { fetch() { return new Response('ok'); } }",
 				});
 
@@ -1359,14 +1359,14 @@ describe("cf deploy", () => {
 		});
 
 		it("makes no API requests and needs no credentials", async () => {
-			vi.stubEnv("ZENTHCLOUD_API_TOKEN", undefined);
-			vi.stubEnv("ZENTHCLOUD_ACCOUNT_ID", undefined);
+			vi.stubEnv("AETHER_MAILER_API_TOKEN", undefined);
+			vi.stubEnv("AETHER_MAILER_ACCOUNT_ID", undefined);
 			const requests = recordRequests();
 			await seed({
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig(),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export default { fetch() { return new Response('ok'); } }",
 			});
 
@@ -1380,8 +1380,8 @@ describe("cf deploy", () => {
 		it("does not remove local Container images", async () => {
 			vi.stubEnv("WRANGLER_DOCKER_BIN", await seedDockerMock());
 			await seed({
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig({
 						exports: {
 							ContainerDO: {
@@ -1391,9 +1391,9 @@ describe("cf deploy", () => {
 							},
 						},
 					}),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export class ContainerDO {}; export default {};",
-				".zenthcloud/output/v0/containers/api/container.config.json":
+				".aether-mailer/output/v0/containers/api/container.config.json":
 					JSON.stringify({
 						name: "api-container",
 						image: { localReference: "api-container:built-by-vite" },
@@ -1409,10 +1409,10 @@ describe("cf deploy", () => {
 
 		it("still runs the build step", async () => {
 			await seed({
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig(),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export default { fetch() { return new Response('ok'); } }",
 			});
 
@@ -1424,10 +1424,10 @@ describe("cf deploy", () => {
 
 		it("skips build with --prebuilt --dry-run", async () => {
 			await seed({
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig(),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export default { fetch() { return new Response('ok'); } }",
 			});
 
@@ -1453,12 +1453,12 @@ describe("cf deploy", () => {
 			);
 
 			await seed({
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig({
 						triggers: [{ type: "scheduled", schedule: "*/5 * * * *" }],
 					}),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export default { fetch() { return new Response('ok'); } }",
 			});
 
@@ -1475,10 +1475,10 @@ describe("cf deploy", () => {
 		it("sends tag and message annotations in the version upload", async () => {
 			const upload = mockWorkerUpload();
 			await seed({
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig(),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export default { fetch() { return new Response('ok'); } }",
 			});
 
@@ -1503,10 +1503,10 @@ describe("cf deploy", () => {
 			mockWorkerUpload();
 			const deployment = captureDeployment();
 			await seed({
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig(),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export default { fetch() { return new Response('ok'); } }",
 			});
 
@@ -1527,10 +1527,10 @@ describe("cf deploy", () => {
 		it("does not set annotations when neither flag is provided", async () => {
 			const upload = mockWorkerUpload();
 			await seed({
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig(),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export default { fetch() { return new Response('ok'); } }",
 			});
 
@@ -1544,10 +1544,10 @@ describe("cf deploy", () => {
 			mockExistingWorker({ lastDeployedFrom: "cf_cli" });
 			const upload = mockWorkerUpload();
 			await seed({
-				".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-				".zenthcloud/output/v0/workers/default/worker.config.json":
+				".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+				".aether-mailer/output/v0/workers/default/worker.config.json":
 					workerConfig(),
-				".zenthcloud/output/v0/workers/default/bundle/index.js":
+				".aether-mailer/output/v0/workers/default/bundle/index.js":
 					"export default { fetch() { return new Response('ok'); } }",
 			});
 

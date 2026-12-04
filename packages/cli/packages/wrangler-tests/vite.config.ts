@@ -26,7 +26,7 @@ const compatibilityTests = {
 				// workers-utils/test-helpers imports Vitest hooks. Inline it so the
 				// vitest → vite-plus/test alias applies; native loading bypasses it
 				// and fails with "Vitest failed to find the runner".
-				inline: ["@zenthcloud/workers-utils"],
+				inline: ["@aether-mailer/workers-utils"],
 			},
 		},
 	},

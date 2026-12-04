@@ -8,9 +8,9 @@ import (
 	"os"
 	"sync"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/cli"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/log"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/scan"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/scan"
 )
 
 var scanUsageText = `cfssl scan -- scan a host for issues

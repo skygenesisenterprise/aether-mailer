@@ -1,19 +1,19 @@
 /**
  * Product the instance runs as, as seen by the UI. Mirrors the server's
- * `ZenthcloudProduct` without importing the server barrel (which is server-only).
+ * `AetherMailerProduct` without importing the server barrel (which is server-only).
  */
 export type AppProduct = "self" | "cloud" | "console";
 
 /**
- * Branded names for the three Zenthcloud environments:
- *   self    → "Zenthcloud"
- *   cloud   → "Zenthcloud Cloud"
- *   console → "Zenthcloud Console"
+ * Branded names for the three AetherMailer environments:
+ *   self    → "AetherMailer"
+ *   cloud   → "AetherMailer Cloud"
+ *   console → "AetherMailer Console"
  */
 export const PRODUCT_BRAND_NAMES: Record<AppProduct, string> = {
-	self: "Zenthcloud",
-	cloud: "Zenthcloud Cloud",
-	console: "Zenthcloud Console",
+	self: "AetherMailer",
+	cloud: "AetherMailer Cloud",
+	console: "AetherMailer Console",
 };
 
 /** Brand name of a product; falls back to self-hosted while loading/unknown. */

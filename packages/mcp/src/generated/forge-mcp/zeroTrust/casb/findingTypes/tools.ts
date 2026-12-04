@@ -43,7 +43,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID for the user making the request.",
+              "description": "AetherMailer account ID for the user making the request.",
               "type": "string"
             }
           },
@@ -138,7 +138,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID for the user making the request.",
+              "description": "AetherMailer account ID for the user making the request.",
               "type": "string"
             },
             "finding_type_id": {
@@ -216,7 +216,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID for the user making the request.",
+              "description": "AetherMailer account ID for the user making the request.",
               "type": "string"
             },
             "finding_type_id": {
@@ -296,7 +296,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID for the user making the request.",
+              "description": "AetherMailer account ID for the user making the request.",
               "type": "string"
             }
           },
@@ -511,7 +511,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID for the user making the request.",
+              "description": "AetherMailer account ID for the user making the request.",
               "type": "string"
             },
             "finding_type_id": {
@@ -618,7 +618,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID for the user making the request.",
+              "description": "AetherMailer account ID for the user making the request.",
               "type": "string"
             }
           },

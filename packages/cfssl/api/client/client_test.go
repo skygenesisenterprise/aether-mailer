@@ -2,8 +2,8 @@ package client
 
 import (
 	"crypto/tls"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/auth"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/auth"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
 	"net"
 	"strings"
 	"testing"

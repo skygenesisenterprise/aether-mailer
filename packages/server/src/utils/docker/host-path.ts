@@ -1,9 +1,9 @@
 import { hostname } from "node:os";
 import { relative, resolve } from "node:path";
-import { docker, paths } from "@zenthcloud/server/constants";
+import { docker, paths } from "@aether-mailer/server/constants";
 
 /**
- * Map a path Zenthcloud holds inside its own container onto the path the Docker
+ * Map a path AetherMailer holds inside its own container onto the path the Docker
  * daemon resolves it to on the host.
  *
  * A bind source is resolved by the daemon, not by the process that builds the
@@ -47,7 +47,7 @@ const findConfigHostPath = async (): Promise<string | undefined> => {
 };
 
 /**
- * Path to give the daemon as a bind source for something Zenthcloud wrote inside
+ * Path to give the daemon as a bind source for something AetherMailer wrote inside
  * its own container. Paths outside the configuration tree are returned as they
  * are.
  */

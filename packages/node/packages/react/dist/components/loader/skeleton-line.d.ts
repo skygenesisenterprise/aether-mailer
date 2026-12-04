@@ -2,7 +2,7 @@
 export declare const KUMO_SKELETON_LINE_VARIANTS: {
     readonly variant: {
         readonly default: {
-            readonly classes: "zenth-skeleton-line";
+            readonly classes: "aether-skeleton-line";
             readonly description: "Flat grey bar with a sliding shimmer";
         };
         readonly sketch: {

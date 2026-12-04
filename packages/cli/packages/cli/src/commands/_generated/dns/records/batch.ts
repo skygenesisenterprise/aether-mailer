@@ -16,12 +16,12 @@ import { runWithTelemetry } from "#lib/telemetry/index.js";
 function builder(yargs: Argv<CommonYargsOptions>) {
 	return yargs
 		.usage(
-			'$0 dns records batch\n\nSend a Batch of DNS Record API calls to be executed together. Notes: - Although Zenthcloud will execute the batched operations in a single database transaction, Zenthcloud\'s distributed KV store must treat each record change as a single key-value pair. This means that the propagation of changes is not atomic. See [the documentation](https://github.com/skygenesisenterprise/zenthcloud "Batch DNS records") for more information. - The operations you specify within the /batch request body are always executed in the following order: - Deletes - Patches - Puts - Posts'
+			'$0 dns records batch\n\nSend a Batch of DNS Record API calls to be executed together. Notes: - Although AetherMailer will execute the batched operations in a single database transaction, AetherMailer\'s distributed KV store must treat each record change as a single key-value pair. This means that the propagation of changes is not atomic. See [the documentation](https://github.com/skygenesisenterprise/aether-mailer "Batch DNS records") for more information. - The operations you specify within the /batch request body are always executed in the following order: - Deletes - Patches - Puts - Posts'
 		)
 		.option("include-shadow-metadata", {
 			type: "boolean",
 			description:
-				"Whether to include shadow metadata in the `meta` field of each record in the response. See [Shadowed records](https://github.com/skygenesisenterprise/zenthcloud).",
+				"Whether to include shadow metadata in the `meta` field of each record in the response. See [Shadowed records](https://github.com/skygenesisenterprise/aether-mailer).",
 		})
 		.option("deletes", {
 			type: "string",
@@ -77,7 +77,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf dns records batch",
 						method: "POST",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${argv.zone ?? argv.zoneId ?? "<zone>"}/dns_records/batch`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${argv.zone ?? argv.zoneId ?? "<zone>"}/dns_records/batch`,
 						pathParams: {
 							"zone-id": String(argv.zone ?? argv["zone-id"] ?? ""),
 						},

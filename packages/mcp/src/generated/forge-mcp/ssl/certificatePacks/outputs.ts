@@ -43,7 +43,7 @@ export const tls$$certificates$$and$$hostnames_certificate_pack: JSONObject = {
       },
       "type": "array"
     },
-    "zenthcloud_branding": {
+    "aether-mailer_branding": {
       "type": "boolean"
     },
     "dcv_delegation_records": {

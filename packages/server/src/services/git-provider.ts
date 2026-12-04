@@ -1,5 +1,5 @@
-import { db } from "@zenthcloud/server/db";
-import { gitProvider, member } from "@zenthcloud/server/db/schema";
+import { db } from "@aether-mailer/server/db";
+import { gitProvider, member } from "@aether-mailer/server/db/schema";
 import {
 	type GitProviderAdapter,
 	type GitProviderCapabilityMatrix,
@@ -12,7 +12,7 @@ import {
 	getGitProviderAdapter,
 	gitProviderAuthorizationMessages,
 	gitProviderLabels,
-} from "@zenthcloud/server/utils/providers";
+} from "@aether-mailer/server/utils/providers";
 import { TRPCError } from "@trpc/server";
 import { and, eq } from "drizzle-orm";
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Output AI usage guide for @zenthcloud/kumo
+ * Output AI usage guide for @aether-mailer/kumo
  * Usage: kumo ai
  */
 
@@ -21,7 +21,7 @@ export function ai(): void {
     console.log(content);
   } catch {
     console.error(
-      "Could not read ai/USAGE.md. Make sure you are running this from an installed @zenthcloud/kumo package.",
+      "Could not read ai/USAGE.md. Make sure you are running this from an installed @aether-mailer/kumo package.",
     );
     process.exit(1);
   }

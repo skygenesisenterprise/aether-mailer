@@ -7,9 +7,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/csr"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/helpers"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/initca"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/csr"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/initca"
 )
 
 func TestEncodePEM(t *testing.T) {

@@ -152,7 +152,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.account.zone.email.routing.config.update"
+            "com.aether-mailer.api.account.zone.email.routing.config.update"
           ]
         },
         "x-cfPlanAvailability": {

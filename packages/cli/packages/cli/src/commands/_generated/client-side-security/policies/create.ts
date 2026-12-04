@@ -40,7 +40,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		.option("expression", {
 			type: "string",
 			description:
-				"The expression which must match for the policy to be applied, using the Zenthcloud Firewall rule expression syntax",
+				"The expression which must match for the policy to be applied, using the AetherMailer Firewall rule expression syntax",
 		})
 		.option("value", {
 			type: "string",
@@ -77,7 +77,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf client-side-security policies create",
 						method: "POST",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${argv.zone ?? argv.zoneId ?? "<zone>"}/page_shield/policies`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${argv.zone ?? argv.zoneId ?? "<zone>"}/page_shield/policies`,
 						pathParams: {
 							"zone-id": String(argv.zone ?? argv["zone-id"] ?? ""),
 						},
@@ -144,7 +144,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 				if (argv["expression"] === undefined) {
 					argv["expression"] = await promptForRequiredField(
 						"expression",
-						"The expression which must match for the policy to be applied, using the Zenthcloud Firewall rule expression syntax"
+						"The expression which must match for the policy to be applied, using the AetherMailer Firewall rule expression syntax"
 					);
 				}
 				if (argv["value"] === undefined) {

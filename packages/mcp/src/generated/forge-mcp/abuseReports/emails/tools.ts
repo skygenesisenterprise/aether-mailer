@@ -4,7 +4,7 @@
 import { OPERATION, type Tool, encodePath } from "../../_/tool.js";
 import {
   abuse$$reports_AuthErrorResponse,
-  abuse$$reports_ZenthcloudAPIErrorResponse,
+  abuse$$reports_AetherMailerAPIErrorResponse,
   abuse$$reports_ErrorMessage,
   abuse$$reports_Message,
   abuse$$reports_ResultInfo,
@@ -30,7 +30,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud Account ID",
+              "description": "AetherMailer Account ID",
               "type": "string"
             },
             "report_id": {
@@ -246,7 +246,7 @@ export const tools: readonly Tool[] = [
             "$ref": "#/$defs/abuse-reports_UnauthorizedErrorResponse"
           },
           "403": {
-            "$ref": "#/$defs/abuse-reports_ZenthcloudAPIErrorResponse"
+            "$ref": "#/$defs/abuse-reports_AetherMailerAPIErrorResponse"
           },
           "500": {
             "properties": {
@@ -274,7 +274,7 @@ export const tools: readonly Tool[] = [
         },
         $defs: {
           "abuse-reports_AuthErrorResponse": abuse$$reports_AuthErrorResponse,
-          "abuse-reports_ZenthcloudAPIErrorResponse": abuse$$reports_ZenthcloudAPIErrorResponse,
+          "abuse-reports_AetherMailerAPIErrorResponse": abuse$$reports_AetherMailerAPIErrorResponse,
           "abuse-reports_EmailListItem": abuse$$reports_EmailListItem,
           "abuse-reports_ErrorMessage": abuse$$reports_ErrorMessage,
           "abuse-reports_Message": abuse$$reports_Message,
@@ -294,7 +294,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud Account ID",
+              "description": "AetherMailer Account ID",
               "type": "string"
             },
             "report_id": {
@@ -369,14 +369,14 @@ export const tools: readonly Tool[] = [
             "$ref": "#/$defs/abuse-reports_UnauthorizedErrorResponse"
           },
           "403": {
-            "$ref": "#/$defs/abuse-reports_ZenthcloudAPIErrorResponse"
+            "$ref": "#/$defs/abuse-reports_AetherMailerAPIErrorResponse"
           },
           "404": null,
           "500": null
         },
         $defs: {
           "abuse-reports_AuthErrorResponse": abuse$$reports_AuthErrorResponse,
-          "abuse-reports_ZenthcloudAPIErrorResponse": abuse$$reports_ZenthcloudAPIErrorResponse,
+          "abuse-reports_AetherMailerAPIErrorResponse": abuse$$reports_AetherMailerAPIErrorResponse,
           "abuse-reports_EmailListItem": abuse$$reports_EmailListItem,
           "abuse-reports_EmailListResponse": abuse$$reports_EmailListResponse,
           "abuse-reports_ErrorMessage": abuse$$reports_ErrorMessage,

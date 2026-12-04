@@ -1,5 +1,5 @@
 ---
-"@zenthcloud/cli": patch
+"@aether-mailer/cli": patch
 ---
 
 cloud command support

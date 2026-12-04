@@ -20,7 +20,7 @@ import { runWithTelemetry } from "#lib/telemetry/index.js";
 function builder(yargs: Argv<CommonYargsOptions>) {
 	return yargs
 		.usage(
-			"$0 tunnels token get <tunnel-id>\n\nRetrieves the token used to run zenthcloudd and associate it with a specific Zenthcloud Tunnel. Treat the token as a secret."
+			"$0 tunnels token get <tunnel-id>\n\nRetrieves the token used to run aether-mailerd and associate it with a specific AetherMailer Tunnel. Treat the token as a secret."
 		)
 		.positional("tunnel-id", {
 			type: "string",
@@ -38,7 +38,7 @@ type Args = InferArgs<typeof builder>;
 
 const command: CommandModule<CommonYargsOptions, Args> = {
 	command: "get <tunnel-id>",
-	describe: "Get a Zenthcloud Tunnel token",
+	describe: "Get a AetherMailer Tunnel token",
 	builder,
 	handler: async (argv): Promise<void> =>
 		runWithTelemetry(
@@ -55,7 +55,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf tunnels token get",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/cfd_tunnel/${argv["tunnel-id"] == null ? "<tunnel-id>" : encodeURIComponent(String(argv["tunnel-id"]))}/token`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/cfd_tunnel/${argv["tunnel-id"] == null ? "<tunnel-id>" : encodeURIComponent(String(argv["tunnel-id"]))}/token`,
 						pathParams: { "tunnel-id": String(argv["tunnel-id"] ?? "") },
 						bodyKind: "none",
 					});

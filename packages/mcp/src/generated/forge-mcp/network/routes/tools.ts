@@ -24,7 +24,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID",
+              "description": "AetherMailer account ID",
               "type": "string"
             },
             "ip": {
@@ -85,10 +85,10 @@ export const tools: readonly Tool[] = [
       ],
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud One Networks Write",
-          "Zenthcloud One Networks Read",
-          "Zenthcloud Tunnel Write",
-          "Zenthcloud Tunnel Read"
+          "AetherMailer One Networks Write",
+          "AetherMailer One Networks Read",
+          "AetherMailer Tunnel Write",
+          "AetherMailer Tunnel Read"
         ]
       },
       responses: {

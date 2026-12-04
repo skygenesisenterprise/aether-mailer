@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { DatePicker, Popover, Button, type DateRange } from "@zenthcloud/kumo";
+import { DatePicker, Popover, Button, type DateRange } from "@aether-mailer/kumo";
 import { CalendarDotsIcon } from "@phosphor-icons/react";
 
 /**

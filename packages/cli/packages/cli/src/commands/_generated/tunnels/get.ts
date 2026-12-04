@@ -19,7 +19,7 @@ import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
 	return yargs
-		.usage("$0 tunnels get <tunnel-id>\n\nFetches a single Zenthcloud Tunnel.")
+		.usage("$0 tunnels get <tunnel-id>\n\nFetches a single AetherMailer Tunnel.")
 		.positional("tunnel-id", {
 			type: "string",
 			description: "UUID of the tunnel.",
@@ -36,7 +36,7 @@ type Args = InferArgs<typeof builder>;
 
 const command: CommandModule<CommonYargsOptions, Args> = {
 	command: "get <tunnel-id>",
-	describe: "Get a Zenthcloud Tunnel",
+	describe: "Get a AetherMailer Tunnel",
 	builder,
 	handler: async (argv): Promise<void> =>
 		runWithTelemetry(
@@ -53,7 +53,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf tunnels get",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/cfd_tunnel/${argv["tunnel-id"] == null ? "<tunnel-id>" : encodeURIComponent(String(argv["tunnel-id"]))}`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/cfd_tunnel/${argv["tunnel-id"] == null ? "<tunnel-id>" : encodeURIComponent(String(argv["tunnel-id"]))}`,
 						pathParams: { "tunnel-id": String(argv["tunnel-id"] ?? "") },
 						bodyKind: "none",
 					});

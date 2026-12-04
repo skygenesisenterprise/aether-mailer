@@ -36,21 +36,21 @@ interface Fixture {
  * entries in sync with the fixture IDs used by the artifact contract.
  */
 const FIXTURE_ENTRIES = {
-  "root-button": `export { Button } from "@zenthcloud/kumo";`,
-  "subpath-button": `export { Button } from "@zenthcloud/kumo/components/button";`,
-  "root-trio": `export { Button, Dialog, Select } from "@zenthcloud/kumo";`,
+  "root-button": `export { Button } from "@aether-mailer/kumo";`,
+  "subpath-button": `export { Button } from "@aether-mailer/kumo/components/button";`,
+  "root-trio": `export { Button, Dialog, Select } from "@aether-mailer/kumo";`,
   "subpath-trio": `
-      export { Button } from "@zenthcloud/kumo/components/button";
-      export { Dialog } from "@zenthcloud/kumo/components/dialog";
-      export { Select } from "@zenthcloud/kumo/components/select";
+      export { Button } from "@aether-mailer/kumo/components/button";
+      export { Dialog } from "@aether-mailer/kumo/components/dialog";
+      export { Select } from "@aether-mailer/kumo/components/select";
     `,
-  "root-chart": `export { Chart } from "@zenthcloud/kumo";`,
-  "subpath-chart": `export { Chart } from "@zenthcloud/kumo/components/chart";`,
-  "subpath-badge": `export { Badge } from "@zenthcloud/kumo/components/badge";`,
-  "subpath-flow": `export { Flow } from "@zenthcloud/kumo/components/flow";`,
-  "primitive-button": `export * from "@zenthcloud/kumo/primitives/button";`,
-  "primitives-barrel": `export * from "@zenthcloud/kumo/primitives";`,
-  code: `export { ShikiProvider, CodeHighlighted } from "@zenthcloud/kumo/code";`,
+  "root-chart": `export { Chart } from "@aether-mailer/kumo";`,
+  "subpath-chart": `export { Chart } from "@aether-mailer/kumo/components/chart";`,
+  "subpath-badge": `export { Badge } from "@aether-mailer/kumo/components/badge";`,
+  "subpath-flow": `export { Flow } from "@aether-mailer/kumo/components/flow";`,
+  "primitive-button": `export * from "@aether-mailer/kumo/primitives/button";`,
+  "primitives-barrel": `export * from "@aether-mailer/kumo/primitives";`,
+  code: `export { ShikiProvider, CodeHighlighted } from "@aether-mailer/kumo/code";`,
 } satisfies Record<BundleSizeFixtureId, string>;
 
 /** Peer dependencies stay external — consumers always provide these. */

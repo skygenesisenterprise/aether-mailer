@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/certdb"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/certdb/testdb"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb/testdb"
 
 	"github.com/jmoiron/sqlx"
 )

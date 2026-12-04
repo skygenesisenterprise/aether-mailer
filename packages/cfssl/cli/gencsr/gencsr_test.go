@@ -7,7 +7,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/cli"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli"
 )
 
 const (

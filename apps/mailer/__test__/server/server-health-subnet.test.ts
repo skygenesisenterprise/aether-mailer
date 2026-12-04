@@ -1,4 +1,4 @@
-import { getSubnetCapacity } from "@zenthcloud/server/services/server-health";
+import { getSubnetCapacity } from "@aether-mailer/server/services/server-health";
 import { describe, expect, test } from "vitest";
 
 describe("getSubnetCapacity", () => {

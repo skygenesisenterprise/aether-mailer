@@ -119,12 +119,12 @@ const deliverWebhook = async (
 				method: "POST",
 				headers: {
 					"content-type": "application/json",
-					"x-zenthcloud-status-delivery": row.id,
-					"x-zenthcloud-status-event": String(
+					"x-aether-mailer-status-delivery": row.id,
+					"x-aether-mailer-status-event": String(
 						(JSON.parse(payload) as { event?: string }).event ?? "",
 					),
-					"x-zenthcloud-status-timestamp": timestamp,
-					"x-zenthcloud-status-signature": `sha256=${signature}`,
+					"x-aether-mailer-status-timestamp": timestamp,
+					"x-aether-mailer-status-signature": `sha256=${signature}`,
 				},
 				body: payload,
 				signal: AbortSignal.timeout(10_000),

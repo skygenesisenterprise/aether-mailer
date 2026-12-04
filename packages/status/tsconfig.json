@@ -20,8 +20,8 @@
 		"noImplicitReturns": true,
 		"noFallthroughCasesInSwitch": true,
 		"paths": {
-			"@zenthcloud/status": ["./src/index.ts"],
-			"@zenthcloud/status/*": ["./src/*"]
+			"@aether-mailer/status": ["./src/index.ts"],
+			"@aether-mailer/status/*": ["./src/*"]
 		}
 	},
 	"include": ["src/**/*.ts", "scripts/**/*.ts", "esbuild.config.ts"],

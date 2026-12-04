@@ -13,7 +13,7 @@ export const access_app_settings_request: JSONObject = {
       "type": "boolean"
     },
     "skip_interstitial": {
-      "description": "Enables automatic authentication through zenthcloudd.",
+      "description": "Enables automatic authentication through aether-mailerd.",
       "type": "boolean"
     }
   },

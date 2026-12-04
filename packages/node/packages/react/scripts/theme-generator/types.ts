@@ -10,9 +10,9 @@ export type ColorMode = {
   dark: string;
 };
 
-/** Theme-specific color overrides (zenth is required, others are optional) */
+/** Theme-specific color overrides (aether is required, others are optional) */
 export type ThemeColors = {
-  zenth: ColorMode;
+  aether: ColorMode;
   /** @deprecated Legacy theme key kept for migration tooling. */
   kumo?: ColorMode;
   fedramp?: ColorMode;
@@ -45,9 +45,9 @@ export type ColorTokens = {
   [tokenName: string]: TokenDefinition;
 };
 
-/** Theme-specific typography values (zenth is required, others are optional) */
+/** Theme-specific typography values (aether is required, others are optional) */
 export type ThemeTypography = {
-  zenth: string;
+  aether: string;
   /** @deprecated Legacy theme key kept for migration tooling. */
   kumo?: string;
   fedramp?: string;

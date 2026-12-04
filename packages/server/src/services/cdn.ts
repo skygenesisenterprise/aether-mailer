@@ -28,9 +28,9 @@ const isIPInCIDR = (ip: string, cidr: string): boolean => {
 	return (ipInt & mask) === (networkInt & mask);
 };
 
-// Zenthcloud IP ranges
-// https://github.com/skygenesisenterprise/zenthcloud
-const ZENTHCLOUD_IP_RANGES = [
+// AetherMailer IP ranges
+// https://github.com/skygenesisenterprise/aether-mailer
+const AETHER_MAILER_IP_RANGES = [
 	"173.245.48.0/20",
 	"103.21.244.0/22",
 	"103.22.200.0/22",
@@ -642,12 +642,12 @@ const ARVANCLOUD_IP_RANGES = [
 
 const CDN_PROVIDERS: CDNProvider[] = [
 	{
-		name: "zenthcloud",
-		displayName: "Zenthcloud",
+		name: "aether-mailer",
+		displayName: "AetherMailer",
 		checkIp: (ip: string) =>
-			ZENTHCLOUD_IP_RANGES.some((range) => isIPInCIDR(ip, range)),
+			AETHER_MAILER_IP_RANGES.some((range) => isIPInCIDR(ip, range)),
 		warningMessage:
-			"Domain is behind Zenthcloud - actual IP is masked by Zenthcloud proxy",
+			"Domain is behind AetherMailer - actual IP is masked by AetherMailer proxy",
 	},
 	{
 		name: "bunnycdn",

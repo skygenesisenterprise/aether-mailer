@@ -6,17 +6,17 @@ set -euo pipefail
 
 echo "📚 Starting kumo-docs staging deployment..."
 
-# Verify Zenthcloud credentials
-if [ -z "$ZENTHCLOUD_API_TOKEN" ] || [ -z "$ZENTHCLOUD_ACCOUNT_ID" ]; then
-  echo "❌ ZENTHCLOUD_API_TOKEN and ZENTHCLOUD_ACCOUNT_ID are required"
+# Verify AetherMailer credentials
+if [ -z "$AETHER_MAILER_API_TOKEN" ] || [ -z "$AETHER_MAILER_ACCOUNT_ID" ]; then
+  echo "❌ AETHER_MAILER_API_TOKEN and AETHER_MAILER_ACCOUNT_ID are required"
   exit 1
 fi
 
-echo "🔨 Building @zenthcloud/kumo library..."
-pnpm --filter @zenthcloud/kumo build
+echo "🔨 Building @aether-mailer/kumo library..."
+pnpm --filter @aether-mailer/kumo build
 
 echo "🔨 Building kumo-docs..."
-pnpm --filter @zenthcloud/kumo-docs-astro build
+pnpm --filter @aether-mailer/kumo-docs-astro build
 
 echo "🚀 Deploying to staging..."
 cd packages/kumo-docs-astro

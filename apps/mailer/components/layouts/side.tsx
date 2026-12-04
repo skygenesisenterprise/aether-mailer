@@ -759,8 +759,8 @@ export default function Page({ children, pageTitle }: Props) {
 	const router = useRouter();
 	const { data: auth } = api.user.get.useQuery();
 	const { data: permissions } = api.user.getPermissions.useQuery();
-	const { data: zenthcloudVersion } =
-		api.settings.getZenthcloudVersion.useQuery();
+	const { data: aether-mailerVersion } =
+		api.settings.getAetherMailerVersion.useQuery();
 	const { data: whitelabeling } = api.whitelabeling.get.useQuery(undefined, {
 		staleTime: 5 * 60 * 1000,
 		refetchOnWindowFocus: false,
@@ -805,9 +805,9 @@ export default function Page({ children, pageTitle }: Props) {
 
 	// Pages without a navigation entry still deserve a location in the header.
 	// `DashboardLayout` falls back to the generic app name for unknown routes,
-	// which we ignore so we never show a meaningless "Zenthcloud" crumb.
+	// which we ignore so we never show a meaningless "AetherMailer" crumb.
 	const standaloneTitle =
-		!activeNavigation && pageTitle && pageTitle !== "Zenthcloud"
+		!activeNavigation && pageTitle && pageTitle !== "AetherMailer"
 			? pageTitle
 			: undefined;
 
@@ -898,9 +898,9 @@ export default function Page({ children, pageTitle }: Props) {
 						{/* Cloud surfaces its own product version elsewhere. Self-hosted and
 						    the operator console both show the build version under the account
 						    block. */}
-						{environment !== "cloud" && zenthcloudVersion && (
+						{environment !== "cloud" && aether-mailerVersion && (
 							<div className="px-3 text-xs text-muted-foreground text-center group-data-[collapsible=icon]:hidden">
-								Version {zenthcloudVersion}
+								Version {aether-mailerVersion}
 							</div>
 						)}
 					</SidebarMenu>
@@ -961,10 +961,10 @@ export default function Page({ children, pageTitle }: Props) {
 								<NotificationsButton />
 								<Button variant="ghost" size="icon" asChild>
 									<Link
-										href="https://github.com/skygenesisenterprise/zenthcloud"
+										href="https://github.com/skygenesisenterprise/aether-mailer"
 										target="_blank"
 										rel="noopener noreferrer"
-										aria-label="Zenthcloud on GitHub"
+										aria-label="AetherMailer on GitHub"
 									>
 										<GithubIcon className="size-4" />
 									</Link>

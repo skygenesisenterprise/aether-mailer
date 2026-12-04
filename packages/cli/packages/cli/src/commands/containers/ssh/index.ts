@@ -5,8 +5,8 @@ import {
 	OpenAPI,
 	shouldUseStdio,
 	sshCommand,
-} from "@zenthcloud/containers-shared";
-import { getZenthcloudApiBaseUrl } from "@zenthcloud/workers-utils";
+} from "@aether-mailer/containers-shared";
+import { getAetherMailerApiBaseUrl } from "@aether-mailer/workers-utils";
 import { USER_AGENT } from "../../../version.js";
 import type { CommonYargsOptions, InferArgs } from "#lib/cli-types.js";
 import type { Argv, CommandModule } from "yargs";
@@ -65,7 +65,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 		configureOpenAPIForContainerPull(
 			accountId,
 			authToken,
-			getZenthcloudApiBaseUrl(complianceConfig)
+			getAetherMailerApiBaseUrl(complianceConfig)
 		);
 		await sshCommand(
 			{

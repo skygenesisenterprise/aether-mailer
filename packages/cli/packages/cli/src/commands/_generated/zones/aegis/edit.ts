@@ -17,7 +17,7 @@ import { runWithTelemetry } from "#lib/telemetry/index.js";
 function builder(yargs: Argv<CommonYargsOptions>) {
 	return yargs
 		.usage(
-			"$0 zones aegis edit\n\nAegis provides dedicated egress IPs (from Zenthcloud to your origin) for your layer 7 WAF and CDN services. The egress IPs are reserved exclusively for your account so that you can increase your origin security by only allowing traffic from a small list of IP addresses."
+			"$0 zones aegis edit\n\nAegis provides dedicated egress IPs (from AetherMailer to your origin) for your layer 7 WAF and CDN services. The egress IPs are reserved exclusively for your account so that you can increase your origin security by only allowing traffic from a small list of IP addresses."
 		)
 		.option("value-enabled", {
 			type: "boolean",
@@ -26,7 +26,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		.option("value-pool-id", {
 			type: "string",
 			description:
-				"Egress pool id which refers to a grouping of dedicated egress IPs through which Zenthcloud will connect to origin.",
+				"Egress pool id which refers to a grouping of dedicated egress IPs through which AetherMailer will connect to origin.",
 		})
 		.option("dry-run", {
 			type: "boolean",
@@ -59,7 +59,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf zones aegis edit",
 						method: "PATCH",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${argv.zone ?? argv.zoneId ?? "<zone>"}/settings/aegis`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${argv.zone ?? argv.zoneId ?? "<zone>"}/settings/aegis`,
 						pathParams: {
 							"zone-id": String(argv.zone ?? argv["zone-id"] ?? ""),
 						},

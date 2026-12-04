@@ -3,10 +3,10 @@ package scan
 import (
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/cli"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli"
 )
 
-var hosts = []string{"www.zenthcloud.com", "google.com"}
+var hosts = []string{"www.aether-mailer.com", "google.com"}
 
 func TestScanMain(t *testing.T) {
 	err := scanMain(hosts, cli.Config{})
@@ -14,7 +14,7 @@ func TestScanMain(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	err = scanMain(nil, cli.Config{Hostname: "www.zenthcloud.com, google.com", List: true})
+	err = scanMain(nil, cli.Config{Hostname: "www.aether-mailer.com, google.com", List: true})
 	if err != nil {
 		t.Fatal(err)
 	}

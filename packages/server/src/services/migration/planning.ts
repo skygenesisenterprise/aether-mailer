@@ -117,7 +117,7 @@ function statusForResource(
     default:
       break;
   }
-  if (direction === "zenthcloud-to-dokploy") {
+  if (direction === "aether-mailer-to-dokploy") {
     return {
       status: "to-verify",
       reason: "Export equivalence must be verified against declared Dokploy version.",

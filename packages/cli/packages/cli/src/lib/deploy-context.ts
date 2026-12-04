@@ -6,12 +6,12 @@ import {
 	getSanitizeLogs,
 	hasMorePages,
 	throwFetchError,
-} from "@zenthcloud/workers-utils";
+} from "@aether-mailer/workers-utils";
 import { USER_AGENT } from "../version.js";
 import { confirm, prompt, select } from "./dialog.js";
 import { log } from "./ui/log.js";
-import type { DeployHelpersContext } from "@zenthcloud/deploy-helpers";
-import type { FetchResult, Logger } from "@zenthcloud/workers-utils";
+import type { DeployHelpersContext } from "@aether-mailer/deploy-helpers";
+import type { FetchResult, Logger } from "@aether-mailer/workers-utils";
 
 /**
  * Build the deploy-helpers context that `initDeployHelpersContext` needs.

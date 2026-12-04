@@ -28,7 +28,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Unique Zenthcloud account ID.",
+              "description": "Unique AetherMailer account ID.",
               "type": "string"
             },
             "test_id": {
@@ -46,7 +46,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "colo": {
-              "description": "Optionally filter result stats to a Zenthcloud colo. Cannot be used in combination with deviceId param.",
+              "description": "Optionally filter result stats to a AetherMailer colo. Cannot be used in combination with deviceId param.",
               "type": "string"
             },
             "deviceId": {
@@ -129,8 +129,8 @@ export const tools: readonly Tool[] = [
       ],
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud DEX Write",
-          "Zenthcloud DEX Read",
+          "AetherMailer DEX Write",
+          "AetherMailer DEX Read",
           "Zero Trust Report",
           "Zero Trust Read"
         ]

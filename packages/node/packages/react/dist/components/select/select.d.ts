@@ -35,7 +35,7 @@ export declare const KUMO_SELECT_STYLING: {
         readonly height: 36;
         readonly paddingX: 12;
         readonly borderRadius: 8;
-        readonly background: "bg-zenth-control";
+        readonly background: "bg-aether-control";
         readonly text: "text-color-surface";
         readonly ring: "color-border";
         readonly fontSize: 16;
@@ -60,8 +60,8 @@ export declare const KUMO_SELECT_STYLING: {
         };
     };
     readonly popup: {
-        readonly background: "bg-zenth-base";
-        readonly ring: "border-zenth-line";
+        readonly background: "bg-aether-base";
+        readonly ring: "border-aether-line";
         readonly borderRadius: 8;
         readonly padding: 6;
     };

@@ -114,7 +114,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.token.create"
+            "com.aether-mailer.api.token.create"
           ]
         },
         "x-cfPlanAvailability": {
@@ -205,7 +205,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.token.delete"
+            "com.aether-mailer.api.token.delete"
           ]
         },
         "x-cfPlanAvailability": {
@@ -296,7 +296,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.token.read"
+            "com.aether-mailer.api.token.read"
           ]
         },
         "x-cfPlanAvailability": {
@@ -419,7 +419,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.token.list"
+            "com.aether-mailer.api.token.list"
           ]
         },
         "x-cfPlanAvailability": {
@@ -511,7 +511,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.token.update"
+            "com.aether-mailer.api.token.update"
           ]
         },
         "x-cfPlanAvailability": {
@@ -619,7 +619,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.token.update"
+            "com.aether-mailer.api.token.update"
           ]
         },
         "x-cfPlanAvailability": {

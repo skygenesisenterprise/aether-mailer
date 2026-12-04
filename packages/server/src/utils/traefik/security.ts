@@ -1,4 +1,4 @@
-import type { Security } from "@zenthcloud/server/services/security";
+import type { Security } from "@aether-mailer/server/services/security";
 import * as bcrypt from "bcrypt";
 import type { ApplicationNested } from "../builders";
 import {

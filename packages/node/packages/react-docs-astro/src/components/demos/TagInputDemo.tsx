@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { Button, TagInput } from "@zenthcloud/kumo";
+import { Button, TagInput } from "@aether-mailer/kumo";
 
 export function TagInputDemo() {
-  const [recipients, setRecipients] = useState(["ava@zenthcloud.com"]);
+  const [recipients, setRecipients] = useState(["ava@aether-mailer.com"]);
   return (
     <TagInput
       label="Recipients"

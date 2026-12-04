@@ -3,7 +3,7 @@ import {
 	getTunnelToken,
 	resolveTunnelId,
 } from "../../../commands/tunnels/run/client.js";
-import type { Zenthcloud } from "../../../lib/auth.js";
+import type { AetherMailer } from "../../../lib/auth.js";
 import getTunnelTokenOperation from "#operations/tunnels/token/get.js";
 
 const UUID = "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415";
@@ -11,13 +11,13 @@ const UUID = "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415";
 function makeClient(overrides: {
 	list?: (request: unknown) => Promise<unknown>;
 	token?: (request: unknown) => Promise<unknown>;
-}): Zenthcloud {
+}): AetherMailer {
 	const list = overrides.list ?? vi.fn();
 	const token = overrides.token ?? vi.fn();
 	return {
 		send: (operation: unknown, request: unknown) =>
 			operation === getTunnelTokenOperation ? token(request) : list(request),
-	} as unknown as Zenthcloud;
+	} as unknown as AetherMailer;
 }
 
 describe("resolveTunnelId", () => {

@@ -1,19 +1,19 @@
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import { runZenthcloudd } from "../../../commands/zenthcloudd.js";
+import { runAetherMailerd } from "../../../commands/aether-mailerd.js";
 import { runCf } from "../../helpers/run-cf.js";
 
-vi.mock("../../../commands/zenthcloudd.js", async (importOriginal) => ({
+vi.mock("../../../commands/aether-mailerd.js", async (importOriginal) => ({
 	...(await importOriginal<Record<string, unknown>>()),
-	runZenthcloudd: vi.fn(),
+	runAetherMailerd: vi.fn(),
 }));
 
 describe("cf tunnels diag", () => {
 	beforeEach(() => {
-		vi.mocked(runZenthcloudd).mockReset();
-		vi.mocked(runZenthcloudd).mockResolvedValue(0);
+		vi.mocked(runAetherMailerd).mockReset();
+		vi.mocked(runAetherMailerd).mockResolvedValue(0);
 	});
 
-	it("forwards targeting and exclusion options in zenthcloudd scope", async () => {
+	it("forwards targeting and exclusion options in aether-mailerd scope", async () => {
 		const result = await runCf([
 			"tunnels",
 			"diag",
@@ -22,13 +22,13 @@ describe("cf tunnels diag", () => {
 			"--diag-container-id",
 			"connector",
 			"--diag-pod-id",
-			"zenthcloudd-0",
+			"aether-mailerd-0",
 			"--no-diag-logs",
 			"--no-diag-network",
 		]);
 
 		expect(result.exitCode).toBe(0);
-		expect(runZenthcloudd).toHaveBeenCalledWith([
+		expect(runAetherMailerd).toHaveBeenCalledWith([
 			"tunnel",
 			"diag",
 			"--metrics",
@@ -36,16 +36,16 @@ describe("cf tunnels diag", () => {
 			"--diag-container-id",
 			"connector",
 			"--diag-pod-id",
-			"zenthcloudd-0",
+			"aether-mailerd-0",
 			"--no-diag-logs",
 			"--no-diag-network",
 		]);
 	});
 
-	it("rejects local mode before starting zenthcloudd", async () => {
+	it("rejects local mode before starting aether-mailerd", async () => {
 		await expect(runCf(["tunnels", "diag", "--local"])).rejects.toThrow(
 			"--local is not supported by cf tunnels diag."
 		);
-		expect(runZenthcloudd).not.toHaveBeenCalled();
+		expect(runAetherMailerd).not.toHaveBeenCalled();
 	});
 });

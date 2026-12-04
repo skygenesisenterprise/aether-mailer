@@ -9,7 +9,7 @@
 		"moduleResolution": "bundler",
 		"paths": {
 			"@/*": ["./*"],
-			"@zenthcloud/server/*": ["../../packages/server/src/*"]
+			"@aether-mailer/server/*": ["../../packages/server/src/*"]
 		}
 	},
 	"include": ["next-env.d.ts", "./server/**/*"]

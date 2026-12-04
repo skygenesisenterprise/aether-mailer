@@ -1,15 +1,15 @@
 import { readFile, stat, utimes } from "node:fs/promises";
 import path from "node:path";
-import * as runtimeTypes from "@zenthcloud/runtime-types";
-import { runInTempDir, seed } from "@zenthcloud/workers-utils/test-helpers";
+import * as runtimeTypes from "@aether-mailer/runtime-types";
+import { runInTempDir, seed } from "@aether-mailer/workers-utils/test-helpers";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { captureOutput } from "../helpers/capture-output.js";
 import { runCf } from "../helpers/run-cf.js";
 
 const RUNTIME_TYPES_MARKER = "// Begin mocked runtime types";
-const TYPES_PATH = path.join(".zenthcloud", "types", "index.d.ts");
+const TYPES_PATH = path.join(".aether-mailer", "types", "index.d.ts");
 
-vi.mock("@zenthcloud/runtime-types", () => ({
+vi.mock("@aether-mailer/runtime-types", () => ({
 	RUNTIME_TYPES_MARKER: "// Begin mocked runtime types",
 	generateRuntimeTypes: vi.fn(),
 }));
@@ -42,7 +42,7 @@ describe("cf workers types", () => {
 	});
 
 	it("generates inferred and runtime types by default", async () => {
-		await seed({ "zenthcloud.config.ts": workerConfig() });
+		await seed({ "aether-mailer.config.ts": workerConfig() });
 
 		await runCf(["workers", "types"]);
 
@@ -53,7 +53,7 @@ describe("cf workers types", () => {
 		});
 		const generated = await readFile(TYPES_PATH, "utf8");
 		expect(generated).toContain('import("cf/config").UnwrapConfig');
-		expect(generated).toContain('import("../../zenthcloud.config").default');
+		expect(generated).toContain('import("../../aether-mailer.config").default');
 		expect(generated).toContain("// Runtime types header");
 		expect(generated).toContain(RUNTIME_TYPES_MARKER);
 		expect(generated).toContain("declare const runtimeBinding: Fetcher;");
@@ -61,7 +61,7 @@ describe("cf workers types", () => {
 	});
 
 	it("omits runtime types when --include-runtime=false", async () => {
-		await seed({ "zenthcloud.config.ts": workerConfig() });
+		await seed({ "aether-mailer.config.ts": workerConfig() });
 
 		await runCf(["workers", "types", "--include-runtime", "false"]);
 
@@ -73,7 +73,7 @@ describe("cf workers types", () => {
 
 	it("passes the existing declaration to the runtime-types cache", async () => {
 		await seed({
-			"zenthcloud.config.ts": workerConfig(),
+			"aether-mailer.config.ts": workerConfig(),
 			[TYPES_PATH]: "existing declaration",
 		});
 
@@ -85,7 +85,7 @@ describe("cf workers types", () => {
 	});
 
 	it("does not rewrite unchanged output", async () => {
-		await seed({ "zenthcloud.config.ts": workerConfig() });
+		await seed({ "aether-mailer.config.ts": workerConfig() });
 		await runCf(["workers", "types"]);
 		const unchangedTime = new Date("2020-01-01T00:00:00.000Z");
 		await utimes(TYPES_PATH, unchangedTime, unchangedTime);
@@ -97,7 +97,7 @@ describe("cf workers types", () => {
 
 	it("uses --mode when evaluating function-form config", async () => {
 		await seed({
-			"zenthcloud.config.ts": `export default ({ mode }) => ({
+			"aether-mailer.config.ts": `export default ({ mode }) => ({
 	worker: {
 		name: "example-worker",
 		compatibilityDate: mode === "staging" ? "2026-09-02" : "2026-09-01",
@@ -112,17 +112,17 @@ describe("cf workers types", () => {
 		);
 	});
 
-	it("requires zenthcloud.config.ts", async () => {
+	it("requires aether-mailer.config.ts", async () => {
 		await expect(runCf(["workers", "types"])).rejects.toThrow(
-			"zenthcloud.config.ts is required by cf workers types."
+			"aether-mailer.config.ts is required by cf workers types."
 		);
 	});
 
 	it("requires a Worker definition", async () => {
-		await seed({ "zenthcloud.config.ts": "export default {};" });
+		await seed({ "aether-mailer.config.ts": "export default {};" });
 
 		await expect(runCf(["workers", "types"])).rejects.toThrow(
-			"zenthcloud.config.ts must define a Worker to generate types."
+			"aether-mailer.config.ts must define a Worker to generate types."
 		);
 	});
 

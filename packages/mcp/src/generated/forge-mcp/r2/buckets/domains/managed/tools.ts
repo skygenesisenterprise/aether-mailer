@@ -44,7 +44,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID that owns the R2 resource.",
+              "description": "AetherMailer account ID that owns the R2 resource.",
               "type": "string"
             },
             "bucket_name": {
@@ -100,7 +100,7 @@ export const tools: readonly Tool[] = [
       extensions: {
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.edge.r2.bucket.read"
+            "com.aether-mailer.edge.r2.bucket.read"
           ]
         }
       },
@@ -167,7 +167,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID that owns the R2 resource.",
+              "description": "AetherMailer account ID that owns the R2 resource.",
               "type": "string"
             },
             "bucket_name": {
@@ -228,7 +228,7 @@ export const tools: readonly Tool[] = [
       extensions: {
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.edge.r2.bucket.write"
+            "com.aether-mailer.edge.r2.bucket.write"
           ]
         }
       },

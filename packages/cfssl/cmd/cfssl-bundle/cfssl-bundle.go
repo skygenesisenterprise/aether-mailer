@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/cli"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/cli/bundle"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/config"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli/bundle"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/config"
 )
 
 // main defines the bundle usage and registers all defined commands and flags.

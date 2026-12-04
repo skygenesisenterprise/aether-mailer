@@ -57,7 +57,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf radar origins get",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${argv["slug"] == null ? "<slug>" : encodeURIComponent(String(argv["slug"]))}`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${argv["slug"] == null ? "<slug>" : encodeURIComponent(String(argv["slug"]))}`,
 						pathParams: { slug: String(argv["slug"] ?? "") },
 						query: queryParams,
 						bodyKind: "none",

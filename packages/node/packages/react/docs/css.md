@@ -1,6 +1,6 @@
-# ZenthCloud CSS Design System
+# AetherMailer CSS Design System
 
-`@zenthcloud/react` ships its own design system: tokens, light/dark themes, a
+`@aether-mailer/react` ships its own design system: tokens, light/dark themes, a
 compiled stylesheet, and scoped component styles. Components are built with
 Tailwind CSS v4 internally, but **consuming applications do not need Tailwind**.
 
@@ -8,14 +8,14 @@ Tailwind CSS v4 internally, but **consuming applications do not need Tailwind**.
 
 ```tsx
 // app entry point (Next.js root layout, Vite main.tsx, etc.)
-import "@zenthcloud/react/styles.css";
+import "@aether-mailer/react/styles.css";
 ```
 
 That single import contains:
 
-- design tokens (`--color-zenth-*`, `--text-color-zenth-*`, spacing, radius,
+- design tokens (`--color-aether-*`, `--text-color-aether-*`, spacing, radius,
   shadows, motion, z-index);
-- light and dark themes driven by `data-zenth-mode`;
+- light and dark themes driven by `data-aether-mode`;
 - base, accessibility and animation layers;
 - every utility class used by the compiled components;
 - component styles for portals, skeletons, code blocks, date pickers and
@@ -33,7 +33,7 @@ src/styles/
 ├── tailwind.css               # raw entry for apps that already use Tailwind
 ├── core/
 │   ├── reset.css              # scoped reset (never global html/body)
-│   ├── base.css               # color-scheme, .zenth-root surface
+│   ├── base.css               # color-scheme, .aether-root surface
 │   ├── accessibility.css      # focus rings, cursor, sr-only, reduced motion
 │   └── animations.css         # keyframes + animation utilities
 ├── tokens/
@@ -48,11 +48,11 @@ src/styles/
 ├── themes/
 │   ├── light.css              # explicit light-mode values (generated)
 │   └── dark.css               # explicit dark-mode values (generated)
-├── theme-zenth.css            # base semantic tokens (generated)
+├── theme-aether.css            # base semantic tokens (generated)
 ├── theme-fedramp.css          # optional FedRAMP theme (generated)
 ├── theme-kumo.css             # deprecated legacy aliases (generated)
 ├── components/                # non-utility component styles
-├── utilities/                 # internal `zenth-` utilities
+├── utilities/                 # internal `aether-` utilities
 └── compat/kumo.css            # temporary `kumo-*` bridge
 ```
 
@@ -63,12 +63,12 @@ color tokens. Run `pnpm codegen:themes` after changing it.
 
 | Import                                       | Content                                       |
 | -------------------------------------------- | --------------------------------------------- |
-| `@zenthcloud/react/styles.css`               | Everything (recommended, no Tailwind needed)  |
-| `@zenthcloud/react/tokens.css`               | Tokens only, no component styles or utilities |
-| `@zenthcloud/react/themes/light.css`         | Light-mode token values                       |
-| `@zenthcloud/react/themes/dark.css`          | Dark-mode token values                        |
-| `@zenthcloud/react/styles/tailwind`          | Raw Tailwind v4 entry (no preflight)          |
-| `@zenthcloud/react/styles/standalone`        | Deprecated alias of `styles.css`              |
+| `@aether-mailer/react/styles.css`               | Everything (recommended, no Tailwind needed)  |
+| `@aether-mailer/react/tokens.css`               | Tokens only, no component styles or utilities |
+| `@aether-mailer/react/themes/light.css`         | Light-mode token values                       |
+| `@aether-mailer/react/themes/dark.css`          | Dark-mode token values                        |
+| `@aether-mailer/react/styles/tailwind`          | Raw Tailwind v4 entry (no preflight)          |
+| `@aether-mailer/react/styles/standalone`        | Deprecated alias of `styles.css`              |
 
 All files are present in `dist/styles/` in the published package.
 
@@ -76,10 +76,10 @@ All files are present in `dist/styles/` in the published package.
 
 ### Light and dark mode
 
-Set `data-zenth-mode` on `<html>` (or any subtree):
+Set `data-aether-mode` on `<html>` (or any subtree):
 
 ```html
-<html data-zenth-mode="dark">
+<html data-aether-mode="dark">
   <body>
     ...
   </body>
@@ -90,19 +90,19 @@ The legacy `data-mode="dark"` attribute is still supported.
 
 ### Applying the application surface
 
-The library never resets `html` or `body`. To get the ZenthCloud canvas,
+The library never resets `html` or `body`. To get the AetherMailer canvas,
 foreground color and typography, opt in with the root class:
 
 ```tsx
-<main className="zenth-root">{children}</main>
+<main className="aether-root">{children}</main>
 ```
 
-or `data-zenth-root` on an element.
+or `data-aether-root` on an element.
 
 ### Optional themes
 
 ```html
-<html data-zenth-theme="fedramp" data-zenth-mode="dark">
+<html data-aether-theme="fedramp" data-aether-mode="dark">
 ```
 
 ## Customizing tokens
@@ -112,11 +112,11 @@ edited:
 
 ```css
 :root {
-  --color-zenth-brand: #0f62fe;
-  --color-zenth-brand-hover: #0043ce;
-  --radius-zenth-lg: 0.625rem;
-  --font-zenth-sans: "IBM Plex Sans", system-ui, sans-serif;
-  --shadow-zenth-md: 0 4px 12px -2px rgb(0 0 0 / 0.12);
+  --color-aether-brand: #0f62fe;
+  --color-aether-brand-hover: #0043ce;
+  --radius-aether-lg: 0.625rem;
+  --font-aether-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --shadow-aether-md: 0 4px 12px -2px rgb(0 0 0 / 0.12);
 }
 ```
 
@@ -125,7 +125,7 @@ buttons, focus rings, links, badges, and every other component.
 
 ### Token reference
 
-Color (`--color-zenth-*`):
+Color (`--color-aether-*`):
 
 `background`, `canvas`, `surface`, `surface-elevated`, `surface-muted`,
 `base`, `elevated`, `recessed`, `tint`, `contrast`, `overlay`, `control`,
@@ -135,7 +135,7 @@ Color (`--color-zenth-*`):
 `danger-tint`, `disabled`, `shadow-edge`, `shadow-drop`, `arrow-edge`,
 `arrow-stroke`.
 
-Text (`--text-color-zenth-*`):
+Text (`--text-color-aether-*`):
 
 `foreground`, `default`, `strong`, `subtle`, `muted`, `inactive`,
 `placeholder`, `disabled`, `inverse`, `brand`, `link`, `info`, `success`,
@@ -143,18 +143,18 @@ Text (`--text-color-zenth-*`):
 
 Sizing and motion:
 
-- `--spacing-zenth-{none,3xs,2xs,xs,sm,md,lg,xl,2xl,3xl}`
-- `--spacing-zenth-control-{xs,sm,md,lg}`
-- `--radius-zenth-{none,xs,sm,md,lg,xl,2xl,pill}`
-- `--shadow-zenth-{none,xs,sm,md,lg,overlay}`
-- `--motion-zenth-duration-*` and `--motion-zenth-ease-*`
-- `--z-index-zenth-*`
+- `--spacing-aether-{none,3xs,2xs,xs,sm,md,lg,xl,2xl,3xl}`
+- `--spacing-aether-control-{xs,sm,md,lg}`
+- `--radius-aether-{none,xs,sm,md,lg,xl,2xl,pill}`
+- `--shadow-aether-{none,xs,sm,md,lg,overlay}`
+- `--motion-aether-duration-*` and `--motion-aether-ease-*`
+- `--z-index-aether-*`
 
 ## Next.js (App Router)
 
 ```tsx
 // app/layout.tsx
-import "@zenthcloud/react/styles.css";
+import "@aether-mailer/react/styles.css";
 
 export default function RootLayout({
   children,
@@ -162,8 +162,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-zenth-mode="light">
-      <body className="zenth-root">{children}</body>
+    <html lang="en" data-aether-mode="light">
+      <body className="aether-root">{children}</body>
     </html>
   );
 }
@@ -176,7 +176,7 @@ are styled by the same stylesheet, including dark mode.
 
 ```tsx
 // src/main.tsx
-import "@zenthcloud/react/styles.css";
+import "@aether-mailer/react/styles.css";
 import { createRoot } from "react-dom/client";
 import App from "./App";
 
@@ -186,12 +186,12 @@ createRoot(document.getElementById("root")!).render(<App />);
 ## Using the optional Tailwind pipeline
 
 If the host app already uses Tailwind CSS v4 and wants the library's `@theme`
-tokens (to reuse `bg-zenth-*` utilities in app code), import the raw entry
+tokens (to reuse `bg-aether-*` utilities in app code), import the raw entry
 before `tailwindcss`:
 
 ```css
-@source "../node_modules/@zenthcloud/react/dist/**/*.{js,jsx,ts,tsx}";
-@import "@zenthcloud/react/styles/tailwind";
+@source "../node_modules/@aether-mailer/react/dist/**/*.{js,jsx,ts,tsx}";
+@import "@aether-mailer/react/styles/tailwind";
 @import "tailwindcss";
 ```
 
@@ -201,18 +201,18 @@ This is optional. `styles.css` is enough for every component.
 
 | Before                          | After                              |
 | ------------------------------- | ---------------------------------- |
-| `--color-kumo-base`             | `--color-zenth-base`               |
-| `--text-color-kumo-default`     | `--text-color-zenth-default`       |
-| `bg-kumo-base`                  | `bg-zenth-base`                    |
-| `text-kumo-subtle`              | `text-zenth-subtle`                |
-| `[data-kumo-component]`         | `[data-zenth-component]`           |
-| `data-mode="dark"`              | `data-zenth-mode="dark"` (supported) |
-| `@zenthcloud/kumo/styles`       | `@zenthcloud/react/styles.css`     |
-| `@zenthcloud/kumo/styles/standalone` | `@zenthcloud/react/styles.css` |
+| `--color-kumo-base`             | `--color-aether-base`               |
+| `--text-color-kumo-default`     | `--text-color-aether-default`       |
+| `bg-kumo-base`                  | `bg-aether-base`                    |
+| `text-kumo-subtle`              | `text-aether-subtle`                |
+| `[data-kumo-component]`         | `[data-aether-component]`           |
+| `data-mode="dark"`              | `data-aether-mode="dark"` (supported) |
+| `@aether-mailer/kumo/styles`       | `@aether-mailer/react/styles.css`     |
+| `@aether-mailer/kumo/styles/standalone` | `@aether-mailer/react/styles.css` |
 
 Compatibility is intentional and temporary:
 
-- `kumo-*` variables alias `zenth-*` tokens (`theme-kumo.css` and
+- `kumo-*` variables alias `aether-*` tokens (`theme-kumo.css` and
   `compat/kumo.css`);
 - `[data-kumo-component]` / `[data-kumo-part]` still receive focus and cursor
   affordances;
@@ -224,12 +224,12 @@ unchanged for API stability.
 
 ## Accessibility guarantees
 
-- keyboard focus rings use `--color-zenth-focus` and stay visible even when the
+- keyboard focus rings use `--color-aether-focus` and stay visible even when the
   host app resets outlines;
 - cursor affordances are scoped to library attributes;
 - `prefers-reduced-motion` shortens or disables animations;
 - `forced-colors` mode keeps focus visible;
-- `.zenth-sr-only` provides a scoped screen-reader-only utility.
+- `.aether-sr-only` provides a scoped screen-reader-only utility.
 
 ## Verifying a build
 

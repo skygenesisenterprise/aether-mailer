@@ -24,7 +24,7 @@ export const tools: readonly Tool[] = [
   {
     name: "network_routes_cidr_create",
     title: "Create a tunnel route",
-    description: "Routes a private network through a Zenthcloud Tunnel.\n\nPOST /accounts/{account_id}/teamnet/routes",
+    description: "Routes a private network through a AetherMailer Tunnel.\n\nPOST /accounts/{account_id}/teamnet/routes",
     inputSchema: {
       type: "object",
       properties: {
@@ -54,7 +54,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID",
+              "description": "AetherMailer account ID",
               "type": "string"
             }
           },
@@ -93,8 +93,8 @@ export const tools: readonly Tool[] = [
       body: { mediaTypes: ["application/json"] },
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud One Networks Write",
-          "Zenthcloud Tunnel Write"
+          "AetherMailer One Networks Write",
+          "AetherMailer Tunnel Write"
         ]
       },
       responses: {
@@ -134,7 +134,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID",
+              "description": "AetherMailer account ID",
               "type": "string"
             },
             "route_id": {
@@ -176,8 +176,8 @@ export const tools: readonly Tool[] = [
       pathOf: encodePath`/accounts/${"account_id"}/teamnet/routes/${"route_id"}`,
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud One Networks Write",
-          "Zenthcloud Tunnel Write"
+          "AetherMailer One Networks Write",
+          "AetherMailer Tunnel Write"
         ]
       },
       responses: {
@@ -236,7 +236,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID",
+              "description": "AetherMailer account ID",
               "type": "string"
             },
             "route_id": {
@@ -280,8 +280,8 @@ export const tools: readonly Tool[] = [
       body: { mediaTypes: ["application/json"] },
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud One Networks Write",
-          "Zenthcloud Tunnel Write"
+          "AetherMailer One Networks Write",
+          "AetherMailer Tunnel Write"
         ]
       },
       responses: {
@@ -321,7 +321,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID",
+              "description": "AetherMailer account ID",
               "type": "string"
             },
             "route_id": {
@@ -398,7 +398,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID",
+              "description": "AetherMailer account ID",
               "type": "string"
             }
           },
@@ -507,10 +507,10 @@ export const tools: readonly Tool[] = [
       ],
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud One Networks Write",
-          "Zenthcloud One Networks Read",
-          "Zenthcloud Tunnel Write",
-          "Zenthcloud Tunnel Read"
+          "AetherMailer One Networks Write",
+          "AetherMailer One Networks Read",
+          "AetherMailer Tunnel Write",
+          "AetherMailer Tunnel Read"
         ]
       },
       responses: {

@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
 )
 
 const (

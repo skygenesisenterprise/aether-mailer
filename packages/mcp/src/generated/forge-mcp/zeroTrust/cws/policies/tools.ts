@@ -38,7 +38,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID (32-character hexadecimal string)",
+              "description": "AetherMailer account ID (32-character hexadecimal string)",
               "type": "string"
             }
           },
@@ -117,7 +117,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID (32-character hexadecimal string)",
+              "description": "AetherMailer account ID (32-character hexadecimal string)",
               "type": "string"
             },
             "policy_id": {
@@ -194,7 +194,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID (32-character hexadecimal string)",
+              "description": "AetherMailer account ID (32-character hexadecimal string)",
               "type": "string"
             },
             "policy_id": {
@@ -271,7 +271,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID (32-character hexadecimal string)",
+              "description": "AetherMailer account ID (32-character hexadecimal string)",
               "type": "string"
             }
           },
@@ -403,7 +403,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID (32-character hexadecimal string)",
+              "description": "AetherMailer account ID (32-character hexadecimal string)",
               "type": "string"
             },
             "policy_id": {

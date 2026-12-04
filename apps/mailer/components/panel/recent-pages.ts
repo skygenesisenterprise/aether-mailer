@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { RecentNavigationPage } from "./navigation";
 
 const MAX_RECENT_PAGES = 5;
-const RECENT_PAGES_EVENT = "zenthcloud:recent-pages-updated";
+const RECENT_PAGES_EVENT = "aether-mailer:recent-pages-updated";
 
 export function updateRecentPages(
 	pages: readonly RecentNavigationPage[],
@@ -15,7 +15,7 @@ export function updateRecentPages(
 }
 
 function storageKey(organizationId: string, userEmail: string): string {
-	return `zenthcloud:recent-pages:${organizationId}:${encodeURIComponent(
+	return `aether-mailer:recent-pages:${organizationId}:${encodeURIComponent(
 		userEmail.trim().toLowerCase(),
 	)}`;
 }

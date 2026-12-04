@@ -15,10 +15,10 @@ vi.mock("../../lib/oauth/index.js", () => ({
 
 beforeEach(() => {
 	for (const key of [
-		"ZENTHCLOUD_API_TOKEN",
+		"AETHER_MAILER_API_TOKEN",
 		"CF_API_TOKEN",
-		"ZENTHCLOUD_API_KEY",
-		"ZENTHCLOUD_EMAIL",
+		"AETHER_MAILER_API_KEY",
+		"AETHER_MAILER_EMAIL",
 	]) {
 		vi.stubEnv(key, undefined);
 	}
@@ -28,7 +28,7 @@ beforeEach(() => {
 
 describe("getAuthToken", () => {
 	it("prefers an environment token without loading OAuth credentials", async () => {
-		vi.stubEnv("ZENTHCLOUD_API_TOKEN", "env-token");
+		vi.stubEnv("AETHER_MAILER_API_TOKEN", "env-token");
 		await expect(getAuthToken()).resolves.toBe("env-token");
 		expect(getOAuthToken).not.toHaveBeenCalled();
 	});
@@ -40,8 +40,8 @@ describe("getAuthToken", () => {
 	});
 
 	it("ignores global API key credentials", async () => {
-		vi.stubEnv("ZENTHCLOUD_API_KEY", "global-key");
-		vi.stubEnv("ZENTHCLOUD_EMAIL", "user@example.com");
+		vi.stubEnv("AETHER_MAILER_API_KEY", "global-key");
+		vi.stubEnv("AETHER_MAILER_EMAIL", "user@example.com");
 		getOAuthToken.mockResolvedValue("oauth-token");
 		await expect(getAuthToken()).resolves.toBe("oauth-token");
 	});

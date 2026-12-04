@@ -20,7 +20,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		.positional("bot-class", {
 			type: "string",
 			description:
-				"Bot class. Refer to [Bot classes](https://github.com/skygenesisenterprise/zenthcloud).",
+				"Bot class. Refer to [Bot classes](https://github.com/skygenesisenterprise/aether-mailer).",
 			demandOption: true,
 		})
 		.option("limit", {
@@ -160,7 +160,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf radar http locations bot-class get",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${argv["bot-class"] == null ? "<bot-class>" : encodeURIComponent(String(argv["bot-class"]))}`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${argv["bot-class"] == null ? "<bot-class>" : encodeURIComponent(String(argv["bot-class"]))}`,
 						pathParams: { "bot-class": String(argv["bot-class"] ?? "") },
 						query: queryParams,
 						bodyKind: "none",

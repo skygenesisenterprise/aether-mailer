@@ -33,7 +33,7 @@ import (
 	"io"
 	"os"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/config"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/config"
 )
 
 // Command holds the implementation details of a cfssl command.

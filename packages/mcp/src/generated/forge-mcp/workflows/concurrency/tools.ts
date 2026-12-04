@@ -175,8 +175,8 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.workers.write",
-            "com.zenthcloud.api.workers.read"
+            "com.aether-mailer.api.workers.write",
+            "com.aether-mailer.api.workers.read"
           ]
         },
         "x-cfPlanAvailability": {
@@ -586,8 +586,8 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.workers.write",
-            "com.zenthcloud.api.workers.read"
+            "com.aether-mailer.api.workers.write",
+            "com.aether-mailer.api.workers.read"
           ]
         },
         "x-cfPlanAvailability": {
@@ -1055,8 +1055,8 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.workers.write",
-            "com.zenthcloud.api.workers.read"
+            "com.aether-mailer.api.workers.write",
+            "com.aether-mailer.api.workers.read"
           ]
         },
         "x-cfPlanAvailability": {
@@ -1488,8 +1488,8 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.workers.write",
-            "com.zenthcloud.api.workers.read"
+            "com.aether-mailer.api.workers.write",
+            "com.aether-mailer.api.workers.read"
           ]
         },
         "x-cfPlanAvailability": {
@@ -1936,8 +1936,8 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.workers.write",
-            "com.zenthcloud.api.workers.read"
+            "com.aether-mailer.api.workers.write",
+            "com.aether-mailer.api.workers.read"
           ]
         },
         "x-cfPlanAvailability": {

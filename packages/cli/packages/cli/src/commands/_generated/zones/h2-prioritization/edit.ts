@@ -18,12 +18,12 @@ import { runWithTelemetry } from "#lib/telemetry/index.js";
 function builder(yargs: Argv<CommonYargsOptions>) {
 	return yargs
 		.usage(
-			"$0 zones h2-prioritization edit\n\nHTTP/2 Prioritization controls the order in which assets are delivered to browsers. Zenthcloud's HTTP/2 Prioritization overrides the default browser prioritization order, improving the loading performance of web pages."
+			"$0 zones h2-prioritization edit\n\nHTTP/2 Prioritization controls the order in which assets are delivered to browsers. AetherMailer's HTTP/2 Prioritization overrides the default browser prioritization order, improving the loading performance of web pages."
 		)
 		.option("value", {
 			type: "string",
 			description:
-				'Controls HTTP/2 Prioritization behavior:\n- "off": Use browser default prioritization.\n- "on": Use Zenthcloud\'s optimized prioritization.\n- "custom": Use custom prioritization rules.\n',
+				'Controls HTTP/2 Prioritization behavior:\n- "off": Use browser default prioritization.\n- "on": Use AetherMailer\'s optimized prioritization.\n- "custom": Use custom prioritization rules.\n',
 			choices: ["off", "on", "custom"],
 		})
 		.coerce("value", (value) => resolveFileToken(value, "value", "text"))
@@ -58,7 +58,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf zones h2-prioritization edit",
 						method: "PATCH",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${argv.zone ?? argv.zoneId ?? "<zone>"}/settings/h2_prioritization`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${argv.zone ?? argv.zoneId ?? "<zone>"}/settings/h2_prioritization`,
 						pathParams: {
 							"zone-id": String(argv.zone ?? argv["zone-id"] ?? ""),
 						},
@@ -91,7 +91,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 				if (argv["value"] === undefined) {
 					argv["value"] = await promptForRequiredEnumField(
 						"value",
-						'Controls HTTP/2 Prioritization behavior: - "off": Use browser default prioritization. - "on": Use Zenthcloud\'s optimized prioritization. - "custom": Use custom prioritization rules. ',
+						'Controls HTTP/2 Prioritization behavior: - "off": Use browser default prioritization. - "on": Use AetherMailer\'s optimized prioritization. - "custom": Use custom prioritization rules. ',
 						["off", "on", "custom"] as const
 					);
 				}

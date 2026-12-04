@@ -2,8 +2,8 @@ import {
 	findRollbackById,
 	removeRollbackById,
 	rollback,
-} from "@zenthcloud/server";
-import { checkServicePermissionAndAccess } from "@zenthcloud/server/services/permission";
+} from "@aether-mailer/server";
+import { checkServicePermissionAndAccess } from "@aether-mailer/server/services/permission";
 import { TRPCError } from "@trpc/server";
 import { audit } from "@/server/api/utils/audit";
 import { apiFindOneRollback } from "@/server/db/schema";

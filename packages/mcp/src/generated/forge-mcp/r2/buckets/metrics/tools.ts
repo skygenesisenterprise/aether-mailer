@@ -29,7 +29,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID that owns the R2 resource.",
+              "description": "AetherMailer account ID that owns the R2 resource.",
               "type": "string"
             }
           },

@@ -1,5 +1,5 @@
-import { db } from "@zenthcloud/server/db";
-import { webServerSettings } from "@zenthcloud/server/db/schema";
+import { db } from "@aether-mailer/server/db";
+import { webServerSettings } from "@aether-mailer/server/db/schema";
 import { eq } from "drizzle-orm";
 
 /**

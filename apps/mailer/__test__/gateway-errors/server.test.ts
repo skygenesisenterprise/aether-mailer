@@ -2,7 +2,7 @@ import type { AddressInfo } from "node:net";
 import {
 	startGatewayErrorsServer,
 	type GatewayErrorLogRecord,
-} from "@zenthcloud/server";
+} from "@aether-mailer/server";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 
 const now = () => new Date("2026-10-29T12:34:56.789Z");
@@ -14,8 +14,8 @@ beforeAll(async () => {
 	server = startGatewayErrorsServer({
 		port: 0,
 		env: {
-			ZENTHCLOUD_GATEWAY_BRAND_NAME: "Acme",
-			ZENTHCLOUD_GATEWAY_PORT: "8080",
+			AETHER_MAILER_GATEWAY_BRAND_NAME: "Acme",
+			AETHER_MAILER_GATEWAY_PORT: "8080",
 		},
 		now,
 		logger: (record) => logs.push(record),
@@ -39,13 +39,13 @@ describe("gateway error server", () => {
 		expect(response.headers.get("cache-control")).toContain("no-store");
 		expect(response.headers.get("x-content-type-options")).toBe("nosniff");
 		expect(response.headers.get("x-robots-tag")).toContain("noindex");
-		expect(response.headers.get("x-zenthcloud-error-code")).toBe("NP-1001");
+		expect(response.headers.get("x-aether-mailer-error-code")).toBe("NP-1001");
 		expect(response.headers.get("content-security-policy")).toContain(
 			"frame-ancestors 'none'",
 		);
 		expect(response.headers.get("retry-after")).toBeNull();
 
-		const requestId = response.headers.get("x-zenthcloud-request-id");
+		const requestId = response.headers.get("x-aether-mailer-request-id");
 		expect(requestId).toMatch(/^np_[0-9a-f]{32}$/);
 		expect(body).toContain("NP-1001");
 		expect(body).toContain(requestId);
@@ -56,12 +56,12 @@ describe("gateway error server", () => {
 
 	test("renders the status provided by the Traefik errors middleware", async () => {
 		const response = await fetch(
-			`${baseUrl}/__zenthclouderror?status=502`,
+			`${baseUrl}/__aether-mailererror?status=502`,
 		);
 		const body = await response.text();
 
 		expect(response.status).toBe(502);
-		expect(response.headers.get("x-zenthcloud-error-code")).toBe("NP-1003");
+		expect(response.headers.get("x-aether-mailer-error-code")).toBe("NP-1003");
 		expect(response.headers.get("retry-after")).toBe("30");
 		expect(body).toContain("Cannot reach the application");
 		expect(body).toContain("502 Bad Gateway");
@@ -69,30 +69,30 @@ describe("gateway error server", () => {
 
 	test("honours an explicit code when it matches the status", async () => {
 		const response = await fetch(
-			`${baseUrl}/__zenthclouderror?status=503&code=NP-1503`,
+			`${baseUrl}/__aether-mailererror?status=503&code=NP-1503`,
 		);
 		const body = await response.text();
 
 		expect(response.status).toBe(503);
-		expect(response.headers.get("x-zenthcloud-error-code")).toBe("NP-1503");
+		expect(response.headers.get("x-aether-mailer-error-code")).toBe("NP-1503");
 		expect(body).toContain("Scheduled maintenance");
 	});
 
 	test("ignores a code that does not match the status", async () => {
 		const response = await fetch(
-			`${baseUrl}/__zenthclouderror?status=502&code=NP-1503`,
+			`${baseUrl}/__aether-mailererror?status=502&code=NP-1503`,
 		);
 
-		expect(response.headers.get("x-zenthcloud-error-code")).toBe("NP-1003");
+		expect(response.headers.get("x-aether-mailer-error-code")).toBe("NP-1003");
 	});
 
 	test("maps malformed and non-error statuses to 404", async () => {
 		for (const status of ["200", "abc", "999"]) {
 			const response = await fetch(
-				`${baseUrl}/__zenthclouderror?status=${status}`,
+				`${baseUrl}/__aether-mailererror?status=${status}`,
 			);
 			expect(response.status).toBe(404);
-			expect(response.headers.get("x-zenthcloud-error-code")).toBe("NP-1001");
+			expect(response.headers.get("x-aether-mailer-error-code")).toBe("NP-1001");
 		}
 	});
 
@@ -120,7 +120,7 @@ describe("gateway error server", () => {
 
 	test("logs structured records without the query string", async () => {
 		logs.length = 0;
-		await fetch(`${baseUrl}/__zenthclouderror?status=504&secret=value`);
+		await fetch(`${baseUrl}/__aether-mailererror?status=504&secret=value`);
 
 		expect(logs).toHaveLength(1);
 		const record = logs[0];
@@ -129,7 +129,7 @@ describe("gateway error server", () => {
 		expect(record.status).toBe(504);
 		expect(record.requestId).toMatch(/^np_[0-9a-f]{32}$/);
 		expect(record.timestamp).toBe("2026-10-29T12:34:56.789Z");
-		expect(record.path).toBe("/__zenthclouderror");
+		expect(record.path).toBe("/__aether-mailererror");
 		expect(JSON.stringify(record)).not.toContain("secret");
 	});
 });

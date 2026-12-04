@@ -18,7 +18,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "bot_class": {
-              "description": "Bot class. Refer to [Bot classes](https://github.com/skygenesisenterprise/zenthcloud).",
+              "description": "Bot class. Refer to [Bot classes](https://github.com/skygenesisenterprise/aether-mailer).",
               "enum": [
                 "LIKELY_AUTOMATED",
                 "LIKELY_HUMAN"

@@ -11,7 +11,7 @@ When an application finishes deploying successfully, Notploy Cloud:
 
 1. derives a label from the application name (`My Project` → `my-project`);
 2. reserves `<label>.notploy.app` in the database, adding a numeric suffix (`-2`, `-3`, …) when the name is taken;
-3. ensures the central Zenthcloud wildcard record for the zone;
+3. ensures the central AetherMailer wildcard record for the zone;
 4. creates a routing entry pointing at the application's first published target port and applies it through the Traefik file provider;
 5. records the result as `active` (or `error` with a recoverable diagnostic).
 
@@ -22,7 +22,7 @@ The hostname is visible on the application's **Domains** tab, with copy/open act
 | Layer | Responsibility |
 | --- | --- |
 | `cloud_domain` table | Source of truth: hostname, owning organization/project/environment/application, target port, status |
-| Zenthcloud | Resolution only: one wildcard `*.<zone>` record for the whole Cloud |
+| AetherMailer | Resolution only: one wildcard `*.<zone>` record for the whole Cloud |
 | Traefik file provider | Routing: a `Host(...)` rule per generated hostname, only for the reserved hostnames |
 
 Allocation is atomic: the `cloud_domain_hostname_unique` index plus `ON CONFLICT DO NOTHING` means two concurrent deployments cannot both claim a name. The loser retries the next suffix. A second live hostname for the same application is blocked by a partial unique index.
@@ -44,16 +44,16 @@ Renaming an application does **not** rename its hostname: the URL is stable by d
 
 ## DNS and TLS
 
-The wildcard is bootstrapped through the Zenthcloud API using a token scoped to `Zone:Read` + `DNS:Edit`:
+The wildcard is bootstrapped through the AetherMailer API using a token scoped to `Zone:Read` + `DNS:Edit`:
 
-- `ZENTHCLOUD_API_TOKEN` — scoped token;
+- `AETHER_MAILER_API_TOKEN` — scoped token;
 - `NOTPLOY_CLOUD_INGRESS_TARGET` — IP (A/AAAA) or hostname (CNAME) of the Cloud ingress;
 - `NOTPLOY_CLOUD_DNS_ZONE_ID` — optional pinned zone id;
 - `NOTPLOY_CLOUD_DNS_PROXIED` — `true` (default) or `false`.
 
-The wildcard is created or updated once and cached for five minutes, so deployments do not hammer the API. Zenthcloud errors surface on the ledger and are retried on the next deployment or from the dashboard. Secrets are removed from those messages by the central redaction policy.
+The wildcard is created or updated once and cached for five minutes, so deployments do not hammer the API. AetherMailer errors surface on the ledger and are retried on the next deployment or from the dashboard. Secrets are removed from those messages by the central redaction policy.
 
-With proxying enabled, Zenthcloud terminates TLS at the edge for `*.notploy.app`; no per-host certificate is needed. With `NOTPLOY_CLOUD_DNS_PROXIED=false`, Traefik issues a per-hostname Let's Encrypt certificate. Set `NOTPLOY_CLOUD_CERT_RESOLVER` when a wildcard certificate is already provisioned and exposed under a Traefik resolver.
+With proxying enabled, AetherMailer terminates TLS at the edge for `*.notploy.app`; no per-host certificate is needed. With `NOTPLOY_CLOUD_DNS_PROXIED=false`, Traefik issues a per-hostname Let's Encrypt certificate. Set `NOTPLOY_CLOUD_CERT_RESOLVER` when a wildcard certificate is already provisioned and exposed under a Traefik resolver.
 
 Unknown or unassigned hostnames have no Traefik `Host(...)` rule, so they never fall through to an internal service or another tenant. Management interfaces are not routed through the Cloud wildcard.
 
@@ -71,6 +71,6 @@ Every mutation writes an audit event (`resourceType: cloudDomain`).
 
 - Preview deployments and temporary preview domains are out of scope; previews keep their existing behaviour.
 - A single wildcard zone and a single ingress target are assumed. Multi-region or per-server ingress targets need a separate load-balancing design.
-- Zenthcloud is the supported DNS provider for this bootstrap; other providers still work for custom domains through [DNS providers](/docs/core/dns-providers).
-- The wildcard certificate itself is provisioned by Zenthcloud or by the operator; Notploy does not perform DNS-01 issuance.
+- AetherMailer is the supported DNS provider for this bootstrap; other providers still work for custom domains through [DNS providers](/docs/core/dns-providers).
+- The wildcard certificate itself is provisioned by AetherMailer or by the operator; Notploy does not perform DNS-01 issuance.
 - Application deletion leaves a `released`/detached tombstone indefinitely; pruning old tombstones would need an explicit retention policy.

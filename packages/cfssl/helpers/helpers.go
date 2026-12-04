@@ -21,10 +21,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/crypto/pkcs7"
-	cferr "github.com/skygenesisenterprise/zenthcloud/cfssl/errors"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/helpers/derhelpers"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/log"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/crypto/pkcs7"
+	cferr "github.com/skygenesisenterprise/aether-mailer/cfssl/errors"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers/derhelpers"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
 
 	ct "github.com/google/certificate-transparency-go"
 	cttls "github.com/google/certificate-transparency-go/tls"

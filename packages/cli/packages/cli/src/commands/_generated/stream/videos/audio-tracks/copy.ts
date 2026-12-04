@@ -27,7 +27,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		)
 		.positional("identifier", {
 			type: "string",
-			description: "A Zenthcloud-generated unique identifier for a media item.",
+			description: "A AetherMailer-generated unique identifier for a media item.",
 			demandOption: true,
 		})
 		.option("label", {
@@ -72,7 +72,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf stream videos audio-tracks copy",
 						method: "POST",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/stream/${argv["identifier"] == null ? "<identifier>" : encodeURIComponent(String(argv["identifier"]))}/audio/copy`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/stream/${argv["identifier"] == null ? "<identifier>" : encodeURIComponent(String(argv["identifier"]))}/audio/copy`,
 						pathParams: { identifier: String(argv["identifier"] ?? "") },
 						bodyKind: "json",
 						body:

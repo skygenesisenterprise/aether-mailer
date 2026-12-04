@@ -699,8 +699,8 @@ export const ShowBilling = () => {
 					</span>
 					<Button className="rounded-full bg-[#5965F2] hover:bg-[#4A55E0] w-fit">
 						<Link
-							href="https://zenthcloud.com/community"
-							aria-label="zenthcloud on GitHub"
+							href="https://aether-mailer.com/community"
+							aria-label="aether-mailer on GitHub"
 							target="_blank"
 							className="flex flex-row items-center gap-2 text-white"
 						>
@@ -1030,7 +1030,7 @@ export const ShowBilling = () => {
 								</ul>
 								<Button variant="outline" className="mt-6 w-full" asChild>
 									<Link
-										href="https://zenthcloud.com/contact"
+										href="https://aether-mailer.com/contact"
 										target="_blank"
 										rel="noopener noreferrer"
 									>
@@ -1117,11 +1117,11 @@ export const ShowBilling = () => {
 											)}
 										>
 											{[
-												"All the features of zenthcloud",
+												"All the features of aether-mailer",
 												"Unlimited deployments",
 												"Self-hosted on your own infrastructure",
 												"Full access to all deployment features",
-												"zenthcloud integration",
+												"aether-mailer integration",
 												"Backups",
 												"All Incoming features",
 											].map((feature) => (

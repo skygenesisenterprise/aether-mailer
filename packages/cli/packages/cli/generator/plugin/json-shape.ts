@@ -2,7 +2,7 @@ import type {
 	IntersectionType,
 	Type,
 	UnionType,
-} from "@zenthcloud/forge/plugin";
+} from "@aether-mailer/forge/plugin";
 
 const MAX_FIELDS = 5;
 const MAX_ALTERNATIVES = 3;

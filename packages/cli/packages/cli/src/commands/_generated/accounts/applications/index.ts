@@ -14,7 +14,7 @@ import type { CommandModule } from "yargs";
 const command: CommandModule<CommonYargsOptions> = {
 	command: "applications",
 	describe:
-		"List Zenthcloud-curated and custom applications, and manage custom applications",
+		"List AetherMailer-curated and custom applications, and manage custom applications",
 
 	builder: (yargs) => {
 		return yargs

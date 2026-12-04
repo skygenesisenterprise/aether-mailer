@@ -24,7 +24,7 @@ export default defineConfig({
 	],
 	resolve: {
 		alias: {
-			"@zenthcloud/server": path.resolve(
+			"@aether-mailer/server": path.resolve(
 				__dirname,
 				"../../../packages/server/src",
 			),

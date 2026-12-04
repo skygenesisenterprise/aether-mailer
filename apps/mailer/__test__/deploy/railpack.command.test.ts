@@ -1,5 +1,5 @@
-import type { ApplicationNested } from "@zenthcloud/server/utils/builders";
-import { getRailpackCommand } from "@zenthcloud/server/utils/builders/railpack";
+import type { ApplicationNested } from "@aether-mailer/server/utils/builders";
+import { getRailpackCommand } from "@aether-mailer/server/utils/builders/railpack";
 import { describe, expect, it } from "vitest";
 
 const createApplication = (

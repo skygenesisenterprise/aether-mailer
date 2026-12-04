@@ -4,13 +4,13 @@ import {
 	NodeGroup,
 	PlacementStatusHealth,
 	SchedulingPolicy,
-} from "@zenthcloud/containers-shared";
+} from "@aether-mailer/containers-shared";
 import type {
 	Application,
 	DashApplication,
 	DeploymentV2,
 	PlacementWithEvents,
-} from "@zenthcloud/containers-shared";
+} from "@aether-mailer/containers-shared";
 
 export const MOCK_DEPLOYMENTS: DeploymentV2[] = [
 	{

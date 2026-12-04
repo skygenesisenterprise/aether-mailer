@@ -1,5 +1,5 @@
 name: 🔧 Improvement
-description: Make something zenthcloud already does better — performance, DX, reliability, error messages, or ergonomics.
+description: Make something aether-mailer already does better — performance, DX, reliability, error messages, or ergonomics.
 title: "[Improvement]: "
 labels: ["improvement"]
 
@@ -11,8 +11,8 @@ body:
         slower than it should be, harder to use than it should be, unreliable, or badly
         explained when it fails.
 
-        If zenthcloud cannot do this at all, use
-        [Feature request](https://github.com/skygenesisenterprise/zenthcloud/issues/new?template=feature_request.yml).
+        If aether-mailer cannot do this at all, use
+        [Feature request](https://github.com/skygenesisenterprise/aether-mailer/issues/new?template=feature_request.yml).
 
   - type: input
     id: summary
@@ -27,7 +27,7 @@ body:
     id: area
     attributes:
       label: Affected area
-      description: Which part of zenthcloud are you talking about?
+      description: Which part of aether-mailer are you talking about?
       options:
         - Applications — builds, deployments, auto-deploy, sources, rollbacks, patches
         - Docker Compose / Swarm stacks
@@ -40,11 +40,11 @@ body:
         - Dashboard (web UI)
         - Authentication and access — users, sessions, organizations, roles, permissions
         - API — REST/OpenAPI surface, SDK, MCP server
-        - CLI — the `zenthcloud` command-line client
+        - CLI — the `aether-mailer` command-line client
         - Self-hosting and installation — Docker image, Compose stack, upgrades
         - Automation — monitors, schedule jobs, notifications
         - Secrets — environment variables, secret/vault providers
-        - Templates gallery — blueprints at templates.zenthcloud.com
+        - Templates gallery — blueprints at templates.aether-mailer.com
         - Something else
     validations:
       required: true
@@ -57,7 +57,7 @@ body:
       options:
         - Performance — it works, but it is too slow or too heavy
         - Developer experience — local setup, debugging, contribution workflow
-        - CLI ergonomics — commands, flags, output of the `zenthcloud` client
+        - CLI ergonomics — commands, flags, output of the `aether-mailer` client
         - API design — routes, payloads, error responses of the REST/OpenAPI surface
         - Architecture and maintainability — structure, duplication, coupling
         - Reliability and error handling — failures, retries, partial states
@@ -73,7 +73,7 @@ body:
     id: current
     attributes:
       label: Current behavior
-      description: What zenthcloud does today. Include measurements, timings, or a snippet if you have them.
+      description: What aether-mailer does today. Include measurements, timings, or a snippet if you have them.
       placeholder: >-
         The application log viewer requests the last 500 lines and refetches the whole
         payload on every scroll; a 10 MB build log takes ~8 s to display.

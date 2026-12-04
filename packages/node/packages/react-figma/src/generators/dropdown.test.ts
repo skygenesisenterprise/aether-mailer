@@ -26,7 +26,7 @@ import {
 } from "./dropdown";
 
 // Import registry as source of truth
-import registry from "@zenthcloud/kumo/ai/component-registry.json";
+import registry from "@aether-mailer/kumo/ai/component-registry.json";
 
 const dropdownComponent = registry.components.DropdownMenu;
 

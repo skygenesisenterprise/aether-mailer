@@ -1,10 +1,10 @@
 {
-  "name": "@zenthcloud/react",
+  "name": "@aether-mailer/react",
   "version": "1.0.0",
   "private": false,
-  "description": "React - Zenthcloud's component library for building modern web applications",
+  "description": "React - AetherMailer's component library for building modern web applications",
   "keywords": [
-    "zenthcloud",
+    "aether-mailer",
     "components",
     "design-system",
     "react",
@@ -13,7 +13,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/skygenesisenterprise/zenthcloud",
+    "url": "git+https://github.com/skygenesisenterprise/aether-mailer",
     "directory": "packages/node"
   },
   "bin": {
@@ -93,9 +93,9 @@
       "types": "./dist/components/clipboard-text.d.ts",
       "import": "./dist/components/clipboard-text.js"
     },
-    "./components/zenthcloud-logo": {
-      "types": "./dist/components/zenthcloud-logo.d.ts",
-      "import": "./dist/components/zenthcloud-logo.js"
+    "./components/aether-mailer-logo": {
+      "types": "./dist/components/aether-mailer-logo.d.ts",
+      "import": "./dist/components/aether-mailer-logo.js"
     },
     "./components/code": {
       "types": "./dist/components/code.d.ts",
@@ -466,7 +466,7 @@
     "codegen:themes": "tsx scripts/theme-generator/index.ts",
     "migrate:tokens": "tsx scripts/theme-generator/migrate.ts",
     "codegen:primitives": "tsx scripts/generate-primitives.ts",
-    "codegen:registry": "pnpm --filter @zenthcloud/react-docs-astro codegen:demos && tsx scripts/component-registry/index.ts",
+    "codegen:registry": "pnpm --filter @aether-mailer/react-docs-astro codegen:demos && tsx scripts/component-registry/index.ts",
     "lint": "pnpm run lint:oxlint",
     "lint:oxlint": "vp lint src/",
     "test": "CI=true vp test run --project=unit",

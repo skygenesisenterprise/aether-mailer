@@ -1,4 +1,4 @@
-import type { digitaloceanDnsConfigSchema } from "@zenthcloud/server/db/schema";
+import type { digitaloceanDnsConfigSchema } from "@aether-mailer/server/db/schema";
 import type { z } from "zod";
 import {
 	createDnsHttp,

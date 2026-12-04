@@ -67,7 +67,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf abuse-reports emails list-submitted",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/abuse-reports/submitted/${argv["report-id"] == null ? "<report-id>" : encodeURIComponent(String(argv["report-id"]))}/emails`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/abuse-reports/submitted/${argv["report-id"] == null ? "<report-id>" : encodeURIComponent(String(argv["report-id"]))}/emails`,
 						pathParams: { "report-id": String(argv["report-id"] ?? "") },
 						query: queryParams,
 						bodyKind: "none",

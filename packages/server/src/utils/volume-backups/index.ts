@@ -2,7 +2,7 @@ export * from "./backup";
 export * from "./restore";
 export * from "./utils";
 
-import { volumeBackups } from "@zenthcloud/server/db/schema";
+import { volumeBackups } from "@aether-mailer/server/db/schema";
 import { eq } from "drizzle-orm";
 import { db } from "../../db/index";
 import { scheduleVolumeBackup } from "./utils";

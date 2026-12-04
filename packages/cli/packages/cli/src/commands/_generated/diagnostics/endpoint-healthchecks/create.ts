@@ -77,7 +77,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf diagnostics endpoint-healthchecks create",
 						method: "POST",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/diagnostics/endpoint-healthchecks`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/diagnostics/endpoint-healthchecks`,
 						pathParams: {},
 						bodyKind: "json",
 						body:

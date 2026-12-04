@@ -46,7 +46,7 @@ export const tunnel_subnet_response_single_nullable: JSONObject = {
                 },
                 "subnet_type": {
                   "enum": [
-                    "zenthcloud_source",
+                    "aether-mailer_source",
                     "initial_resolved_ip",
                     "warp"
                   ],

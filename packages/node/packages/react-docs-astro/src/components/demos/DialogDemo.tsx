@@ -5,8 +5,8 @@ import {
   Select,
   Combobox,
   DropdownMenu,
-} from "@zenthcloud/kumo";
-import type { DialogProps } from "@zenthcloud/kumo";
+} from "@aether-mailer/kumo";
+import type { DialogProps } from "@aether-mailer/kumo";
 import { Warning, X } from "@phosphor-icons/react";
 
 export function DialogBasicDemo() {

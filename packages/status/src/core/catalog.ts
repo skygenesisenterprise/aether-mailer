@@ -1,7 +1,7 @@
 /**
  * Status Core — default status catalog.
  *
- * The Zenthcloud status page tracks the public Zenthcloud offerings. The catalog is
+ * The AetherMailer status page tracks the public AetherMailer offerings. The catalog is
  * declarative and seeding is explicit (see `pnpm seed` / `make status-seed`),
  * idempotent and non-destructive: components are matched by name, so re-running
  * the seed after an upgrade never duplicates a component nor overwrites the
@@ -38,12 +38,12 @@ export interface StatusCatalog {
 	components: CatalogComponent[];
 }
 
-export const ZENTHCLOUD_STATUS_CATALOG: StatusCatalog = {
+export const AETHER_MAILER_STATUS_CATALOG: StatusCatalog = {
 	page: {
-		slug: "zenthcloud",
-		name: "Zenthcloud Status",
+		slug: "aether-mailer",
+		name: "AetherMailer Status",
 		description:
-			"Real-time status and uptime history for the Zenthcloud platform services.",
+			"Real-time status and uptime history for the AetherMailer platform services.",
 		// These are service-level components observed by monitoring, not probes
 		// reporting every few seconds: the two-minute engine default would flag
 		// them "no recent data" almost immediately. Fifteen minutes matches a
@@ -55,9 +55,9 @@ export const ZENTHCLOUD_STATUS_CATALOG: StatusCatalog = {
 	},
 	components: [
 		{
-			name: "Zenthcloud Cloud",
+			name: "AetherMailer Cloud",
 			description:
-				"Managed Zenthcloud platform: console, deployments and billing.",
+				"Managed AetherMailer platform: console, deployments and billing.",
 			category: "application",
 			groupName: "Platform",
 		},
@@ -70,7 +70,7 @@ export const ZENTHCLOUD_STATUS_CATALOG: StatusCatalog = {
 		{
 			name: "MCP Server",
 			description:
-				"Model Context Protocol server exposing Zenthcloud tools to AI agents.",
+				"Model Context Protocol server exposing AetherMailer tools to AI agents.",
 			category: "api",
 			groupName: "Platform",
 		},

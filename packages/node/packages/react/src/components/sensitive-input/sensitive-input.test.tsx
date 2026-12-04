@@ -41,8 +41,8 @@ describe("SensitiveInput", () => {
     const { container } = render(
       <SensitiveInput aria-label="API Key" error="Invalid key" />,
     );
-    // Error styling (ring-zenth-danger) is on the container div wrapping the password input
+    // Error styling (ring-aether-danger) is on the container div wrapping the password input
     const inputEl = container.querySelector("input");
-    expect(inputEl?.parentElement?.className).toContain("ring-zenth-danger");
+    expect(inputEl?.parentElement?.className).toContain("ring-aether-danger");
   });
 });

@@ -23,10 +23,10 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		.usage(
 			"$0 magic-transit bgp-settings update\n\nModifies the BGP settings for an account, including the default ASN and redistribution configuration."
 		)
-		.option("zenthcloud-asn", {
+		.option("aether-mailer-asn", {
 			type: "number",
 			description:
-				"Route advertisements from Zenthcloud to ramps in this account will use this ASN.",
+				"Route advertisements from AetherMailer to ramps in this account will use this ASN.",
 		})
 		.option("redistribute-static:wan", {
 			type: "boolean",
@@ -64,14 +64,14 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf magic-transit bgp-settings update",
 						method: "PUT",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/magic/bgp/settings`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/magic/bgp/settings`,
 						pathParams: {},
 						bodyKind: "json",
 						body:
 							argv.body !== undefined
 								? parseBody(argv.body)
 								: compactBody({
-										zenthcloud_asn: argv["zenthcloud-asn"],
+										aether-mailer_asn: argv["aether-mailer-asn"],
 										redistribute: {
 											"static:wan": argv["redistribute-static:wan"],
 										},
@@ -96,7 +96,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 
 				// Assemble request body from individual flags
 				const bodyData = compactBody({
-					zenthcloud_asn: argv["zenthcloud-asn"],
+					aether-mailer_asn: argv["aether-mailer-asn"],
 					redistribute: {
 						"static:wan": argv["redistribute-static:wan"],
 					},

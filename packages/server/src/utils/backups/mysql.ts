@@ -1,12 +1,12 @@
-import type { BackupSchedule } from "@zenthcloud/server/services/backup";
+import type { BackupSchedule } from "@aether-mailer/server/services/backup";
 import {
 	createDeploymentBackup,
 	updateDeploymentStatus,
-} from "@zenthcloud/server/services/deployment";
-import { findDestinationById } from "@zenthcloud/server/services/destination";
-import { findEnvironmentById } from "@zenthcloud/server/services/environment";
-import type { MySql } from "@zenthcloud/server/services/mysql";
-import { findProjectById } from "@zenthcloud/server/services/project";
+} from "@aether-mailer/server/services/deployment";
+import { findDestinationById } from "@aether-mailer/server/services/destination";
+import { findEnvironmentById } from "@aether-mailer/server/services/environment";
+import type { MySql } from "@aether-mailer/server/services/mysql";
+import { findProjectById } from "@aether-mailer/server/services/project";
 import { sendDatabaseBackupNotifications } from "../notifications/database-backup";
 import { execAsync, execAsyncRemote } from "../process/execAsync";
 import { redactBackupError } from "./redact";

@@ -15,8 +15,8 @@ import { digital$$experience$$monitoring_colos_response } from "./outputs.js";
 export const tools: readonly Tool[] = [
   {
     name: "zeroTrust_dex_colos_list",
-    title: "List Zenthcloud colos",
-    description: "List Zenthcloud colos that account's devices were connected to during a time period, sorted by usage starting from the most used colo. Colos without traffic are also returned and sorted alphabetically.\n\nGET /accounts/{account_id}/dex/colos",
+    title: "List AetherMailer colos",
+    description: "List AetherMailer colos that account's devices were connected to during a time period, sorted by usage starting from the most used colo. Colos without traffic are also returned and sorted alphabetically.\n\nGET /accounts/{account_id}/dex/colos",
     inputSchema: {
       type: "object",
       properties: {
@@ -24,7 +24,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Unique Zenthcloud account ID.",
+              "description": "Unique AetherMailer account ID.",
               "type": "string"
             }
           },
@@ -41,7 +41,7 @@ export const tools: readonly Tool[] = [
               "type": "string"
             },
             "sortBy": {
-              "description": "Type of usage that colos should be sorted by. If unspecified, returns all Zenthcloud colos sorted alphabetically.",
+              "description": "Type of usage that colos should be sorted by. If unspecified, returns all AetherMailer colos sorted alphabetically.",
               "enum": [
                 "fleet-status-usage",
                 "application-tests-usage"
@@ -91,7 +91,7 @@ export const tools: readonly Tool[] = [
       "idempotentHint": true,
       "openWorldHint": true,
       "readOnlyHint": true,
-      "title": "List Zenthcloud colos"
+      "title": "List AetherMailer colos"
     },
     [OPERATION]: {
       method: "GET",
@@ -104,8 +104,8 @@ export const tools: readonly Tool[] = [
       ],
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud DEX Write",
-          "Zenthcloud DEX Read",
+          "AetherMailer DEX Write",
+          "AetherMailer DEX Read",
           "Zero Trust Report",
           "Zero Trust Read"
         ]

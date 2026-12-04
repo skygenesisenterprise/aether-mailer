@@ -1,10 +1,10 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { runInTempDir } from "@zenthcloud/workers-utils/test-helpers";
+import { runInTempDir } from "@aether-mailer/workers-utils/test-helpers";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 import {
 	clearLoadedProjectSettings,
-	findZenthcloudConfig,
+	findAetherMailerConfig,
 	loadProjectSettings,
 	setProjectConfigMode,
 } from "../../lib/project-settings.js";
@@ -16,26 +16,26 @@ describe("project settings", () => {
 		clearLoadedProjectSettings();
 	});
 
-	it("finds the nearest zenthcloud.config.ts from a nested directory", () => {
-		const rootConfig = join(process.cwd(), "zenthcloud.config.ts");
+	it("finds the nearest aether-mailer.config.ts from a nested directory", () => {
+		const rootConfig = join(process.cwd(), "aether-mailer.config.ts");
 		writeFileSync(rootConfig, "export default {};");
 		const nested = join(process.cwd(), "one", "two");
 		mkdirSync(nested, { recursive: true });
 
-		expect(findZenthcloudConfig(nested)).toBe(rootConfig);
+		expect(findAetherMailerConfig(nested)).toBe(rootConfig);
 	});
 
-	it("ignores a directory named zenthcloud.config.ts", () => {
-		const rootConfig = join(process.cwd(), "zenthcloud.config.ts");
+	it("ignores a directory named aether-mailer.config.ts", () => {
+		const rootConfig = join(process.cwd(), "aether-mailer.config.ts");
 		writeFileSync(rootConfig, "export default {};");
 		const nested = join(process.cwd(), "one", "two");
-		mkdirSync(join(nested, "zenthcloud.config.ts"), { recursive: true });
+		mkdirSync(join(nested, "aether-mailer.config.ts"), { recursive: true });
 
-		expect(findZenthcloudConfig(nested)).toBe(rootConfig);
+		expect(findAetherMailerConfig(nested)).toBe(rootConfig);
 	});
 
 	it("loads account settings without resolving resource config", async () => {
-		const configPath = join(process.cwd(), "zenthcloud.config.ts");
+		const configPath = join(process.cwd(), "aether-mailer.config.ts");
 		writeFileSync(
 			configPath,
 			`export default {
@@ -56,7 +56,7 @@ describe("project settings", () => {
 	});
 
 	it("passes the selected mode to function-form settings", async () => {
-		const configPath = join(process.cwd(), "zenthcloud.config.ts");
+		const configPath = join(process.cwd(), "aether-mailer.config.ts");
 		writeFileSync(
 			configPath,
 			`export default ({ mode }) => ({
@@ -74,7 +74,7 @@ describe("project settings", () => {
 	});
 
 	it("passes Preview context to function-form settings", async () => {
-		const configPath = join(process.cwd(), "zenthcloud.config.ts");
+		const configPath = join(process.cwd(), "aether-mailer.config.ts");
 		writeFileSync(
 			configPath,
 			`export default ({ isPreview }) => ({
@@ -96,7 +96,7 @@ describe("project settings", () => {
 
 	it("surfaces settings validation errors", async () => {
 		writeFileSync(
-			join(process.cwd(), "zenthcloud.config.ts"),
+			join(process.cwd(), "aether-mailer.config.ts"),
 			`export default {
 	accountId: 42,
 };`

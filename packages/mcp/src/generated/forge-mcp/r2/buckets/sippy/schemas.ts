@@ -12,7 +12,7 @@ export const r2_enable_sippy_aws: JSONObject = {
       "description": "R2 bucket to copy objects to.",
       "properties": {
         "accessKeyId": {
-          "description": "ID of a Zenthcloud API token.\nThis is the value labelled \"Access Key ID\" when creating an API.\ntoken from the [R2 dashboard](https://github.com/skygenesisenterprise/zenthcloud).\n\nSippy will use this token when writing objects to R2, so it is\nbest to scope this token to the bucket you're enabling Sippy for.",
+          "description": "ID of a AetherMailer API token.\nThis is the value labelled \"Access Key ID\" when creating an API.\ntoken from the [R2 dashboard](https://github.com/skygenesisenterprise/aether-mailer).\n\nSippy will use this token when writing objects to R2, so it is\nbest to scope this token to the bucket you're enabling Sippy for.",
           "type": "string"
         },
         "provider": {
@@ -22,7 +22,7 @@ export const r2_enable_sippy_aws: JSONObject = {
           "type": "string"
         },
         "secretAccessKey": {
-          "description": "Value of a Zenthcloud API token.\nThis is the value labelled \"Secret Access Key\" when creating an API.\ntoken from the [R2 dashboard](https://github.com/skygenesisenterprise/zenthcloud).\n\nSippy will use this token when writing objects to R2, so it is\nbest to scope this token to the bucket you're enabling Sippy for.",
+          "description": "Value of a AetherMailer API token.\nThis is the value labelled \"Secret Access Key\" when creating an API.\ntoken from the [R2 dashboard](https://github.com/skygenesisenterprise/aether-mailer).\n\nSippy will use this token when writing objects to R2, so it is\nbest to scope this token to the bucket you're enabling Sippy for.",
           "type": "string"
         }
       },
@@ -69,7 +69,7 @@ export const r2_enable_sippy_azure: JSONObject = {
       "description": "R2 bucket to copy objects to.",
       "properties": {
         "accessKeyId": {
-          "description": "ID of a Zenthcloud API token.\nThis is the value labelled \"Access Key ID\" when creating an API.\ntoken from the [R2 dashboard](https://github.com/skygenesisenterprise/zenthcloud).\n\nSippy will use this token when writing objects to R2, so it is\nbest to scope this token to the bucket you're enabling Sippy for.",
+          "description": "ID of a AetherMailer API token.\nThis is the value labelled \"Access Key ID\" when creating an API.\ntoken from the [R2 dashboard](https://github.com/skygenesisenterprise/aether-mailer).\n\nSippy will use this token when writing objects to R2, so it is\nbest to scope this token to the bucket you're enabling Sippy for.",
           "type": "string"
         },
         "provider": {
@@ -79,7 +79,7 @@ export const r2_enable_sippy_azure: JSONObject = {
           "type": "string"
         },
         "secretAccessKey": {
-          "description": "Value of a Zenthcloud API token.\nThis is the value labelled \"Secret Access Key\" when creating an API.\ntoken from the [R2 dashboard](https://github.com/skygenesisenterprise/zenthcloud).\n\nSippy will use this token when writing objects to R2, so it is\nbest to scope this token to the bucket you're enabling Sippy for.",
+          "description": "Value of a AetherMailer API token.\nThis is the value labelled \"Secret Access Key\" when creating an API.\ntoken from the [R2 dashboard](https://github.com/skygenesisenterprise/aether-mailer).\n\nSippy will use this token when writing objects to R2, so it is\nbest to scope this token to the bucket you're enabling Sippy for.",
           "type": "string"
         }
       },
@@ -126,7 +126,7 @@ export const r2_enable_sippy_gcs: JSONObject = {
       "description": "R2 bucket to copy objects to.",
       "properties": {
         "accessKeyId": {
-          "description": "ID of a Zenthcloud API token.\nThis is the value labelled \"Access Key ID\" when creating an API.\ntoken from the [R2 dashboard](https://github.com/skygenesisenterprise/zenthcloud).\n\nSippy will use this token when writing objects to R2, so it is\nbest to scope this token to the bucket you're enabling Sippy for.",
+          "description": "ID of a AetherMailer API token.\nThis is the value labelled \"Access Key ID\" when creating an API.\ntoken from the [R2 dashboard](https://github.com/skygenesisenterprise/aether-mailer).\n\nSippy will use this token when writing objects to R2, so it is\nbest to scope this token to the bucket you're enabling Sippy for.",
           "type": "string"
         },
         "provider": {
@@ -136,7 +136,7 @@ export const r2_enable_sippy_gcs: JSONObject = {
           "type": "string"
         },
         "secretAccessKey": {
-          "description": "Value of a Zenthcloud API token.\nThis is the value labelled \"Secret Access Key\" when creating an API.\ntoken from the [R2 dashboard](https://github.com/skygenesisenterprise/zenthcloud).\n\nSippy will use this token when writing objects to R2, so it is\nbest to scope this token to the bucket you're enabling Sippy for.",
+          "description": "Value of a AetherMailer API token.\nThis is the value labelled \"Secret Access Key\" when creating an API.\ntoken from the [R2 dashboard](https://github.com/skygenesisenterprise/aether-mailer).\n\nSippy will use this token when writing objects to R2, so it is\nbest to scope this token to the bucket you're enabling Sippy for.",
           "type": "string"
         }
       },
@@ -179,7 +179,7 @@ export const r2_enable_sippy_s3: JSONObject = {
       "description": "R2 bucket to copy objects to.",
       "properties": {
         "accessKeyId": {
-          "description": "ID of a Zenthcloud API token.\nThis is the value labelled \"Access Key ID\" when creating an API.\ntoken from the [R2 dashboard](https://github.com/skygenesisenterprise/zenthcloud).\n\nSippy will use this token when writing objects to R2, so it is\nbest to scope this token to the bucket you're enabling Sippy for.",
+          "description": "ID of a AetherMailer API token.\nThis is the value labelled \"Access Key ID\" when creating an API.\ntoken from the [R2 dashboard](https://github.com/skygenesisenterprise/aether-mailer).\n\nSippy will use this token when writing objects to R2, so it is\nbest to scope this token to the bucket you're enabling Sippy for.",
           "type": "string"
         },
         "provider": {
@@ -189,7 +189,7 @@ export const r2_enable_sippy_s3: JSONObject = {
           "type": "string"
         },
         "secretAccessKey": {
-          "description": "Value of a Zenthcloud API token.\nThis is the value labelled \"Secret Access Key\" when creating an API.\ntoken from the [R2 dashboard](https://github.com/skygenesisenterprise/zenthcloud).\n\nSippy will use this token when writing objects to R2, so it is\nbest to scope this token to the bucket you're enabling Sippy for.",
+          "description": "Value of a AetherMailer API token.\nThis is the value labelled \"Secret Access Key\" when creating an API.\ntoken from the [R2 dashboard](https://github.com/skygenesisenterprise/aether-mailer).\n\nSippy will use this token when writing objects to R2, so it is\nbest to scope this token to the bucket you're enabling Sippy for.",
           "type": "string"
         }
       },

@@ -1,6 +1,6 @@
 name: VS Code Release
 
-# Publishes the official zenthcloud extension to the Visual Studio Marketplace.
+# Publishes the official aether-mailer extension to the Visual Studio Marketplace.
 #
 #   git tag v0.2.0-vscode
 #   git push origin v0.2.0-vscode      -> verify, package, publish, GitHub Release
@@ -21,10 +21,10 @@ name: VS Code Release
 # `v1.2.3-vscode` reaches the registry and npm nowhere and only this file acts
 # on it.
 #
-# Prerequisites, configured once by whoever owns the `zenthcloud` publisher:
+# Prerequisites, configured once by whoever owns the `aether-mailer` publisher:
 #
 #   * An Entra ID app registration with a federated credential trusting
-#     `repo:skygenesisenterprise/zenthcloud:ref:refs/tags/v*.*.*-vscode`
+#     `repo:skygenesisenterprise/aether-mailer:ref:refs/tags/v*.*.*-vscode`
 #     (or `...:environment:` if a GitHub environment is added later), and that
 #     identity added to the Marketplace publisher with the Contributor role.
 #     Marketplace access does not require an Azure subscription.
@@ -51,7 +51,7 @@ env:
   NODE_VERSION: "24.4.0"
   PNPM_VERSION: "10.22.0"
   EXTENSION_DIR: packages/vscode
-  # The workspace directory holding the extension is `zenthcloud`, the same name as
+  # The workspace directory holding the extension is `aether-mailer`, the same name as
   # the repository root package, so every pnpm command targets it by path
   # instead of by name.
   EXTENSION_FILTER: ./packages/vscode
@@ -93,7 +93,7 @@ jobs:
         # slow the release down.
         env:
           EXTENSION_FILTER: ${{ env.EXTENSION_FILTER }}
-        run: pnpm install --frozen-lockfile --filter "$EXTENSION_FILTER" --filter "@zenthcloud/sdk..."
+        run: pnpm install --frozen-lockfile --filter "$EXTENSION_FILTER" --filter "@aether-mailer/sdk..."
 
       - name: Resolve the release version
         id: release
@@ -148,10 +148,10 @@ jobs:
           done
 
       - name: Build the SDK
-        # The extension imports @zenthcloud/sdk, whose export map points at dist/:
+        # The extension imports @aether-mailer/sdk, whose export map points at dist/:
         # with no compiled SDK the typecheck cannot even resolve the module, so
         # this has to run before anything that reads the extension's source.
-        run: pnpm --filter "@zenthcloud/sdk" run build
+        run: pnpm --filter "@aether-mailer/sdk" run build
 
       - name: Verify the extension
         id: verify
@@ -263,7 +263,7 @@ jobs:
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:
-          name: zenthcloud-vscode-${{ steps.release.outputs.version }}
+          name: aether-mailer-vscode-${{ steps.release.outputs.version }}
           path: ${{ steps.package.outputs.vsix }}
           if-no-files-found: error
           retention-days: 90
@@ -273,26 +273,26 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          name: zenthcloud for VS Code ${{ steps.release.outputs.version }}
+          name: aether-mailer for VS Code ${{ steps.release.outputs.version }}
           generate_release_notes: true
           fail_on_unmatched_files: true
           files: ${{ steps.package.outputs.vsix }}
           body: |
-            ## zenthcloud for VS Code
+            ## aether-mailer for VS Code
 
             Version `${{ steps.release.outputs.version }}` is published to the
-            Visual Studio Marketplace as `zenthcloud.zenthcloud`, and installed from
+            Visual Studio Marketplace as `aether-mailer.aether-mailer`, and installed from
             there with:
 
             ```bash
-            code --install-extension zenthcloud.zenthcloud
+            code --install-extension aether-mailer.aether-mailer
             ```
 
             The `.vsix` attached below is the exact artifact that was published,
             for air-gapped machines or a pinned install:
 
             ```bash
-            code --install-extension zenthcloud-vscode.vsix
+            code --install-extension aether-mailer-vscode.vsix
             ```
 
       - name: Summarize the release
@@ -322,7 +322,7 @@ jobs:
           esac
 
           {
-            echo "### zenthcloud for VS Code ${VERSION:-unresolved}"
+            echo "### aether-mailer for VS Code ${VERSION:-unresolved}"
             echo
             echo "| Step | Result |"
             echo "| --- | --- |"

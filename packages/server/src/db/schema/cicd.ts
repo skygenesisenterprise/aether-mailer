@@ -36,11 +36,11 @@ export const cicdProvider = pgEnum("cicdProvider", CICD_PROVIDERS);
 export const cicdProviderSchema = z.enum(CICD_PROVIDERS);
 
 /**
- * External deployment metadata for a Zenthcloud deployment.
+ * External deployment metadata for a AetherMailer deployment.
  *
  * A row exists only when the deployment was requested through the CI/CD API
  * (see `packages/server/src/services/cicd.ts`), which is what lets the dashboard
- * and the API link a Zenthcloud deployment back to the GitHub Actions run that
+ * and the API link a AetherMailer deployment back to the GitHub Actions run that
  * created it, and the workflow back to the deployment.
  *
  * `externalId` is the idempotency key. CI clients retry requests (a workflow

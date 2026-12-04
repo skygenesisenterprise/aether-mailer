@@ -5,23 +5,23 @@ export declare const KUMO_BANNER_BASE_STYLES = "flex w-full";
 export declare const KUMO_BANNER_VARIANTS: {
     readonly variant: {
         readonly default: {
-            readonly classes: "bg-zenth-info-tint text-zenth-info";
-            readonly iconClasses: "fill-zenth-info";
+            readonly classes: "bg-aether-info-tint text-aether-info";
+            readonly iconClasses: "fill-aether-info";
             readonly description: "Informational banner for general messages";
         };
         readonly alert: {
-            readonly classes: "bg-zenth-warning-tint text-zenth-warning";
-            readonly iconClasses: "fill-zenth-warning";
+            readonly classes: "bg-aether-warning-tint text-aether-warning";
+            readonly iconClasses: "fill-aether-warning";
             readonly description: "Warning banner for cautionary messages";
         };
         readonly error: {
-            readonly classes: "bg-zenth-danger-tint text-zenth-danger";
-            readonly iconClasses: "fill-zenth-danger";
+            readonly classes: "bg-aether-danger-tint text-aether-danger";
+            readonly iconClasses: "fill-aether-danger";
             readonly description: "Error banner for critical issues";
         };
         readonly secondary: {
-            readonly classes: "bg-zenth-contrast/5 text-zenth-default/70";
-            readonly iconClasses: "fill-zenth-interact";
+            readonly classes: "bg-aether-contrast/5 text-aether-default/70";
+            readonly iconClasses: "fill-aether-interact";
             readonly description: "Neutral banner for secondary messages";
         };
     };

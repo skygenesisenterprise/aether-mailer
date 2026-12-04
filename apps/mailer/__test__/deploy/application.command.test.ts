@@ -1,14 +1,14 @@
-import * as adminService from "@zenthcloud/server/services/admin";
-import * as applicationService from "@zenthcloud/server/services/application";
-import { deployApplication } from "@zenthcloud/server/services/application";
-import * as deploymentService from "@zenthcloud/server/services/deployment";
-import * as builders from "@zenthcloud/server/utils/builders";
-import * as notifications from "@zenthcloud/server/utils/notifications/build-success";
-import * as execProcess from "@zenthcloud/server/utils/process/execAsync";
-import * as gitProvider from "@zenthcloud/server/utils/providers/git";
+import * as adminService from "@aether-mailer/server/services/admin";
+import * as applicationService from "@aether-mailer/server/services/application";
+import { deployApplication } from "@aether-mailer/server/services/application";
+import * as deploymentService from "@aether-mailer/server/services/deployment";
+import * as builders from "@aether-mailer/server/utils/builders";
+import * as notifications from "@aether-mailer/server/utils/notifications/build-success";
+import * as execProcess from "@aether-mailer/server/utils/process/execAsync";
+import * as gitProvider from "@aether-mailer/server/utils/providers/git";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@zenthcloud/server/db", () => {
+vi.mock("@aether-mailer/server/db", () => {
 	const createChainableMock = (): any => {
 		const chain = {
 			set: vi.fn(() => chain),
@@ -44,10 +44,10 @@ vi.mock("@zenthcloud/server/db", () => {
 	};
 });
 
-vi.mock("@zenthcloud/server/services/application", async () => {
+vi.mock("@aether-mailer/server/services/application", async () => {
 	const actual = await vi.importActual<
-		typeof import("@zenthcloud/server/services/application")
-	>("@zenthcloud/server/services/application");
+		typeof import("@aether-mailer/server/services/application")
+	>("@aether-mailer/server/services/application");
 	return {
 		...actual,
 		findApplicationById: vi.fn(),
@@ -55,35 +55,35 @@ vi.mock("@zenthcloud/server/services/application", async () => {
 	};
 });
 
-vi.mock("@zenthcloud/server/services/admin", () => ({
-	getZenthcloudUrl: vi.fn(),
+vi.mock("@aether-mailer/server/services/admin", () => ({
+	getAetherMailerUrl: vi.fn(),
 }));
 
-vi.mock("@zenthcloud/server/services/deployment", () => ({
+vi.mock("@aether-mailer/server/services/deployment", () => ({
 	createDeployment: vi.fn(),
 	updateDeploymentStatus: vi.fn(),
 	updateDeployment: vi.fn(),
 }));
 
-vi.mock("@zenthcloud/server/utils/providers/git", async () => {
+vi.mock("@aether-mailer/server/utils/providers/git", async () => {
 	const actual = await vi.importActual<
-		typeof import("@zenthcloud/server/utils/providers/git")
-	>("@zenthcloud/server/utils/providers/git");
+		typeof import("@aether-mailer/server/utils/providers/git")
+	>("@aether-mailer/server/utils/providers/git");
 	return {
 		...actual,
 		getGitCommitInfo: vi.fn(),
 	};
 });
 
-vi.mock("@zenthcloud/server/utils/process/execAsync", () => ({
+vi.mock("@aether-mailer/server/utils/process/execAsync", () => ({
 	execAsync: vi.fn(),
 	ExecError: class ExecError extends Error {},
 }));
 
-vi.mock("@zenthcloud/server/utils/builders", async () => {
+vi.mock("@aether-mailer/server/utils/builders", async () => {
 	const actual = await vi.importActual<
-		typeof import("@zenthcloud/server/utils/builders")
-	>("@zenthcloud/server/utils/builders");
+		typeof import("@aether-mailer/server/utils/builders")
+	>("@aether-mailer/server/utils/builders");
 	return {
 		...actual,
 		mechanizeDockerContainer: vi.fn(),
@@ -91,27 +91,27 @@ vi.mock("@zenthcloud/server/utils/builders", async () => {
 	};
 });
 
-vi.mock("@zenthcloud/server/utils/notifications/build-success", () => ({
+vi.mock("@aether-mailer/server/utils/notifications/build-success", () => ({
 	sendBuildSuccessNotifications: vi.fn(),
 }));
 
-vi.mock("@zenthcloud/server/utils/notifications/build-error", () => ({
+vi.mock("@aether-mailer/server/utils/notifications/build-error", () => ({
 	sendBuildErrorNotifications: vi.fn(),
 }));
 
-vi.mock("@zenthcloud/server/services/rollbacks", () => ({
+vi.mock("@aether-mailer/server/services/rollbacks", () => ({
 	createRollback: vi.fn(),
 }));
 
-import { db } from "@zenthcloud/server/db";
-import { cloneGitRepository } from "@zenthcloud/server/utils/providers/git";
+import { db } from "@aether-mailer/server/db";
+import { cloneGitRepository } from "@aether-mailer/server/utils/providers/git";
 
 const createMockApplication = (overrides = {}) => ({
 	applicationId: "test-app-id",
 	name: "Test App",
 	appName: "test-app",
 	sourceType: "git" as const,
-	customGitUrl: "https://github.com/skygenesisenterprise/zenthcloud.git",
+	customGitUrl: "https://github.com/skygenesisenterprise/aether-mailer.git",
 	customGitBranch: "main",
 	customGitSSHKeyId: null,
 	buildType: "nixpacks" as const,
@@ -149,7 +149,7 @@ describe("deployApplication - Command Generation Tests", () => {
 		vi.mocked(applicationService.findApplicationById).mockResolvedValue(
 			createMockApplication() as any,
 		);
-		vi.mocked(adminService.getZenthcloudUrl).mockResolvedValue(
+		vi.mocked(adminService.getAetherMailerUrl).mockResolvedValue(
 			"http://localhost:3000",
 		);
 		vi.mocked(deploymentService.createDeployment).mockResolvedValue(
@@ -183,7 +183,7 @@ describe("deployApplication - Command Generation Tests", () => {
 		const command = await cloneGitRepository(app);
 		console.log(command);
 
-		expect(command).toContain("https://github.com/skygenesisenterprise/zenthcloud.git");
+		expect(command).toContain("https://github.com/skygenesisenterprise/aether-mailer.git");
 		expect(command).not.toContain("--recurse-submodules");
 		expect(command).toContain("--branch main");
 		expect(command).toContain("--depth 1");
@@ -195,7 +195,7 @@ describe("deployApplication - Command Generation Tests", () => {
 		const command = await cloneGitRepository(app);
 
 		expect(command).toContain("--recurse-submodules");
-		expect(command).toContain("https://github.com/skygenesisenterprise/zenthcloud.git");
+		expect(command).toContain("https://github.com/skygenesisenterprise/aether-mailer.git");
 	});
 
 	it("should verify nixpacks command is called with correct app", async () => {
@@ -211,7 +211,7 @@ describe("deployApplication - Command Generation Tests", () => {
 		expect(builders.getBuildCommand).toHaveBeenCalledWith(
 			expect.objectContaining({
 				buildType: "nixpacks",
-				customGitUrl: "https://github.com/skygenesisenterprise/zenthcloud.git",
+				customGitUrl: "https://github.com/skygenesisenterprise/aether-mailer.git",
 				buildPath: "/astro",
 			}),
 		);

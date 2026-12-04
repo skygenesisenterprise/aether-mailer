@@ -1,4 +1,4 @@
-import { Grid, GridItem, Surface, Text } from "@zenthcloud/kumo";
+import { Grid, GridItem, Surface, Text } from "@aether-mailer/kumo";
 
 export function GridDemo() {
   return (

@@ -6,7 +6,7 @@ package sql
 import (
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/certdb/testdb"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb/testdb"
 )
 
 func TestMySQL(t *testing.T) {

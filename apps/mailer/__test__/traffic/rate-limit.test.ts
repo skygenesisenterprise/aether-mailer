@@ -1,10 +1,10 @@
-import { createRateLimiter } from "@zenthcloud/server/utils/rate-limit";
+import { createRateLimiter } from "@aether-mailer/server/utils/rate-limit";
 import {
 	adminRole,
 	memberRole,
 	ownerRole,
 	statements,
-} from "@zenthcloud/server/lib/access-control";
+} from "@aether-mailer/server/lib/access-control";
 import { describe, expect, it } from "vitest";
 
 describe("createRateLimiter", () => {

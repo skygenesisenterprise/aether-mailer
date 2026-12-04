@@ -4,18 +4,18 @@ import {
 	getCloudDomainForApplication,
 	releaseCloudDomain,
 	toCloudDomainView,
-} from "@zenthcloud/server";
-import { checkServicePermissionAndAccess } from "@zenthcloud/server/services/permission";
+} from "@aether-mailer/server";
+import { checkServicePermissionAndAccess } from "@aether-mailer/server/services/permission";
 import { TRPCError } from "@trpc/server";
 import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc";
 import { audit } from "@/server/api/utils/audit";
 import { apiFindOneApplication } from "@/server/db/schema";
 
 /**
- * Zenthcloud Cloud generated hostnames (issue #113).
+ * AetherMailer Cloud generated hostnames (issue #113).
  *
  * Custom domains keep using `domain.*`; this router only exposes the managed
- * `*.zenthcloud.app` allocation: read its status, retry provisioning, release it.
+ * `*.aether-mailer.app` allocation: read its status, retry provisioning, release it.
  * Allocation itself happens after a successful deployment.
  */
 export const cloudDomainRouter = createTRPCRouter({
@@ -72,7 +72,7 @@ const requireCloudDomains = () => {
 	if (!getCloudDomainBase()) {
 		throw new TRPCError({
 			code: "PRECONDITION_FAILED",
-			message: "Zenthcloud Cloud domains are not enabled on this instance",
+			message: "AetherMailer Cloud domains are not enabled on this instance",
 		});
 	}
 };

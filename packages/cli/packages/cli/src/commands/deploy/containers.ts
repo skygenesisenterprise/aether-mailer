@@ -2,21 +2,21 @@ import {
 	InstanceType,
 	SchedulingPolicy,
 	resolveImageName,
-} from "@zenthcloud/containers-shared";
-import { isLiveDurableObjectExport } from "@zenthcloud/workers-utils";
+} from "@aether-mailer/containers-shared";
+import { isLiveDurableObjectExport } from "@aether-mailer/workers-utils";
 import { BuildOutputConfigError } from "../../lib/build-output-error.js";
-import type { BuildOutputContainers } from "@zenthcloud/build-output-utils";
-import type { ParsedOutputContainerConfig } from "@zenthcloud/config";
+import type { BuildOutputContainers } from "@aether-mailer/build-output-utils";
+import type { ParsedOutputContainerConfig } from "@aether-mailer/config";
 import type {
 	BuiltContainerImage,
 	ContainerNormalizedConfig,
 	InstanceTypeOrLimits,
 	SharedContainerConfig,
-} from "@zenthcloud/containers-shared";
+} from "@aether-mailer/containers-shared";
 import type {
 	BuiltDurableObjectContainerImage,
 	ContainerDeployConfig,
-} from "@zenthcloud/deploy-helpers";
+} from "@aether-mailer/deploy-helpers";
 import type {
 	Config,
 	ContainerApp,
@@ -24,7 +24,7 @@ import type {
 	DurableObjectExport,
 	Exports,
 	Observability,
-} from "@zenthcloud/workers-utils";
+} from "@aether-mailer/workers-utils";
 
 type OutputImage = { reference: string } | { localReference: string };
 

@@ -35,19 +35,19 @@ export const KUMO_TEXT_VARIANTS = {
         "Deprecated small heading for subsections; use heading instead",
     },
     body: {
-      classes: "text-zenth-default",
+      classes: "text-aether-default",
       description: "Default body text",
     },
     secondary: {
-      classes: "text-zenth-subtle",
+      classes: "text-aether-subtle",
       description: "Muted text for secondary information",
     },
     success: {
-      classes: "text-zenth-link",
+      classes: "text-aether-link",
       description: "Success state text",
     },
     error: {
-      classes: "text-zenth-danger",
+      classes: "text-aether-danger",
       description: "Error state text",
     },
     mono: {
@@ -55,7 +55,7 @@ export const KUMO_TEXT_VARIANTS = {
       description: "Monospace text for code",
     },
     "mono-secondary": {
-      classes: "font-mono text-zenth-subtle",
+      classes: "font-mono text-aether-subtle",
       description: "Muted monospace text",
     },
   },
@@ -109,14 +109,14 @@ export const KUMO_TEXT_STYLING = {
     medium: 500,
     semibold: 600,
   },
-  baseColor: "text-zenth-default",
+  baseColor: "text-aether-default",
   variantColors: {
-    body: "text-zenth-default",
-    secondary: "text-zenth-subtle",
-    success: "text-zenth-link",
-    error: "text-zenth-danger",
-    mono: "text-zenth-default",
-    "mono-secondary": "text-zenth-subtle",
+    body: "text-aether-default",
+    secondary: "text-aether-subtle",
+    success: "text-aether-link",
+    error: "text-aether-danger",
+    mono: "text-aether-default",
+    "mono-secondary": "text-aether-subtle",
   },
   fontFamilies: {
     default: "sans-serif",
@@ -376,7 +376,7 @@ function _Text<Variant extends TextVariant = "body">(
       // (HTMLElement) which is safe — all text elements extend HTMLElement.
       ref={ref as React.RefCallback<HTMLElement>}
       className={cn(
-        "text-zenth-default",
+        "text-aether-default",
         resolveVariant(
           KUMO_TEXT_VARIANTS.variant,
           variant,

@@ -64,7 +64,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 						command:
 							"cf workers-for-platforms dispatch-namespaces scripts list",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/workers/dispatch/namespaces/${argv["dispatch-namespace"] == null ? "<dispatch-namespace>" : encodeURIComponent(String(argv["dispatch-namespace"]))}/scripts`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/workers/dispatch/namespaces/${argv["dispatch-namespace"] == null ? "<dispatch-namespace>" : encodeURIComponent(String(argv["dispatch-namespace"]))}/scripts`,
 						pathParams: {
 							"dispatch-namespace": String(argv["dispatch-namespace"] ?? ""),
 						},

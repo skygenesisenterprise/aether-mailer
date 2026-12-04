@@ -1,4 +1,4 @@
-import { runInTempDir as runInTempDirCommon } from "@zenthcloud/workers-utils/test-helpers";
+import { runInTempDir as runInTempDirCommon } from "@aether-mailer/workers-utils/test-helpers";
 
 // cf has no in-process auth-token cache to invalidate after the tmp-dir
 // home swap, so the wrangler `reinitialiseAuthTokens()` follow-up is

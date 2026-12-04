@@ -10,9 +10,9 @@ import (
 	"encoding/base64"
 	"errors"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/certdb"
-	cferr "github.com/skygenesisenterprise/zenthcloud/cfssl/errors"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb"
+	cferr "github.com/skygenesisenterprise/aether-mailer/cfssl/errors"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
 	ct "github.com/google/certificate-transparency-go"
 	"golang.org/x/crypto/ocsp"
 )
@@ -24,7 +24,7 @@ var sctExtOid = asn1.ObjectIdentifier{1, 3, 6, 1, 4, 1, 11129, 2, 4, 5}
 // responses in a database wrapped by a given certdb.Accessor.
 //
 // NOTE: This function is patterned after the exported Sign method in
-// https://github.com/skygenesisenterprise/zenthcloud
+// https://github.com/skygenesisenterprise/aether-mailer
 func StapleSCTList(acc certdb.Accessor, serial, aki string, scts []ct.SignedCertificateTimestamp,
 	responderCert, issuer *x509.Certificate, priv crypto.Signer) error {
 	ocspRecs, err := acc.GetOCSP(serial, aki)

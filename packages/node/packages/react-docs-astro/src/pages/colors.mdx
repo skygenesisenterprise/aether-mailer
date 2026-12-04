@@ -9,7 +9,7 @@ import {
   StatusBannerDemo,
 } from "~/components/demos/ColorsDemo";
 import ComponentExample from "~/components/docs/ComponentExample.astro";
-import { Badge, Banner } from "@zenthcloud/kumo";
+import { Badge, Banner } from "@aether-mailer/kumo";
 import { InfoIcon } from "@phosphor-icons/react";
 
 ## Usage
@@ -79,15 +79,15 @@ Themes are defined in a centralized config and generated as CSS files. The theme
 
 # List all tokens and their theme overrides
 
-pnpm --filter @zenthcloud/kumo codegen:themes --list
+pnpm --filter @aether-mailer/kumo codegen:themes --list
 
 # Generate theme CSS files
 
-pnpm --filter @zenthcloud/kumo codegen:themes
+pnpm --filter @aether-mailer/kumo codegen:themes
 
 # Preview changes without writing files
 
-pnpm --filter @zenthcloud/kumo codegen:themes --dry-run
+pnpm --filter @aether-mailer/kumo codegen:themes --dry-run
 ```
 
 Theme config: `packages/kumo/scripts/theme-generator/config.ts`

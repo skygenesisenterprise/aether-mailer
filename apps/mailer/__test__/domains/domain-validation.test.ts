@@ -2,7 +2,7 @@ import os from "node:os";
 import {
 	getServerIpCandidates,
 	validateDomain,
-} from "@zenthcloud/server/services/domain";
+} from "@aether-mailer/server/services/domain";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -21,19 +21,19 @@ vi.mock("node:dns", () => ({
 	},
 }));
 
-vi.mock("@zenthcloud/server/utils/process/execAsync", () => ({
+vi.mock("@aether-mailer/server/utils/process/execAsync", () => ({
 	execAsyncRemote: mocks.execAsyncRemote,
 }));
 
-vi.mock("@zenthcloud/server/services/server", () => ({
+vi.mock("@aether-mailer/server/services/server", () => ({
 	findServerById: mocks.findServerById,
 }));
 
-vi.mock("@zenthcloud/server/services/web-server-settings", () => ({
+vi.mock("@aether-mailer/server/services/web-server-settings", () => ({
 	getWebServerSettings: mocks.getWebServerSettings,
 }));
 
-vi.mock("@zenthcloud/server/wss/utils", () => ({
+vi.mock("@aether-mailer/server/wss/utils", () => ({
 	getPublicIpWithFallback: mocks.getPublicIpWithFallback,
 }));
 
@@ -67,7 +67,7 @@ describe("getServerIpCandidates", () => {
 		);
 	});
 
-	it("includes every address assigned to the local Zenthcloud host", async () => {
+	it("includes every address assigned to the local AetherMailer host", async () => {
 		mocks.getWebServerSettings.mockResolvedValue({
 			serverIp: "10.0.0.10",
 		});
@@ -158,7 +158,7 @@ describe("validateDomain", () => {
 			reason: expect.stringContaining("local DNS"),
 		});
 		await expect(
-			validateDomain("gitlab.zenthcloud.local"),
+			validateDomain("gitlab.aether-mailer.local"),
 		).resolves.toMatchObject({
 			isValid: true,
 			skipped: true,

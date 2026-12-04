@@ -11,7 +11,7 @@ import type {
 	CommunityContributionKind,
 	CommunityEventType,
 	CommunityHealthProfile,
-} from "@zenthcloud/server/db/schema";
+} from "@aether-mailer/server/db/schema";
 
 /* -------------------------------------------------------------------------- */
 /* Attention rules                                                            */

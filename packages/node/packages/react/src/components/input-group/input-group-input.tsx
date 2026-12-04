@@ -71,13 +71,13 @@ export const Input = forwardRef<HTMLInputElement, InputGroupInputProps>(
           isIndividual
             ? [
                 // Own border replaces the container's shared ring; suppress the base Input's focus:ring so only the border-swap shows
-                "relative ring-0 focus:ring-0 border border-zenth-line",
+                "relative ring-0 focus:ring-0 border border-aether-line",
                 "first:rounded-l-[inherit] last:rounded-r-[inherit]",
                 // Negative margin (not border-l-0) so the border is still paintable on focus
                 "not-first:-ml-px",
-                "hover:z-1 hover:border-zenth-line",
+                "hover:z-1 hover:border-aether-line",
                 // z-[2] lifts above hovered siblings so focus border isn't clipped
-                "focus:z-2 focus:border-zenth-focus/50",
+                "focus:z-2 focus:border-aether-focus/50",
               ].join(" ")
             : // Container mode: kill all focus indicators — the container handles them z-1 lifts the input above the invisible label overlay so cursor/selection work
               "relative z-1 shadow-none ring-0! outline-none focus:ring-0! focus:outline-none",

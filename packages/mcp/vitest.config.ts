@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { readdirSync } from 'node:fs'
-import { zenthcloudTest } from '@zenthcloud/vitest-plugin'
+import { aether-mailerTest } from '@aether-mailer/vitest-plugin'
 import { defineConfig } from 'vitest/config'
 
 // The forge tools service (wrangler.forge-tools.jsonc) runs next to the main
@@ -14,23 +14,23 @@ execFileSync(
 
 export default defineConfig({
   plugins: [
-    zenthcloudTest({
+    aether-mailerTest({
       wrangler: { configPath: './wrangler.jsonc' },
       miniflare: {
         // Deterministic test secrets so tests never depend on a local .env
         // (which CI doesn't have). These are dummy values, not real secrets.
         bindings: {
           MCP_COOKIE_ENCRYPTION_KEY: 'test-cookie-encryption-key-0000000000000000',
-          ZENTHCLOUD_CLIENT_ID: 'test-client-id',
-          ZENTHCLOUD_CLIENT_SECRET: 'test-client-secret',
-          MCP_RESOURCE: 'https://github.com/skygenesisenterprise/zenthcloud',
+          AETHER_MAILER_CLIENT_ID: 'test-client-id',
+          AETHER_MAILER_CLIENT_SECRET: 'test-client-secret',
+          MCP_RESOURCE: 'https://github.com/skygenesisenterprise/aether-mailer',
           // Response schema checks run in waitUntil and can outlive a test
           // file; tests/response-validation-worker.test.ts turns them on.
           RESPONSE_VALIDATION_SAMPLE_RATE: '0'
         },
         workers: [
           {
-            name: 'zenthcloud-api-mcp-forge-tools-dev',
+            name: 'aether-mailer-api-mcp-forge-tools-dev',
             // worker.js, and the pinned spec artifacts as text modules
             // (src/forge-tools/spec.ts), under the names the build gave them.
             modulesRoot: FORGE_TOOLS_OUT,

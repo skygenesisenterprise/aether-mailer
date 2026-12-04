@@ -50,27 +50,27 @@ export declare const KUMO_BUTTON_VARIANTS: {
     };
     readonly variant: {
         readonly primary: {
-            readonly classes: "relative overflow-hidden bg-(--zenth-button-emphasis-bg) !text-white ring ring-(--zenth-button-emphasis-ring) focus:ring-(--zenth-button-emphasis-ring) focus-visible:ring-(--zenth-button-emphasis-ring) active:ring-(--zenth-button-emphasis-ring) disabled:opacity-50";
+            readonly classes: "relative overflow-hidden bg-(--aether-button-emphasis-bg) !text-white ring ring-(--aether-button-emphasis-ring) focus:ring-(--aether-button-emphasis-ring) focus-visible:ring-(--aether-button-emphasis-ring) active:ring-(--aether-button-emphasis-ring) disabled:opacity-50";
             readonly description: "High-emphasis button for primary actions";
         };
         readonly secondary: {
-            readonly classes: "bg-zenth-base !text-zenth-default ring not-disabled:hover:bg-zenth-tint disabled:bg-zenth-base/50 disabled:!text-zenth-default/70 ring-zenth-line data-[state=open]:bg-zenth-base";
+            readonly classes: "bg-aether-base !text-aether-default ring not-disabled:hover:bg-aether-tint disabled:bg-aether-base/50 disabled:!text-aether-default/70 ring-aether-line data-[state=open]:bg-aether-base";
             readonly description: "Default button style for most actions";
         };
         readonly ghost: {
-            readonly classes: "text-zenth-default hover:bg-zenth-tint shadow-none bg-inherit";
+            readonly classes: "text-aether-default hover:bg-aether-tint shadow-none bg-inherit";
             readonly description: "Minimal button with no background";
         };
         readonly destructive: {
-            readonly classes: "relative overflow-hidden bg-(--zenth-button-emphasis-bg) !text-white ring ring-(--zenth-button-emphasis-ring) focus:ring-(--zenth-button-emphasis-ring) focus-visible:ring-(--zenth-button-emphasis-ring) active:ring-(--zenth-button-emphasis-ring) disabled:opacity-50";
+            readonly classes: "relative overflow-hidden bg-(--aether-button-emphasis-bg) !text-white ring ring-(--aether-button-emphasis-ring) focus:ring-(--aether-button-emphasis-ring) focus-visible:ring-(--aether-button-emphasis-ring) active:ring-(--aether-button-emphasis-ring) disabled:opacity-50";
             readonly description: "Danger button for destructive actions like delete";
         };
         readonly "secondary-destructive": {
-            readonly classes: "bg-zenth-base !text-zenth-danger ring not-disabled:hover:!text-zenth-danger not-disabled:hover:ring-zenth-danger/30 disabled:bg-zenth-base/50 disabled:!text-zenth-danger/70 ring-zenth-line data-[state=open]:bg-zenth-base";
+            readonly classes: "bg-aether-base !text-aether-danger ring not-disabled:hover:!text-aether-danger not-disabled:hover:ring-aether-danger/30 disabled:bg-aether-base/50 disabled:!text-aether-danger/70 ring-aether-line data-[state=open]:bg-aether-base";
             readonly description: "Secondary button with destructive text for less prominent dangerous actions";
         };
         readonly outline: {
-            readonly classes: "bg-transparent text-zenth-default ring ring-zenth-line transition-colors not-disabled:hover:text-zenth-strong not-disabled:hover:ring-zenth-focus/25";
+            readonly classes: "bg-transparent text-aether-default ring ring-aether-line transition-colors not-disabled:hover:text-aether-strong not-disabled:hover:ring-aether-focus/25";
             readonly description: "Bordered button with transparent background";
         };
     };

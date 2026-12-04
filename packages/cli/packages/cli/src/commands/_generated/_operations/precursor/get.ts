@@ -5,5 +5,5 @@ export default {
 	method: "GET",
 	path: (request: Record<string, unknown>) =>
 		path`/zones/${request.zone_id}/precursor`,
-	headers: ["Zenthcloud-Version"],
+	headers: ["AetherMailer-Version"],
 } as const;

@@ -1,8 +1,8 @@
-import { db } from "@zenthcloud/server/db";
+import { db } from "@aether-mailer/server/db";
 import {
 	organization,
 	organizationRole,
-} from "@zenthcloud/server/db/schema";
+} from "@aether-mailer/server/db/schema";
 import { and, eq } from "drizzle-orm";
 
 /**

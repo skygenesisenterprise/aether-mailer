@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Tabs } from "@zenthcloud/kumo";
+import { Tabs } from "@aether-mailer/kumo";
 
 const productionLikeTabs = [
   { value: "overview", label: "Overview" },
@@ -211,10 +211,10 @@ export function TabsRenderPropDemo() {
         },
         {
           value: "tab3",
-          label: "Zenthcloud",
+          label: "AetherMailer",
           nativeButton: false,
           render: (props) => (
-            <a {...props} href="https://github.com/skygenesisenterprise/zenthcloud" target="_blank" />
+            <a {...props} href="https://github.com/skygenesisenterprise/aether-mailer" target="_blank" />
           ),
         },
       ]}

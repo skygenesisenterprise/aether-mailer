@@ -51,7 +51,7 @@ demos/
 ## VALIDATION
 
 ```bash
-pnpm --filter @zenthcloud/kumo-docs-astro codegen:demos
-pnpm --filter @zenthcloud/kumo-docs-astro typecheck
-pnpm --filter @zenthcloud/kumo-docs-astro lint
+pnpm --filter @aether-mailer/kumo-docs-astro codegen:demos
+pnpm --filter @aether-mailer/kumo-docs-astro typecheck
+pnpm --filter @aether-mailer/kumo-docs-astro lint
 ```

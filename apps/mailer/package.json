@@ -1,12 +1,12 @@
 {
-	"name": "@zenthcloud/app",
+	"name": "@aether-mailer/app",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/skygenesisenterprise/zenthcloud.git"
+		"url": "git+https://github.com/skygenesisenterprise/aether-mailer.git"
 	},
-	"homepage": "https://github.com/skygenesisenterprise/zenthcloud",
+	"homepage": "https://github.com/skygenesisenterprise/aether-mailer",
 	"bugs": {
-		"url": "https://github.com/skygenesisenterprise/zenthcloud/issues"
+		"url": "https://github.com/skygenesisenterprise/aether-mailer/issues"
 	},
 	"version": "1.0.0",
 	"private": true,
@@ -103,10 +103,10 @@
 		"@xterm/addon-attach": "0.10.0",
 		"@xterm/addon-clipboard": "0.1.0",
 		"@xterm/xterm": "^5.5.0",
-		"@zenthcloud/server": "workspace:*",
-		"@zenthcloud/status": "workspace:*",
-		"@zenthcloud/react": "workspace:*",
-		"@zenthcloud/trpc-openapi": "npm:@dokploy/trpc-openapi@0.0.18",
+		"@aether-mailer/server": "workspace:*",
+		"@aether-mailer/status": "workspace:*",
+		"@aether-mailer/react": "workspace:*",
+		"@aether-mailer/trpc-openapi": "npm:@dokploy/trpc-openapi@0.0.18",
 		"adm-zip": "^0.6.1",
 		"ai": "^7.0.156",
 		"ai-sdk-ollama": "^4.6.0",

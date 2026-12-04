@@ -6,11 +6,11 @@ import {
 	writeFileSync,
 } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { clearOutputFilePath } from "@zenthcloud/workers-utils";
+import { clearOutputFilePath } from "@aether-mailer/workers-utils";
 import {
 	mockConsoleMethods,
 	runInTempDir,
-} from "@zenthcloud/workers-utils/test-helpers";
+} from "@aether-mailer/workers-utils/test-helpers";
 import {
 	afterEach,
 	beforeEach,
@@ -43,11 +43,11 @@ const mocks = vi.hoisted(() => ({
 	runBuild: vi.fn(),
 }));
 
-vi.mock("@zenthcloud/build-output-utils", () => ({
+vi.mock("@aether-mailer/build-output-utils", () => ({
 	readBuildOutput: mocks.readBuildOutput,
 }));
 
-vi.mock("@zenthcloud/deploy-helpers", () => ({
+vi.mock("@aether-mailer/deploy-helpers", () => ({
 	assertPreviewBuildOutputRootConfig: mocks.assertPreviewBuildOutputRootConfig,
 	getBranchName: mocks.getBranchName,
 	initDeployHelpersContext: mocks.initDeployHelpersContext,

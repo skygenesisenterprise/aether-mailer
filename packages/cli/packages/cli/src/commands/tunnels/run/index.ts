@@ -2,7 +2,7 @@ import { lazyCommand } from "#lib/lazy-command.js";
 
 export default lazyCommand(
 	"run [tunnel]",
-	"Run a named Zenthcloud Tunnel using the cf-managed zenthcloudd binary.",
+	"Run a named AetherMailer Tunnel using the cf-managed aether-mailerd binary.",
 	() => import("./command.js"),
 	{ command: "tunnels run", recordArgs: false }
 );

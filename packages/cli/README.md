@@ -1,23 +1,23 @@
-# ZenthCloud CLI
+# AetherMailer CLI
 
 [![npm](https://img.shields.io/npm/v/cf.svg)](https://www.npmjs.com/package/cf)
 [![Node.js](https://img.shields.io/badge/Node.js-supported%20majors-339933?logo=nodedotjs&logoColor=white)](package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-native-3178C6?logo=typescript&logoColor=white)](https://typescriptlang.org)
 
-> The agentic CLI for the entire Zenthcloud API.
+> The agentic CLI for the entire AetherMailer API.
 
-**`cf`** is a command-line interface built for the next generation of software development. It exposes the whole Zenthcloud API through commands that both humans and agents can discover, drive and script.
+**`cf`** is a command-line interface built for the next generation of software development. It exposes the whole AetherMailer API through commands that both humans and agents can discover, drive and script.
 
 **Perfect for:** developers working from a terminal, coding agents that need a predictable JSON interface, and teams that want one CLI for the whole platform.
 
 ## Contents
 
-- [ZenthCloud CLI](#zenthcloud-cli)
+- [AetherMailer CLI](#aether-mailer-cli)
   - [Contents](#contents)
-  - [Why ZenthCloud CLI matters](#why-zenthcloud-cli-matters)
+  - [Why AetherMailer CLI matters](#why-aether-mailer-cli-matters)
   - [What you can do](#what-you-can-do)
   - [Quick start](#quick-start)
-  - [How ZenthCloud CLI is built](#how-zenthcloud-cli-is-built)
+  - [How AetherMailer CLI is built](#how-aether-mailer-cli-is-built)
   - [Development](#development)
   - [FAQ](#faq)
   - [Related resources](#related-resources)
@@ -26,13 +26,13 @@
   - [License](#license)
   - [Note](#note)
 
-## Why ZenthCloud CLI matters
+## Why AetherMailer CLI matters
 
 🎯 **Built for agents** — Agents can find the command they need to do anything they want with bespoke search and steering.
 
 🚀 **JSON first** — JSON is the default interface, pretty printed for humans and condensed for agents for maximum context savings.
 
-📦 **TypeScript configuration** — `zenthcloud.config.ts` is the new configuration format for the whole of Zenthcloud, starting with Workers, bringing the safety and accuracy of TypeScript to you and your agent's language server protocol (LSP).
+📦 **TypeScript configuration** — `aether-mailer.config.ts` is the new configuration format for the whole of AetherMailer, starting with Workers, bringing the safety and accuracy of TypeScript to you and your agent's language server protocol (LSP).
 
 🧩 **Vite becomes default** — Vite brings the best local development server and a plugin suite for developers and framework authors.
 
@@ -40,7 +40,7 @@
 
 - Discover commands with search and steering designed for agents.
 - Work with JSON output that is readable for humans and compact for models.
-- Configure Zenthcloud projects with `zenthcloud.config.ts`.
+- Configure AetherMailer projects with `aether-mailer.config.ts`.
 - Use Vite as the default local development server.
 - Drive the same API from a terminal or from an agent without bespoke glue.
 
@@ -54,7 +54,7 @@ npm i -g cf
 
 `cf` supports the latest minor release of each supported Node.js major version. See [package.json](package.json) for the supported versions.
 
-## How ZenthCloud CLI is built
+## How AetherMailer CLI is built
 
 The CLI is a TypeScript package with a lazy command registry. Commands are either hand-written or generated from the OpenAPI specification through Forge.
 
@@ -89,7 +89,7 @@ See the repository [AGENTS.md](AGENTS.md) and [architecture reference](docs/arch
 
 ### Is the CLI tied to Workers?
 
-No. `cf` covers the entire Zenthcloud API. Workers workflows are one part of it, alongside the rest of the platform.
+No. `cf` covers the entire AetherMailer API. Workers workflows are one part of it, alongside the rest of the platform.
 
 ### How do I find the right command?
 
@@ -101,19 +101,19 @@ Use the CLI's search and steering, then inspect a command with `--help` or `cf s
 - Architecture: [docs/architecture.md](docs/architecture.md)
 - Design history: [docs/design-history.md](docs/design-history.md)
 - Forge: [`packages/forge`](../forge)
-- ZenthCloud repository: [github.com/skygenesisenterprise/zenthcloud](https://github.com/skygenesisenterprise/zenthcloud)
+- AetherMailer repository: [github.com/skygenesisenterprise/aether-mailer](https://github.com/skygenesisenterprise/aether-mailer)
 
 ## Contributing
 
-Contributions and suggestions are welcome. Read the repository [contribution guide](https://github.com/skygenesisenterprise/zenthcloud) before participating, and run the full `pnpm check` before pushing.
+Contributions and suggestions are welcome. Read the repository [contribution guide](https://github.com/skygenesisenterprise/aether-mailer) before participating, and run the full `pnpm check` before pushing.
 
 ## Security
 
-Do not report security vulnerabilities in public issues. Follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/zenthcloud).
+Do not report security vulnerabilities in public issues. Follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/aether-mailer).
 
 ## License
 
-See the repository [LICENSE](https://github.com/skygenesisenterprise/zenthcloud) for licensing terms.
+See the repository [LICENSE](https://github.com/skygenesisenterprise/aether-mailer) for licensing terms.
 
 ## Note
 

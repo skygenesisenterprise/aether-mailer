@@ -1,16 +1,16 @@
 import { randomBytes } from "node:crypto";
-import { db } from "@zenthcloud/server/db";
+import { db } from "@aether-mailer/server/db";
 import {
 	auditLog,
 	member,
 	organization,
 	user,
-} from "@zenthcloud/server/db/schema";
+} from "@aether-mailer/server/db/schema";
 import {
 	createFirstOrganization,
 	drizzleOnboardingStore,
 	OrganizationLimitReachedError,
-} from "@zenthcloud/server/services/onboarding";
+} from "@aether-mailer/server/services/onboarding";
 import { eq, inArray } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
 

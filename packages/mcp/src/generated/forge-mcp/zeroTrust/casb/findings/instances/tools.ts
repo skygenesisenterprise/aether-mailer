@@ -45,7 +45,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID for the user making the request.",
+              "description": "AetherMailer account ID for the user making the request.",
               "type": "string"
             },
             "finding_id": {
@@ -141,7 +141,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID for the user making the request.",
+              "description": "AetherMailer account ID for the user making the request.",
               "type": "string"
             },
             "storage_namespace_id": {
@@ -223,7 +223,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID for the user making the request.",
+              "description": "AetherMailer account ID for the user making the request.",
               "type": "string"
             },
             "finding_id": {
@@ -319,7 +319,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID for the user making the request.",
+              "description": "AetherMailer account ID for the user making the request.",
               "type": "string"
             },
             "finding_id": {
@@ -513,7 +513,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID for the user making the request.",
+              "description": "AetherMailer account ID for the user making the request.",
               "type": "string"
             },
             "finding_id": {

@@ -69,72 +69,72 @@ var KUMO_BADGE_VARIANTS = {
   variant: {
     /** Semantic token badges */
     primary: {
-      classes: "bg-zenth-badge-inverted text-zenth-badge-inverted",
+      classes: "bg-aether-badge-inverted text-aether-badge-inverted",
       description: "Primary badge"
     },
     secondary: {
-      classes: "bg-zenth-fill text-zenth-badge-neutral-subtle",
+      classes: "bg-aether-fill text-aether-badge-neutral-subtle",
       description: "Secondary badge"
     },
     error: {
-      classes: "bg-zenth-danger-tint text-zenth-danger",
+      classes: "bg-aether-danger-tint text-aether-danger",
       description: "Error badge"
     },
     warning: {
-      classes: "bg-zenth-warning-tint text-zenth-warning",
+      classes: "bg-aether-warning-tint text-aether-warning",
       description: "Warning badge"
     },
     success: {
-      classes: "bg-zenth-success-tint text-zenth-success",
+      classes: "bg-aether-success-tint text-aether-success",
       description: "Success badge"
     },
     destructive: {
-      classes: "bg-zenth-badge-red text-white",
+      classes: "bg-aether-badge-red text-white",
       description: "Deprecated. Use red instead."
     },
     info: {
-      classes: "bg-zenth-info-tint text-zenth-info",
+      classes: "bg-aether-info-tint text-aether-info",
       description: "Info badge"
     },
     beta: {
-      classes: "border border-dashed border-zenth-brand bg-transparent text-zenth-link",
+      classes: "border border-dashed border-aether-brand bg-transparent text-aether-link",
       description: "Indicates beta or experimental features"
     },
     outline: {
-      classes: "border border-zenth-fill bg-zenth-base text-zenth-default",
+      classes: "border border-aether-fill bg-aether-base text-aether-default",
       description: "Bordered badge with base background"
     },
     /** Other color token variants */
     red: {
-      classes: "bg-zenth-badge-red text-white",
+      classes: "bg-aether-badge-red text-white",
       description: "Red badge"
     },
     green: {
-      classes: "bg-zenth-badge-green text-white",
+      classes: "bg-aether-badge-green text-white",
       description: "Green badge"
     },
     neutral: {
-      classes: "bg-zenth-badge-neutral text-white",
+      classes: "bg-aether-badge-neutral text-white",
       description: "Neutral badge"
     },
     orange: {
-      classes: "bg-zenth-badge-orange text-black",
+      classes: "bg-aether-badge-orange text-black",
       description: "Orange badge"
     },
     purple: {
-      classes: "bg-zenth-badge-purple text-white",
+      classes: "bg-aether-badge-purple text-white",
       description: "Purple badge"
     },
     teal: {
-      classes: "bg-zenth-badge-teal text-white",
+      classes: "bg-aether-badge-teal text-white",
       description: "Teal badge"
     },
     "teal-subtle": {
-      classes: "bg-zenth-badge-teal-subtle text-zenth-badge-teal-subtle",
+      classes: "bg-aether-badge-teal-subtle text-aether-badge-teal-subtle",
       description: "Subtle teal badge"
     },
     blue: {
-      classes: "bg-zenth-badge-blue text-white",
+      classes: "bg-aether-badge-blue text-white",
       description: "Blue badge"
     }
   },
@@ -144,7 +144,7 @@ var KUMO_BADGE_VARIANTS = {
       description: "Filled badge with background color (default)"
     },
     dot: {
-      classes: "gap-1.5 bg-transparent text-zenth-default ring ring-zenth-hairline",
+      classes: "gap-1.5 bg-transparent text-aether-default ring ring-aether-hairline",
       description: "Outlined badge with a colored circle dot indicating status"
     }
   },
@@ -154,19 +154,19 @@ var KUMO_BADGE_VARIANTS = {
       description: "No dot indicator (used when appearance is not dot, or variant has no dot color)"
     },
     success: {
-      classes: "bg-zenth-success",
+      classes: "bg-aether-success",
       description: "Green dot for success status"
     },
     warning: {
-      classes: "bg-zenth-badge-orange",
+      classes: "bg-aether-badge-orange",
       description: "Orange dot for warning status"
     },
     error: {
-      classes: "bg-zenth-badge-red",
+      classes: "bg-aether-badge-red",
       description: "Red dot for error status"
     },
     neutral: {
-      classes: "bg-zenth-badge-neutral",
+      classes: "bg-aether-badge-neutral",
       description: "Neutral dot for informational status"
     }
   }
@@ -222,7 +222,7 @@ function Badge({
   return /* @__PURE__ */ jsxs(
     "span",
     {
-      "data-zenth-component": "Badge",
+      "data-aether-component": "Badge",
       className: cn(
         badgeVariants({ variant, appearance }),
         icon && "pl-1.5",
@@ -290,7 +290,7 @@ var ExternalIcon = (props) => /* @__PURE__ */ jsxs2(
     strokeLinecap: "round",
     strokeLinejoin: "round",
     "aria-hidden": "true",
-    className: "zenth-link-external-icon",
+    className: "aether-link-external-icon",
     ...props,
     children: [
       /* @__PURE__ */ jsx3("path", { d: "M9 4H8.8C7.11984 4 6.27976 4 5.63803 4.32698C5.07354 4.6146 4.6146 5.07354 4.32698 5.63803C4 6.27976 4 7.11984 4 8.8V15.2C4 16.8802 4 17.7202 4.32698 18.362C4.6146 18.9265 5.07354 19.3854 5.63803 19.673C6.27976 20 7.11984 20 8.8 20H15.2C16.8802 20 17.7202 20 18.362 19.673C18.9265 19.3854 19.3854 18.9265 19.673 18.362C20 17.7202 20 16.8802 20 15.2V15" }),
@@ -303,19 +303,19 @@ var KUMO_LINK_VARIANTS = {
   variant: {
     inline: {
       classes: (
-        // text-zenth-link provides defensive color that won't be overridden by global `a` styles
-        "text-zenth-link underline underline-offset-[0.15em] decoration-[0.0625em] zenth-link-current transition-colors"
+        // text-aether-link provides defensive color that won't be overridden by global `a` styles
+        "text-aether-link underline underline-offset-[0.15em] decoration-[0.0625em] aether-link-current transition-colors"
       ),
       description: "Inline text link that flows with content"
     },
     current: {
-      classes: "text-current underline underline-offset-[0.15em] decoration-[0.0625em] zenth-link-current transition-colors",
+      classes: "text-current underline underline-offset-[0.15em] decoration-[0.0625em] aether-link-current transition-colors",
       description: "Link that inherits color from parent text"
     },
     plain: {
       classes: (
-        // text-zenth-link provides defensive color that won't be overridden by global `a` styles
-        "text-zenth-link hover:text-zenth-link/70 transition-colors"
+        // text-aether-link provides defensive color that won't be overridden by global `a` styles
+        "text-aether-link hover:text-aether-link/70 transition-colors"
       ),
       description: "Link without underline decoration"
     }
@@ -347,10 +347,10 @@ var LinkBase = forwardRef2(function Link({ className, variant = "inline", render
     }, []);
   }
   const defaultProps = {
-    "data-zenth-component": "Link",
+    "data-aether-component": "Link",
     className: cn(
       linkVariants({ variant }),
-      "group/link inline-flex items-center gap-[0.1875em] has-[>[data-zenth-component=Badge]]:rounded-full"
+      "group/link inline-flex items-center gap-[0.1875em] has-[>[data-aether-component=Badge]]:rounded-full"
     )
   };
   const element = useRender({
@@ -561,13 +561,13 @@ function Tooltip({
           TooltipBase.Popup,
           {
             className: cn(
-              "flex origin-[var(--transform-origin)] flex-col rounded-md bg-zenth-base px-2.5 py-1.5 text-sm text-zenth-default",
-              "shadow-md outline outline-zenth-line",
+              "flex origin-[var(--transform-origin)] flex-col rounded-md bg-aether-base px-2.5 py-1.5 text-sm text-aether-default",
+              "shadow-md outline outline-aether-line",
               "transition-[transform,scale,opacity] duration-150",
               "data-[starting-style]:scale-90 data-[starting-style]:opacity-0",
               "data-[ending-style]:scale-90 data-[ending-style]:opacity-0",
               "data-[instant]:duration-0",
-              "zenth-tooltip-popup"
+              "aether-tooltip-popup"
             ),
             children: [
               /* @__PURE__ */ jsx6(
@@ -597,21 +597,21 @@ function ArrowSvg(props) {
       "path",
       {
         d: "M9.66437 2.60207L4.80758 6.97318C4.07308 7.63423 3.11989 8 2.13172 8H0V10H20V8H18.5349C17.5468 8 16.5936 7.63423 15.8591 6.97318L11.0023 2.60207C10.622 2.2598 10.0447 2.25979 9.66437 2.60207Z",
-        className: "fill-zenth-base"
+        className: "fill-aether-base"
       }
     ),
     /* @__PURE__ */ jsx6(
       "path",
       {
         d: "M8.99542 1.85876C9.75604 1.17425 10.9106 1.17422 11.6713 1.85878L16.5281 6.22989C17.0789 6.72568 17.7938 7.00001 18.5349 7.00001L15.89 7L11.0023 2.60207C10.622 2.2598 10.0447 2.2598 9.66436 2.60207L4.77734 7L2.13171 7.00001C2.87284 7.00001 3.58774 6.72568 4.13861 6.22989L8.99542 1.85876Z",
-        className: "fill-zenth-arrow-edge"
+        className: "fill-aether-arrow-edge"
       }
     ),
     /* @__PURE__ */ jsx6(
       "path",
       {
         d: "M10.3333 3.34539L5.47654 7.71648C4.55842 8.54279 3.36693 9 2.13172 9H0V8H2.13172C3.11989 8 4.07308 7.63423 4.80758 6.97318L9.66437 2.60207C10.0447 2.25979 10.622 2.2598 11.0023 2.60207L15.8591 6.97318C16.5936 7.63423 17.5468 8 18.5349 8H20V9H18.5349C17.2998 9 16.1083 8.54278 15.1901 7.71648L10.3333 3.34539Z",
-        className: "fill-zenth-arrow-stroke"
+        className: "fill-aether-arrow-stroke"
       }
     )
   ] });
@@ -660,27 +660,27 @@ var KUMO_BUTTON_VARIANTS = {
   },
   variant: {
     primary: {
-      classes: "relative overflow-hidden bg-(--zenth-button-emphasis-bg) !text-white ring ring-(--zenth-button-emphasis-ring) focus:ring-(--zenth-button-emphasis-ring) focus-visible:ring-(--zenth-button-emphasis-ring) active:ring-(--zenth-button-emphasis-ring) disabled:opacity-50",
+      classes: "relative overflow-hidden bg-(--aether-button-emphasis-bg) !text-white ring ring-(--aether-button-emphasis-ring) focus:ring-(--aether-button-emphasis-ring) focus-visible:ring-(--aether-button-emphasis-ring) active:ring-(--aether-button-emphasis-ring) disabled:opacity-50",
       description: "High-emphasis button for primary actions"
     },
     secondary: {
-      classes: "bg-zenth-base !text-zenth-default ring not-disabled:hover:bg-zenth-tint disabled:bg-zenth-base/50 disabled:!text-zenth-default/70 ring-zenth-line data-[state=open]:bg-zenth-base",
+      classes: "bg-aether-base !text-aether-default ring not-disabled:hover:bg-aether-tint disabled:bg-aether-base/50 disabled:!text-aether-default/70 ring-aether-line data-[state=open]:bg-aether-base",
       description: "Default button style for most actions"
     },
     ghost: {
-      classes: "text-zenth-default hover:bg-zenth-tint shadow-none bg-inherit",
+      classes: "text-aether-default hover:bg-aether-tint shadow-none bg-inherit",
       description: "Minimal button with no background"
     },
     destructive: {
-      classes: "relative overflow-hidden bg-(--zenth-button-emphasis-bg) !text-white ring ring-(--zenth-button-emphasis-ring) focus:ring-(--zenth-button-emphasis-ring) focus-visible:ring-(--zenth-button-emphasis-ring) active:ring-(--zenth-button-emphasis-ring) disabled:opacity-50",
+      classes: "relative overflow-hidden bg-(--aether-button-emphasis-bg) !text-white ring ring-(--aether-button-emphasis-ring) focus:ring-(--aether-button-emphasis-ring) focus-visible:ring-(--aether-button-emphasis-ring) active:ring-(--aether-button-emphasis-ring) disabled:opacity-50",
       description: "Danger button for destructive actions like delete"
     },
     "secondary-destructive": {
-      classes: "bg-zenth-base !text-zenth-danger ring not-disabled:hover:!text-zenth-danger not-disabled:hover:ring-zenth-danger/30 disabled:bg-zenth-base/50 disabled:!text-zenth-danger/70 ring-zenth-line data-[state=open]:bg-zenth-base",
+      classes: "bg-aether-base !text-aether-danger ring not-disabled:hover:!text-aether-danger not-disabled:hover:ring-aether-danger/30 disabled:bg-aether-base/50 disabled:!text-aether-danger/70 ring-aether-line data-[state=open]:bg-aether-base",
       description: "Secondary button with destructive text for less prominent dangerous actions"
     },
     outline: {
-      classes: "bg-transparent text-zenth-default ring ring-zenth-line transition-colors not-disabled:hover:text-zenth-strong not-disabled:hover:ring-zenth-focus/25",
+      classes: "bg-transparent text-aether-default ring ring-aether-line transition-colors not-disabled:hover:text-aether-strong not-disabled:hover:ring-aether-focus/25",
       description: "Bordered button with transparent background"
     }
   }
@@ -700,10 +700,10 @@ function buttonVariants({
     // Base styles
     "group flex w-max shrink-0 items-center font-medium select-none",
     "border-0 shadow-xs",
-    "focus:ring-zenth-focus/50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-zenth-brand",
+    "focus:ring-aether-focus/50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-aether-brand",
     "cursor-pointer",
     // Disabled state
-    "disabled:cursor-not-allowed disabled:text-zenth-subtle",
+    "disabled:cursor-not-allowed disabled:text-aether-subtle",
     resolveVariant(
       KUMO_BUTTON_VARIANTS.size,
       size,
@@ -727,10 +727,10 @@ function buttonVariants({
   );
 }
 var TEXT_LIFT_CLASSES = {
-  xs: "pb-px [--zenth-button-text-lift:0.5px]",
-  sm: "pb-px [--zenth-button-text-lift:0.5px]",
-  base: "pb-0.5 [--zenth-button-text-lift:1px]",
-  lg: "pb-0.5 [--zenth-button-text-lift:1px]"
+  xs: "pb-px [--aether-button-text-lift:0.5px]",
+  sm: "pb-px [--aether-button-text-lift:0.5px]",
+  base: "pb-0.5 [--aether-button-text-lift:1px]",
+  lg: "pb-0.5 [--aether-button-text-lift:1px]"
 };
 var ICON_LEADING_PADDING = {
   xs: "pl-1",
@@ -738,7 +738,7 @@ var ICON_LEADING_PADDING = {
   base: "pl-2.5",
   lg: "pl-3.5"
 };
-var ICON_CENTER_CLASSES = "[&>svg:first-child]:translate-y-(--zenth-button-text-lift) [&>span.relative>svg:first-child]:translate-y-(--zenth-button-text-lift)";
+var ICON_CENTER_CLASSES = "[&>svg:first-child]:translate-y-(--aether-button-text-lift) [&>span.relative>svg:first-child]:translate-y-(--aether-button-text-lift)";
 var getTextClasses = (shape, size, iconNode, children) => {
   const hasText = React3.Children.toArray(children).some(
     (child) => child !== ""
@@ -761,9 +761,9 @@ var renderIconNode2 = (iconProp) => {
 };
 var getEmphasisToken = (variant) => {
   if (variant === "primary")
-    return "var(--color-zenth-brand)";
+    return "var(--color-aether-brand)";
   if (variant === "destructive")
-    return "var(--color-zenth-danger)";
+    return "var(--color-aether-danger)";
   return void 0;
 };
 var getEmphasisStyle = (variant) => {
@@ -771,10 +771,10 @@ var getEmphasisStyle = (variant) => {
   if (!token)
     return void 0;
   return {
-    "--zenth-button-emphasis-ring": `color-mix(in oklch, ${token}, black 10%)`,
-    "--zenth-button-emphasis-bg": `color-mix(in oklch, ${token}, white 30%)`,
-    "--zenth-button-emphasis-gradient-start": `color-mix(in oklch, ${token}, white 15%)`,
-    "--zenth-button-emphasis-gradient-end": token
+    "--aether-button-emphasis-ring": `color-mix(in oklch, ${token}, black 10%)`,
+    "--aether-button-emphasis-bg": `color-mix(in oklch, ${token}, white 30%)`,
+    "--aether-button-emphasis-gradient-start": `color-mix(in oklch, ${token}, white 15%)`,
+    "--aether-button-emphasis-gradient-end": token
   };
 };
 var ANCHOR_ONLY_PROPS = /* @__PURE__ */ new Set([
@@ -812,7 +812,7 @@ var renderButtonContent = (variant, iconNode, children) => {
       "span",
       {
         "aria-hidden": "true",
-        className: "absolute inset-0 rounded-[inherit] bg-linear-to-b from-(--zenth-button-emphasis-gradient-start) to-(--zenth-button-emphasis-gradient-end) shadow-[inset_0_1px_0_0_var(--zenth-button-emphasis-bg)] group-hover:from-(--zenth-button-emphasis-bg)"
+        className: "absolute inset-0 rounded-[inherit] bg-linear-to-b from-(--aether-button-emphasis-gradient-start) to-(--aether-button-emphasis-gradient-end) shadow-[inset_0_1px_0_0_var(--aether-button-emphasis-bg)] group-hover:from-(--aether-button-emphasis-bg)"
       }
     ),
     /* @__PURE__ */ jsxs5("span", { className: "relative flex items-center gap-1.5", children: [
@@ -854,7 +854,7 @@ var Button = React3.forwardRef(
       "button",
       {
         ref,
-        "data-zenth-component": "Button",
+        "data-aether-component": "Button",
         className: cn(
           buttonVariants({ variant, size, shape }),
           getTextClasses(shape, size, iconNode, children),
@@ -886,7 +886,7 @@ var RefreshButton = ({
   ArrowsClockwise,
   {
     className: cn({
-      "zenth-animate-refresh": loading,
+      "aether-animate-refresh": loading,
       "size-4.5": props.size === "base" || !props.size,
       "size-4": props.size === "sm",
       "size-5": props.size === "lg"
@@ -918,7 +918,7 @@ var LinkButton = React3.forwardRef(
         {
           ...toDisabledButtonProps(props),
           className: cn("select-text", className),
-          "data-zenth-component": "LinkButton",
+          "data-aether-component": "LinkButton",
           disabled: true,
           icon: IconComponent,
           shape,
@@ -935,7 +935,7 @@ var LinkButton = React3.forwardRef(
       LinkComponent,
       {
         ref,
-        "data-zenth-component": "LinkButton",
+        "data-aether-component": "LinkButton",
         className: cn(
           buttonVariants({ variant, size, shape }),
           getTextClasses(shape, size, iconNode, children),
@@ -966,32 +966,32 @@ var BannerActionContext = createContext3({
 });
 var BANNER_ACTION_ACCENTS = {
   default: {
-    accent: "var(--color-zenth-info)",
-    secondary: "text-inherit ring-zenth-info/50 fill-zenth-info hover:!text-inherit hover:!ring-zenth-info/50 hover:bg-zenth-info/10",
-    ghost: "text-inherit fill-zenth-info hover:bg-zenth-info/10"
+    accent: "var(--color-aether-info)",
+    secondary: "text-inherit ring-aether-info/50 fill-aether-info hover:!text-inherit hover:!ring-aether-info/50 hover:bg-aether-info/10",
+    ghost: "text-inherit fill-aether-info hover:bg-aether-info/10"
   },
   alert: {
-    accent: "var(--color-zenth-warning)",
-    secondary: "text-inherit ring-zenth-warning/50 fill-zenth-warning hover:!text-inherit hover:!ring-zenth-warning/50 hover:bg-zenth-warning/10",
-    ghost: "text-inherit fill-zenth-warning hover:bg-zenth-warning/10"
+    accent: "var(--color-aether-warning)",
+    secondary: "text-inherit ring-aether-warning/50 fill-aether-warning hover:!text-inherit hover:!ring-aether-warning/50 hover:bg-aether-warning/10",
+    ghost: "text-inherit fill-aether-warning hover:bg-aether-warning/10"
   },
   error: {
-    accent: "var(--color-zenth-danger)",
-    secondary: "text-inherit ring-zenth-danger/50 fill-zenth-danger hover:!text-inherit hover:!ring-zenth-danger/50 hover:bg-zenth-danger/10",
-    ghost: "text-inherit fill-zenth-danger hover:bg-zenth-danger/10"
+    accent: "var(--color-aether-danger)",
+    secondary: "text-inherit ring-aether-danger/50 fill-aether-danger hover:!text-inherit hover:!ring-aether-danger/50 hover:bg-aether-danger/10",
+    ghost: "text-inherit fill-aether-danger hover:bg-aether-danger/10"
   },
   secondary: {
     accent: "var(--color-neutral-700, oklch(37.1% 0 0))",
-    secondary: "text-inherit ring-zenth-focus/20 fill-zenth-subtle hover:!text-inherit hover:!ring-zenth-focus/20 hover:bg-zenth-contrast/10",
-    ghost: "text-inherit fill-zenth-subtle hover:bg-zenth-contrast/10"
+    secondary: "text-inherit ring-aether-focus/20 fill-aether-subtle hover:!text-inherit hover:!ring-aether-focus/20 hover:bg-aether-contrast/10",
+    ghost: "text-inherit fill-aether-subtle hover:bg-aether-contrast/10"
   }
 };
 function bannerActionAccentVars(accent) {
   return {
-    "--zenth-button-emphasis-ring": `color-mix(in oklch, ${accent}, black 10%)`,
-    "--zenth-button-emphasis-bg": `color-mix(in oklch, ${accent}, white 30%)`,
-    "--zenth-button-emphasis-gradient-start": `color-mix(in oklch, ${accent}, white 15%)`,
-    "--zenth-button-emphasis-gradient-end": accent
+    "--aether-button-emphasis-ring": `color-mix(in oklch, ${accent}, black 10%)`,
+    "--aether-button-emphasis-bg": `color-mix(in oklch, ${accent}, white 30%)`,
+    "--aether-button-emphasis-gradient-start": `color-mix(in oklch, ${accent}, white 15%)`,
+    "--aether-button-emphasis-gradient-end": accent
   };
 }
 var BannerAction = forwardRef3(function BannerAction2(props, ref) {
@@ -1017,23 +1017,23 @@ var KUMO_BANNER_BASE_STYLES = "flex w-full";
 var KUMO_BANNER_VARIANTS = {
   variant: {
     default: {
-      classes: "bg-zenth-info-tint text-zenth-info",
-      iconClasses: "fill-zenth-info",
+      classes: "bg-aether-info-tint text-aether-info",
+      iconClasses: "fill-aether-info",
       description: "Informational banner for general messages"
     },
     alert: {
-      classes: "bg-zenth-warning-tint text-zenth-warning",
-      iconClasses: "fill-zenth-warning",
+      classes: "bg-aether-warning-tint text-aether-warning",
+      iconClasses: "fill-aether-warning",
       description: "Warning banner for cautionary messages"
     },
     error: {
-      classes: "bg-zenth-danger-tint text-zenth-danger",
-      iconClasses: "fill-zenth-danger",
+      classes: "bg-aether-danger-tint text-aether-danger",
+      iconClasses: "fill-aether-danger",
       description: "Error banner for critical issues"
     },
     secondary: {
-      classes: "bg-zenth-contrast/5 text-zenth-default/70",
-      iconClasses: "fill-zenth-interact",
+      classes: "bg-aether-contrast/5 text-aether-default/70",
+      iconClasses: "fill-aether-interact",
       description: "Neutral banner for secondary messages"
     }
   },
@@ -1146,11 +1146,11 @@ var BannerRoot = forwardRef4(function BannerRoot2({
                 isCompact ? /* @__PURE__ */ jsxs6("div", { className: "flex min-w-0 flex-wrap items-baseline gap-x-1.5", children: [
                   title && /* @__PURE__ */ jsxs6("span", { className: "leading-snug font-medium", children: [
                     title,
-                    !description && hasInlineLinkAction && /* @__PURE__ */ jsx9("span", { className: "ml-1.5 [&_[data-zenth-component=Link]]:inline", children: action })
+                    !description && hasInlineLinkAction && /* @__PURE__ */ jsx9("span", { className: "ml-1.5 [&_[data-aether-component=Link]]:inline", children: action })
                   ] }),
                   description && /* @__PURE__ */ jsxs6("span", { className: cn(sizeParts.description, "leading-snug"), children: [
                     description,
-                    hasInlineLinkAction && /* @__PURE__ */ jsx9("span", { className: "ml-1.5 [&_[data-zenth-component=Link]]:inline", children: action })
+                    hasInlineLinkAction && /* @__PURE__ */ jsx9("span", { className: "ml-1.5 [&_[data-aether-component=Link]]:inline", children: action })
                   ] })
                 ] }) : /* @__PURE__ */ jsxs6("div", { className: "flex flex-col gap-0.5", children: [
                   title && /* @__PURE__ */ jsx9("p", { className: "leading-snug font-medium", children: title }),
@@ -1224,11 +1224,11 @@ var KUMO_DATE_RANGE_PICKER_VARIANTS = {
   },
   variant: {
     default: {
-      classes: "bg-zenth-overlay",
+      classes: "bg-aether-overlay",
       description: "Default calendar appearance"
     },
     subtle: {
-      classes: "bg-zenth-base",
+      classes: "bg-aether-base",
       description: "Subtle calendar with minimal background"
     }
   }
@@ -1350,7 +1350,7 @@ function DateRangePicker({
           {
             type: "button",
             "aria-label": "Previous month",
-            className: "absolute top-0 left-0 cursor-pointer rounded bg-zenth-interact/85 p-1.5 hover:bg-zenth-interact",
+            className: "absolute top-0 left-0 cursor-pointer rounded bg-aether-interact/85 p-1.5 hover:bg-aether-interact",
             onClick: () => adjustMonth(-1),
             children: /* @__PURE__ */ jsx10(CaretLeftIcon, { size: sizeConfig.iconSize })
           }
@@ -1426,7 +1426,7 @@ function DateRangePicker({
           {
             type: "button",
             "aria-label": "Next month",
-            className: "absolute top-0 right-0 cursor-pointer rounded bg-zenth-interact/85 p-1.5 hover:bg-zenth-interact",
+            className: "absolute top-0 right-0 cursor-pointer rounded bg-aether-interact/85 p-1.5 hover:bg-aether-interact",
             onClick: () => adjustMonth(1),
             children: /* @__PURE__ */ jsx10(CaretRightIcon, { size: sizeConfig.iconSize })
           }
@@ -1530,25 +1530,25 @@ function DateRangeDayCell({
       case 1 /* ENABLED */:
         return "bg-transparent";
       case 2 /* SELECTED_START_NODE */:
-        return "!bg-zenth-contrast rounded-tl-[5px] rounded-bl-[5px]";
+        return "!bg-aether-contrast rounded-tl-[5px] rounded-bl-[5px]";
       case 3 /* SELECTED_END_NODE */:
-        return "!bg-zenth-contrast rounded-tr-[5px] rounded-br-[5px]";
+        return "!bg-aether-contrast rounded-tr-[5px] rounded-br-[5px]";
       case 4 /* SELECTED */:
-        return "bg-zenth-interact";
+        return "bg-aether-interact";
       case 5 /* SELECTED_OUT_OF_RANGE */:
-        return "bg-zenth-fill";
+        return "bg-aether-fill";
     }
   }, [mode]);
   const getTextColor = useCallback(() => {
     switch (mode) {
       case 0 /* OUT_OF_RANGE */:
       case 5 /* SELECTED_OUT_OF_RANGE */:
-        return "!text-zenth-subtle";
+        return "!text-aether-subtle";
       case 2 /* SELECTED_START_NODE */:
       case 3 /* SELECTED_END_NODE */:
-        return "!text-zenth-inverse";
+        return "!text-aether-inverse";
       default:
-        return "text-zenth-default";
+        return "text-aether-default";
     }
   }, [mode]);
   const getAriaLabel = useCallback(() => {
@@ -1579,9 +1579,9 @@ function DateRangeDayCell({
         sizeConfig.cellHeight,
         sizeConfig.cellWidth,
         sizeConfig.textSize,
-        "cursor-pointer text-center text-zenth-default transition-all duration-[50]",
+        "cursor-pointer text-center text-aether-default transition-all duration-[50]",
         `leading-[${sizeConfig.cellHeight.replace("h-[", "").replace("]", "")}]`,
-        mode !== 0 /* OUT_OF_RANGE */ && mode !== 5 /* SELECTED_OUT_OF_RANGE */ ? "hover:bg-zenth-interact" : "",
+        mode !== 0 /* OUT_OF_RANGE */ && mode !== 5 /* SELECTED_OUT_OF_RANGE */ ? "hover:bg-aether-interact" : "",
         getBackgroundColor(),
         getTextColor()
       ),
@@ -1606,7 +1606,7 @@ function DateRangeMonthHeader({
         "aria-label": "Edit month and year",
         defaultValue: `${month} ${year}`,
         className: cn(
-          "w-full rounded-md border-none bg-transparent py-1.5 text-center font-semibold text-zenth-default transition-all duration-200 focus:ring-[1.5px] focus:ring-zenth-focus/50 focus:outline-hidden",
+          "w-full rounded-md border-none bg-transparent py-1.5 text-center font-semibold text-aether-default transition-all duration-200 focus:ring-[1.5px] focus:ring-aether-focus/50 focus:outline-hidden",
           sizeConfig.textSize
         ),
         onBlur: (e) => {
@@ -1621,7 +1621,7 @@ function DateRangeMonthHeader({
       "div",
       {
         className: cn(
-          "h-[22px] text-center text-zenth-subtle",
+          "h-[22px] text-center text-aether-subtle",
           sizeConfig.cellWidth,
           sizeConfig.textSize
         ),
@@ -1641,7 +1641,7 @@ function DateRangeFooter({
     "div",
     {
       className: cn(
-        "flex items-center gap-2 text-zenth-subtle",
+        "flex items-center gap-2 text-aether-subtle",
         sizeConfig.textSize
       ),
       children: [
@@ -1655,7 +1655,7 @@ function DateRangeFooter({
           {
             type: "button",
             onClick: reset,
-            className: "cursor-pointer font-semibold text-zenth-default underline underline-offset-2",
+            className: "cursor-pointer font-semibold text-aether-default underline underline-offset-2",
             children: "Reset Dates"
           }
         )
@@ -1719,7 +1719,7 @@ function labelVariants(_props = {}) {
   return cn(
     // Base styles - when used standalone, apply text styling
     // When used inside Field, the parent FieldBase.Label provides these styles
-    "m-0 text-base font-medium text-zenth-default"
+    "m-0 text-base font-medium text-aether-default"
   );
 }
 function labelContentVariants() {
@@ -1743,7 +1743,7 @@ function Label({
   const resolvedTooltipLabel = tooltipAriaLabel ?? label.tooltip;
   const content = /* @__PURE__ */ jsxs8(Fragment2, { children: [
     children,
-    showOptional && /* @__PURE__ */ jsx12("span", { className: "font-normal text-zenth-subtle", children: resolvedOptionalLabel }),
+    showOptional && /* @__PURE__ */ jsx12("span", { className: "font-normal text-aether-subtle", children: resolvedOptionalLabel }),
     tooltip && /* @__PURE__ */ jsx12(
       Tooltip,
       {
@@ -1815,18 +1815,18 @@ var CheckboxBase = forwardRef5(
       BaseCheckbox.Root,
       {
         ref,
-        "data-zenth-component": "Checkbox",
+        "data-aether-component": "Checkbox",
         name,
         checked,
         indeterminate,
         disabled,
         onCheckedChange,
         className: cn(
-          "relative flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border-0 bg-zenth-base ring after:absolute after:-inset-x-3 after:-inset-y-2 focus:outline-hidden",
+          "relative flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border-0 bg-aether-base ring after:absolute after:-inset-x-3 after:-inset-y-2 focus:outline-hidden",
           label && "mt-0.5",
-          variant === "error" ? "ring-zenth-danger" : "ring-zenth-hairline",
-          !disabled && "hover:ring-zenth-hairline focus:ring-2 focus:ring-zenth-focus focus-visible:ring-2 focus-visible:ring-zenth-brand",
-          "data-[checked]:bg-zenth-contrast data-[checked]:ring-zenth-contrast data-[indeterminate]:bg-zenth-contrast data-[indeterminate]:ring-zenth-contrast",
+          variant === "error" ? "ring-aether-danger" : "ring-aether-hairline",
+          !disabled && "hover:ring-aether-hairline focus:ring-2 focus:ring-aether-focus focus-visible:ring-2 focus-visible:ring-aether-brand",
+          "data-[checked]:bg-aether-contrast data-[checked]:ring-aether-contrast data-[indeterminate]:bg-aether-contrast data-[indeterminate]:ring-aether-contrast",
           disabled && "cursor-not-allowed opacity-50",
           className
         ),
@@ -1835,7 +1835,7 @@ var CheckboxBase = forwardRef5(
           BaseCheckbox.Indicator,
           {
             keepMounted: true,
-            className: "flex items-center justify-center text-zenth-inverse data-[unchecked]:invisible",
+            className: "flex items-center justify-center text-aether-inverse data-[unchecked]:invisible",
             render: (renderProps, state) => /* @__PURE__ */ jsx13("span", { ...renderProps, children: state.indeterminate ? /* @__PURE__ */ jsx13(MinusIcon, { weight: "bold", size: 12 }) : /* @__PURE__ */ jsx13(CheckIcon, { weight: "bold", size: 12 }) })
           }
         )
@@ -1896,7 +1896,7 @@ var CheckboxItem = forwardRef5(
       BaseCheckbox.Indicator,
       {
         keepMounted: true,
-        className: "flex items-center justify-center text-zenth-inverse data-[unchecked]:invisible",
+        className: "flex items-center justify-center text-aether-inverse data-[unchecked]:invisible",
         render: (renderProps, state) => /* @__PURE__ */ jsx13("span", { ...renderProps, children: state.indeterminate ? /* @__PURE__ */ jsx13(MinusIcon, { weight: "bold", size: 12 }) : /* @__PURE__ */ jsx13(CheckIcon, { weight: "bold", size: 12 }) })
       }
     );
@@ -1904,42 +1904,42 @@ var CheckboxItem = forwardRef5(
       return /* @__PURE__ */ jsxs9(
         "label",
         {
-          "data-zenth-component": "Checkbox",
-          "data-zenth-part": "item-label",
+          "data-aether-component": "Checkbox",
+          "data-aether-part": "item-label",
           className: cn(
-            "group relative m-0 flex items-start gap-3 bg-zenth-base p-3 has-[[data-checked]]:bg-zenth-tint",
+            "group relative m-0 flex items-start gap-3 bg-aether-base p-3 has-[[data-checked]]:bg-aether-tint",
             isJoined ? cn(
               // bg-clip-padding keeps the checked tint from darkening the
               // translucent dividers.
-              "border-b border-zenth-line bg-clip-padding last:border-b-0",
+              "border-b border-aether-line bg-clip-padding last:border-b-0",
               // Two-column grid: the left column draws the column divider
               // (unless it's a lone last item), and the last row drops its
               // bottom divider.
               orientation === "horizontal" && "odd:border-r [&:last-child:nth-child(odd)]:border-r-0 [&:nth-last-child(2):nth-child(odd)]:border-b-0"
-            ) : "rounded-lg border border-zenth-hairline has-[[data-checked]]:border-zenth-interact",
+            ) : "rounded-lg border border-aether-hairline has-[[data-checked]]:border-aether-interact",
             controlFirst && "flex-row-reverse",
             variant === "error" && cn(
-              "has-[[data-checked]]:bg-zenth-base",
-              !isJoined && "border-zenth-danger has-[[data-checked]]:border-zenth-danger"
+              "has-[[data-checked]]:bg-aether-base",
+              !isJoined && "border-aether-danger has-[[data-checked]]:border-aether-danger"
             ),
             disabled ? "cursor-not-allowed opacity-50" : cn(
               "cursor-pointer has-[[data-disabled]]:cursor-not-allowed has-[[data-disabled]]:opacity-50",
               // The checked row keeps its tint while hovered.
-              variant !== "error" && "hover:not-has-[[data-disabled]]:not-has-[[data-checked]]:bg-zenth-elevated"
+              variant !== "error" && "hover:not-has-[[data-disabled]]:not-has-[[data-checked]]:bg-aether-elevated"
             ),
             className
           ),
           children: [
             /* @__PURE__ */ jsxs9("div", { className: "flex min-w-0 flex-1 flex-col gap-0.5", children: [
-              /* @__PURE__ */ jsx13("span", { className: "text-base font-medium text-zenth-default", children: label }),
-              description && /* @__PURE__ */ jsx13("span", { className: "text-sm leading-snug text-pretty text-zenth-subtle", children: description })
+              /* @__PURE__ */ jsx13("span", { className: "text-base font-medium text-aether-default", children: label }),
+              description && /* @__PURE__ */ jsx13("span", { className: "text-sm leading-snug text-pretty text-aether-subtle", children: description })
             ] }),
             /* @__PURE__ */ jsx13(
               BaseCheckbox.Root,
               {
                 ref,
-                "data-zenth-component": "Checkbox",
-                "data-zenth-part": "item",
+                "data-aether-component": "Checkbox",
+                "data-aether-part": "item",
                 value,
                 name,
                 checked,
@@ -1947,10 +1947,10 @@ var CheckboxItem = forwardRef5(
                 disabled,
                 onCheckedChange,
                 className: cn(
-                  "relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border-0 bg-zenth-base ring focus:ring-zenth-focus focus:outline-hidden focus-visible:ring-2 focus-visible:ring-zenth-brand",
-                  variant === "error" ? "ring-zenth-danger" : "ring-zenth-line",
-                  !disabled && variant !== "error" && "group-hover:ring-zenth-hairline",
-                  "data-[checked]:bg-zenth-contrast data-[checked]:ring-zenth-contrast data-[indeterminate]:bg-zenth-contrast data-[indeterminate]:ring-zenth-contrast"
+                  "relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border-0 bg-aether-base ring focus:ring-aether-focus focus:outline-hidden focus-visible:ring-2 focus-visible:ring-aether-brand",
+                  variant === "error" ? "ring-aether-danger" : "ring-aether-line",
+                  !disabled && variant !== "error" && "group-hover:ring-aether-hairline",
+                  "data-[checked]:bg-aether-contrast data-[checked]:ring-aether-contrast data-[indeterminate]:bg-aether-contrast data-[indeterminate]:ring-aether-contrast"
                 ),
                 children: indicator
               }
@@ -1962,8 +1962,8 @@ var CheckboxItem = forwardRef5(
     return /* @__PURE__ */ jsxs9(
       "label",
       {
-        "data-zenth-component": "Checkbox",
-        "data-zenth-part": "item-label",
+        "data-aether-component": "Checkbox",
+        "data-aether-part": "item-label",
         className: cn(
           "relative m-0 inline-flex items-start gap-2",
           // Control first (default): checkbox before label
@@ -1977,8 +1977,8 @@ var CheckboxItem = forwardRef5(
             BaseCheckbox.Root,
             {
               ref,
-              "data-zenth-component": "Checkbox",
-              "data-zenth-part": "item",
+              "data-aether-component": "Checkbox",
+              "data-aether-part": "item",
               value,
               name,
               checked,
@@ -1986,15 +1986,15 @@ var CheckboxItem = forwardRef5(
               disabled,
               onCheckedChange,
               className: cn(
-                "peer relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border-0 bg-zenth-base ring after:absolute after:-inset-x-3 after:-inset-y-2",
-                variant === "error" ? "ring-zenth-danger" : "ring-zenth-hairline",
-                !disabled && "group-hover:ring-zenth-hairline hover:ring-zenth-hairline focus:ring-2 focus:ring-zenth-focus focus-visible:ring-2 focus-visible:ring-zenth-brand",
-                "data-[checked]:bg-zenth-contrast data-[checked]:ring-zenth-contrast data-[indeterminate]:bg-zenth-contrast data-[indeterminate]:ring-zenth-contrast"
+                "peer relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border-0 bg-aether-base ring after:absolute after:-inset-x-3 after:-inset-y-2",
+                variant === "error" ? "ring-aether-danger" : "ring-aether-hairline",
+                !disabled && "group-hover:ring-aether-hairline hover:ring-aether-hairline focus:ring-2 focus:ring-aether-focus focus-visible:ring-2 focus-visible:ring-aether-brand",
+                "data-[checked]:bg-aether-contrast data-[checked]:ring-aether-contrast data-[indeterminate]:bg-aether-contrast data-[indeterminate]:ring-aether-contrast"
               ),
               children: indicator
             }
           ),
-          /* @__PURE__ */ jsx13("span", { className: "text-base text-zenth-default", children: label })
+          /* @__PURE__ */ jsx13("span", { className: "text-base text-aether-default", children: label })
         ]
       }
     );
@@ -2005,7 +2005,7 @@ function CheckboxLegend({ children, className }) {
   return /* @__PURE__ */ jsx13(
     Fieldset.Legend,
     {
-      className: cn("text-base font-medium text-zenth-default", className),
+      className: cn("text-base font-medium text-aether-default", className),
       children
     }
   );
@@ -2048,18 +2048,18 @@ function CheckboxGroup({
                 className
               ),
               children: [
-                legend && /* @__PURE__ */ jsx13(Fieldset.Legend, { className: "text-base font-medium text-zenth-default", children: legend }),
+                legend && /* @__PURE__ */ jsx13(Fieldset.Legend, { className: "text-base font-medium text-aether-default", children: legend }),
                 /* @__PURE__ */ jsx13(
                   "div",
                   {
                     className: cn(
-                      orientation === "vertical" ? appearance === "card" ? "flex flex-col overflow-hidden rounded-lg ring ring-zenth-line" : "flex flex-col gap-2" : appearance === "card" ? "grid grid-cols-2 overflow-hidden rounded-lg bg-zenth-base ring ring-zenth-line" : "flex flex-row flex-wrap gap-2"
+                      orientation === "vertical" ? appearance === "card" ? "flex flex-col overflow-hidden rounded-lg ring ring-aether-line" : "flex flex-col gap-2" : appearance === "card" ? "grid grid-cols-2 overflow-hidden rounded-lg bg-aether-base ring ring-aether-line" : "flex flex-row flex-wrap gap-2"
                     ),
                     children
                   }
                 ),
-                error && /* @__PURE__ */ jsx13("p", { className: "text-sm text-zenth-danger", children: error }),
-                description && /* @__PURE__ */ jsx13("p", { className: "text-sm leading-snug text-pretty text-zenth-subtle", children: description })
+                error && /* @__PURE__ */ jsx13("p", { className: "text-sm text-aether-danger", children: error }),
+                description && /* @__PURE__ */ jsx13("p", { className: "text-sm leading-snug text-pretty text-aether-subtle", children: description })
               ]
             }
           )
@@ -2141,13 +2141,13 @@ function Field({
   const showOptional = required === false;
   const hasLabelContent = !rendersNothing(label) || showOptional || !rendersNothing(labelTooltip);
   return /* @__PURE__ */ jsxs10(FieldBase2.Root, { className: fieldVariants({ controlFirst }), children: [
-    !hideLabel && hasLabelContent && /* @__PURE__ */ jsx14(FieldBase2.Label, { className: "m-0 text-base font-medium text-zenth-default select-none", children: /* @__PURE__ */ jsx14(Label, { showOptional, tooltip: labelTooltip, asContent: true, children: label }) }),
+    !hideLabel && hasLabelContent && /* @__PURE__ */ jsx14(FieldBase2.Label, { className: "m-0 text-base font-medium text-aether-default select-none", children: /* @__PURE__ */ jsx14(Label, { showOptional, tooltip: labelTooltip, asContent: true, children: label }) }),
     children,
     error ? /* @__PURE__ */ jsx14(
       FieldBase2.Error,
       {
         className: cn(
-          "text-sm leading-snug text-zenth-danger",
+          "text-sm leading-snug text-aether-danger",
           // Span full width in horizontal layout
           "col-span-full"
         ),
@@ -2158,7 +2158,7 @@ function Field({
       FieldBase2.Description,
       {
         className: cn(
-          "text-sm leading-snug text-zenth-subtle",
+          "text-sm leading-snug text-aether-subtle",
           // Span full width in horizontal layout
           "col-span-full"
         ),
@@ -2191,11 +2191,11 @@ var KUMO_INPUT_VARIANTS = {
   },
   variant: {
     default: {
-      classes: "focus:ring-zenth-focus/50 focus:ring-[1.5px]",
+      classes: "focus:ring-aether-focus/50 focus:ring-[1.5px]",
       description: "Default input appearance"
     },
     error: {
-      classes: "!ring-zenth-danger focus:ring-zenth-danger/50 focus:ring-[1.5px]",
+      classes: "!ring-aether-danger focus:ring-aether-danger/50 focus:ring-[1.5px]",
       description: "Error state for validation failures"
     }
   }
@@ -2212,9 +2212,9 @@ function inputVariants({
 } = {}) {
   return cn(
     // Base styles
-    "border-0 bg-zenth-control text-zenth-default ring ring-zenth-line outline-none focus:outline-hidden",
+    "border-0 bg-aether-control text-aether-default ring ring-aether-line outline-none focus:outline-hidden",
     // Disabled state and placeholder styles (using vanilla CSS class for Chrome compatibility)
-    "zenth-input-placeholder disabled:text-zenth-inactive",
+    "aether-input-placeholder disabled:text-aether-inactive",
     // Apply size styles from KUMO_INPUT_VARIANTS
     resolveVariant(
       KUMO_INPUT_VARIANTS.size,
@@ -2230,8 +2230,8 @@ function inputVariants({
     // Retain an outline when forced colors suppress the shared focus ring.
     parentFocusIndicator && "has-focus-visible:outline-hidden",
     // Focus state handling
-    parentFocusIndicator && (variant === "error" ? "focus-within:ring-[1.5px] focus-within:ring-zenth-danger/50" : "focus-within:ring-[1.5px] focus-within:ring-zenth-focus/50"),
-    focusIndicator && (variant === "error" ? "focus:ring-[1.5px] focus:ring-zenth-danger/50" : "focus:ring-[1.5px] focus:ring-zenth-focus/50")
+    parentFocusIndicator && (variant === "error" ? "focus-within:ring-[1.5px] focus-within:ring-aether-danger/50" : "focus-within:ring-[1.5px] focus-within:ring-aether-focus/50"),
+    focusIndicator && (variant === "error" ? "focus:ring-[1.5px] focus:ring-aether-danger/50" : "focus:ring-[1.5px] focus:ring-aether-focus/50")
   );
 }
 var Input = forwardRef6((props, ref) => {
@@ -2449,7 +2449,7 @@ var InputArea = React4.forwardRef(
       inputVariants({ size, variant, focusIndicator: true }),
       "h-auto py-2",
       // Input variant always comes with size, but it does not apply for textarea
-      autoResize && "field-sizing-content w-full resize-none scroll-pb-2 [scrollbar-width:thin] [scrollbar-color:var(--color-zenth-line)_transparent] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar]:bg-transparent [&::-webkit-scrollbar-corner]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-zenth-line [&::-webkit-scrollbar-track]:my-2",
+      autoResize && "field-sizing-content w-full resize-none scroll-pb-2 [scrollbar-width:thin] [scrollbar-color:var(--color-aether-line)_transparent] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar]:bg-transparent [&::-webkit-scrollbar-corner]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-aether-line [&::-webkit-scrollbar-track]:my-2",
       className
     );
     if (label || error || description) {
@@ -2672,13 +2672,13 @@ var Input2 = forwardRef8(
           // Individual mode: each element owns its own border instead of sharing a container ring
           isIndividual ? [
             // Own border replaces the container's shared ring; suppress the base Input's focus:ring so only the border-swap shows
-            "relative ring-0 focus:ring-0 border border-zenth-line",
+            "relative ring-0 focus:ring-0 border border-aether-line",
             "first:rounded-l-[inherit] last:rounded-r-[inherit]",
             // Negative margin (not border-l-0) so the border is still paintable on focus
             "not-first:-ml-px",
-            "hover:z-1 hover:border-zenth-line",
+            "hover:z-1 hover:border-aether-line",
             // z-[2] lifts above hovered siblings so focus border isn't clipped
-            "focus:z-2 focus:border-zenth-focus/50"
+            "focus:z-2 focus:border-aether-focus/50"
           ].join(" ") : (
             // Container mode: kill all focus indicators — the container handles them z-1 lifts the input above the invisible label overlay so cursor/selection work
             "relative z-1 shadow-none ring-0! outline-none focus:ring-0! focus:outline-none"
@@ -2758,19 +2758,19 @@ var Button2 = forwardRef9(
           "focus:ring-0",
           // Container-zone buttons: use a subtle ring as focus indicator
           // The base Button also retains a forced-colors outline.
-          !isIndividual && "focus-visible:ring-[1.5px] focus-visible:ring-zenth-focus/50",
+          !isIndividual && "focus-visible:ring-[1.5px] focus-visible:ring-aether-focus/50",
           // Individual mode: each button owns its own border and focus indicator
           isIndividual && [
             // Own border replaces the container's shared ring; force full height
-            "relative h-full! rounded-none border border-zenth-line ring-0 focus-visible:ring-0",
+            "relative h-full! rounded-none border border-aether-line ring-0 focus-visible:ring-0",
             "first:rounded-l-[inherit] last:rounded-r-[inherit]",
             // Negative margin (not border-l-0) so the border is still paintable on focus
             "not-first:-ml-px",
             "hover:z-1",
             // z-2 lifts above hovered siblings so focus border isn't clipped
             "focus:z-2",
-            "focus-visible:border-zenth-focus/50",
-            "disabled:bg-zenth-overlay disabled:text-zenth-inactive!"
+            "focus-visible:border-aether-focus/50",
+            "disabled:bg-aether-overlay disabled:text-aether-inactive!"
           ],
           className
         ),
@@ -2820,7 +2820,7 @@ var Addon = forwardRef10(
         "data-slot": align === "start" ? "input-group-addon-start" : "input-group-addon-end",
         className: cn(
           "pointer-events-none relative z-[1] flex shrink-0 items-center gap-1.5",
-          "text-zenth-subtle",
+          "text-aether-subtle",
           tokens.fontSize,
           "*:pointer-events-auto",
           align === "start" ? cn(
@@ -2855,7 +2855,7 @@ var Suffix = forwardRef11(
         ref,
         "data-slot": "input-group-suffix",
         className: cn(
-          "pointer-events-none flex min-w-0 grow items-center text-zenth-subtle select-none",
+          "pointer-events-none flex min-w-0 grow items-center text-aether-subtle select-none",
           tokens.fontSize,
           tokens.suffixPad,
           className
@@ -2897,7 +2897,7 @@ var Root = forwardRef12(
     const containerClassName = cn(
       // Establish positioning context and make the whole area a click target
       "relative w-full cursor-text",
-      // inputVariants provides base ring-zenth-line; must come before state overrides
+      // inputVariants provides base ring-aether-line; must come before state overrides
       inputVariants({ size }),
       // Disabled state: prevent interaction and dim the entire group
       "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
@@ -2905,14 +2905,14 @@ var Root = forwardRef12(
       // Individual mode: disable container ring/shadow so each child owns its own border
       focusMode === "container" ? [
         "overflow-hidden",
-        // Focus state must come AFTER inputVariants to override ring-zenth-line
-        "focus-within:ring-[1.5px] focus-within:ring-zenth-focus/50 has-focus-visible:outline-hidden"
+        // Focus state must come AFTER inputVariants to override ring-aether-line
+        "focus-within:ring-[1.5px] focus-within:ring-aether-focus/50 has-focus-visible:outline-hidden"
       ] : (
         // isolate creates a new stacking context so z-index in children doesn't leak out
         "isolate overflow-visible shadow-none ring-0"
       ),
       // Error state must also come after inputVariants
-      "has-[input[aria-invalid=true]]:ring-zenth-danger",
+      "has-[input[aria-invalid=true]]:ring-aether-danger",
       // Reset horizontal padding — children handle their own spacing
       "px-0",
       // Horizontal layout with no gap — children control their own internal spacing
@@ -2951,7 +2951,7 @@ var Root = forwardRef12(
               // Clip children to rounded corners within the zone
               "overflow-hidden",
               // Show red ring on validation error
-              "has-[input[aria-invalid=true]]:ring-zenth-danger",
+              "has-[input[aria-invalid=true]]:ring-aether-danger",
               // Reset horizontal padding — children handle their own spacing
               "px-0",
               // Fill available width but allow shrinking when sibling buttons are present
@@ -2959,8 +2959,8 @@ var Root = forwardRef12(
               // Use a clean 1px CSS border instead of ring+shadow from inputVariants
               // so the zone matches adjacent individual-mode buttons exactly.
               "shadow-none ring-0",
-              "border border-zenth-line",
-              "focus-within:border-zenth-focus/50 has-focus-visible:outline-hidden",
+              "border border-aether-line",
+              "focus-within:border-aether-focus/50 has-focus-visible:outline-hidden",
               // z-[2] lifts above adjacent button's -ml-px overlap so focus border shows
               "focus-within:z-2",
               // Negative margin (not border-l-0) so the border is still paintable on focus
@@ -3132,7 +3132,7 @@ function clipboardTextVariants({
 } = {}) {
   return cn(
     // Base styles
-    "flex items-center gap-0 overflow-hidden bg-zenth-base px-0 font-mono",
+    "flex items-center gap-0 overflow-hidden bg-aether-base px-0 font-mono",
     // Apply size styles from KUMO_CLIPBOARD_TEXT_VARIANTS
     resolveVariant(
       KUMO_CLIPBOARD_TEXT_VARIANTS.size,
@@ -3150,9 +3150,9 @@ function AnchoredToasts() {
       {
         toast,
         className: cn(
-          "flex origin-[var(--transform-origin)] flex-col rounded-md bg-zenth-base px-3 py-1.5 font-sans text-xs text-zenth-default",
-          "shadow-lg outline outline-zenth-line",
-          updateKey > 0 && "zenth-animate-clipboard-toast-bump"
+          "flex origin-[var(--transform-origin)] flex-col rounded-md bg-aether-base px-3 py-1.5 font-sans text-xs text-aether-default",
+          "shadow-lg outline outline-aether-line",
+          updateKey > 0 && "aether-animate-clipboard-toast-bump"
         ),
         children: /* @__PURE__ */ jsx22(Toast.Description, {})
       },
@@ -3275,9 +3275,9 @@ var ClipboardText = forwardRef13(
         size: sizeConfig.buttonSize,
         variant: "ghost",
         className: cn(
-          "relative isolate overflow-hidden rounded-l-none rounded-r-[inherit] border-l! border-zenth-line! px-3 transition-all duration-200",
-          "focus:ring-zenth-focus/50 focus:ring-inset",
-          "focus-visible:ring-2 focus-visible:ring-zenth-brand focus-visible:ring-inset"
+          "relative isolate overflow-hidden rounded-l-none rounded-r-[inherit] border-l! border-aether-line! px-3 transition-all duration-200",
+          "focus:ring-aether-focus/50 focus:ring-inset",
+          "focus-visible:ring-2 focus-visible:ring-aether-brand focus-visible:ring-inset"
         ),
         onClick: copyToClipboard,
         "aria-label": copyAction,
@@ -3311,9 +3311,9 @@ var ClipboardText = forwardRef13(
         size: sizeConfig.buttonSize,
         variant: "ghost",
         className: cn(
-          "rounded-none border-l! border-zenth-line! px-3",
-          "focus:ring-zenth-focus/50 focus:ring-inset",
-          "focus-visible:ring-2 focus-visible:ring-zenth-brand focus-visible:ring-inset"
+          "rounded-none border-l! border-aether-line! px-3",
+          "focus:ring-aether-focus/50 focus:ring-inset",
+          "focus-visible:ring-2 focus-visible:ring-aether-brand focus-visible:ring-inset"
         ),
         onClick: () => setRevealed((value) => !value),
         "aria-label": revealed ? hideAction : revealAction,
@@ -3348,8 +3348,8 @@ var ClipboardText = forwardRef13(
                   Tooltip2.Popup,
                   {
                     className: cn(
-                      "flex origin-[var(--transform-origin)] flex-col rounded-md bg-zenth-base px-3 py-1.5 text-xs text-zenth-default",
-                      "shadow-md outline outline-zenth-line"
+                      "flex origin-[var(--transform-origin)] flex-col rounded-md bg-aether-base px-3 py-1.5 text-xs text-aether-default",
+                      "shadow-md outline outline-aether-line"
                     ),
                     children: tooltipText
                   }
@@ -3403,19 +3403,19 @@ var KUMO_TEXT_VARIANTS = {
       description: "Deprecated small heading for subsections; use heading instead"
     },
     body: {
-      classes: "text-zenth-default",
+      classes: "text-aether-default",
       description: "Default body text"
     },
     secondary: {
-      classes: "text-zenth-subtle",
+      classes: "text-aether-subtle",
       description: "Muted text for secondary information"
     },
     success: {
-      classes: "text-zenth-link",
+      classes: "text-aether-link",
       description: "Success state text"
     },
     error: {
-      classes: "text-zenth-danger",
+      classes: "text-aether-danger",
       description: "Error state text"
     },
     mono: {
@@ -3423,7 +3423,7 @@ var KUMO_TEXT_VARIANTS = {
       description: "Monospace text for code"
     },
     "mono-secondary": {
-      classes: "font-mono text-zenth-subtle",
+      classes: "font-mono text-aether-subtle",
       description: "Muted monospace text"
     }
   },
@@ -3503,7 +3503,7 @@ function _Text({
     {
       ref,
       className: cn(
-        "text-zenth-default",
+        "text-aether-default",
         resolveVariant(
           KUMO_TEXT_VARIANTS.variant,
           variant,
@@ -3537,7 +3537,7 @@ function resolveCopyValue(children, value) {
 var KUMO_INLINE_COPY_TEXT_VARIANTS = {};
 var KUMO_INLINE_COPY_TEXT_DEFAULT_VARIANTS = {};
 var KUMO_INLINE_COPY_TEXT_STYLING = {
-  baseClasses: "group/inline-copy flex min-w-0 max-w-full cursor-pointer items-center gap-1 rounded-xs border-0 bg-transparent p-0 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-zenth-brand"
+  baseClasses: "group/inline-copy flex min-w-0 max-w-full cursor-pointer items-center gap-1 rounded-xs border-0 bg-transparent p-0 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-aether-brand"
 };
 var InlineCopyText = forwardRef15(
   ({
@@ -3584,7 +3584,7 @@ var InlineCopyText = forwardRef15(
         console.warn("Clipboard copy failed", error);
       }
     }, [onCopy, valueToCopy]);
-    const textHoverClasses = variant === "mono-secondary" ? "group-hover/inline-copy:text-zenth-default group-focus-visible/inline-copy:text-zenth-default" : void 0;
+    const textHoverClasses = variant === "mono-secondary" ? "group-hover/inline-copy:text-aether-default group-focus-visible/inline-copy:text-aether-default" : void 0;
     const renderedText = variant === "mono" || variant === "mono-secondary" ? /* @__PURE__ */ jsx24(
       Text,
       {
@@ -3613,7 +3613,7 @@ var InlineCopyText = forwardRef15(
         ...props,
         ref,
         type: "button",
-        "data-zenth-component": "InlineCopyText",
+        "data-aether-component": "InlineCopyText",
         className: cn(KUMO_INLINE_COPY_TEXT_STYLING.baseClasses, className),
         onClick: (event) => {
           onClick?.(event);
@@ -3678,7 +3678,7 @@ function codeVariants({
 } = {}) {
   return cn(
     // Base styles
-    "m-0 w-auto rounded-none border-none bg-transparent p-0 font-mono text-sm leading-[20px] text-zenth-subtle",
+    "m-0 w-auto rounded-none border-none bg-transparent p-0 font-mono text-sm leading-[20px] text-aether-subtle",
     // Apply lang-specific styles (fallback to default if lang not in map)
     resolveVariant(
       KUMO_CODE_VARIANTS.lang,
@@ -3697,7 +3697,7 @@ function CodeComponent({
 }
 CodeComponent.displayName = "Code";
 function CodeBlockComponent({ code, lang }) {
-  return /* @__PURE__ */ jsx25("div", { className: "min-w-0 rounded-md border border-zenth-fill bg-zenth-base [&>pre]:p-2.5!", children: /* @__PURE__ */ jsx25(CodeComponent, { lang, code }) });
+  return /* @__PURE__ */ jsx25("div", { className: "min-w-0 rounded-md border border-aether-fill bg-aether-base [&>pre]:p-2.5!", children: /* @__PURE__ */ jsx25(CodeComponent, { lang, code }) });
 }
 CodeBlockComponent.displayName = "CodeBlock";
 var Code = Object.assign(CodeComponent, {
@@ -3794,9 +3794,9 @@ function Content({
             "flex flex-col",
             // flexbox layout for sticky input + scrollable list
             "max-h-[min(var(--available-height),24rem)] max-w-(--available-width) min-w-(--anchor-width) py-1.5",
-            "bg-zenth-base text-zenth-default",
+            "bg-aether-base text-aether-default",
             // background
-            "rounded-lg shadow-lg ring ring-zenth-line",
+            "rounded-lg shadow-lg ring ring-aether-line",
             // border part
             className
           ),
@@ -3828,14 +3828,14 @@ function TriggerValue({
   return /* @__PURE__ */ jsxs14(
     ComboboxBase.Trigger,
     {
-      "data-zenth-component": "Combobox",
-      "data-zenth-part": "trigger",
+      "data-aether-component": "Combobox",
+      "data-aether-part": "trigger",
       ...omitUndefined(triggerProps),
       className: cn(
         inputVariants({ size, variant: hasError ? "error" : "default" }),
         "relative flex items-center",
         "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
-        "data-[placeholder]:text-zenth-placeholder",
+        "data-[placeholder]:text-aether-placeholder",
         iconStyles.padding,
         className
       ),
@@ -3845,7 +3845,7 @@ function TriggerValue({
           ComboboxBase.Icon,
           {
             className: cn(
-              "absolute top-1/2 flex -translate-y-1/2 items-center text-zenth-subtle",
+              "absolute top-1/2 flex -translate-y-1/2 items-center text-aether-subtle",
               iconStyles.iconRight
             ),
             children: /* @__PURE__ */ jsx26(CaretUpDownIcon, { size: iconStyles.iconSize, className: "fill-current" })
@@ -3912,8 +3912,8 @@ function TriggerInput({
         /* @__PURE__ */ jsx26(
           ComboboxBase.Clear,
           {
-            "data-zenth-component": "Combobox",
-            "data-zenth-part": "clear",
+            "data-aether-component": "Combobox",
+            "data-aether-part": "clear",
             "aria-label": clearLabel,
             className: cn(
               "absolute top-1/2 flex -translate-y-1/2 cursor-pointer bg-transparent p-0",
@@ -3926,11 +3926,11 @@ function TriggerInput({
         /* @__PURE__ */ jsx26(
           ComboboxBase.Trigger,
           {
-            "data-zenth-component": "Combobox",
-            "data-zenth-part": "trigger",
+            "data-aether-component": "Combobox",
+            "data-aether-part": "trigger",
             "aria-label": showOptionsLabel,
             className: cn(
-              "absolute top-1/2 flex -translate-y-1/2 cursor-pointer items-center justify-center text-zenth-subtle",
+              "absolute top-1/2 flex -translate-y-1/2 cursor-pointer items-center justify-center text-aether-subtle",
               "m-0 bg-transparent p-0",
               // Reset Stratus global button styles
               iconStyles.caretRight
@@ -3956,16 +3956,16 @@ function Item({
   return /* @__PURE__ */ jsxs14(
     ComboboxBase.Item,
     {
-      "data-zenth-component": "Combobox",
-      "data-zenth-part": "item",
+      "data-aether-component": "Combobox",
+      "data-aether-part": "item",
       ...props,
       className: cn(
         "group mx-1.5 grid grid-cols-[1fr_16px] gap-2 rounded px-2 py-1.5 text-base",
-        "cursor-pointer data-highlighted:bg-zenth-tint",
+        "cursor-pointer data-highlighted:bg-aether-tint",
         // Disabled rows: muted text, no pointer, suppress highlight bg even
         // when keyboard nav lands on them. Base UI sets `data-disabled` on
         // the element when the `disabled` prop is true.
-        "data-[disabled]:cursor-not-allowed data-[disabled]:text-zenth-subtle data-[disabled]:opacity-60 data-[disabled]:data-highlighted:bg-transparent",
+        "data-[disabled]:cursor-not-allowed data-[disabled]:text-aether-subtle data-[disabled]:opacity-60 data-[disabled]:data-highlighted:bg-transparent",
         className
       ),
       children: [
@@ -3981,7 +3981,7 @@ function Empty(props) {
     {
       ...props,
       className: cn(
-        "mx-1.5 shrink-0 px-4 py-2 text-[0.925rem] leading-4 text-zenth-subtle empty:m-0 empty:p-0"
+        "mx-1.5 shrink-0 px-4 py-2 text-[0.925rem] leading-4 text-aether-subtle empty:m-0 empty:p-0"
       ),
       children: props.children ?? "No labels found."
     }
@@ -4021,7 +4021,7 @@ function GroupLabel(props) {
     {
       ...props,
       className: cn(
-        "mx-1.5 px-2 py-1.5 text-sm text-zenth-subtle",
+        "mx-1.5 px-2 py-1.5 text-sm text-aether-subtle",
         props.className
       )
     }
@@ -4032,7 +4032,7 @@ function Group(props) {
     ComboboxBase.Group,
     {
       ...props,
-      className: "mt-2 border-t border-zenth-hairline pt-2 first:mt-0 first:border-t-0 first:pt-0"
+      className: "mt-2 border-t border-aether-hairline pt-2 first:mt-0 first:border-t-0 first:pt-0"
     }
   );
 }
@@ -4049,9 +4049,9 @@ function Chip({
         // Layout
         "h-6 pr-[3px] pl-2",
         // Dimensions
-        "rounded-sm ring-1 ring-zenth-hairline",
+        "rounded-sm ring-1 ring-aether-hairline",
         // Border
-        "bg-zenth-overlay",
+        "bg-aether-overlay",
         // Background
         "text-sm"
         // Typography
@@ -4061,11 +4061,11 @@ function Chip({
         /* @__PURE__ */ jsx26(
           ComboboxBase.ChipRemove,
           {
-            "data-zenth-component": "Combobox",
-            "data-zenth-part": "chip-remove",
+            "data-aether-component": "Combobox",
+            "data-aether-part": "chip-remove",
             "aria-label": removeLabel,
             className: cn(
-              "cursor-pointer rounded-md p-1 hover:bg-zenth-fill-hover",
+              "cursor-pointer rounded-md p-1 hover:bg-aether-fill-hover",
               "flex bg-transparent"
             ),
             children: /* @__PURE__ */ jsx26(XIcon, { size: 10 })
@@ -4211,12 +4211,12 @@ var Root3 = React6.forwardRef(
       ToolbarBase.Root,
       {
         ref,
-        "data-zenth-component": "Toolbar",
+        "data-aether-component": "Toolbar",
         className: cn(
-          "inline-flex w-fit items-stretch rounded-lg bg-zenth-control shadow-xs ring ring-zenth-line",
+          "inline-flex w-fit items-stretch rounded-lg bg-aether-control shadow-xs ring ring-aether-line",
           "[&>*:first-child]:rounded-l-lg [&>*:not([aria-hidden='true']):not([type='hidden']):not(:has(~_:not([aria-hidden='true']):not([type='hidden'])))]:rounded-r-lg",
-          "[&>*_[data-zenth-toolbar-input]:focus]:rounded-[inherit]",
-          "[&>*:not([aria-hidden='true']):not(:first-child)]:border-l [&>*:not([aria-hidden='true']):not(:first-child)]:border-zenth-line",
+          "[&>*_[data-aether-toolbar-input]:focus]:rounded-[inherit]",
+          "[&>*:not([aria-hidden='true']):not(:first-child)]:border-l [&>*:not([aria-hidden='true']):not(:first-child)]:border-aether-line",
           KUMO_TOOLBAR_VARIANTS.size[size].classes,
           className
         ),
@@ -4261,7 +4261,7 @@ var Button3 = React6.forwardRef(
       ToolbarBase.Button,
       {
         ref,
-        "data-zenth-component": "Toolbar.Button",
+        "data-aether-component": "Toolbar.Button",
         disabled: loading || disabled,
         className: cn(className, TOOLBAR_CONTROL_STYLES),
         render: button,
@@ -4280,7 +4280,7 @@ var Link3 = React6.forwardRef(
       ToolbarBase.Link,
       {
         ref,
-        "data-zenth-component": "Toolbar.Link",
+        "data-aether-component": "Toolbar.Link",
         className: cn(className, TOOLBAR_CONTROL_STYLES),
         render: /* @__PURE__ */ jsx27(
           LinkButton,
@@ -4306,7 +4306,7 @@ var Input4 = React6.forwardRef(
       ToolbarBase.Input,
       {
         ref,
-        "data-zenth-component": "Toolbar.Input",
+        "data-aether-component": "Toolbar.Input",
         render: /* @__PURE__ */ jsx27(
           Input,
           {
@@ -4316,7 +4316,7 @@ var Input4 = React6.forwardRef(
           }
         ),
         ...props,
-        "data-zenth-toolbar-input": ""
+        "data-aether-toolbar-input": ""
       }
     );
   }
@@ -4379,10 +4379,10 @@ import {
 import { mergeProps as mergeProps2 } from "@base-ui/react/merge-props";
 import { useRender as useRender2 } from "@base-ui/react/use-render";
 import { jsx as jsx28 } from "react/jsx-runtime";
-var LAYER_CARD_SURFACE_CLASSES = "overflow-hidden rounded-lg bg-zenth-base shadow-xs ring ring-zenth-line";
-var LAYER_CARD_LAYERED_ROOT_CLASSES = "flex w-full flex-col overflow-hidden rounded-lg bg-zenth-elevated text-base ring ring-zenth-hairline";
-var LAYER_CARD_SECONDARY_CLASSES = "-my-2 flex items-center gap-2 bg-zenth-elevated p-4 text-base font-medium text-zenth-subtle";
-var LAYER_CARD_PRIMARY_CLASSES = "relative flex flex-col gap-2 overflow-hidden rounded-lg bg-zenth-base p-4 pr-3 text-inherit no-underline ring ring-zenth-fill";
+var LAYER_CARD_SURFACE_CLASSES = "overflow-hidden rounded-lg bg-aether-base shadow-xs ring ring-aether-line";
+var LAYER_CARD_LAYERED_ROOT_CLASSES = "flex w-full flex-col overflow-hidden rounded-lg bg-aether-elevated text-base ring ring-aether-hairline";
+var LAYER_CARD_SECONDARY_CLASSES = "-my-2 flex items-center gap-2 bg-aether-elevated p-4 text-base font-medium text-aether-subtle";
+var LAYER_CARD_PRIMARY_CLASSES = "relative flex flex-col gap-2 overflow-hidden rounded-lg bg-aether-base p-4 pr-3 text-inherit no-underline ring ring-aether-fill";
 function layerCardVariants(_props = {}) {
   return cn(LAYER_CARD_SURFACE_CLASSES);
 }
@@ -4486,7 +4486,7 @@ function dialogVariants({
   return cn(
     // Bound the panel to the dynamic viewport and scroll tall content.
     // LayerCard sections must retain their height instead of shrinking and clipping.
-    "shadow-m ring ring-zenth-line fixed top-8 left-1/2 sm:top-16 w-full max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-4rem)] sm:max-h-[calc(100dvh-6rem)] -translate-x-1/2 overflow-x-hidden overflow-y-auto overscroll-contain *:shrink-0 rounded-xl bg-zenth-base text-zenth-default duration-150 data-ending-style:scale-90 data-ending-style:opacity-0 data-starting-style:scale-90 data-starting-style:opacity-0",
+    "shadow-m ring ring-aether-line fixed top-8 left-1/2 sm:top-16 w-full max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-4rem)] sm:max-h-[calc(100dvh-6rem)] -translate-x-1/2 overflow-x-hidden overflow-y-auto overscroll-contain *:shrink-0 rounded-xl bg-aether-base text-aether-default duration-150 data-ending-style:scale-90 data-ending-style:opacity-0 data-starting-style:scale-90 data-starting-style:opacity-0",
     // Apply size from KUMO_DIALOG_VARIANTS
     resolveVariant(
       KUMO_DIALOG_VARIANTS.size,
@@ -4509,7 +4509,7 @@ function DialogContent({
   const BaseBackdrop = role === "alertdialog" ? AlertDialogBase.Backdrop : DialogBase.Backdrop;
   const BasePopup = role === "alertdialog" ? AlertDialogBase.Popup : DialogBase.Popup;
   return /* @__PURE__ */ jsxs15(BasePortal, { container, children: [
-    /* @__PURE__ */ jsx29(BaseBackdrop, { className: "fixed inset-0 bg-zenth-recessed opacity-80 transition-all duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0" }),
+    /* @__PURE__ */ jsx29(BaseBackdrop, { className: "fixed inset-0 bg-aether-recessed opacity-80 transition-all duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0" }),
     /* @__PURE__ */ jsx29(
       LayerCard2,
       {
@@ -4545,8 +4545,8 @@ function DialogTrigger({ children, ...props }) {
     return /* @__PURE__ */ jsx29(
       AlertDialogBase.Trigger,
       {
-        "data-zenth-component": "Dialog",
-        "data-zenth-part": "trigger",
+        "data-aether-component": "Dialog",
+        "data-aether-part": "trigger",
         ...props,
         children
       }
@@ -4555,8 +4555,8 @@ function DialogTrigger({ children, ...props }) {
   return /* @__PURE__ */ jsx29(
     DialogBase.Trigger,
     {
-      "data-zenth-component": "Dialog",
-      "data-zenth-part": "trigger",
+      "data-aether-component": "Dialog",
+      "data-aether-part": "trigger",
       ...props,
       children
     }
@@ -4578,7 +4578,7 @@ DialogDescription.displayName = "Dialog.Description";
 function DialogClose({ children, ...props }) {
   const role = useDialogRole();
   const BaseClose = role === "alertdialog" ? AlertDialogBase.Close : DialogBase.Close;
-  return /* @__PURE__ */ jsx29(BaseClose, { "data-zenth-component": "Dialog", "data-zenth-part": "close", ...props, children });
+  return /* @__PURE__ */ jsx29(BaseClose, { "data-aether-component": "Dialog", "data-aether-part": "close", ...props, children });
 }
 DialogClose.displayName = "Dialog.Close";
 var Dialog = Object.assign(DialogContent, {
@@ -4605,7 +4605,7 @@ var KUMO_DROPDOWN_VARIANTS = {
       description: "Default dropdown item appearance"
     },
     danger: {
-      classes: "text-zenth-danger data-highlighted:bg-zenth-danger/5 data-highlighted:text-zenth-danger",
+      classes: "text-aether-danger data-highlighted:bg-aether-danger/5 data-highlighted:text-aether-danger",
       description: "Destructive action item"
     }
   }
@@ -4637,15 +4637,15 @@ var renderIconNode3 = (iconProp) => {
     const Comp = IconComponent;
     icon = /* @__PURE__ */ jsx30(Comp, { className: "h-4 w-4" });
   }
-  return /* @__PURE__ */ jsx30("span", { "data-zenth-part": "icon", className: "inline-flex shrink-0 items-center", children: icon });
+  return /* @__PURE__ */ jsx30("span", { "data-aether-part": "icon", className: "inline-flex shrink-0 items-center", children: icon });
 };
-var autoInsetClasses = "group-has-[[data-zenth-part=icon]]/menu:not-has-[[data-zenth-part=icon]]:pl-8";
+var autoInsetClasses = "group-has-[[data-aether-part=icon]]/menu:not-has-[[data-aether-part=icon]]:pl-8";
 var menuRowClasses = cn(
   "relative flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-base outline-hidden select-none",
   // base styles
-  "focus:text-zenth-default focus-visible:ring-2 focus-visible:ring-zenth-brand",
+  "focus:text-aether-default focus-visible:ring-2 focus-visible:ring-aether-brand",
   // focus state
-  "data-highlighted:bg-zenth-tint",
+  "data-highlighted:bg-aether-tint",
   // highlight state
   "data-disabled:pointer-events-none data-disabled:opacity-50",
   // disabled state
@@ -4661,11 +4661,11 @@ var DropdownMenuSubTrigger = React7.forwardRef(({ className, inset, children, ic
   DropdownMenuPrimitive.SubmenuTrigger,
   {
     ref,
-    "data-zenth-component": "DropdownMenu",
-    "data-zenth-part": "submenu-trigger",
+    "data-aether-component": "DropdownMenu",
+    "data-aether-part": "submenu-trigger",
     className: cn(
       menuRowClasses,
-      "data-popup-open:bg-zenth-tint",
+      "data-popup-open:bg-aether-tint",
       // keep highlighted while the submenu is open
       inset && "pl-8",
       // conditional inset
@@ -4693,8 +4693,8 @@ var DropdownMenuPositioner = React7.forwardRef(({ className, sideOffset = 8, ...
   DropdownMenuPrimitive.Positioner,
   {
     ref,
-    "data-zenth-component": "DropdownMenu",
-    "data-zenth-part": "positioner",
+    "data-aether-component": "DropdownMenu",
+    "data-aether-part": "positioner",
     className: (state) => cn(
       "outline-hidden",
       typeof className === "function" ? className(state) : className
@@ -4708,14 +4708,14 @@ var DropdownMenuPopup = React7.forwardRef(({ className, ...props }, ref) => /* @
   DropdownMenuPrimitive.Popup,
   {
     ref,
-    "data-zenth-component": "DropdownMenu",
-    "data-zenth-part": "popup",
+    "data-aether-component": "DropdownMenu",
+    "data-aether-part": "popup",
     className: cn(
-      "group/menu overflow-hidden bg-zenth-control text-zenth-default outline-hidden",
+      "group/menu overflow-hidden bg-aether-control text-aether-default outline-hidden",
       // background; Base UI focuses the popup when the pointer leaves the items
       "max-h-[var(--available-height)] overflow-y-auto",
       // limit height when list is too long and might go off screen
-      "rounded-lg shadow-lg ring ring-zenth-line",
+      "rounded-lg shadow-lg ring ring-aether-line",
       // border part
       "min-w-36 p-1.5",
       // spacing
@@ -4778,7 +4778,7 @@ var DropdownMenuItem = React7.forwardRef(
       const isExternal = /^(https?:)?\/\//.test(href);
       const styles = cn(
         "flex items-center gap-2",
-        variant === "danger" && "text-zenth-danger data-highlighted:bg-zenth-danger/5 data-highlighted:text-zenth-danger"
+        variant === "danger" && "text-aether-danger data-highlighted:bg-aether-danger/5 data-highlighted:text-aether-danger"
       );
       if (isExternal) {
         return /* @__PURE__ */ jsx30(
@@ -4809,8 +4809,8 @@ var DropdownMenuItem = React7.forwardRef(
       DropdownMenuPrimitive.Item,
       {
         ref,
-        "data-zenth-component": "DropdownMenu",
-        "data-zenth-part": "item",
+        "data-aether-component": "DropdownMenu",
+        "data-aether-part": "item",
         className: cn(
           menuRowClasses,
           inset && "pl-8",
@@ -4838,8 +4838,8 @@ var DropdownMenuLinkItem = React7.forwardRef(
       DropdownMenuPrimitive.LinkItem,
       {
         ref,
-        "data-zenth-component": "DropdownMenu",
-        "data-zenth-part": "link-item",
+        "data-aether-component": "DropdownMenu",
+        "data-aether-part": "link-item",
         className: cn(
           menuRowClasses,
           "text-inherit no-underline",
@@ -4861,8 +4861,8 @@ var DropdownMenuCheckboxItem = React7.forwardRef(({ className, children, checked
   DropdownMenuPrimitive.CheckboxItem,
   {
     ref,
-    "data-zenth-component": "DropdownMenu",
-    "data-zenth-part": "checkbox-item",
+    "data-aether-component": "DropdownMenu",
+    "data-aether-part": "checkbox-item",
     className: cn(menuRowClasses, "pl-8 transition-colors", className),
     checked,
     ...props,
@@ -4891,7 +4891,7 @@ var DropdownMenuSeparator = React7.forwardRef(({ className, ...props }, ref) => 
   DropdownMenuPrimitive.Separator,
   {
     ref,
-    className: cn("-mx-1 my-1 h-px bg-zenth-hairline", className),
+    className: cn("-mx-1 my-1 h-px bg-aether-hairline", className),
     ...props
   }
 ));
@@ -4913,8 +4913,8 @@ var DropdownMenuRadioItem = React7.forwardRef(({ className, children, inset, ico
   DropdownMenuPrimitive.RadioItem,
   {
     ref,
-    "data-zenth-component": "DropdownMenu",
-    "data-zenth-part": "radio-item",
+    "data-aether-component": "DropdownMenu",
+    "data-aether-part": "radio-item",
     className: cn(menuRowClasses, inset && "pl-8", className),
     ...props,
     children: [
@@ -4989,8 +4989,8 @@ var CollapsibleTrigger = forwardRef18(({ className, ...props }, ref) => {
     CollapsibleBase.Trigger,
     {
       ref,
-      "data-zenth-component": "Collapsible",
-      "data-zenth-part": "trigger",
+      "data-aether-component": "Collapsible",
+      "data-aether-part": "trigger",
       className: cn("cursor-pointer", className),
       ...props
     }
@@ -5008,13 +5008,13 @@ var CollapsibleDefaultTrigger = forwardRef18(({ children, className }, ref) => {
     CollapsibleBase.Trigger,
     {
       ref,
-      "data-zenth-component": "Collapsible",
-      "data-zenth-part": "default-trigger",
+      "data-aether-component": "Collapsible",
+      "data-aether-part": "default-trigger",
       className: cn(
         // Defensive resets to prevent global button styles from polluting the trigger
         "m-0 border-none bg-transparent p-0 shadow-none",
         // Base styles for the trigger
-        "flex cursor-pointer items-center gap-1 text-base font-medium text-zenth-default select-none",
+        "flex cursor-pointer items-center gap-1 text-base font-medium text-aether-default select-none",
         className
       ),
       children: [
@@ -5043,7 +5043,7 @@ var CollapsibleDefaultPanel = forwardRef18(({ children, className, ...props }, r
         className
       ),
       ...props,
-      children: /* @__PURE__ */ jsx31("div", { className: "my-2 space-y-4 border-l-2 border-zenth-fill py-1 pr-1 pl-4", children })
+      children: /* @__PURE__ */ jsx31("div", { className: "my-2 space-y-4 border-l-2 border-aether-fill py-1 pr-1 pl-4", children })
     }
   );
 });
@@ -5179,7 +5179,7 @@ function DeleteResource({
     );
   }, [resourceName, runCopy]);
   return /* @__PURE__ */ jsx32(DialogRoot, { open, onOpenChange, children: /* @__PURE__ */ jsxs18(Dialog, { size, className: cn("p-0", className), children: [
-    /* @__PURE__ */ jsxs18("div", { className: "flex items-center justify-between border-b border-zenth-line px-6 py-4", children: [
+    /* @__PURE__ */ jsxs18("div", { className: "flex items-center justify-between border-b border-aether-line px-6 py-4", children: [
       /* @__PURE__ */ jsxs18(DialogTitle, { className: "text-lg font-semibold", children: [
         "Delete ",
         resourceName
@@ -5205,10 +5205,10 @@ function DeleteResource({
     /* @__PURE__ */ jsxs18("div", { className: "flex flex-col gap-4 p-6", children: [
       /* @__PURE__ */ jsxs18("div", { className: "flex flex-col gap-2", children: [
         errorMessage && /* @__PURE__ */ jsx32(Banner, { icon: /* @__PURE__ */ jsx32(WarningCircleIcon, {}), variant: "error", children: errorMessage }),
-        /* @__PURE__ */ jsxs18("p", { className: "max-w-prose text-base text-pretty text-zenth-subtle", children: [
+        /* @__PURE__ */ jsxs18("p", { className: "max-w-prose text-base text-pretty text-aether-subtle", children: [
           "This action cannot be undone. This will permanently delete the",
           " ",
-          /* @__PURE__ */ jsx32("span", { className: "font-medium text-zenth-default", children: resourceName }),
+          /* @__PURE__ */ jsx32("span", { className: "font-medium text-aether-default", children: resourceName }),
           " ",
           resourceType.toLowerCase(),
           "."
@@ -5221,7 +5221,7 @@ function DeleteResource({
           /* @__PURE__ */ jsxs18(
             "button",
             {
-              className: "group inline rounded-md bg-zenth-tint px-2 py-1 font-mono text-sm font-semibold hover:cursor-pointer hover:bg-zenth-fill",
+              className: "group inline rounded-md bg-aether-tint px-2 py-1 font-mono text-sm font-semibold hover:cursor-pointer hover:bg-aether-fill",
               onClick: handleCopy,
               "aria-label": `Copy ${resourceName} to clipboard`,
               children: [
@@ -5238,7 +5238,7 @@ function DeleteResource({
                   {
                     size: 12,
                     weight: "bold",
-                    className: "ml-1.5 inline text-zenth-subtle group-hover:text-zenth-default"
+                    className: "ml-1.5 inline text-aether-subtle group-hover:text-aether-default"
                   }
                 )
               ]
@@ -5264,7 +5264,7 @@ function DeleteResource({
         )
       ] })
     ] }),
-    /* @__PURE__ */ jsxs18("div", { className: "flex justify-end gap-3 border-t border-zenth-line px-6 py-4", children: [
+    /* @__PURE__ */ jsxs18("div", { className: "flex justify-end gap-3 border-t border-aether-line px-6 py-4", children: [
       /* @__PURE__ */ jsx32(
         DialogClose,
         {
@@ -5292,7 +5292,7 @@ import { jsx as jsx33, jsxs as jsxs19 } from "react/jsx-runtime";
 var KUMO_SKELETON_LINE_VARIANTS = {
   variant: {
     default: {
-      classes: "zenth-skeleton-line",
+      classes: "aether-skeleton-line",
       description: "Flat grey bar with a sliding shimmer"
     },
     sketch: {
@@ -5304,7 +5304,7 @@ var KUMO_SKELETON_LINE_VARIANTS = {
 var KUMO_SKELETON_LINE_DEFAULT_VARIANTS = {
   variant: "default"
 };
-var SKETCH_STROKE = "absolute bg-zenth-fill";
+var SKETCH_STROKE = "absolute bg-aether-fill";
 var getRandomWidth = (min, max) => Math.floor(Math.random() * (max - min + 1) + min);
 var getRandomFloat = (min, max) => (Math.random() * (max - min) + min).toFixed(2);
 var SkeletonLine = ({
@@ -5342,12 +5342,12 @@ var SkeletonLine = ({
       style: lineStyle,
       "data-variant": "sketch",
       children: [
-        /* @__PURE__ */ jsx33("div", { className: "absolute inset-0 overflow-hidden rounded-lg bg-zenth-recessed", children: /* @__PURE__ */ jsx33("div", { className: "absolute inset-0 animate-[shimmer_var(--shimmer-duration,1.5s)_var(--shimmer-delay,0s)_infinite_ease-in-out] bg-linear-to-r from-transparent via-zenth-contrast/8 to-transparent motion-reduce:animate-none" }) }),
+        /* @__PURE__ */ jsx33("div", { className: "absolute inset-0 overflow-hidden rounded-lg bg-aether-recessed", children: /* @__PURE__ */ jsx33("div", { className: "absolute inset-0 animate-[shimmer_var(--shimmer-duration,1.5s)_var(--shimmer-delay,0s)_infinite_ease-in-out] bg-linear-to-r from-transparent via-aether-contrast/8 to-transparent motion-reduce:animate-none" }) }),
         /* @__PURE__ */ jsx33("div", { className: cn(SKETCH_STROKE, "-inset-x-1 top-0 h-px") }),
         /* @__PURE__ */ jsx33("div", { className: cn(SKETCH_STROKE, "-inset-x-1 bottom-0 h-px") }),
         /* @__PURE__ */ jsx33("div", { className: cn(SKETCH_STROKE, "-inset-y-1 left-0 w-px") }),
         /* @__PURE__ */ jsx33("div", { className: cn(SKETCH_STROKE, "-inset-y-1 right-0 w-px") }),
-        /* @__PURE__ */ jsx33("div", { className: "absolute inset-0 rounded-lg border border-zenth-interact" })
+        /* @__PURE__ */ jsx33("div", { className: "absolute inset-0 rounded-lg border border-aether-interact" })
       ]
     }
   ) : /* @__PURE__ */ jsx33("div", { className: cn(rootClasses, className), style: lineStyle });
@@ -5432,13 +5432,13 @@ var MenuOption = ({
   const button = /* @__PURE__ */ jsx34(
     "button",
     {
-      "data-zenth-component": "MenuBar",
-      "data-zenth-part": "option",
+      "data-aether-component": "MenuBar",
+      "data-aether-part": "option",
       "aria-label": tooltip,
       className: cn(
-        "relative -ml-px flex h-full w-11 cursor-pointer items-center justify-center rounded-md border-none bg-zenth-recessed transition-colors first:rounded-l-lg last:rounded-r-lg focus:z-3 focus:ring-zenth-focus/50 focus:outline-hidden focus-visible:z-3 focus-visible:ring-2 focus-visible:ring-zenth-brand",
+        "relative -ml-px flex h-full w-11 cursor-pointer items-center justify-center rounded-md border-none bg-aether-recessed transition-colors first:rounded-l-lg last:rounded-r-lg focus:z-3 focus:ring-aether-focus/50 focus:outline-hidden focus-visible:z-3 focus-visible:ring-2 focus-visible:ring-aether-brand",
         {
-          "z-2 bg-zenth-base shadow-xs transition-colors": isActive === id
+          "z-2 bg-aether-base shadow-xs transition-colors": isActive === id
         }
       ),
       onClick,
@@ -5460,7 +5460,7 @@ var MenuBar = ({
     "nav",
     {
       className: cn(
-        "isolate flex rounded-lg bg-zenth-recessed pl-px shadow-xs ring ring-zenth-line transition-colors",
+        "isolate flex rounded-lg bg-aether-recessed pl-px shadow-xs ring ring-aether-line transition-colors",
         className
       ),
       ref: menuRef,
@@ -5498,21 +5498,21 @@ function Meter({
       className: cn("flex w-full flex-col gap-2", className),
       children: [
         /* @__PURE__ */ jsxs20("div", { className: "flex items-center justify-between gap-4", children: [
-          /* @__PURE__ */ jsx35(BaseMeter.Label, { className: "text-xs text-zenth-subtle", children: label }),
-          customValue ? /* @__PURE__ */ jsx35("span", { className: "text-sm font-medium text-zenth-default tabular-nums", children: customValue }) : /* @__PURE__ */ jsx35(Fragment7, { children: showValue && /* @__PURE__ */ jsx35(BaseMeter.Value, { className: "text-sm font-medium text-zenth-default tabular-nums" }) })
+          /* @__PURE__ */ jsx35(BaseMeter.Label, { className: "text-xs text-aether-subtle", children: label }),
+          customValue ? /* @__PURE__ */ jsx35("span", { className: "text-sm font-medium text-aether-default tabular-nums", children: customValue }) : /* @__PURE__ */ jsx35(Fragment7, { children: showValue && /* @__PURE__ */ jsx35(BaseMeter.Value, { className: "text-sm font-medium text-aether-default tabular-nums" }) })
         ] }),
         /* @__PURE__ */ jsx35(
           BaseMeter.Track,
           {
             className: cn(
-              "relative h-2 w-full overflow-hidden rounded-full bg-zenth-fill",
+              "relative h-2 w-full overflow-hidden rounded-full bg-aether-fill",
               trackClassName
             ),
             children: /* @__PURE__ */ jsx35(
               BaseMeter.Indicator,
               {
                 className: cn(
-                  "absolute inset-y-0 left-0 rounded-full bg-linear-to-r from-zenth-brand via-zenth-brand to-zenth-brand transition-[width] duration-300 ease-out",
+                  "absolute inset-y-0 left-0 rounded-full bg-linear-to-r from-aether-brand via-aether-brand to-aether-brand transition-[width] duration-300 ease-out",
                   indicatorClassName
                 )
               }
@@ -5555,16 +5555,16 @@ function selectVariants({
 } = {}) {
   return cn(
     buttonVariants({ size }),
-    "bg-zenth-control disabled:bg-zenth-control/50 data-[state=open]:bg-zenth-control",
+    "bg-aether-control disabled:bg-aether-control/50 data-[state=open]:bg-aether-control",
     "justify-between font-normal",
-    "focus:opacity-100 focus:ring-zenth-focus/50 focus-visible:ring-inset *:in-focus:opacity-100"
+    "focus:opacity-100 focus:ring-aether-focus/50 focus-visible:ring-inset *:in-focus:opacity-100"
   );
 }
 var triggerIconStyles = {
-  xs: { iconSize: 12, className: "text-zenth-subtle" },
-  sm: { iconSize: 14, className: "text-zenth-subtle" },
-  base: { iconSize: 16, className: "text-zenth-subtle" },
-  lg: { iconSize: 18, className: "text-zenth-subtle" }
+  xs: { iconSize: 12, className: "text-aether-subtle" },
+  sm: { iconSize: 14, className: "text-aether-subtle" },
+  base: { iconSize: 16, className: "text-aether-subtle" },
+  lg: { iconSize: 18, className: "text-aether-subtle" }
 };
 function isItemDescriptor(value) {
   if (value === null || value === void 0)
@@ -5651,7 +5651,7 @@ function Select({
   const normalizedItems = props.items ? normalizeItems(props.items) : void 0;
   const renderedChildren = children ? children : props.items ? renderOptionsFromItems(props.items) : null;
   const valueChildrenFn = renderValue ? (value) => {
-    const placeholderNode = placeholder != null ? /* @__PURE__ */ jsx36("span", { className: "text-zenth-placeholder", children: placeholder }) : null;
+    const placeholderNode = placeholder != null ? /* @__PURE__ */ jsx36("span", { className: "text-aether-placeholder", children: placeholder }) : null;
     if (value == null || value === "") {
       return placeholderNode;
     }
@@ -5663,7 +5663,7 @@ function Select({
   } : void 0;
   const { items: _items, ...baseProps } = props;
   const showOptional = required === false;
-  const selectLabelNode = label ? /* @__PURE__ */ jsx36(SelectBase.Label, { className: "m-0 text-base font-medium text-zenth-default select-none", children: /* @__PURE__ */ jsx36(
+  const selectLabelNode = label ? /* @__PURE__ */ jsx36(SelectBase.Label, { className: "m-0 text-base font-medium text-aether-default select-none", children: /* @__PURE__ */ jsx36(
     Label,
     {
       showOptional,
@@ -5675,13 +5675,13 @@ function Select({
   const selectTrigger = /* @__PURE__ */ jsxs21(
     SelectBase.Trigger,
     {
-      "data-zenth-component": "Select",
-      "data-zenth-part": "trigger",
+      "data-aether-component": "Select",
+      "data-aether-part": "trigger",
       render,
       className: cn(
         selectVariants({ size }),
         props.disabled && "cursor-not-allowed opacity-50",
-        error && "!ring-zenth-danger focus:ring-[1.5px] focus:ring-zenth-danger/50",
+        error && "!ring-aether-danger focus:ring-[1.5px] focus:ring-aether-danger/50",
         className
       ),
       "aria-label": triggerAriaLabel,
@@ -5691,7 +5691,7 @@ function Select({
           SelectBase.Value,
           {
             placeholder,
-            className: "min-w-0 truncate data-[placeholder]:text-zenth-placeholder",
+            className: "min-w-0 truncate data-[placeholder]:text-aether-placeholder",
             children: valueChildrenFn
           }
         ),
@@ -5745,8 +5745,8 @@ function Select({
               {
                 className: cn(
                   "flex flex-col",
-                  "max-h-[var(--available-height)] bg-zenth-base text-zenth-default",
-                  "rounded-lg shadow-lg ring ring-zenth-line",
+                  "max-h-[var(--available-height)] bg-aether-base text-aether-default",
+                  "rounded-lg shadow-lg ring ring-aether-line",
                   "max-w-(--available-width) min-w-(--anchor-width) py-1.5"
                 ),
                 children: /* @__PURE__ */ jsx36(
@@ -5783,21 +5783,21 @@ function Select({
   return /* @__PURE__ */ jsxs21("div", { className: "grid gap-2", children: [
     label && /* @__PURE__ */ jsx36("span", { id: labelId, className: "sr-only", children: label }),
     selectControl,
-    normalizedError ? /* @__PURE__ */ jsx36("span", { className: "text-sm text-zenth-danger", children: normalizedError.message }) : description && /* @__PURE__ */ jsx36("span", { className: "text-sm leading-snug text-zenth-subtle", children: description })
+    normalizedError ? /* @__PURE__ */ jsx36("span", { className: "text-sm text-aether-danger", children: normalizedError.message }) : description && /* @__PURE__ */ jsx36("span", { className: "text-sm leading-snug text-aether-subtle", children: description })
   ] });
 }
 function Option({ children, value, disabled, className }) {
   return /* @__PURE__ */ jsxs21(
     SelectBase.Item,
     {
-      "data-zenth-component": "Select",
-      "data-zenth-part": "option",
+      "data-aether-component": "Select",
+      "data-aether-part": "option",
       value,
       disabled,
       className: cn(
         "group mx-1.5 flex cursor-pointer items-center justify-between gap-2 rounded px-2 py-1.5 text-base outline-none focus-visible:outline-hidden",
-        "focus-visible:z-50 focus-visible:ring-2 focus-visible:ring-zenth-brand focus-visible:ring-inset",
-        "data-highlighted:bg-zenth-tint",
+        "focus-visible:z-50 focus-visible:ring-2 focus-visible:ring-aether-brand focus-visible:ring-inset",
+        "data-highlighted:bg-aether-tint",
         "data-[disabled]:pointer-events-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
         className
       ),
@@ -5818,7 +5818,7 @@ var GroupLabel2 = forwardRef19(
     {
       ref,
       className: cn(
-        "px-3.5 py-1.5 text-sm font-semibold text-zenth-subtle",
+        "px-3.5 py-1.5 text-sm font-semibold text-aether-subtle",
         className
       ),
       children
@@ -5831,7 +5831,7 @@ var Separator = forwardRef19(
     SelectBase.Separator,
     {
       ref,
-      className: cn("my-1 h-px bg-zenth-hairline", className)
+      className: cn("my-1 h-px bg-aether-hairline", className)
     }
   )
 );
@@ -5881,7 +5881,7 @@ function PaginationInfo({ children, className }) {
     "div",
     {
       "data-slot": "pagination-info",
-      className: cn("text-sm text-zenth-subtle", className),
+      className: cn("text-sm text-aether-subtle", className),
       children: content
     }
   );
@@ -5901,7 +5901,7 @@ function PaginationPageSize({
       "data-slot": "pagination-page-size",
       className: cn("flex items-center gap-2", className),
       children: [
-        label && /* @__PURE__ */ jsx37("span", { className: "text-sm text-zenth-subtle", children: label }),
+        label && /* @__PURE__ */ jsx37("span", { className: "text-sm text-aether-subtle", children: label }),
         /* @__PURE__ */ jsx37(
           Select,
           {
@@ -5982,7 +5982,7 @@ function PaginationControls({
           Select,
           {
             "aria-label": labels.pageNumber,
-            className: "rounded-none ring-zenth-hairline",
+            className: "rounded-none ring-aether-hairline",
             value: page,
             onValueChange: (value) => {
               const num = value;
@@ -6050,7 +6050,7 @@ function PaginationSeparator({ className }) {
     "div",
     {
       "data-slot": "pagination-separator",
-      className: cn("mx-2 h-6 border-l border-zenth-hairline", className)
+      className: cn("mx-2 h-6 border-l border-aether-hairline", className)
     }
   );
 }
@@ -6136,7 +6136,7 @@ function PaginationRoot(props) {
             "aria-live": "polite",
             "aria-atomic": "true",
             "data-slot": "pagination-info",
-            className: "grow text-sm text-zenth-subtle",
+            className: "grow text-sm text-aether-subtle",
             children: getPaginationText()
           }
         ),
@@ -6232,11 +6232,11 @@ var SwitchBase = forwardRef20(
             lg: { track: "h-5 w-10", thumb: "w-5", slide: "left-5" }
           };
           const s = sizeStyles[size];
-          const trackColors = isNeutral ? state.checked ? "bg-neutral-500 dark:bg-zenth-base ring-neutral-600 dark:ring-neutral-700" : "bg-neutral-150 dark:bg-zenth-base ring-zenth-hairline" : state.checked ? "bg-blue-500 dark:bg-blue-600 ring-blue-600 dark:ring-blue-500" : "bg-neutral-200 dark:bg-neutral-700 ring-neutral-300 dark:ring-neutral-600";
-          const thumbColors = isNeutral ? state.checked ? "bg-zenth-base dark:bg-neutral-400" : "bg-zenth-base dark:bg-neutral-850" : state.checked ? "bg-zenth-base dark:bg-blue-300" : "bg-zenth-base dark:bg-neutral-850";
+          const trackColors = isNeutral ? state.checked ? "bg-neutral-500 dark:bg-aether-base ring-neutral-600 dark:ring-neutral-700" : "bg-neutral-150 dark:bg-aether-base ring-aether-hairline" : state.checked ? "bg-blue-500 dark:bg-blue-600 ring-blue-600 dark:ring-blue-500" : "bg-neutral-200 dark:bg-neutral-700 ring-neutral-300 dark:ring-neutral-600";
+          const thumbColors = isNeutral ? state.checked ? "bg-aether-base dark:bg-neutral-400" : "bg-aether-base dark:bg-neutral-850" : state.checked ? "bg-aether-base dark:bg-blue-300" : "bg-aether-base dark:bg-neutral-850";
           const trackClassName = cn(
             "relative inline-flex cursor-pointer items-center border-none p-0 ring",
-            "focus:outline-hidden focus-visible:ring-2 focus-visible:ring-zenth-brand",
+            "focus:outline-hidden focus-visible:ring-2 focus-visible:ring-aether-brand",
             "transition-colors duration-150 ease-out motion-reduce:transition-none",
             "disabled:cursor-not-allowed disabled:opacity-50",
             s.track,
@@ -6246,7 +6246,7 @@ var SwitchBase = forwardRef20(
             baseClassName
           );
           const thumbClassName = cn(
-            "absolute top-0 bottom-0 shadow-[0_0_1px_0.5px_var(--color-zenth-shadow-edge),0_1px_2px_var(--color-zenth-shadow-drop)]",
+            "absolute top-0 bottom-0 shadow-[0_0_1px_0.5px_var(--color-aether-shadow-edge),0_1px_2px_var(--color-aether-shadow-drop)]",
             s.thumb,
             squircleRadius,
             thumbColors,
@@ -6261,7 +6261,7 @@ var SwitchBase = forwardRef20(
               ...restRootProps,
               ...props,
               ref: rootRef,
-              "data-zenth-component": "Switch",
+              "data-aether-component": "Switch",
               type: "button",
               role,
               ...checkedA11yProps,
@@ -6305,8 +6305,8 @@ var SwitchItem = forwardRef20(
     return /* @__PURE__ */ jsxs23(
       "label",
       {
-        "data-zenth-component": "Switch",
-        "data-zenth-part": "item-label",
+        "data-aether-component": "Switch",
+        "data-aether-part": "item-label",
         className: cn(
           "relative m-0 inline-flex items-center gap-2",
           // Control first (default): switch before label
@@ -6341,11 +6341,11 @@ var SwitchItem = forwardRef20(
                   lg: { track: "h-5 w-10", thumb: "w-5", slide: "left-5" }
                 };
                 const s = sizeStyles[size];
-                const trackColors = isNeutral ? state.checked ? "bg-neutral-500 dark:bg-zenth-base ring-neutral-600 dark:ring-neutral-700" : "bg-neutral-150 dark:bg-zenth-base ring-zenth-hairline" : state.checked ? "bg-blue-500 dark:bg-blue-600 ring-blue-600 dark:ring-blue-500" : "bg-neutral-200 dark:bg-neutral-700 ring-neutral-300 dark:ring-neutral-600";
-                const thumbColors = isNeutral ? state.checked ? "bg-zenth-base dark:bg-neutral-400" : "bg-zenth-base dark:bg-neutral-850" : state.checked ? "bg-zenth-base dark:bg-blue-300" : "bg-zenth-base dark:bg-neutral-850";
+                const trackColors = isNeutral ? state.checked ? "bg-neutral-500 dark:bg-aether-base ring-neutral-600 dark:ring-neutral-700" : "bg-neutral-150 dark:bg-aether-base ring-aether-hairline" : state.checked ? "bg-blue-500 dark:bg-blue-600 ring-blue-600 dark:ring-blue-500" : "bg-neutral-200 dark:bg-neutral-700 ring-neutral-300 dark:ring-neutral-600";
+                const thumbColors = isNeutral ? state.checked ? "bg-aether-base dark:bg-neutral-400" : "bg-aether-base dark:bg-neutral-850" : state.checked ? "bg-aether-base dark:bg-blue-300" : "bg-aether-base dark:bg-neutral-850";
                 const trackClassName = cn(
                   "relative inline-flex cursor-pointer items-center border-none p-0 ring",
-                  "focus:ring-zenth-focus/50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-zenth-brand",
+                  "focus:ring-aether-focus/50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-aether-brand",
                   "transition-colors duration-150 ease-out motion-reduce:transition-none",
                   "disabled:cursor-not-allowed disabled:opacity-50",
                   s.track,
@@ -6354,7 +6354,7 @@ var SwitchItem = forwardRef20(
                   baseClassName
                 );
                 const thumbClassName = cn(
-                  "absolute top-0 bottom-0 shadow-[0_0_1px_0.5px_var(--color-zenth-shadow-edge),0_1px_2px_var(--color-zenth-shadow-drop)]",
+                  "absolute top-0 bottom-0 shadow-[0_0_1px_0.5px_var(--color-aether-shadow-edge),0_1px_2px_var(--color-aether-shadow-drop)]",
                   s.thumb,
                   squircleRadius,
                   thumbColors,
@@ -6368,8 +6368,8 @@ var SwitchItem = forwardRef20(
                   {
                     ...restRootProps,
                     ref: rootRef,
-                    "data-zenth-component": "Switch",
-                    "data-zenth-part": "item",
+                    "data-aether-component": "Switch",
+                    "data-aether-part": "item",
                     type: "button",
                     role,
                     ...checkedA11yProps,
@@ -6381,7 +6381,7 @@ var SwitchItem = forwardRef20(
               }
             }
           ),
-          /* @__PURE__ */ jsx39("span", { className: "text-base font-medium text-zenth-default", children: label })
+          /* @__PURE__ */ jsx39("span", { className: "text-base font-medium text-aether-default", children: label })
         ]
       }
     );
@@ -6392,7 +6392,7 @@ function SwitchLegend({ children, className }) {
   return /* @__PURE__ */ jsx39(
     Fieldset2.Legend,
     {
-      className: cn("text-base font-medium text-zenth-default", className),
+      className: cn("text-base font-medium text-aether-default", className),
       children
     }
   );
@@ -6413,10 +6413,10 @@ function SwitchGroup({
       className: cn("flex flex-col gap-4", className),
       disabled,
       children: [
-        legend && /* @__PURE__ */ jsx39(Fieldset2.Legend, { className: "text-base font-medium text-zenth-default", children: legend }),
+        legend && /* @__PURE__ */ jsx39(Fieldset2.Legend, { className: "text-base font-medium text-aether-default", children: legend }),
         /* @__PURE__ */ jsx39("div", { className: "flex flex-col gap-2", children }),
-        error && /* @__PURE__ */ jsx39("p", { className: "text-sm text-zenth-danger", children: error }),
-        description && /* @__PURE__ */ jsx39("p", { className: "text-sm leading-snug text-pretty text-zenth-subtle", children: description })
+        error && /* @__PURE__ */ jsx39("p", { className: "text-sm text-aether-danger", children: error }),
+        description && /* @__PURE__ */ jsx39("p", { className: "text-sm leading-snug text-pretty text-aether-subtle", children: description })
       ]
     }
   ) });
@@ -6486,7 +6486,7 @@ function Tabs({
       ...rootProps,
       className: cn(
         "relative isolate min-w-0 font-medium",
-        isSegmented && (isSm ? "rounded-md" : "rounded-lg") + " ring ring-zenth-hairline/70",
+        isSegmented && (isSm ? "rounded-md" : "rounded-lg") + " ring ring-aether-hairline/70",
         className
       ),
       onValueChange: (nextValue) => {
@@ -6498,7 +6498,7 @@ function Tabs({
           "div",
           {
             className: cn(
-              "absolute inset-x-0 top-1/2 z-0 -translate-y-1/2 rounded-lg bg-zenth-recessed",
+              "absolute inset-x-0 top-1/2 z-0 -translate-y-1/2 rounded-lg bg-aether-recessed",
               isSm ? "h-6.5" : "h-9"
             )
           }
@@ -6513,11 +6513,11 @@ function Tabs({
             "data-overflow-end": canScrollEnd ? "" : void 0,
             ...bindDrag(),
             className: cn(
-              "zenth-tabs-list relative flex min-w-0 shrink scroll-px-(--scroll-fade-width) items-stretch overflow-x-auto overflow-y-hidden [--scroll-fade-width:3rem]",
-              isSegmented && "rounded-lg bg-zenth-recessed px-0.5",
+              "aether-tabs-list relative flex min-w-0 shrink scroll-px-(--scroll-fade-width) items-stretch overflow-x-auto overflow-y-hidden [--scroll-fade-width:3rem]",
+              isSegmented && "rounded-lg bg-aether-recessed px-0.5",
               isSegmented && (isSm ? "h-6.5 rounded-md" : "h-9"),
               isOverflowing && "cursor-grab active:cursor-grabbing",
-              isUnderline && "gap-4 border-b border-zenth-hairline pb-2",
+              isUnderline && "gap-4 border-b border-aether-hairline pb-2",
               isUnderline && (isSm ? "h-6.5" : "h-7.5"),
               listClassName
             ),
@@ -6525,8 +6525,8 @@ function Tabs({
               items.map((tab) => /* @__PURE__ */ jsx40(
                 TabsPrimitive.Tab,
                 {
-                  "data-zenth-component": "Tabs",
-                  "data-zenth-part": "tab",
+                  "data-aether-component": "Tabs",
+                  "data-aether-part": "tab",
                   value: tab.value,
                   render: tab.render,
                   nativeButton: tab.nativeButton,
@@ -6538,15 +6538,15 @@ function Tabs({
                     });
                   },
                   className: cn(
-                    "relative z-2 flex items-center rounded bg-transparent whitespace-nowrap focus:ring-zenth-focus/50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-zenth-brand",
+                    "relative z-2 flex items-center rounded bg-transparent whitespace-nowrap focus:ring-aether-focus/50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-aether-brand",
                     // The scrolling list clips external outlines; keep the forced-colors
                     // fallback inside the tab, like the segmented variant's focus ring.
                     "forced-colors:focus-visible:-outline-offset-2",
                     isOverflowing ? "cursor-grab active:cursor-grabbing" : "cursor-pointer",
                     isSm ? "text-xs" : "text-base",
-                    isSegmented && "my-0.5 text-zenth-subtle hover:text-zenth-default focus-visible:ring-inset aria-selected:text-zenth-default",
+                    isSegmented && "my-0.5 text-aether-subtle hover:text-aether-default focus-visible:ring-inset aria-selected:text-aether-default",
                     isSegmented && (isSm ? "rounded-sm px-2" : "rounded-md px-2.5"),
-                    isUnderline && "text-zenth-subtle hover:bg-zenth-tint hover:text-zenth-default aria-selected:font-medium aria-selected:text-zenth-default aria-selected:hover:bg-zenth-tint",
+                    isUnderline && "text-aether-subtle hover:bg-aether-tint hover:text-aether-default aria-selected:font-medium aria-selected:text-aether-default aria-selected:hover:bg-aether-tint",
                     isUnderline && (isSm ? "px-1.5 py-2.5" : "px-2 py-3"),
                     tab.className
                   ),
@@ -6565,10 +6565,10 @@ function Tabs({
                         "absolute left-0 z-1",
                         "w-(--active-tab-width) translate-x-(--active-tab-left) transition-all duration-200",
                         isSegmented && cn(
-                          "top-(--active-tab-top) h-(--active-tab-height) bg-zenth-base shadow-sm ring ring-zenth-line",
+                          "top-(--active-tab-top) h-(--active-tab-height) bg-aether-base shadow-sm ring ring-aether-line",
                           isSm ? "rounded" : "rounded-md"
                         ),
-                        isUnderline && "bottom-0 h-0.5 bg-zenth-brand",
+                        isUnderline && "bottom-0 h-0.5 bg-aether-brand",
                         indicatorClassName
                       )
                     }
@@ -6620,18 +6620,18 @@ function TabsOverflowControl({
     "button",
     {
       type: "button",
-      "data-zenth-component": "Tabs",
-      "data-zenth-part": "overflow-control",
+      "data-aether-component": "Tabs",
+      "data-aether-part": "overflow-control",
       "data-side": side,
       "aria-label": label,
       "aria-hidden": !visible,
       tabIndex: visible ? 0 : -1,
       onClick,
       className: cn(
-        "absolute inset-y-0 z-3 flex items-center border-0 bg-transparent p-0 transition-opacity duration-150 focus:outline-hidden focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-zenth-brand",
+        "absolute inset-y-0 z-3 flex items-center border-0 bg-transparent p-0 transition-opacity duration-150 focus:outline-hidden focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-aether-brand",
         isStart ? "left-0 justify-start bg-linear-to-r" : "right-0 justify-end bg-linear-to-l",
         visible ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
-        isSegmented ? "from-zenth-recessed via-zenth-recessed/95 to-transparent" : "from-zenth-base via-zenth-base/95 to-transparent",
+        isSegmented ? "from-aether-recessed via-aether-recessed/95 to-transparent" : "from-aether-base via-aether-base/95 to-transparent",
         isSegmented && (size === "sm" ? "w-8 rounded-md" : "w-10 rounded-lg"),
         !isSegmented && "w-8"
       ),
@@ -6639,7 +6639,7 @@ function TabsOverflowControl({
         "span",
         {
           className: cn(
-            "flex items-center justify-center text-zenth-subtle transition-colors hover:text-zenth-default",
+            "flex items-center justify-center text-aether-subtle transition-colors hover:text-aether-default",
             size === "sm" ? "size-5" : "size-6",
             isSegmented ? size === "sm" ? "rounded-sm" : "rounded-md" : "rounded",
             isStart ? "ml-1" : "mr-1"
@@ -6673,7 +6673,7 @@ function scrollTabs(ref, direction) {
   if (!el)
     return;
   const tabEls = Array.from(
-    el.querySelectorAll('[data-zenth-part="tab"]')
+    el.querySelectorAll('[data-aether-part="tab"]')
   );
   const distance = getTabsScrollSize(el.clientWidth, tabEls);
   el.scrollBy({
@@ -6826,11 +6826,11 @@ var KUMO_TABLE_VARIANTS = {
   },
   variant: {
     default: {
-      classes: "even:bg-zenth-elevated [--zenth-table-row-bg:var(--color-zenth-base)] even:[--zenth-table-row-bg:var(--color-zenth-elevated)]",
+      classes: "even:bg-aether-elevated [--aether-table-row-bg:var(--color-aether-base)] even:[--aether-table-row-bg:var(--color-aether-elevated)]",
       description: "Default row variant"
     },
     selected: {
-      classes: "bg-zenth-tint [--zenth-table-row-bg:var(--color-zenth-tint)]",
+      classes: "bg-aether-tint [--aether-table-row-bg:var(--color-aether-tint)]",
       description: "Selected row variant"
     }
   },
@@ -6851,18 +6851,18 @@ var stickyColumnClasses = (side, element) => {
   const fadePosition = side === "right" ? "before:-left-6" : "before:-right-6";
   const fadeBase = "before:pointer-events-none before:absolute before:inset-y-0 before:w-6";
   if (element === "cell") {
-    const fade2 = side === "right" ? "before:bg-gradient-to-r before:from-transparent before:to-(--zenth-table-row-bg)" : "before:bg-gradient-to-l before:from-transparent before:to-(--zenth-table-row-bg)";
+    const fade2 = side === "right" ? "before:bg-gradient-to-r before:from-transparent before:to-(--aether-table-row-bg)" : "before:bg-gradient-to-l before:from-transparent before:to-(--aether-table-row-bg)";
     return cn(
       base,
       z,
-      "bg-(--zenth-table-row-bg)",
+      "bg-(--aether-table-row-bg)",
       fadeBase,
       fadePosition,
       fade2
     );
   }
-  const bg = "bg-zenth-base group-data-[compact]/header:bg-zenth-elevated";
-  const fade = side === "right" ? "before:bg-gradient-to-r before:from-transparent before:to-zenth-base group-data-[compact]/header:before:to-zenth-elevated" : "before:bg-gradient-to-l before:from-transparent before:to-zenth-base group-data-[compact]/header:before:to-zenth-elevated";
+  const bg = "bg-aether-base group-data-[compact]/header:bg-aether-elevated";
+  const fade = side === "right" ? "before:bg-gradient-to-r before:from-transparent before:to-aether-base group-data-[compact]/header:before:to-aether-elevated" : "before:bg-gradient-to-l before:from-transparent before:to-aether-base group-data-[compact]/header:before:to-aether-elevated";
   return cn(base, z, bg, fadeBase, fadePosition, fade);
 };
 var KUMO_TABLE_DEFAULT_VARIANTS = {
@@ -6880,11 +6880,11 @@ var TableRoot = forwardRef21(({ layout = "auto", ...props }, ref) => {
     ).classes,
     "[&_td]:p-3",
     // Cell padding
-    "[&_th]:border-b [&_th]:border-zenth-fill [&_th]:p-3 [&_th]:text-base [&_th]:font-semibold",
+    "[&_th]:border-b [&_th]:border-aether-fill [&_th]:p-3 [&_th]:text-base [&_th]:font-semibold",
     // Header styles
-    "[&_th]:bg-zenth-base",
+    "[&_th]:bg-aether-base",
     // Header background color
-    "text-left text-base text-zenth-default",
+    "text-left text-base text-aether-default",
     props.className
   );
   return /* @__PURE__ */ jsx41("table", { ref, ...props, className });
@@ -6893,7 +6893,7 @@ var TableHeader = forwardRef21(({ variant = "default", sticky, ...props }, ref) 
   const isCompact = variant === "compact";
   const className = cn(
     "group/header",
-    isCompact && "text-xs text-zenth-strong [&_th]:bg-zenth-elevated [&_th]:py-2",
+    isCompact && "text-xs text-aether-strong [&_th]:bg-aether-elevated [&_th]:py-2",
     sticky && "[&_th]:sticky [&_th]:top-0 [&_th]:z-1",
     props.className
   );
@@ -6958,12 +6958,12 @@ var TableResizeHandle = forwardRef21((props, ref) => {
         // Prevent selection and touch events
         "absolute top-0 right-0",
         // Position the handle
-        "m-0 bg-zenth-base p-0",
+        "m-0 bg-aether-base p-0",
         // Override the stratus button styles
-        "focus-visible:ring-2 focus-visible:ring-zenth-brand"
+        "focus-visible:ring-2 focus-visible:ring-aether-brand"
         // Consistent keyboard focus styling
       ),
-      children: /* @__PURE__ */ jsx41("span", { className: "h-5 w-[2px] rounded bg-zenth-hairline" })
+      children: /* @__PURE__ */ jsx41("span", { className: "h-5 w-[2px] rounded bg-aether-hairline" })
     }
   );
 });
@@ -7071,43 +7071,43 @@ import {
 import { Fragment as Fragment10, jsx as jsx42, jsxs as jsxs25 } from "react/jsx-runtime";
 var KUMO_TOAST_VARIANTS = {
   root: {
-    classes: "rounded-lg border border-zenth-fill bg-zenth-control p-4 shadow-lg text-zenth-default",
+    classes: "rounded-lg border border-aether-fill bg-aether-control p-4 shadow-lg text-aether-default",
     description: "Toast container with background, border, and shadow"
   },
   title: {
-    classes: "text-[0.975rem] leading-5 font-medium text-zenth-default",
+    classes: "text-[0.975rem] leading-5 font-medium text-aether-default",
     description: "Toast title with primary text color"
   },
   description: {
-    classes: "text-[0.925rem] leading-5 text-zenth-subtle",
+    classes: "text-[0.925rem] leading-5 text-aether-subtle",
     description: "Toast description with muted text color"
   },
   close: {
-    classes: "absolute top-2 right-2 size-5 rounded text-zenth-subtle hover:bg-current/15",
+    classes: "absolute top-2 right-2 size-5 rounded text-aether-subtle hover:bg-current/15",
     description: "Button-based close control with variant-aware hover tint"
   },
   variant: {
     default: {
-      classes: "border-zenth-fill bg-zenth-base",
+      classes: "border-aether-fill bg-aether-base",
       description: "Default toast style"
     },
     success: {
-      classes: "ring-[0.3px] ring-zenth-success bg-zenth-base [&_[data-toast-icon]]:text-zenth-success [&_[data-toast-title]]:text-zenth-success",
+      classes: "ring-[0.3px] ring-aether-success bg-aether-base [&_[data-toast-icon]]:text-aether-success [&_[data-toast-title]]:text-aether-success",
       description: "Success toast for confirmations and positive outcomes",
       icon: CheckCircleIcon
     },
     error: {
-      classes: "ring-[0.3px] ring-zenth-danger bg-zenth-base [&_[data-toast-icon]]:text-zenth-danger [&_[data-toast-title]]:text-zenth-danger",
+      classes: "ring-[0.3px] ring-aether-danger bg-aether-base [&_[data-toast-icon]]:text-aether-danger [&_[data-toast-title]]:text-aether-danger",
       description: "Error toast for critical issues",
       icon: WarningOctagonIcon
     },
     warning: {
-      classes: "ring-[0.3px] ring-zenth-warning bg-zenth-base [&_[data-toast-icon]]:text-zenth-warning [&_[data-toast-title]]:text-zenth-warning",
+      classes: "ring-[0.3px] ring-aether-warning bg-aether-base [&_[data-toast-icon]]:text-aether-warning [&_[data-toast-title]]:text-aether-warning",
       description: "Warning toast for cautionary messages",
       icon: WarningIcon
     },
     info: {
-      classes: "ring-[0.3px] ring-zenth-info bg-zenth-control [&_[data-toast-icon]]:text-zenth-info [&_[data-toast-title]]:text-zenth-info",
+      classes: "ring-[0.3px] ring-aether-info bg-aether-control [&_[data-toast-icon]]:text-aether-info [&_[data-toast-title]]:text-aether-info",
       description: "Info toast for neutral informational messages",
       icon: InfoIcon
     }
@@ -7121,7 +7121,7 @@ function toastVariants({
 } = {}) {
   return cn(
     // Base styles for the toast surface
-    "rounded-xl ring ring-zenth-line bg-clip-padding p-4 shadow-lg",
+    "rounded-xl ring ring-aether-line bg-clip-padding p-4 shadow-lg",
     // Apply variant styles from KUMO_TOAST_VARIANTS
     resolveVariant(
       KUMO_TOAST_VARIANTS.variant,
@@ -7130,7 +7130,7 @@ function toastVariants({
     ).classes
   );
 }
-var KUMO_TOAST_AUTO_BUMP = Symbol("zenth-toast-auto-bump");
+var KUMO_TOAST_AUTO_BUMP = Symbol("aether-toast-auto-bump");
 function withBumpIntent(options, autoBump) {
   return {
     ...options,
@@ -7202,7 +7202,7 @@ function getBumpAnimation(toast) {
   const updateKey = toast.updateKey ?? 0;
   const internalToast = toast;
   const shouldBump = toast.bump === true || toast.bump !== false && internalToast[KUMO_TOAST_AUTO_BUMP] === true && updateKey > 0;
-  return shouldBump && (updateKey % 2 === 0 ? "zenth-animate-toast-bump-alternate" : "zenth-animate-toast-bump");
+  return shouldBump && (updateKey % 2 === 0 ? "aether-animate-toast-bump-alternate" : "aether-animate-toast-bump");
 }
 function ToastList() {
   const { toasts } = useKumoToastManager();
@@ -7225,7 +7225,7 @@ function ToastList() {
       children: /* @__PURE__ */ jsxs25(
         "div",
         {
-          "data-zenth-part": "surface",
+          "data-aether-part": "surface",
           className: cn(
             "relative h-full w-full",
             toastVariants({ variant: toast.variant }),
@@ -7241,17 +7241,17 @@ function ToastList() {
                     Toast2.Title,
                     {
                       "data-toast-title": true,
-                      className: "text-[0.975rem] leading-5 font-medium text-zenth-default"
+                      className: "text-[0.975rem] leading-5 font-medium text-aether-default"
                     }
                   ),
-                  /* @__PURE__ */ jsx42(Toast2.Description, { className: "text-[0.925rem] leading-5 text-zenth-default/70" }),
+                  /* @__PURE__ */ jsx42(Toast2.Description, { className: "text-[0.925rem] leading-5 text-aether-default/70" }),
                   !!toast.actions && /* @__PURE__ */ jsx42("div", { className: "mt-2 flex min-w-0 flex-nowrap gap-2 overflow-x-auto p-px", children: toast.actions.map((actionProps, idx) => /* @__PURE__ */ jsx42(Button, { ...actionProps }, idx)) })
                 ] })
               ] }) }),
               /* @__PURE__ */ jsx42(
                 Toast2.Close,
                 {
-                  "data-zenth-part": "close",
+                  "data-aether-part": "close",
                   "aria-label": "Close",
                   render: /* @__PURE__ */ jsx42(
                     Button,
@@ -7261,7 +7261,7 @@ function ToastList() {
                       shape: "square",
                       "aria-label": "Close",
                       className: cn(
-                        "absolute top-2 right-2 size-5 rounded text-zenth-subtle hover:bg-current/15",
+                        "absolute top-2 right-2 size-5 rounded text-aether-subtle hover:bg-current/15",
                         toast.variant && TOAST_CLOSE_CLASSES[toast.variant]
                       ),
                       icon: /* @__PURE__ */ jsx42(XIcon3, { className: "h-3 w-3" })
@@ -7278,16 +7278,16 @@ function ToastList() {
   ));
 }
 var TOAST_CLOSE_CLASSES = {
-  success: "text-zenth-success",
-  error: "text-zenth-danger",
-  warning: "text-zenth-warning",
-  info: "text-zenth-info"
+  success: "text-aether-success",
+  error: "text-aether-danger",
+  warning: "text-aether-warning",
+  info: "text-aether-info"
 };
 var TOAST_BACKGROUND_CLASSES = {
-  success: "bg-zenth-success-tint/20",
-  error: "bg-zenth-danger-tint/50",
-  warning: "bg-zenth-warning-tint/50",
-  info: "bg-zenth-info-tint/50"
+  success: "bg-aether-success-tint/20",
+  error: "bg-aether-danger-tint/50",
+  warning: "bg-aether-warning-tint/50",
+  info: "bg-aether-info-tint/50"
 };
 function ToastBackground({ variant }) {
   const background = variant && TOAST_BACKGROUND_CLASSES[variant];
@@ -7295,7 +7295,7 @@ function ToastBackground({ variant }) {
     "div",
     {
       className: cn(
-        "absolute inset-0 rounded-xl bg-zenth-base/90",
+        "absolute inset-0 rounded-xl bg-aether-base/90",
         background
       )
     }
@@ -7359,8 +7359,8 @@ function PopoverTrigger({
   return /* @__PURE__ */ jsx43(
     PopoverBase.Trigger,
     {
-      "data-zenth-component": "Popover",
-      "data-zenth-part": "trigger",
+      "data-aether-component": "Popover",
+      "data-aether-part": "trigger",
       className,
       render: resolvedRender,
       ...props,
@@ -7390,13 +7390,13 @@ function PopoverPositioner({
   return /* @__PURE__ */ jsx43(PopoverBase.Positioner, { side, sideOffset, ...props });
 }
 PopoverPositioner.displayName = "Popover.Positioner";
-var popupBaseClassName = "flex flex-col rounded-lg bg-zenth-base px-4 py-3 text-sm text-zenth-default shadow-md outline outline-zenth-line zenth-popover-popup";
+var popupBaseClassName = "flex flex-col rounded-lg bg-aether-base px-4 py-3 text-sm text-aether-default shadow-md outline outline-aether-line aether-popover-popup";
 function PopoverPopup({ className, ...props }) {
   return /* @__PURE__ */ jsx43(
     PopoverBase.Popup,
     {
-      "data-zenth-component": "Popover",
-      "data-zenth-part": "popup",
+      "data-aether-component": "Popover",
+      "data-aether-part": "popup",
       className: (state) => cn(
         popupBaseClassName,
         "origin-(--transform-origin) transition-[transform,scale,opacity] duration-150",
@@ -7418,8 +7418,8 @@ function PopoverArrow({
   return /* @__PURE__ */ jsx43(
     PopoverBase.Arrow,
     {
-      "data-zenth-component": "Popover",
-      "data-zenth-part": "arrow",
+      "data-aether-component": "Popover",
+      "data-aether-part": "arrow",
       className: (state) => cn(
         "flex",
         "data-[side=bottom]:-top-2",
@@ -7461,8 +7461,8 @@ function PopoverContent({
       children: /* @__PURE__ */ jsxs26(
         PopoverBase.Popup,
         {
-          "data-zenth-component": "Popover",
-          "data-zenth-part": "popup",
+          "data-aether-component": "Popover",
+          "data-aether-part": "popup",
           className: cn(
             popupBaseClassName,
             "transition-opacity duration-150",
@@ -7495,7 +7495,7 @@ function PopoverDescription({ className, ...props }) {
   return /* @__PURE__ */ jsx43(
     PopoverBase.Description,
     {
-      className: cn("m-0 text-base leading-6 text-zenth-subtle", className),
+      className: cn("m-0 text-base leading-6 text-aether-subtle", className),
       ...props
     }
   );
@@ -7518,21 +7518,21 @@ function ArrowSvg2(props) {
       "path",
       {
         d: "M9.66437 2.60207L4.80758 6.97318C4.07308 7.63423 3.11989 8 2.13172 8H0V10H20V8H18.5349C17.5468 8 16.5936 7.63423 15.8591 6.97318L11.0023 2.60207C10.622 2.2598 10.0447 2.25979 9.66437 2.60207Z",
-        className: "fill-zenth-base"
+        className: "fill-aether-base"
       }
     ),
     /* @__PURE__ */ jsx43(
       "path",
       {
         d: "M8.99542 1.85876C9.75604 1.17425 10.9106 1.17422 11.6713 1.85878L16.5281 6.22989C17.0789 6.72568 17.7938 7.00001 18.5349 7.00001L15.89 7L11.0023 2.60207C10.622 2.2598 10.0447 2.2598 9.66436 2.60207L4.77734 7L2.13171 7.00001C2.87284 7.00001 3.58774 6.72568 4.13861 6.22989L8.99542 1.85876Z",
-        className: "fill-zenth-arrow-edge"
+        className: "fill-aether-arrow-edge"
       }
     ),
     /* @__PURE__ */ jsx43(
       "path",
       {
         d: "M10.3333 3.34539L5.47654 7.71648C4.55842 8.54279 3.36693 9 2.13172 9H0V8H2.13172C3.11989 8 4.07308 7.63423 4.80758 6.97318L9.66437 2.60207C10.0447 2.25979 10.622 2.2598 11.0023 2.60207L15.8591 6.97318C16.5936 7.63423 17.5468 8 18.5349 8H20V9H18.5349C17.2998 9 16.1083 8.54278 15.1901 7.71648L10.3333 3.34539Z",
-        className: "fill-zenth-arrow-stroke"
+        className: "fill-aether-arrow-stroke"
       }
     )
   ] });
@@ -7761,7 +7761,7 @@ var SensitiveInput = forwardRef22(
       inputVariants({ size, variant, parentFocusIndicator: true }),
       "group/container relative flex w-full items-center",
       // Show browser-native focus outline on container when child input is focused
-      "focus-within:outline-2 focus-within:outline-zenth-focus",
+      "focus-within:outline-2 focus-within:outline-aether-focus",
       isMaskedWithValue && !disabled && "cursor-pointer",
       disabled && "cursor-not-allowed",
       className
@@ -7782,7 +7782,7 @@ var SensitiveInput = forwardRef22(
           autoComplete,
           tabIndex: isMaskedWithValue ? -1 : 0,
           className: cn(
-            "zenth-input-placeholder w-full border-0 bg-transparent p-0 text-zenth-default ring-0 outline-none disabled:cursor-not-allowed disabled:text-zenth-subtle",
+            "aether-input-placeholder w-full border-0 bg-transparent p-0 text-aether-default ring-0 outline-none disabled:cursor-not-allowed disabled:text-aether-subtle",
             size === "xs" && "pr-5",
             size === "sm" && "pr-6",
             size === "base" && "pr-8",
@@ -7812,8 +7812,8 @@ var SensitiveInput = forwardRef22(
             !isMaskedWithValue && "invisible",
             // When masked: enable pointer events
             isMaskedWithValue && "pointer-events-auto",
-            // Text color - use text-zenth-default to contrast with bg-zenth-control input background
-            "text-zenth-default",
+            // Text color - use text-aether-default to contrast with bg-aether-control input background
+            "text-aether-default",
             // Hover state - pure CSS, no React state (group for children)
             "group/mask"
           ),
@@ -7828,7 +7828,7 @@ var SensitiveInput = forwardRef22(
                 children: "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"
               }
             ),
-            isMaskedWithValue && !disabled && /* @__PURE__ */ jsx44("span", { className: "invisible absolute top-0 left-0 whitespace-nowrap text-zenth-subtle group-focus-within/container:visible group-hover/mask:visible", children: "Click to reveal" })
+            isMaskedWithValue && !disabled && /* @__PURE__ */ jsx44("span", { className: "invisible absolute top-0 left-0 whitespace-nowrap text-aether-subtle group-focus-within/container:visible group-hover/mask:visible", children: "Click to reveal" })
           ] })
         }
       ),
@@ -7836,14 +7836,14 @@ var SensitiveInput = forwardRef22(
         "button",
         {
           type: "button",
-          "data-zenth-component": "SensitiveInput",
-          "data-zenth-part": "toggle-visibility",
+          "data-aether-component": "SensitiveInput",
+          "data-aether-part": "toggle-visibility",
           onClick: handleToggleVisibility,
           onKeyDown: (e) => e.stopPropagation(),
           "aria-label": mode === "revealed" ? "Hide value" : "Reveal value",
           tabIndex: showEyeButton ? 0 : -1,
           className: cn(
-            "absolute top-1/2 right-0 -translate-y-1/2 cursor-pointer text-zenth-subtle hover:text-zenth-default focus:text-zenth-default focus:ring-zenth-focus/50 focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-zenth-brand",
+            "absolute top-1/2 right-0 -translate-y-1/2 cursor-pointer text-aether-subtle hover:text-aether-default focus:text-aether-default focus:ring-aether-focus/50 focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-aether-brand",
             // Defensive styles to prevent global CSS pollution (e.g., button { background: gray })
             "m-0 inline-flex h-auto min-h-0 items-center justify-center border-none bg-transparent p-0 shadow-none",
             // Match right padding from inputVariants
@@ -7861,13 +7861,13 @@ var SensitiveInput = forwardRef22(
         "button",
         {
           type: "button",
-          "data-zenth-component": "SensitiveInput",
-          "data-zenth-part": "copy",
+          "data-aether-component": "SensitiveInput",
+          "data-aether-part": "copy",
           onClick: copyToClipboard,
           onKeyDown: (e) => e.stopPropagation(),
           "aria-label": copied ? "Copied" : "Copy to clipboard",
           className: cn(
-            "absolute -top-px right-2 -translate-y-full cursor-pointer rounded-t-md bg-zenth-brand px-2 py-0.5 text-xs text-white opacity-0 transition-opacity group-focus-within/container:opacity-100 group-hover/container:opacity-100 hover:brightness-120 focus:ring-zenth-focus/50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-zenth-brand",
+            "absolute -top-px right-2 -translate-y-full cursor-pointer rounded-t-md bg-aether-brand px-2 py-0.5 text-xs text-white opacity-0 transition-opacity group-focus-within/container:opacity-100 group-hover/container:opacity-100 hover:brightness-120 focus:ring-aether-focus/50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-aether-brand",
             // Defensive styles to prevent global CSS pollution
             "m-0 h-auto min-h-0 border-none shadow-none"
           ),
@@ -7881,8 +7881,8 @@ var SensitiveInput = forwardRef22(
         {
           ref: containerRef,
           role: "button",
-          "data-zenth-component": "SensitiveInput",
-          "data-zenth-part": "masked-container",
+          "data-aether-component": "SensitiveInput",
+          "data-aether-part": "masked-container",
           tabIndex: disabled ? -1 : 0,
           className: containerClassName,
           onClick: handleContainerClick,
@@ -7934,11 +7934,11 @@ import { jsx as jsx45, jsxs as jsxs28 } from "react/jsx-runtime";
 var KUMO_RADIO_VARIANTS = {
   variant: {
     default: {
-      classes: "ring-zenth-hairline",
+      classes: "ring-aether-hairline",
       description: "Default radio appearance"
     },
     error: {
-      classes: "ring-zenth-danger",
+      classes: "ring-aether-danger",
       description: "Error state for validation failures"
     }
   },
@@ -7948,11 +7948,11 @@ var KUMO_RADIO_VARIANTS = {
       description: "Standard inline radio item"
     },
     card: {
-      classes: "rounded-lg border border-zenth-hairline bg-zenth-base p-3 hover:not-has-data-checked:bg-zenth-elevated has-data-checked:border-zenth-interact has-data-checked:bg-zenth-tint",
+      classes: "rounded-lg border border-aether-hairline bg-aether-base p-3 hover:not-has-data-checked:bg-aether-elevated has-data-checked:border-aether-interact has-data-checked:bg-aether-tint",
       description: "Choice card appearance with border, padding, and highlighted selection state"
     },
     segmented: {
-      classes: "group relative z-0 my-0 mr-0 -ml-px first:ml-0 inline-flex h-8.5 shrink-0 cursor-pointer items-center border-r last:border-r-0 border-zenth-line/60 bg-transparent px-3 first:pl-2.75 last:pr-2.75 first:rounded-l-lg last:rounded-r-lg text-sm font-medium whitespace-nowrap text-zenth-default select-none has-data-checked:text-zenth-inverse has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-zenth-brand before:absolute before:-z-10 before:left-0 first:before:-left-px before:-right-px before:-inset-y-px first:before:rounded-l-[9px] last:before:rounded-r-[9px] hover:not-has-data-disabled:not-has-data-checked:before:bg-zenth-contrast/7 has-data-checked:before:bg-zenth-contrast",
+      classes: "group relative z-0 my-0 mr-0 -ml-px first:ml-0 inline-flex h-8.5 shrink-0 cursor-pointer items-center border-r last:border-r-0 border-aether-line/60 bg-transparent px-3 first:pl-2.75 last:pr-2.75 first:rounded-l-lg last:rounded-r-lg text-sm font-medium whitespace-nowrap text-aether-default select-none has-data-checked:text-aether-inverse has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-aether-brand before:absolute before:-z-10 before:left-0 first:before:-left-px before:-right-px before:-inset-y-px first:before:rounded-l-[9px] last:before:rounded-r-[9px] hover:not-has-data-disabled:not-has-data-checked:before:bg-aether-contrast/7 has-data-checked:before:bg-aether-contrast",
       description: "Compact grouped-button appearance for short, mutually exclusive options"
     }
   }
@@ -8005,14 +8005,14 @@ function _RadioItem({
     return /* @__PURE__ */ jsxs28(
       "label",
       {
-        "data-zenth-component": "Radio",
-        "data-zenth-part": "item-label",
+        "data-aether-component": "Radio",
+        "data-aether-part": "item-label",
         className: cn(
-          "group relative z-0 my-0 mr-0 -ml-px inline-flex h-8.5 shrink-0 cursor-pointer items-center border-r border-zenth-line/60 bg-transparent first:ml-0 last:border-r-0",
-          "px-3 text-sm font-medium whitespace-nowrap text-zenth-default select-none first:rounded-l-lg first:pl-2.75 last:rounded-r-lg last:pr-2.75 has-data-checked:text-zenth-inverse has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50",
-          "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-zenth-brand",
-          "before:absolute before:-inset-y-px before:-right-px before:left-0 before:-z-10 first:before:-left-px first:before:rounded-l-[9px] last:before:rounded-r-[9px] hover:not-has-data-disabled:not-has-data-checked:before:bg-zenth-contrast/7 has-data-checked:before:bg-zenth-contrast",
-          variant === "error" && "ring ring-zenth-danger hover:not-has-data-disabled:ring-zenth-danger has-data-checked:ring-zenth-danger",
+          "group relative z-0 my-0 mr-0 -ml-px inline-flex h-8.5 shrink-0 cursor-pointer items-center border-r border-aether-line/60 bg-transparent first:ml-0 last:border-r-0",
+          "px-3 text-sm font-medium whitespace-nowrap text-aether-default select-none first:rounded-l-lg first:pl-2.75 last:rounded-r-lg last:pr-2.75 has-data-checked:text-aether-inverse has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50",
+          "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-aether-brand",
+          "before:absolute before:-inset-y-px before:-right-px before:left-0 before:-z-10 first:before:-left-px first:before:rounded-l-[9px] last:before:rounded-r-[9px] hover:not-has-data-disabled:not-has-data-checked:before:bg-aether-contrast/7 has-data-checked:before:bg-aether-contrast",
+          variant === "error" && "ring ring-aether-danger hover:not-has-data-disabled:ring-aether-danger has-data-checked:ring-aether-danger",
           className
         ),
         children: [
@@ -8020,8 +8020,8 @@ function _RadioItem({
             BaseRadio.Root,
             {
               ref,
-              "data-zenth-component": "Radio",
-              "data-zenth-part": "item",
+              "data-aether-component": "Radio",
+              "data-aether-part": "item",
               value,
               disabled,
               className: "sr-only"
@@ -8037,57 +8037,57 @@ function _RadioItem({
     return /* @__PURE__ */ jsxs28(
       "label",
       {
-        "data-zenth-component": "Radio",
-        "data-zenth-part": "item-label",
+        "data-aether-component": "Radio",
+        "data-aether-part": "item-label",
         className: cn(
-          "group relative m-0 flex items-start gap-3 bg-zenth-base p-3 has-data-checked:bg-zenth-tint",
+          "group relative m-0 flex items-start gap-3 bg-aether-base p-3 has-data-checked:bg-aether-tint",
           isJoined ? cn(
             // bg-clip-padding keeps the checked tint from darkening the
             // translucent dividers.
-            "border-b border-zenth-line bg-clip-padding last:border-b-0",
+            "border-b border-aether-line bg-clip-padding last:border-b-0",
             // Two-column grid: the left column draws the column divider
             // (unless it's a lone last item), and the last row drops its
             // bottom divider.
             orientation === "horizontal" && "odd:border-r [&:last-child:nth-child(odd)]:border-r-0 [&:nth-last-child(2):nth-child(odd)]:border-b-0"
-          ) : "rounded-lg border border-zenth-hairline has-data-checked:border-zenth-interact",
+          ) : "rounded-lg border border-aether-hairline has-data-checked:border-aether-interact",
           controlAtStart && "flex-row-reverse",
           variant === "error" && cn(
-            "has-data-checked:bg-zenth-base",
-            !isJoined && "border-zenth-danger has-data-checked:border-zenth-danger"
+            "has-data-checked:bg-aether-base",
+            !isJoined && "border-aether-danger has-data-checked:border-aether-danger"
           ),
           disabled ? "cursor-not-allowed opacity-50" : cn(
             "cursor-pointer has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50",
             // The checked row keeps its tint while hovered.
-            variant !== "error" && "hover:not-has-data-disabled:not-has-data-checked:bg-zenth-elevated"
+            variant !== "error" && "hover:not-has-data-disabled:not-has-data-checked:bg-aether-elevated"
           ),
           className
         ),
         children: [
           /* @__PURE__ */ jsxs28("div", { className: "flex min-w-0 flex-1 flex-col gap-0.5", children: [
-            /* @__PURE__ */ jsx45("span", { className: "text-base font-medium text-zenth-default", children: label }),
-            description && /* @__PURE__ */ jsx45("span", { className: "text-sm leading-snug text-pretty text-zenth-subtle", children: description })
+            /* @__PURE__ */ jsx45("span", { className: "text-base font-medium text-aether-default", children: label }),
+            description && /* @__PURE__ */ jsx45("span", { className: "text-sm leading-snug text-pretty text-aether-subtle", children: description })
           ] }),
           /* @__PURE__ */ jsx45(
             BaseRadio.Root,
             {
               ref,
-              "data-zenth-component": "Radio",
-              "data-zenth-part": "item",
+              "data-aether-component": "Radio",
+              "data-aether-part": "item",
               value,
               disabled,
               className: cn(
-                "relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-0 bg-zenth-base ring focus:ring-zenth-focus focus:outline-hidden focus-visible:ring-2 focus-visible:ring-zenth-brand",
-                variant === "error" ? "ring-zenth-danger" : "ring-zenth-line",
-                !disabled && variant !== "error" && "group-hover:ring-zenth-hairline focus-visible:outline-offset-3",
+                "relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-0 bg-aether-base ring focus:ring-aether-focus focus:outline-hidden focus-visible:ring-2 focus-visible:ring-aether-brand",
+                variant === "error" ? "ring-aether-danger" : "ring-aether-line",
+                !disabled && variant !== "error" && "group-hover:ring-aether-hairline focus-visible:outline-offset-3",
                 !disabled && variant === "error" && "focus-visible:outline-offset-3",
-                "data-checked:bg-zenth-contrast"
+                "data-checked:bg-aether-contrast"
               ),
               children: /* @__PURE__ */ jsx45(
                 BaseRadio.Indicator,
                 {
                   keepMounted: true,
                   className: "flex items-center justify-center",
-                  children: /* @__PURE__ */ jsx45("span", { className: "h-2 w-2 rounded-full bg-zenth-base" })
+                  children: /* @__PURE__ */ jsx45("span", { className: "h-2 w-2 rounded-full bg-aether-base" })
                 }
               )
             }
@@ -8099,8 +8099,8 @@ function _RadioItem({
   return /* @__PURE__ */ jsxs28(
     "label",
     {
-      "data-zenth-component": "Radio",
-      "data-zenth-part": "item-label",
+      "data-aether-component": "Radio",
+      "data-aether-part": "item-label",
       className: cn(
         "group relative m-0 inline-flex items-start gap-2",
         // "start" (default): radio before label
@@ -8114,28 +8114,28 @@ function _RadioItem({
           BaseRadio.Root,
           {
             ref,
-            "data-zenth-component": "Radio",
-            "data-zenth-part": "item",
+            "data-aether-component": "Radio",
+            "data-aether-part": "item",
             value,
             disabled,
             className: cn(
-              "relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-0 bg-zenth-base ring after:absolute after:-inset-x-3 after:-inset-y-2 focus:outline-hidden",
-              variant === "error" ? "ring-zenth-danger" : "ring-zenth-line",
-              !disabled && variant !== "error" && "group-hover:ring-zenth-hairline focus:ring-2 focus:ring-zenth-focus focus-visible:ring-2 focus-visible:ring-zenth-brand focus-visible:outline-offset-3",
-              !disabled && variant === "error" && "focus:ring-2 focus:ring-zenth-focus focus-visible:ring-2 focus-visible:ring-zenth-brand focus-visible:outline-offset-3",
-              "data-checked:bg-zenth-contrast"
+              "relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-0 bg-aether-base ring after:absolute after:-inset-x-3 after:-inset-y-2 focus:outline-hidden",
+              variant === "error" ? "ring-aether-danger" : "ring-aether-line",
+              !disabled && variant !== "error" && "group-hover:ring-aether-hairline focus:ring-2 focus:ring-aether-focus focus-visible:ring-2 focus-visible:ring-aether-brand focus-visible:outline-offset-3",
+              !disabled && variant === "error" && "focus:ring-2 focus:ring-aether-focus focus-visible:ring-2 focus-visible:ring-aether-brand focus-visible:outline-offset-3",
+              "data-checked:bg-aether-contrast"
             ),
             children: /* @__PURE__ */ jsx45(
               BaseRadio.Indicator,
               {
                 keepMounted: true,
                 className: "flex items-center justify-center",
-                children: /* @__PURE__ */ jsx45("span", { className: "h-2 w-2 rounded-full bg-zenth-base" })
+                children: /* @__PURE__ */ jsx45("span", { className: "h-2 w-2 rounded-full bg-aether-base" })
               }
             )
           }
         ),
-        /* @__PURE__ */ jsx45("span", { className: "text-base text-zenth-default", children: label })
+        /* @__PURE__ */ jsx45("span", { className: "text-base text-aether-default", children: label })
       ]
     }
   );
@@ -8146,7 +8146,7 @@ function RadioLegend({ children, className }) {
   return /* @__PURE__ */ jsx45(
     Fieldset3.Legend,
     {
-      className: cn("text-base font-medium text-zenth-default", className),
+      className: cn("text-base font-medium text-aether-default", className),
       children
     }
   );
@@ -8197,21 +8197,21 @@ function RadioGroup({
                 className
               ),
               children: [
-                legend && /* @__PURE__ */ jsx45(Fieldset3.Legend, { className: "text-base font-medium text-zenth-default", children: legend }),
+                legend && /* @__PURE__ */ jsx45(Fieldset3.Legend, { className: "text-base font-medium text-aether-default", children: legend }),
                 composableLegends,
                 /* @__PURE__ */ jsx45(
                   "div",
                   {
-                    "data-zenth-component": "Radio",
-                    "data-zenth-part": "items",
+                    "data-aether-component": "Radio",
+                    "data-aether-part": "items",
                     className: cn(
-                      appearance === "segmented" ? "inline-flex w-max flex-row flex-nowrap items-center self-start rounded-lg bg-zenth-control shadow-xs ring ring-zenth-line" : orientation === "vertical" ? appearance === "card" ? "flex flex-col overflow-hidden rounded-lg ring ring-zenth-line" : "flex flex-col gap-2" : appearance === "card" ? "grid grid-cols-2 overflow-hidden rounded-lg bg-zenth-base ring ring-zenth-line" : "flex flex-row flex-wrap gap-2"
+                      appearance === "segmented" ? "inline-flex w-max flex-row flex-nowrap items-center self-start rounded-lg bg-aether-control shadow-xs ring ring-aether-line" : orientation === "vertical" ? appearance === "card" ? "flex flex-col overflow-hidden rounded-lg ring ring-aether-line" : "flex flex-col gap-2" : appearance === "card" ? "grid grid-cols-2 overflow-hidden rounded-lg bg-aether-base ring ring-aether-line" : "flex flex-row flex-wrap gap-2"
                     ),
                     children: itemChildren
                   }
                 ),
-                error && /* @__PURE__ */ jsx45("p", { className: "text-sm text-zenth-danger", children: error }),
-                description && /* @__PURE__ */ jsx45("p", { className: "text-sm leading-snug text-pretty text-zenth-subtle", children: description })
+                error && /* @__PURE__ */ jsx45("p", { className: "text-sm text-aether-danger", children: error }),
+                description && /* @__PURE__ */ jsx45("p", { className: "text-sm leading-snug text-pretty text-aether-subtle", children: description })
               ]
             }
           )
@@ -8268,7 +8268,7 @@ function Dialog2({
     /* @__PURE__ */ jsx46(
       DialogBase2.Backdrop,
       {
-        className: "fixed inset-0 bg-zenth-overlay opacity-80 transition-all duration-150 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0",
+        className: "fixed inset-0 bg-aether-overlay opacity-80 transition-all duration-150 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0",
         onClick: handleBackdropClick
       }
     ),
@@ -8335,11 +8335,11 @@ function InputHeader({
   leading,
   trailing
 }) {
-  return /* @__PURE__ */ jsxs29("div", { className: "flex items-center gap-3 bg-zenth-base px-4 py-3 focus-within:ring-2 focus-within:ring-zenth-brand", children: [
+  return /* @__PURE__ */ jsxs29("div", { className: "flex items-center gap-3 bg-aether-base px-4 py-3 focus-within:ring-2 focus-within:ring-aether-brand", children: [
     leading ?? /* @__PURE__ */ jsx46(
       MagnifyingGlassIcon,
       {
-        className: "h-4 w-4 text-zenth-subtle",
+        className: "h-4 w-4 text-aether-subtle",
         weight: "bold"
       }
     ),
@@ -8353,7 +8353,7 @@ var List2 = forwardRef24(function List3({ children, className }, ref) {
     {
       ref,
       className: cn(
-        "relative min-h-0 flex-1 scroll-py-2 overflow-y-auto rounded-b-lg bg-zenth-base px-2 py-2 ring-1 ring-zenth-hairline",
+        "relative min-h-0 flex-1 scroll-py-2 overflow-y-auto rounded-b-lg bg-aether-base px-2 py-2 ring-1 ring-aether-hairline",
         className
       ),
       children
@@ -8376,7 +8376,7 @@ function GroupLabel3({
     Autocomplete.GroupLabel,
     {
       className: cn(
-        "mb-2 px-2 pt-1 text-xs font-semibold text-zenth-subtle",
+        "mb-2 px-2 pt-1 text-xs font-semibold text-aether-subtle",
         className
       ),
       children
@@ -8398,7 +8398,7 @@ function Item2({
       onClick,
       className: cn(
         "group flex w-full items-center gap-3 px-2 py-1.5 text-left text-base transition-colors",
-        "cursor-pointer data-[highlighted]:bg-zenth-overlay",
+        "cursor-pointer data-[highlighted]:bg-aether-overlay",
         "rounded-lg",
         disabled && "cursor-default opacity-50",
         className
@@ -8408,13 +8408,13 @@ function Item2({
   );
 }
 function Empty2({ children }) {
-  return /* @__PURE__ */ jsx46(Autocomplete.Empty, { children: /* @__PURE__ */ jsx46("div", { className: "p-8 text-center", children: /* @__PURE__ */ jsx46("p", { className: "text-zenth-subtle", children: children ?? "No results found" }) }) });
+  return /* @__PURE__ */ jsx46(Autocomplete.Empty, { children: /* @__PURE__ */ jsx46("div", { className: "p-8 text-center", children: /* @__PURE__ */ jsx46("p", { className: "text-aether-subtle", children: children ?? "No results found" }) }) });
 }
 function Loading({ children }) {
   return /* @__PURE__ */ jsx46("div", { className: "flex items-center justify-center p-8", children: children ?? /* @__PURE__ */ jsx46(Loader, { size: 24 }) });
 }
 function Footer({ children }) {
-  return /* @__PURE__ */ jsx46("div", { className: "flex items-center justify-between rounded-b-lg bg-zenth-elevated px-4 py-3 text-xs text-zenth-subtle", children });
+  return /* @__PURE__ */ jsx46("div", { className: "flex items-center justify-between rounded-b-lg bg-aether-elevated px-4 py-3 text-xs text-aether-subtle", children });
 }
 function HighlightedText({
   text,
@@ -8445,7 +8445,7 @@ function HighlightedText({
       /* @__PURE__ */ jsx46(
         "mark",
         {
-          className: "rounded-sm bg-zenth-warning/50 text-zenth-default",
+          className: "rounded-sm bg-aether-warning/50 text-aether-default",
           children: text.slice(start, end + 1)
         },
         `highlight-${i}`
@@ -8478,10 +8478,10 @@ function ResultItem({
       onClick: nonInteractive ? void 0 : (e) => onClick(e),
       className: cn(
         "group flex w-full items-center gap-3 rounded-lg px-2 py-1.5 text-left transition-colors",
-        nonInteractive ? "cursor-default" : "cursor-pointer data-[highlighted]:bg-zenth-overlay"
+        nonInteractive ? "cursor-default" : "cursor-pointer data-[highlighted]:bg-aether-overlay"
       ),
       children: [
-        icon && /* @__PURE__ */ jsx46("div", { className: "flex flex-shrink-0 items-center text-zenth-subtle", children: icon }),
+        icon && /* @__PURE__ */ jsx46("div", { className: "flex flex-shrink-0 items-center text-aether-subtle", children: icon }),
         /* @__PURE__ */ jsx46("div", { className: "min-w-0 flex-1", children: /* @__PURE__ */ jsxs29("div", { className: "flex items-center gap-2 truncate", children: [
           breadcrumbs?.map((crumb, index) => /* @__PURE__ */ jsxs29("span", { className: "flex items-center gap-2", children: [
             /* @__PURE__ */ jsx46(
@@ -8489,13 +8489,13 @@ function ResultItem({
               {
                 text: crumb,
                 highlights: breadcrumbHighlights?.[index],
-                className: "text-base text-zenth-default"
+                className: "text-base text-aether-default"
               }
             ),
             /* @__PURE__ */ jsx46(
               CaretRightIcon3,
               {
-                className: "h-3 w-3 flex-shrink-0 text-zenth-subtle",
+                className: "h-3 w-3 flex-shrink-0 text-aether-subtle",
                 weight: "bold"
               }
             )
@@ -8505,16 +8505,16 @@ function ResultItem({
             {
               text: title,
               highlights: titleHighlights,
-              className: "text-base text-zenth-default"
+              className: "text-base text-aether-default"
             }
           ),
-          external && /* @__PURE__ */ jsx46(ArrowSquareOutIcon, { className: "h-3.5 w-3.5 flex-shrink-0 text-zenth-subtle" }),
+          external && /* @__PURE__ */ jsx46(ArrowSquareOutIcon, { className: "h-3.5 w-3.5 flex-shrink-0 text-aether-subtle" }),
           description && /* @__PURE__ */ jsxs29(Fragment12, { children: [
-            /* @__PURE__ */ jsx46("span", { className: "text-zenth-subtle", children: "\u2014" }),
-            /* @__PURE__ */ jsx46("span", { className: "truncate text-sm text-zenth-subtle", children: description })
+            /* @__PURE__ */ jsx46("span", { className: "text-aether-subtle", children: "\u2014" }),
+            /* @__PURE__ */ jsx46("span", { className: "truncate text-sm text-aether-subtle", children: description })
           ] })
         ] }) }),
-        showArrow && !external && !nonInteractive && /* @__PURE__ */ jsx46(ArrowRightIcon, { className: "h-4 w-4 flex-shrink-0 text-zenth-subtle opacity-0 transition-opacity group-data-[highlighted]:opacity-100" })
+        showArrow && !external && !nonInteractive && /* @__PURE__ */ jsx46(ArrowRightIcon, { className: "h-4 w-4 flex-shrink-0 text-aether-subtle opacity-0 transition-opacity group-data-[highlighted]:opacity-100" })
       ]
     }
   );
@@ -8527,7 +8527,7 @@ function Container({
     "div",
     {
       className: cn(
-        "flex max-h-[60vh] flex-col overflow-hidden rounded-lg bg-zenth-elevated",
+        "flex max-h-[60vh] flex-col overflow-hidden rounded-lg bg-aether-elevated",
         className
       ),
       children
@@ -8618,7 +8618,7 @@ function PanelInput({
     {
       placeholder,
       className: cn(
-        "zenth-input-placeholder flex-1 border-none bg-transparent text-base",
+        "aether-input-placeholder flex-1 border-none bg-transparent text-base",
         "outline-none",
         className
       ),
@@ -8714,10 +8714,10 @@ var Link4 = ({
   return /* @__PURE__ */ jsxs30(
     LinkComponent,
     {
-      "data-zenth-component": "Breadcrumbs",
-      "data-zenth-part": "link",
+      "data-aether-component": "Breadcrumbs",
+      "data-aether-part": "link",
       to: href,
-      className: "flex shrink-0 items-center gap-1 whitespace-nowrap text-zenth-subtle no-underline",
+      className: "flex shrink-0 items-center gap-1 whitespace-nowrap text-aether-subtle no-underline",
       children: [
         !!icon && /* @__PURE__ */ jsx47("span", { className: "flex shrink-0 items-center", children: icon }),
         /* @__PURE__ */ jsx47("span", { children })
@@ -8752,7 +8752,7 @@ function Separator2() {
   return /* @__PURE__ */ jsx47(
     "span",
     {
-      className: "flex shrink-0 items-center text-zenth-inactive",
+      className: "flex shrink-0 items-center text-aether-inactive",
       "aria-hidden": "true",
       children: /* @__PURE__ */ jsx47("svg", { width: "24", height: "24", fill: "none", viewBox: "0 0 24 24", children: /* @__PURE__ */ jsx47(
         "path",
@@ -8768,7 +8768,7 @@ function Separator2() {
   );
 }
 function MobileEllipsis() {
-  return /* @__PURE__ */ jsx47("span", { className: "flex shrink-0 items-center text-zenth-subtle", "aria-hidden": true, children: "..." });
+  return /* @__PURE__ */ jsx47("span", { className: "flex shrink-0 items-center text-aether-subtle", "aria-hidden": true, children: "..." });
 }
 function Clipboard({ text }) {
   const { copied: isCopied, runCopy } = useCopyFeedback();
@@ -8790,7 +8790,7 @@ function Clipboard({ text }) {
       onClick: handleCopyDeeplink,
       title: "Click to copy",
       "aria-label": "Copy",
-      children: isCopied ? /* @__PURE__ */ jsx47(CheckIcon8, { weight: "bold", className: "text-zenth-success" }) : /* @__PURE__ */ jsx47(CopyIcon3, { weight: "regular" })
+      children: isCopied ? /* @__PURE__ */ jsx47(CheckIcon8, { weight: "bold", className: "text-aether-success" }) : /* @__PURE__ */ jsx47(CopyIcon3, { weight: "regular" })
     }
   );
 }
@@ -8825,11 +8825,11 @@ function getMobileBreadcrumbChildren(children) {
   }
   const [parentItem, currentItem] = breadcrumbItems.slice(-2);
   const trailingItems = [
-    /* @__PURE__ */ jsx47(MobileEllipsis, {}, "zenth-breadcrumb-mobile-ellipsis"),
-    /* @__PURE__ */ jsx47(Separator2, {}, "zenth-breadcrumb-mobile-separator-leading"),
-    cloneElement4(parentItem, { key: "zenth-breadcrumb-mobile-parent" }),
-    /* @__PURE__ */ jsx47(Separator2, {}, "zenth-breadcrumb-mobile-separator-trailing"),
-    cloneElement4(currentItem, { key: "zenth-breadcrumb-mobile-current" })
+    /* @__PURE__ */ jsx47(MobileEllipsis, {}, "aether-breadcrumb-mobile-ellipsis"),
+    /* @__PURE__ */ jsx47(Separator2, {}, "aether-breadcrumb-mobile-separator-leading"),
+    cloneElement4(parentItem, { key: "aether-breadcrumb-mobile-parent" }),
+    /* @__PURE__ */ jsx47(Separator2, {}, "aether-breadcrumb-mobile-separator-trailing"),
+    cloneElement4(currentItem, { key: "aether-breadcrumb-mobile-current" })
   ];
   const extras = children.filter(
     (child) => !isComponentElement(child, Link4) && !isComponentElement(child, Current) && !isComponentElement(child, Separator2)
@@ -8868,7 +8868,7 @@ function emptyVariants({
   size = KUMO_EMPTY_DEFAULT_VARIANTS.size
 } = {}) {
   return cn(
-    "flex w-full flex-col items-center rounded-xl border border-zenth-fill bg-zenth-control text-zenth-default",
+    "flex w-full flex-col items-center rounded-xl border border-aether-fill bg-aether-control text-aether-default",
     resolveVariant(
       KUMO_EMPTY_VARIANTS.size,
       size,
@@ -8912,17 +8912,17 @@ function Empty3({
       "div",
       {
         className: cn(
-          "relative inline-flex h-10 max-w-8/10 transform-gpu items-center gap-2 rounded-lg border border-white bg-zenth-overlay pr-2 pl-3 font-mono shadow-xs ring ring-zenth-line"
+          "relative inline-flex h-10 max-w-8/10 transform-gpu items-center gap-2 rounded-lg border border-white bg-aether-overlay pr-2 pl-3 font-mono shadow-xs ring ring-aether-line"
         ),
         children: [
           /* @__PURE__ */ jsxs31("span", { className: "inline-flex min-w-0 items-baseline gap-2", children: [
-            /* @__PURE__ */ jsx48("span", { className: "text-zenth-subtle select-none", children: "$" }),
-            /* @__PURE__ */ jsx48("span", { className: "zenth-no-scrollbar overflow-scroll text-base whitespace-nowrap", children: commandLine })
+            /* @__PURE__ */ jsx48("span", { className: "text-aether-subtle select-none", children: "$" }),
+            /* @__PURE__ */ jsx48("span", { className: "aether-no-scrollbar overflow-scroll text-base whitespace-nowrap", children: commandLine })
           ] }),
           /* @__PURE__ */ jsx48(
             Button,
             {
-              className: "text-zenth-subtle",
+              className: "text-aether-subtle",
               size: "sm",
               variant: "ghost",
               shape: "square",
@@ -8932,7 +8932,7 @@ function Empty3({
                 CheckIcon9,
                 {
                   size: 16,
-                  className: "zenth-animate-bounce-in text-zenth-success"
+                  className: "aether-animate-bounce-in text-aether-success"
                 }
               ) : /* @__PURE__ */ jsx48(CopyIcon4, { size: 16 })
             }
@@ -9026,7 +9026,7 @@ function gridItemVariants({
   mobileDivider
 } = {}) {
   return cn(
-    mobileDivider && variant === "4up" && "border-b border-zenth-hairline pb-8 md:border-b-0 md:pb-0"
+    mobileDivider && variant === "4up" && "border-b border-aether-hairline pb-8 md:border-b-0 md:pb-0"
   );
 }
 var Grid = React11.forwardRef(
@@ -9066,15 +9066,15 @@ var GridItem = React11.forwardRef(
 );
 GridItem.displayName = "GridItem";
 
-// src/components/zenthcloud-logo/zenthcloud-logo.tsx
+// src/components/aether-mailer-logo/aether-mailer-logo.tsx
 import { forwardRef as forwardRef25 } from "react";
 import { jsx as jsx50, jsxs as jsxs32 } from "react/jsx-runtime";
-var ZENTHCLOUD_BLUE = "#1769E0";
-var ZENTHCLOUD_BLUE_LIGHT = "#4B91F0";
-var ZENTHCLOUD_TEXT_GRAPHITE = "#111318";
-var ZENTHCLOUD_GLYPH_PRIMARY_PATH = "M33.204 20.4C33.3649 19.9741 33.4217 19.5159 33.3695 19.0636C33.3173 18.6113 33.1577 18.1781 32.904 17.8C32.6435 17.4876 32.3239 17.2297 31.9636 17.0409C31.6032 16.8522 31.2092 16.7363 30.804 16.7L13.404 16.5C13.304 16.5 13.204 16.4 13.104 16.4C13.0808 16.3825 13.0618 16.3599 13.0488 16.3339C13.0358 16.3078 13.029 16.2791 13.029 16.25C13.029 16.2209 13.0358 16.1922 13.0488 16.1662C13.0618 16.1401 13.0808 16.1175 13.104 16.1C13.204 15.9 13.304 15.8 13.504 15.8L31.004 15.6C32.115 15.4767 33.1731 15.0597 34.0695 14.3918C34.9659 13.7239 35.6681 12.8293 36.104 11.8L37.104 9.20002C37.104 9.10002 37.204 9.00001 37.104 8.90001C36.5604 6.47843 35.2411 4.30052 33.3466 2.69721C31.4521 1.09391 29.086 0.152865 26.6079 0.0170769C24.1298 -0.118712 21.675 0.558179 19.6167 1.94489C17.5584 3.33161 16.009 5.35233 15.204 7.70002C14.159 6.95365 12.8843 6.59957 11.604 6.70002C10.4291 6.83102 9.33369 7.35777 8.49774 8.19372C7.66179 9.02966 7.13505 10.1251 7.00404 11.3C6.93745 11.9014 6.97125 12.5097 7.10404 13.1C5.20298 13.1526 3.39743 13.9448 2.07147 15.3081C0.745511 16.6714 0.00377461 18.4982 0.00403983 20.4C-0.0123708 20.7695 0.0212659 21.1395 0.104038 21.5C0.10863 21.5781 0.141713 21.6517 0.19701 21.707C0.252307 21.7623 0.325975 21.7954 0.404041 21.8H32.504C32.704 21.8 32.904 21.7 32.904 21.5L33.204 20.4Z";
-var ZENTHCLOUD_GLYPH_ACCENT_PATH = "M38.704 9.20002H38.204C38.104 9.20002 38.004 9.30001 37.904 9.40001L37.204 11.8C37.0431 12.2259 36.9864 12.6841 37.0386 13.1364C37.0908 13.5887 37.2504 14.0219 37.504 14.4C37.7646 14.7124 38.0842 14.9704 38.4445 15.1591C38.8049 15.3479 39.1989 15.4637 39.604 15.5L43.304 15.7C43.404 15.7 43.504 15.8 43.604 15.8C43.6273 15.8175 43.6462 15.8401 43.6592 15.8662C43.6723 15.8922 43.679 15.9209 43.679 15.95C43.679 15.9791 43.6723 16.0078 43.6592 16.0339C43.6462 16.0599 43.6273 16.0826 43.604 16.1C43.504 16.3 43.404 16.4 43.204 16.4L39.404 16.6C38.293 16.7233 37.2349 17.1403 36.3386 17.8082C35.4422 18.4761 34.74 19.3707 34.304 20.4L34.104 21.3C34.004 21.4 34.104 21.6 34.304 21.6H47.504C47.5448 21.6058 47.5863 21.6021 47.6254 21.5891C47.6644 21.5761 47.6999 21.5541 47.729 21.525C47.7581 21.4959 47.7801 21.4604 47.7931 21.4214C47.8061 21.3823 47.8099 21.3408 47.804 21.3C48.0421 20.4527 48.1764 19.5797 48.204 18.7C48.1882 16.1854 47.1822 13.7782 45.404 12C43.6259 10.2218 41.2187 9.21587 38.704 9.20002Z";
-var ZENTHCLOUD_WORDMARK_PATHS = [
+var AETHER_MAILER_BLUE = "#1769E0";
+var AETHER_MAILER_BLUE_LIGHT = "#4B91F0";
+var AETHER_MAILER_TEXT_GRAPHITE = "#111318";
+var AETHER_MAILER_GLYPH_PRIMARY_PATH = "M33.204 20.4C33.3649 19.9741 33.4217 19.5159 33.3695 19.0636C33.3173 18.6113 33.1577 18.1781 32.904 17.8C32.6435 17.4876 32.3239 17.2297 31.9636 17.0409C31.6032 16.8522 31.2092 16.7363 30.804 16.7L13.404 16.5C13.304 16.5 13.204 16.4 13.104 16.4C13.0808 16.3825 13.0618 16.3599 13.0488 16.3339C13.0358 16.3078 13.029 16.2791 13.029 16.25C13.029 16.2209 13.0358 16.1922 13.0488 16.1662C13.0618 16.1401 13.0808 16.1175 13.104 16.1C13.204 15.9 13.304 15.8 13.504 15.8L31.004 15.6C32.115 15.4767 33.1731 15.0597 34.0695 14.3918C34.9659 13.7239 35.6681 12.8293 36.104 11.8L37.104 9.20002C37.104 9.10002 37.204 9.00001 37.104 8.90001C36.5604 6.47843 35.2411 4.30052 33.3466 2.69721C31.4521 1.09391 29.086 0.152865 26.6079 0.0170769C24.1298 -0.118712 21.675 0.558179 19.6167 1.94489C17.5584 3.33161 16.009 5.35233 15.204 7.70002C14.159 6.95365 12.8843 6.59957 11.604 6.70002C10.4291 6.83102 9.33369 7.35777 8.49774 8.19372C7.66179 9.02966 7.13505 10.1251 7.00404 11.3C6.93745 11.9014 6.97125 12.5097 7.10404 13.1C5.20298 13.1526 3.39743 13.9448 2.07147 15.3081C0.745511 16.6714 0.00377461 18.4982 0.00403983 20.4C-0.0123708 20.7695 0.0212659 21.1395 0.104038 21.5C0.10863 21.5781 0.141713 21.6517 0.19701 21.707C0.252307 21.7623 0.325975 21.7954 0.404041 21.8H32.504C32.704 21.8 32.904 21.7 32.904 21.5L33.204 20.4Z";
+var AETHER_MAILER_GLYPH_ACCENT_PATH = "M38.704 9.20002H38.204C38.104 9.20002 38.004 9.30001 37.904 9.40001L37.204 11.8C37.0431 12.2259 36.9864 12.6841 37.0386 13.1364C37.0908 13.5887 37.2504 14.0219 37.504 14.4C37.7646 14.7124 38.0842 14.9704 38.4445 15.1591C38.8049 15.3479 39.1989 15.4637 39.604 15.5L43.304 15.7C43.404 15.7 43.504 15.8 43.604 15.8C43.6273 15.8175 43.6462 15.8401 43.6592 15.8662C43.6723 15.8922 43.679 15.9209 43.679 15.95C43.679 15.9791 43.6723 16.0078 43.6592 16.0339C43.6462 16.0599 43.6273 16.0826 43.604 16.1C43.504 16.3 43.404 16.4 43.204 16.4L39.404 16.6C38.293 16.7233 37.2349 17.1403 36.3386 17.8082C35.4422 18.4761 34.74 19.3707 34.304 20.4L34.104 21.3C34.004 21.4 34.104 21.6 34.304 21.6H47.504C47.5448 21.6058 47.5863 21.6021 47.6254 21.5891C47.6644 21.5761 47.6999 21.5541 47.729 21.525C47.7581 21.4959 47.7801 21.4604 47.7931 21.4214C47.8061 21.3823 47.8099 21.3408 47.804 21.3C48.0421 20.4527 48.1764 19.5797 48.204 18.7C48.1882 16.1854 47.1822 13.7782 45.404 12C43.6259 10.2218 41.2187 9.21587 38.704 9.20002Z";
+var AETHER_MAILER_WORDMARK_PATHS = [
   // L
   "M47.34 108.53 L56.88 108.53 L56.88 134.59 L73.54 134.59 L73.54 142.94 L47.34 142.94 L47.34 108.53",
   // O
@@ -9096,11 +9096,11 @@ var ZENTHCLOUD_WORDMARK_PATHS = [
   // C
   "M26.46,129.87A8.44,8.44,0,0,1,18.58,135c-5.21,0-8.8-4.33-8.8-9.29v-.1c0-5,3.49-9.19,8.7-9.19a8.63,8.63,0,0,1,8.18,5.7H36.72c-1.61-8.19-8.81-14.31-18.14-14.31C8,107.84,0,115.86,0,125.74v.09c0,9.89,7.86,17.8,18.48,17.8,9.08,0,16.18-5.88,18.05-13.76Z"
 ];
-var ZENTHCLOUD_FULL_LOGO_PRIMARY_PATH = "M360.8,90.69l1-3.6c1.24-4.28.78-8.24-1.3-11.15a11.32,11.32,0,0,0-9-4.43l-73.35-.94a1.49,1.49,0,0,1-1.16-.61,1.51,1.51,0,0,1-.15-1.33,2,2,0,0,1,1.7-1.3l74-.94c8.78-.4,18.29-7.53,21.62-16.22l4.22-11a2.51,2.51,0,0,0,.16-.94,2.35,2.35,0,0,0-.05-.52,48.21,48.21,0,0,0-92.7-5,21.69,21.69,0,0,0-34.58,15.15,22,22,0,0,0,.56,7.59,30.83,30.83,0,0,0-29.93,30.82,31.22,31.22,0,0,0,.32,4.46A1.44,1.44,0,0,0,223.68,92H359.13A1.79,1.79,0,0,0,360.8,90.69Z";
-var ZENTHCLOUD_FULL_LOGO_ACCENT_PATH = "M385.24,40c-.68,0-1.36,0-2,0a1.55,1.55,0,0,0-.31.07,1.14,1.14,0,0,0-.74.78l-2.89,10c-1.24,4.28-.77,8.24,1.31,11.14a11.3,11.3,0,0,0,9,4.44l15.63.94a1.44,1.44,0,0,1,1.12.6,1.5,1.5,0,0,1,.16,1.34,2,2,0,0,1-1.7,1.3l-16.24.94c-8.82.4-18.33,7.52-21.66,16.21l-1.17,3.07a.87.87,0,0,0,.77,1.18h55.94a1.49,1.49,0,0,0,1.45-1.07A40.15,40.15,0,0,0,385.24,40Z";
-var ZENTHCLOUD_GLYPH_VIEWBOX = "0 0 49 22";
-var ZENTHCLOUD_FULL_LOGO_VIEWBOX = "0 0 425.6 143.63";
-var KUMO_ZENTHCLOUD_LOGO_VARIANTS = {
+var AETHER_MAILER_FULL_LOGO_PRIMARY_PATH = "M360.8,90.69l1-3.6c1.24-4.28.78-8.24-1.3-11.15a11.32,11.32,0,0,0-9-4.43l-73.35-.94a1.49,1.49,0,0,1-1.16-.61,1.51,1.51,0,0,1-.15-1.33,2,2,0,0,1,1.7-1.3l74-.94c8.78-.4,18.29-7.53,21.62-16.22l4.22-11a2.51,2.51,0,0,0,.16-.94,2.35,2.35,0,0,0-.05-.52,48.21,48.21,0,0,0-92.7-5,21.69,21.69,0,0,0-34.58,15.15,22,22,0,0,0,.56,7.59,30.83,30.83,0,0,0-29.93,30.82,31.22,31.22,0,0,0,.32,4.46A1.44,1.44,0,0,0,223.68,92H359.13A1.79,1.79,0,0,0,360.8,90.69Z";
+var AETHER_MAILER_FULL_LOGO_ACCENT_PATH = "M385.24,40c-.68,0-1.36,0-2,0a1.55,1.55,0,0,0-.31.07,1.14,1.14,0,0,0-.74.78l-2.89,10c-1.24,4.28-.77,8.24,1.31,11.14a11.3,11.3,0,0,0,9,4.44l15.63.94a1.44,1.44,0,0,1,1.12.6,1.5,1.5,0,0,1,.16,1.34,2,2,0,0,1-1.7,1.3l-16.24.94c-8.82.4-18.33,7.52-21.66,16.21l-1.17,3.07a.87.87,0,0,0,.77,1.18h55.94a1.49,1.49,0,0,0,1.45-1.07A40.15,40.15,0,0,0,385.24,40Z";
+var AETHER_MAILER_GLYPH_VIEWBOX = "0 0 49 22";
+var AETHER_MAILER_FULL_LOGO_VIEWBOX = "0 0 425.6 143.63";
+var KUMO_AETHER_MAILER_LOGO_VARIANTS = {
   variant: {
     glyph: {
       description: "Cloud glyph only (logomark)"
@@ -9121,31 +9121,31 @@ var KUMO_ZENTHCLOUD_LOGO_VARIANTS = {
     }
   }
 };
-var KUMO_ZENTHCLOUD_LOGO_DEFAULT_VARIANTS = {
+var KUMO_AETHER_MAILER_LOGO_DEFAULT_VARIANTS = {
   variant: "full",
   color: "color"
 };
-var ZenthcloudLogo = forwardRef25(
+var AetherMailerLogo = forwardRef25(
   ({
-    variant = KUMO_ZENTHCLOUD_LOGO_DEFAULT_VARIANTS.variant,
-    color = KUMO_ZENTHCLOUD_LOGO_DEFAULT_VARIANTS.color,
+    variant = KUMO_AETHER_MAILER_LOGO_DEFAULT_VARIANTS.variant,
+    color = KUMO_AETHER_MAILER_LOGO_DEFAULT_VARIANTS.color,
     className,
     ...props
   }, ref) => {
     const isGlyph = variant === "glyph";
-    const fillPrimary = color === "color" ? ZENTHCLOUD_BLUE : "currentColor";
-    const fillAccent = color === "color" ? ZENTHCLOUD_BLUE_LIGHT : "currentColor";
+    const fillPrimary = color === "color" ? AETHER_MAILER_BLUE : "currentColor";
+    const fillAccent = color === "color" ? AETHER_MAILER_BLUE_LIGHT : "currentColor";
     const fillText = "currentColor";
     if (isGlyph) {
       return /* @__PURE__ */ jsxs32(
         "svg",
         {
           ref,
-          viewBox: ZENTHCLOUD_GLYPH_VIEWBOX,
+          viewBox: AETHER_MAILER_GLYPH_VIEWBOX,
           fill: "none",
           xmlns: "http://www.w3.org/2000/svg",
           role: "img",
-          "aria-label": "Zenthcloud logo",
+          "aria-label": "AetherMailer logo",
           className: cn(
             color === "white" && "text-white",
             color === "black" && "text-black",
@@ -9175,33 +9175,33 @@ var ZenthcloudLogo = forwardRef25(
       "svg",
       {
         ref,
-        viewBox: ZENTHCLOUD_FULL_LOGO_VIEWBOX,
+        viewBox: AETHER_MAILER_FULL_LOGO_VIEWBOX,
         fill: "none",
         xmlns: "http://www.w3.org/2000/svg",
         role: "img",
-        "aria-label": "Zenthcloud logo",
+        "aria-label": "AetherMailer logo",
         className: cn(
           // Wordmark text color - respects dark mode
-          color === "color" && "text-zenth-default",
+          color === "color" && "text-aether-default",
           color === "white" && "text-white",
           color === "black" && "text-black",
           className
         ),
         ...props,
         children: [
-          /* @__PURE__ */ jsx50("path", { d: ZENTHCLOUD_FULL_LOGO_PRIMARY_PATH, fill: fillPrimary }),
-          /* @__PURE__ */ jsx50("path", { d: ZENTHCLOUD_FULL_LOGO_ACCENT_PATH, fill: fillAccent }),
-          ZENTHCLOUD_WORDMARK_PATHS.map((d, i) => /* @__PURE__ */ jsx50("path", { d, fill: fillText }, i))
+          /* @__PURE__ */ jsx50("path", { d: AETHER_MAILER_FULL_LOGO_PRIMARY_PATH, fill: fillPrimary }),
+          /* @__PURE__ */ jsx50("path", { d: AETHER_MAILER_FULL_LOGO_ACCENT_PATH, fill: fillAccent }),
+          AETHER_MAILER_WORDMARK_PATHS.map((d, i) => /* @__PURE__ */ jsx50("path", { d, fill: fillText }, i))
         ]
       }
     );
   }
 );
-ZenthcloudLogo.displayName = "ZenthcloudLogo";
-var PoweredByZenthcloud = forwardRef25(
+AetherMailerLogo.displayName = "AetherMailerLogo";
+var PoweredByAetherMailer = forwardRef25(
   ({
     color = "color",
-    href = "https://github.com/skygenesisenterprise/zenthcloud",
+    href = "https://github.com/skygenesisenterprise/aether-mailer",
     className,
     ...props
   }, ref) => {
@@ -9217,42 +9217,42 @@ var PoweredByZenthcloud = forwardRef25(
           "inline-flex items-center gap-2 rounded-lg py-2 pr-3 pl-2.5 text-sm font-medium",
           "ring-1 transition-all ring-inset hover:shadow-sm",
           // Color variants using semantic tokens
-          color === "color" && "bg-zenth-base text-zenth-default ring-zenth-hairline",
+          color === "color" && "bg-aether-base text-aether-default ring-aether-hairline",
           color === "black" && "bg-white text-black ring-black/20",
           color === "white" && "bg-black text-white ring-white/20",
           className
         ),
         ...props,
         children: [
-          /* @__PURE__ */ jsx50(ZenthcloudLogo, { variant: "glyph", color, className: "h-4 w-auto" }),
+          /* @__PURE__ */ jsx50(AetherMailerLogo, { variant: "glyph", color, className: "h-4 w-auto" }),
           /* @__PURE__ */ jsxs32("span", { children: [
             "Powered by ",
-            /* @__PURE__ */ jsx50("span", { className: "font-semibold", children: "Zenthcloud" })
+            /* @__PURE__ */ jsx50("span", { className: "font-semibold", children: "AetherMailer" })
           ] })
         ]
       }
     );
   }
 );
-PoweredByZenthcloud.displayName = "PoweredByZenthcloud";
-function generateZenthcloudLogoSvg(options = {}) {
+PoweredByAetherMailer.displayName = "PoweredByAetherMailer";
+function generateAetherMailerLogoSvg(options = {}) {
   const { variant = "full", color = "color" } = options;
   const isGlyph = variant === "glyph";
-  const fillPrimary = color === "color" ? ZENTHCLOUD_BLUE : color;
-  const fillAccent = color === "color" ? ZENTHCLOUD_BLUE_LIGHT : color;
-  const fillText = color === "color" ? ZENTHCLOUD_TEXT_GRAPHITE : color;
+  const fillPrimary = color === "color" ? AETHER_MAILER_BLUE : color;
+  const fillAccent = color === "color" ? AETHER_MAILER_BLUE_LIGHT : color;
+  const fillText = color === "color" ? AETHER_MAILER_TEXT_GRAPHITE : color;
   if (isGlyph) {
-    return `<svg viewBox="${ZENTHCLOUD_GLYPH_VIEWBOX}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zenthcloud logo">
-  <path d="${ZENTHCLOUD_GLYPH_PRIMARY_PATH}" fill="${fillPrimary}"/>
-  <path d="${ZENTHCLOUD_GLYPH_ACCENT_PATH}" fill="${fillAccent}"/>
+    return `<svg viewBox="${AETHER_MAILER_GLYPH_VIEWBOX}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AetherMailer logo">
+  <path d="${AETHER_MAILER_GLYPH_PRIMARY_PATH}" fill="${fillPrimary}"/>
+  <path d="${AETHER_MAILER_GLYPH_ACCENT_PATH}" fill="${fillAccent}"/>
 </svg>`;
   }
-  const wordmarkPaths = ZENTHCLOUD_WORDMARK_PATHS.map(
+  const wordmarkPaths = AETHER_MAILER_WORDMARK_PATHS.map(
     (d) => `  <path d="${d}" fill="${fillText}"/>`
   ).join("\n");
-  return `<svg viewBox="${ZENTHCLOUD_FULL_LOGO_VIEWBOX}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zenthcloud logo">
-  <path d="${ZENTHCLOUD_FULL_LOGO_PRIMARY_PATH}" fill="${fillPrimary}"/>
-  <path d="${ZENTHCLOUD_FULL_LOGO_ACCENT_PATH}" fill="${fillAccent}"/>
+  return `<svg viewBox="${AETHER_MAILER_FULL_LOGO_VIEWBOX}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AetherMailer logo">
+  <path d="${AETHER_MAILER_FULL_LOGO_PRIMARY_PATH}" fill="${fillPrimary}"/>
+  <path d="${AETHER_MAILER_FULL_LOGO_ACCENT_PATH}" fill="${fillAccent}"/>
 ${wordmarkPaths}
 </svg>`;
 }
@@ -9298,18 +9298,18 @@ var navButtonClassName = cn(
   "size-(--cell-size) rounded-md aria-disabled:cursor-not-allowed aria-disabled:opacity-50"
 );
 var dayButtonClassName = cn(
-  "flex size-(--cell-size) items-center justify-center rounded-md text-base text-zenth-default tabular-nums transition-colors outline-none focus-visible:outline-hidden",
-  "cursor-pointer hover:bg-zenth-tint",
-  "focus-visible:relative focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-zenth-brand",
-  "[td[data-day][data-disabled]_&]:cursor-not-allowed [td[data-day][data-disabled]_&]:text-zenth-inactive [td[data-day][data-disabled]_&]:hover:bg-transparent",
+  "flex size-(--cell-size) items-center justify-center rounded-md text-base text-aether-default tabular-nums transition-colors outline-none focus-visible:outline-hidden",
+  "cursor-pointer hover:bg-aether-tint",
+  "focus-visible:relative focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-aether-brand",
+  "[td[data-day][data-disabled]_&]:cursor-not-allowed [td[data-day][data-disabled]_&]:text-aether-inactive [td[data-day][data-disabled]_&]:hover:bg-transparent",
   // Days from other months are as quiet as disabled ones.
-  "[td[data-day][data-outside]:not([data-selected])_&]:text-zenth-inactive",
+  "[td[data-day][data-outside]:not([data-selected])_&]:text-aether-inactive",
   // Today keeps its weight when disabled, so it can still be found.
-  "[td[data-day][data-today]:not([data-selected],[data-outside])_&]:font-semibold [td[data-day][data-today]:not([data-selected],[data-outside],[data-disabled])_&]:text-zenth-link",
+  "[td[data-day][data-today]:not([data-selected],[data-outside])_&]:font-semibold [td[data-day][data-today]:not([data-selected],[data-outside],[data-disabled])_&]:text-aether-link",
   // Selected days are filled, except the days inside a range, which show the
   // band painted on their cells.
-  "[td[data-day][data-selected]:not([data-range-middle])_&]:bg-zenth-contrast [td[data-day][data-selected]:not([data-range-middle])_&]:text-zenth-inverse [td[data-day][data-selected]:not([data-range-middle])_&]:hover:bg-zenth-contrast",
-  "[td[data-day][data-range-middle]:not([data-disabled])_&]:hover:bg-zenth-interact",
+  "[td[data-day][data-selected]:not([data-range-middle])_&]:bg-aether-contrast [td[data-day][data-selected]:not([data-range-middle])_&]:text-aether-inverse [td[data-day][data-selected]:not([data-range-middle])_&]:hover:bg-aether-contrast",
+  "[td[data-day][data-range-middle]:not([data-disabled])_&]:hover:bg-aether-interact",
   // Range ends are square on the side that meets the band. A one-day range,
   // or an end at the edge of a week, has no band beside it, so it stays round.
   "[td[data-day][data-range-start]:not([data-range-end],:last-of-type)_&]:rounded-e-none",
@@ -9379,13 +9379,13 @@ function DatePicker({
         ),
         caption_label: cn(
           defaults.caption_label,
-          "text-base font-medium text-zenth-default",
-          hasDropdowns && "flex h-7 items-center gap-1 rounded-md ps-2 pe-1 [&>svg]:text-zenth-subtle"
+          "text-base font-medium text-aether-default",
+          hasDropdowns && "flex h-7 items-center gap-1 rounded-md ps-2 pe-1 [&>svg]:text-aether-subtle"
         ),
         dropdowns: cn(defaults.dropdowns, "flex items-center gap-1.5"),
         dropdown_root: cn(
           defaults.dropdown_root,
-          "relative rounded-md ring ring-zenth-line has-focus-visible:ring-2 has-focus-visible:ring-zenth-brand"
+          "relative rounded-md ring ring-aether-line has-focus-visible:ring-2 has-focus-visible:ring-aether-brand"
         ),
         dropdown: cn(
           defaults.dropdown,
@@ -9395,13 +9395,13 @@ function DatePicker({
         weekdays: cn(defaults.weekdays, "flex"),
         weekday: cn(
           defaults.weekday,
-          "flex h-5 w-(--cell-width) items-center justify-center text-xs font-normal text-zenth-subtle"
+          "flex h-5 w-(--cell-width) items-center justify-center text-xs font-normal text-aether-subtle"
         ),
         week: cn(defaults.week, "mt-2 flex"),
         week_number_header: cn(defaults.week_number_header, "w-(--cell-width)"),
         week_number: cn(
           defaults.week_number,
-          "flex h-(--cell-size) w-(--cell-width) items-center justify-center text-xs text-zenth-subtle"
+          "flex h-(--cell-size) w-(--cell-width) items-center justify-center text-xs text-aether-subtle"
         ),
         // The range band is painted on the cells: full width in the middle,
         // the inner half at each end so it meets the end squares, and
@@ -9417,19 +9417,19 @@ function DatePicker({
         day_button: cn(defaults.day_button, dayButtonClassName),
         range_start: cn(
           defaults.range_start,
-          "bg-linear-to-r from-transparent from-50% to-zenth-fill to-50% last-of-type:bg-none rtl:bg-linear-to-l"
+          "bg-linear-to-r from-transparent from-50% to-aether-fill to-50% last-of-type:bg-none rtl:bg-linear-to-l"
         ),
-        range_middle: cn(defaults.range_middle, "bg-zenth-fill"),
+        range_middle: cn(defaults.range_middle, "bg-aether-fill"),
         range_end: cn(
           defaults.range_end,
-          "bg-linear-to-l from-transparent from-50% to-zenth-fill to-50% first-of-type:bg-none rtl:bg-linear-to-r"
+          "bg-linear-to-l from-transparent from-50% to-aether-fill to-50% first-of-type:bg-none rtl:bg-linear-to-r"
         ),
         hidden: cn(defaults.hidden, "invisible"),
         footer: cn(defaults.footer, "w-0 min-w-full pt-3"),
         ...classNames,
         root: cn(
           defaults.root,
-          "w-fit rounded-xl bg-zenth-base text-sm select-none [--cell-size:--spacing(8)] [--cell-width:--spacing(9)]",
+          "w-fit rounded-xl bg-aether-base text-sm select-none [--cell-size:--spacing(8)] [--cell-width:--spacing(9)]",
           classNames?.root,
           className
         )
@@ -9587,7 +9587,7 @@ var Connectors = forwardRef26(
         height: "100%",
         overflow: "visible",
         "aria-hidden": "true",
-        className: "overflow-visible text-zenth-placeholder",
+        className: "overflow-visible text-aether-placeholder",
         ref: svgRef,
         children: [
           /* @__PURE__ */ jsx52("defs", { children: /* @__PURE__ */ jsx52(
@@ -10228,20 +10228,20 @@ function FlowDiagram({
             ]
           }
         ),
-        canScrollY && /* @__PURE__ */ jsx54("div", { className: "absolute top-1 right-1 bottom-1 w-1.5 rounded-full bg-zenth-hairline/50 opacity-0 group-hover:opacity-100", children: /* @__PURE__ */ jsx54(
+        canScrollY && /* @__PURE__ */ jsx54("div", { className: "absolute top-1 right-1 bottom-1 w-1.5 rounded-full bg-aether-hairline/50 opacity-0 group-hover:opacity-100", children: /* @__PURE__ */ jsx54(
           motion.div,
           {
-            className: "absolute w-full rounded-full bg-zenth-fill",
+            className: "absolute w-full rounded-full bg-aether-fill",
             style: {
               height: `${scrollThumbHeight}%`,
               top: scrollTop
             }
           }
         ) }),
-        canScrollX && /* @__PURE__ */ jsx54("div", { className: "absolute right-1 bottom-1 left-1 h-1.5 rounded-full bg-zenth-hairline/50 opacity-0 group-hover:opacity-100", children: /* @__PURE__ */ jsx54(
+        canScrollX && /* @__PURE__ */ jsx54("div", { className: "absolute right-1 bottom-1 left-1 h-1.5 rounded-full bg-aether-hairline/50 opacity-0 group-hover:opacity-100", children: /* @__PURE__ */ jsx54(
           motion.div,
           {
-            className: "absolute h-full rounded-full bg-zenth-fill",
+            className: "absolute h-full rounded-full bg-aether-fill",
             style: {
               width: `${scrollThumbWidth}%`,
               left: scrollLeft
@@ -10460,7 +10460,7 @@ var FlowNode = forwardRef27(
         "li",
         {
           ref: mergedRef,
-          className: "absolute cursor-default rounded-md bg-zenth-base px-3 py-2 shadow ring ring-zenth-line",
+          className: "absolute cursor-default rounded-md bg-aether-base px-3 py-2 shadow ring ring-aether-line",
           style: positionStyle,
           "data-node-index": index,
           "data-node-id": id,
@@ -10903,7 +10903,7 @@ var TooltipContent = memo(function TooltipContent2({
         formatTimestamp
       }
     ) : /* @__PURE__ */ jsxs35(Fragment13, { children: [
-      /* @__PURE__ */ jsx58("div", { className: "mb-1 text-xs font-semibold text-zenth-default", children: formatTimestamp(state.ts) }),
+      /* @__PURE__ */ jsx58("div", { className: "mb-1 text-xs font-semibold text-aether-default", children: formatTimestamp(state.ts) }),
       /* @__PURE__ */ jsx58(
         SeriesTooltipRows,
         {
@@ -10922,9 +10922,9 @@ function MarkerTooltipContent({
   formatTimestamp
 }) {
   return /* @__PURE__ */ jsxs35(Fragment13, { children: [
-    state.markers.length === 1 && /* @__PURE__ */ jsx58("div", { className: "mb-1 text-xs font-semibold text-zenth-default", children: formatTimestamp(state.markers[0].timestamp) }),
+    state.markers.length === 1 && /* @__PURE__ */ jsx58("div", { className: "mb-1 text-xs font-semibold text-aether-default", children: formatTimestamp(state.markers[0].timestamp) }),
     /* @__PURE__ */ jsx58("div", { className: "space-y-1", children: state.markers.map((marker, index) => /* @__PURE__ */ jsxs35("div", { children: [
-      /* @__PURE__ */ jsxs35("div", { className: "flex items-center gap-2 text-xs text-zenth-default", children: [
+      /* @__PURE__ */ jsxs35("div", { className: "flex items-center gap-2 text-xs text-aether-default", children: [
         /* @__PURE__ */ jsx58(
           "span",
           {
@@ -10933,11 +10933,11 @@ function MarkerTooltipContent({
           }
         ),
         /* @__PURE__ */ jsx58("span", { className: "font-medium", children: marker.label ?? "Reference marker" }),
-        state.markers.length > 1 && /* @__PURE__ */ jsx58("span", { className: "text-zenth-subtle", children: formatTimestamp(marker.timestamp) })
+        state.markers.length > 1 && /* @__PURE__ */ jsx58("span", { className: "text-aether-subtle", children: formatTimestamp(marker.timestamp) })
       ] }),
-      marker.description && /* @__PURE__ */ jsx58("div", { className: "mt-0.5 ml-5 text-xs text-zenth-default", children: marker.description })
+      marker.description && /* @__PURE__ */ jsx58("div", { className: "mt-0.5 ml-5 text-xs text-aether-default", children: marker.description })
     ] }, `${marker.timestamp}-${marker.label}-${index}`)) }),
-    state.rows.length > 0 && /* @__PURE__ */ jsx58("div", { className: "mt-2 border-t border-zenth-line pt-2", children: /* @__PURE__ */ jsx58(
+    state.rows.length > 0 && /* @__PURE__ */ jsx58("div", { className: "mt-2 border-t border-aether-line pt-2", children: /* @__PURE__ */ jsx58(
       SeriesTooltipRows,
       {
         rows: state.rows,
@@ -10969,18 +10969,18 @@ function SeriesTooltipRows({
             /* @__PURE__ */ jsx58(
               "span",
               {
-                className: "truncate text-xs font-medium text-zenth-default",
+                className: "truncate text-xs font-medium text-aether-default",
                 title: row.name,
                 children: row.name
               }
             )
           ] }),
-          /* @__PURE__ */ jsx58("span", { className: "shrink-0 text-xs font-semibold text-zenth-default", children: formatValue ? formatValue(row.value) : formatDefaultValue(row.value) })
+          /* @__PURE__ */ jsx58("span", { className: "shrink-0 text-xs font-semibold text-aether-default", children: formatValue ? formatValue(row.value) : formatDefaultValue(row.value) })
         ]
       },
       row.name
     )),
-    hiddenCount > 0 && /* @__PURE__ */ jsxs35("div", { className: "mt-1 text-xs text-zenth-subtle", children: [
+    hiddenCount > 0 && /* @__PURE__ */ jsxs35("div", { className: "mt-1 text-xs text-aether-subtle", children: [
       "+",
       hiddenCount,
       " more"
@@ -11517,7 +11517,7 @@ var TimeseriesChart = forwardRef29(function TimeseriesChart2({
               TooltipPrimitive.Popup,
               {
                 "data-mode": isDarkMode ? "dark" : "light",
-                className: "max-w-xs min-w-[150px] rounded-lg bg-zenth-base p-2 shadow-md outline-1 outline-zenth-line",
+                className: "max-w-xs min-w-[150px] rounded-lg bg-aether-base p-2 shadow-md outline-1 outline-aether-line",
                 children: /* @__PURE__ */ jsx59(
                   TooltipContent,
                   {
@@ -11623,7 +11623,7 @@ function ChartSkeletonLoader({
   isDarkMode,
   type = "line"
 }) {
-  const id = `zenth-chart-loader-${useId7().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const id = `aether-chart-loader-${useId7().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const fillId = `${id}-fill`;
   const shineId = `${id}-shine`;
   const clipId = `${id}-clip`;
@@ -11711,7 +11711,7 @@ function ChartSkeletonLoader({
             /* @__PURE__ */ jsx59("g", { clipPath: `url(#${clipId})`, children: /* @__PURE__ */ jsx59(
               "rect",
               {
-                className: "zenth-chart-shimmer",
+                className: "aether-chart-shimmer",
                 x: "0",
                 y: "0",
                 width: CHART_LOADER_WIDTH,
@@ -11785,7 +11785,7 @@ function LargeItem({
         className: cn("inline-flex min-w-42 flex-col gap-2 py-2", className),
         children: [
           /* @__PURE__ */ jsxs37("div", { className: "flex items-center gap-2", children: [
-            /* @__PURE__ */ jsx60("span", { className: "inline-block size-2 rounded-full bg-zenth-fill" }),
+            /* @__PURE__ */ jsx60("span", { className: "inline-block size-2 rounded-full bg-aether-fill" }),
             /* @__PURE__ */ jsx60(SkeletonLine, { className: "h-3 w-[8ch]" })
           ] }),
           /* @__PURE__ */ jsx60(SkeletonLine, { className: "h-5 w-[5ch]" })
@@ -11833,7 +11833,7 @@ function LargeItem({
           unit && /* @__PURE__ */ jsx60(
             "span",
             {
-              className: cn("text-xs leading-none text-zenth-subtle", {
+              className: cn("text-xs leading-none text-aether-subtle", {
                 "opacity-50": inactive
               }),
               children: unit
@@ -11862,7 +11862,7 @@ function SmallItem({
         "aria-hidden": "true",
         className: cn("inline-flex h-4 items-center gap-2", className),
         children: [
-          /* @__PURE__ */ jsx60("span", { className: "inline-block size-2 rounded-full bg-zenth-fill" }),
+          /* @__PURE__ */ jsx60("span", { className: "inline-block size-2 rounded-full bg-aether-fill" }),
           /* @__PURE__ */ jsx60(SkeletonLine, { className: "h-3 w-[5ch]" }),
           /* @__PURE__ */ jsx60(SkeletonLine, { className: "h-3 w-[3ch]" })
         ]
@@ -12232,7 +12232,7 @@ function getMapName(geoJson, mapName) {
   const existing = geoJsonMapNames.get(geoJson);
   if (existing)
     return existing;
-  const generated = `zenth-map-${hashString(JSON.stringify(geoJson))}`;
+  const generated = `aether-map-${hashString(JSON.stringify(geoJson))}`;
   geoJsonMapNames.set(geoJson, generated);
   return generated;
 }
@@ -12370,12 +12370,12 @@ function BubbleMapRoot({
       tooltip: showTooltip ? {
         trigger: "item",
         triggerOn: "mousemove",
-        backgroundColor: "var(--color-zenth-base)",
-        borderColor: "var(--color-zenth-line)",
+        backgroundColor: "var(--color-aether-base)",
+        borderColor: "var(--color-aether-line)",
         borderWidth: 1,
         padding: 8,
         textStyle: {
-          color: "var(--text-color-zenth-default)",
+          color: "var(--text-color-aether-default)",
           fontSize: 13
         },
         extraCssText: "border-radius: 0.5rem;",
@@ -12387,7 +12387,7 @@ function BubbleMapRoot({
           }
           const v = p.value?.[2];
           const nameStr = p.name ? `<strong>${escapeHtml(p.name)}</strong>` : "";
-          const valueStr = v !== void 0 ? `<span style="color:var(--text-color-zenth-subtle)">${escapeHtml(valueFormat(v))}</span>` : "";
+          const valueStr = v !== void 0 ? `<span style="color:var(--text-color-aether-subtle)">${escapeHtml(valueFormat(v))}</span>` : "";
           return `<div style="display:flex;flex-direction:column;gap:2px;">${nameStr}${valueStr}</div>`;
         }
       } : void 0,
@@ -12590,12 +12590,12 @@ function ChoroplethMapRoot({
       tooltip: showTooltip ? {
         trigger: "item",
         triggerOn: "mousemove",
-        backgroundColor: "var(--color-zenth-base)",
-        borderColor: "var(--color-zenth-line)",
+        backgroundColor: "var(--color-aether-base)",
+        borderColor: "var(--color-aether-line)",
         borderWidth: 1,
         padding: 8,
         textStyle: {
-          color: "var(--text-color-zenth-default)",
+          color: "var(--text-color-aether-default)",
           fontSize: 13
         },
         extraCssText: "border-radius: 0.5rem;",
@@ -12608,7 +12608,7 @@ function ChoroplethMapRoot({
             return tooltipFormatter(row);
           const v = typeof p.value === "number" && !Number.isNaN(p.value) ? p.value : void 0;
           const nameStr = p.name ? `<strong>${escapeHtml(p.name)}</strong>` : "";
-          const valueStr = v !== void 0 ? `<span style="color:var(--text-color-zenth-subtle)">${escapeHtml(valueFormat(v))}</span>` : "";
+          const valueStr = v !== void 0 ? `<span style="color:var(--text-color-aether-subtle)">${escapeHtml(valueFormat(v))}</span>` : "";
           return `<div style="display:flex;flex-direction:column;gap:2px;">${nameStr}${valueStr}</div>`;
         }
       } : void 0,
@@ -12795,7 +12795,7 @@ var GlobeMap = forwardRef31(
   function GlobeMap2({
     landColor,
     landHatchSpacing = 10,
-    oceanColor = "var(--color-zenth-base)",
+    oceanColor = "var(--color-aether-base)",
     markers = [],
     markerColor,
     markerRadius = 7,
@@ -13073,7 +13073,7 @@ var GlobeMap = forwardRef31(
                   {
                     d: spherePath,
                     fill: oceanColor,
-                    className: "stroke-zenth-line",
+                    className: "stroke-aether-line",
                     strokeWidth: 1.5
                   }
                 ),
@@ -13082,7 +13082,7 @@ var GlobeMap = forwardRef31(
                   {
                     d: graticulePath,
                     fill: "none",
-                    className: "stroke-zenth-line",
+                    className: "stroke-aether-line",
                     strokeWidth: 0.75
                   }
                 ) : null,
@@ -13106,7 +13106,7 @@ var GlobeMap = forwardRef31(
                     "data-globe-outline": "",
                     d: spherePath,
                     fill: "none",
-                    className: "pointer-events-none stroke-zenth-line",
+                    className: "pointer-events-none stroke-aether-line",
                     strokeWidth: 2
                   }
                 ),
@@ -13145,7 +13145,7 @@ var GlobeMap = forwardRef31(
                       ),
                       fill: marker.color ?? resolvedMarkerColor,
                       opacity: edgeOpacity,
-                      className: "stroke-zenth-base transition-opacity outline-none",
+                      className: "stroke-aether-base transition-opacity outline-none",
                       strokeWidth: 2,
                       "data-globe-marker": "",
                       "data-globe-marker-interactive": isInteractive,
@@ -13198,11 +13198,11 @@ var GlobeMap = forwardRef31(
             "div",
             {
               role: "tooltip",
-              className: "pointer-events-none absolute z-10 flex -translate-x-1/2 -translate-y-full flex-col gap-0.5 rounded-lg border border-zenth-line bg-zenth-base px-2 py-1.5 text-xs text-zenth-default shadow-lg",
+              className: "pointer-events-none absolute z-10 flex -translate-x-1/2 -translate-y-full flex-col gap-0.5 rounded-lg border border-aether-line bg-aether-base px-2 py-1.5 text-xs text-aether-default shadow-lg",
               style: { left: tooltip.x, top: tooltip.y - 8 },
               children: [
                 /* @__PURE__ */ jsx63("strong", { children: tooltip.name }),
-                /* @__PURE__ */ jsx63("span", { className: "text-zenth-subtle", children: tooltip.detail })
+                /* @__PURE__ */ jsx63("span", { className: "text-aether-subtle", children: tooltip.detail })
               ]
             }
           ) : null
@@ -13308,8 +13308,8 @@ function Content2({
           className: (state) => cn(
             "flex flex-col",
             "max-h-[min(var(--available-height),24rem)] max-w-(--available-width) min-w-(--anchor-width) py-1.5",
-            "bg-zenth-control text-zenth-default",
-            "rounded-lg shadow-lg ring ring-zenth-line",
+            "bg-aether-control text-aether-default",
+            "rounded-lg shadow-lg ring ring-aether-line",
             state.empty && "hidden",
             className
           ),
@@ -13342,12 +13342,12 @@ function Item3({
   return /* @__PURE__ */ jsxs39(
     AutocompleteBase.Item,
     {
-      "data-zenth-component": "Autocomplete",
-      "data-zenth-part": "item",
+      "data-aether-component": "Autocomplete",
+      "data-aether-part": "item",
       ...props,
       className: cn(
         "group mx-1.5 grid cursor-pointer grid-cols-[1fr_16px] gap-2 rounded px-2 py-1.5 text-base",
-        "data-highlighted:bg-zenth-tint data-selected:font-medium",
+        "data-highlighted:bg-aether-tint data-selected:font-medium",
         className
       ),
       children: [
@@ -13363,7 +13363,7 @@ function GroupLabel4(props) {
     {
       ...props,
       className: cn(
-        "mx-1.5 px-2 py-1.5 text-sm text-zenth-strong",
+        "mx-1.5 px-2 py-1.5 text-sm text-aether-strong",
         props.className
       )
     }
@@ -13374,7 +13374,7 @@ function Group4(props) {
     AutocompleteBase.Group,
     {
       ...props,
-      className: "mt-2 border-t border-zenth-line pt-2 first:mt-0 first:border-t-0 first:pt-0"
+      className: "mt-2 border-t border-aether-line pt-2 first:mt-0 first:border-t-0 first:pt-0"
     }
   );
 }
@@ -13383,7 +13383,7 @@ function Separator3(props) {
     AutocompleteBase.Separator,
     {
       ...props,
-      className: cn("mx-0 my-1 h-px bg-zenth-line", props.className)
+      className: cn("mx-0 my-1 h-px bg-aether-line", props.className)
     }
   );
 }
@@ -13770,9 +13770,9 @@ function SidebarProvider({
         ...style
       },
       className: cn(
-        "group/sidebar-wrapper relative isolate flex w-full [--sidebar-active-bg:var(--color-zenth-tint)] [--sidebar-bg:var(--color-zenth-base)]",
+        "group/sidebar-wrapper relative isolate flex w-full [--sidebar-active-bg:var(--color-aether-tint)] [--sidebar-bg:var(--color-aether-base)]",
         !contained && !isMobile && "min-h-svh",
-        "has-data-[variant=inset]:bg-zenth-recessed",
+        "has-data-[variant=inset]:bg-aether-recessed",
         isResizing && "select-none",
         className
       ),
@@ -13896,9 +13896,9 @@ var SidebarRoot = forwardRef32(
             maxWidth: "var(--sidebar-width)"
           },
           className: cn(
-            "relative flex h-full shrink-0 grow-0 flex-col overflow-hidden bg-(--sidebar-bg) text-zenth-default",
-            variant === "sidebar" && (side === "left" ? "border-r border-zenth-line" : "border-l border-zenth-line"),
-            variant === "floating" && "m-2 rounded-lg border border-zenth-line shadow-lg",
+            "relative flex h-full shrink-0 grow-0 flex-col overflow-hidden bg-(--sidebar-bg) text-aether-default",
+            variant === "sidebar" && (side === "left" ? "border-r border-aether-line" : "border-l border-aether-line"),
+            variant === "floating" && "m-2 rounded-lg border border-aether-line shadow-lg",
             className
           ),
           ...props,
@@ -13913,7 +13913,7 @@ var SidebarRoot = forwardRef32(
           {
             "data-sidebar-backdrop": "",
             className: cn(
-              contained ? "absolute inset-0 z-40 bg-zenth-recessed" : "fixed inset-0 z-40 bg-zenth-recessed",
+              contained ? "absolute inset-0 z-40 bg-aether-recessed" : "fixed inset-0 z-40 bg-aether-recessed",
               "transition-opacity duration-(--sidebar-animation-duration) ease-(--sidebar-easing)",
               "motion-reduce:transition-none",
               openMobile && !fullScreenOnMobile ? "opacity-80" : "pointer-events-none opacity-0"
@@ -13945,9 +13945,9 @@ var SidebarRoot = forwardRef32(
               "group/sidebar inset-y-0 z-50 flex flex-col overflow-hidden",
               contained ? "absolute" : "fixed",
               fullScreenOnMobile ? "w-full" : "w-(--sidebar-width)",
-              "bg-(--sidebar-bg) text-zenth-default",
+              "bg-(--sidebar-bg) text-aether-default",
               // No border when full-screen — there is no adjacent content to divide.
-              !fullScreenOnMobile && "border-r border-zenth-line",
+              !fullScreenOnMobile && "border-r border-aether-line",
               "transition-transform duration-(--sidebar-animation-duration) ease-(--sidebar-easing)",
               "motion-reduce:transition-none",
               side === "left" && "left-0",
@@ -13967,7 +13967,7 @@ var SidebarRoot = forwardRef32(
     const railWidth = open ? expandedWidth : collapsedWidth;
     const contentExpanded = open || isPeeking;
     const contentWidth = contentExpanded ? expandedWidth : collapsedWidth;
-    const borderClasses = variant === "sidebar" ? side === "left" ? "border-r border-zenth-line" : "border-l border-zenth-line" : variant === "floating" ? "border border-zenth-line" : "";
+    const borderClasses = variant === "sidebar" ? side === "left" ? "border-r border-aether-line" : "border-l border-aether-line" : variant === "floating" ? "border border-aether-line" : "";
     return /* @__PURE__ */ jsx65(
       "aside",
       {
@@ -14005,7 +14005,7 @@ var SidebarRoot = forwardRef32(
               className: cn(
                 "flex h-full flex-col",
                 "min-w-0 overflow-hidden whitespace-nowrap",
-                "bg-(--sidebar-bg) text-zenth-default",
+                "bg-(--sidebar-bg) text-aether-default",
                 borderClasses,
                 "transition-[width] duration-(--sidebar-animation-duration) ease-(--sidebar-easing)",
                 "motion-reduce:transition-none",
@@ -14048,7 +14048,7 @@ var SidebarHeader = forwardRef32(({ className, ...props }, ref) => /* @__PURE__ 
     ref,
     "data-sidebar": "header",
     className: cn(
-      "flex h-[58px] shrink-0 items-center gap-1 border-b border-zenth-line",
+      "flex h-[58px] shrink-0 items-center gap-1 border-b border-aether-line",
       "overflow-hidden px-3",
       className
     ),
@@ -14077,7 +14077,7 @@ var SidebarContent = forwardRef32(({ className, children, ...props }, ref) => {
               // Hide the native scrollbar with Kumo's CSS rather than relying on
               // the <style> Base UI adds to <head>, which head-swapping client
               // routers and strict CSPs can drop.
-              "zenth-no-scrollbar",
+              "aether-no-scrollbar",
               // Scroll fade via CSS mask driven by Base UI overflow CSS variables
               "[mask-image:linear-gradient(to_bottom,transparent_0,black_min(24px,var(--scroll-area-overflow-y-start,24px)),black_calc(100%-min(24px,var(--scroll-area-overflow-y-end,24px))),transparent_100%)]"
             ),
@@ -14094,7 +14094,7 @@ var SidebarContent = forwardRef32(({ className, children, ...props }, ref) => {
               "data-[hovering]:opacity-100 data-[scrolling]:opacity-100",
               "group-data-[state=collapsed]/sidebar:hidden"
             ),
-            children: /* @__PURE__ */ jsx65(ScrollAreaBase.Thumb, { className: "flex-1 rounded-full bg-zenth-line" })
+            children: /* @__PURE__ */ jsx65(ScrollAreaBase.Thumb, { className: "flex-1 rounded-full bg-aether-line" })
           }
         )
       ]
@@ -14108,7 +14108,7 @@ var SidebarFooter = forwardRef32(({ className, ...props }, ref) => /* @__PURE__ 
     ref,
     "data-sidebar": "footer",
     className: cn(
-      "flex h-12 shrink-0 items-center gap-4 overflow-hidden border-t border-zenth-line whitespace-nowrap",
+      "flex h-12 shrink-0 items-center gap-4 overflow-hidden border-t border-aether-line whitespace-nowrap",
       "px-[11px] group-not-data-[state=collapsed]/sidebar:px-4",
       "bg-(--sidebar-bg)",
       "w-(--sidebar-width)",
@@ -14116,7 +14116,7 @@ var SidebarFooter = forwardRef32(({ className, ...props }, ref) => /* @__PURE__ 
       "motion-reduce:transition-none",
       "sticky bottom-0",
       "bg-clip-padding group-data-[state=collapsed]/sidebar:w-(--sidebar-width-icon)",
-      "group-data-[state=collapsed]/sidebar:border-r group-data-[state=collapsed]/sidebar:border-zenth-line",
+      "group-data-[state=collapsed]/sidebar:border-r group-data-[state=collapsed]/sidebar:border-aether-line",
       className
     ),
     ...props
@@ -14187,7 +14187,7 @@ var SidebarGroupLabel = forwardRef32(({ className, children, ...props }, ref) =>
       // Mobile: no collapse animation — sidebar is always expanded
       "group-data-[mobile=true]/sidebar:transition-none",
       // Collapsed: spacer with divider line between icon groups
-      "my-3 grid-rows-[0fr] border-b border-zenth-line",
+      "my-3 grid-rows-[0fr] border-b border-aether-line",
       // First group: no spacer or divider needed
       "[[data-sidebar=group]:first-child_&]:my-0 [[data-sidebar=group]:first-child_&]:border-transparent",
       // Expanded: reveal the label text
@@ -14201,7 +14201,7 @@ var SidebarGroupLabel = forwardRef32(({ className, children, ...props }, ref) =>
       "div",
       {
         className: cn(
-          "mt-4 mb-2 truncate px-3 text-sm font-medium text-zenth-subtle",
+          "mt-4 mb-2 truncate px-3 text-sm font-medium text-aether-subtle",
           // First group: less top margin
           "[[data-sidebar=group]:first-child_&]:mt-2"
         ),
@@ -14342,7 +14342,7 @@ var SidebarMenuButton = forwardRef32(
       // Sizing
       size === "base" && "min-h-8.5 px-3 py-0 text-sm font-medium",
       size === "sm" && "min-h-7 px-2 py-0 text-sm",
-      "text-zenth-default",
+      "text-aether-default",
       "transition-[color,box-shadow,outline] duration-(--sidebar-animation-duration)",
       !active && "hover:bg-(--sidebar-active-bg)",
       // Active state
@@ -14350,7 +14350,7 @@ var SidebarMenuButton = forwardRef32(
       // When a child sub-button is active, don't show active styling on the parent trigger
       "has-[[data-active]]:bg-transparent has-[[data-active]]:hover:bg-(--sidebar-active-bg)",
       // Focus
-      "focus:outline-hidden focus-visible:bg-(--sidebar-active-bg) focus-visible:text-zenth-strong",
+      "focus:outline-hidden focus-visible:bg-(--sidebar-active-bg) focus-visible:text-aether-strong",
       className
     );
     let button;
@@ -14368,8 +14368,8 @@ var SidebarMenuButton = forwardRef32(
           "data-active": active || void 0,
           "data-sidebar": "menu-button",
           "data-sidebar-item-id": itemIdOnButton,
-          "data-zenth-component": "Sidebar",
-          "data-zenth-part": "menu-button-link",
+          "data-aether-component": "Sidebar",
+          "data-aether-part": "menu-button-link",
           "data-size": size,
           children: content
         }
@@ -14384,8 +14384,8 @@ var SidebarMenuButton = forwardRef32(
           "data-active": active || void 0,
           "data-sidebar": "menu-button",
           "data-sidebar-item-id": itemIdOnButton,
-          "data-zenth-component": "Sidebar",
-          "data-zenth-part": "menu-button",
+          "data-aether-component": "Sidebar",
+          "data-aether-part": "menu-button",
           "data-size": size,
           ...props,
           children: content
@@ -14426,8 +14426,8 @@ var SidebarMenuBadge = forwardRef32(({ className, ...props }, ref) => /* @__PURE
     ref,
     "data-sidebar": "menu-badge",
     className: cn(
-      "inline-flex shrink-0 items-center rounded-full border border-dashed border-zenth-line",
-      "px-1.5 py-0.5 text-[11px]/none font-medium text-zenth-strong select-none",
+      "inline-flex shrink-0 items-center rounded-full border border-dashed border-aether-line",
+      "px-1.5 py-0.5 text-[11px]/none font-medium text-aether-strong select-none",
       // Hidden when collapsed
       "group-data-[state=collapsed]/sidebar:hidden",
       className
@@ -14451,7 +14451,7 @@ var SidebarMenuSub = forwardRef32(({ className, children, ...props }, ref) => /*
         "li",
         {
           "aria-hidden": "true",
-          className: "pointer-events-none absolute inset-y-px left-[19px] z-10 block w-px bg-zenth-line"
+          className: "pointer-events-none absolute inset-y-px left-[19px] z-10 block w-px bg-aether-line"
         }
       ),
       children
@@ -14476,10 +14476,10 @@ var SidebarMenuSubButton = forwardRef32(({ className, active = false, href, targ
   const buttonClasses = cn(
     "group/menu-button relative flex min-h-8.5 w-full min-w-0 cursor-pointer items-center gap-2 rounded-lg px-3 py-0 text-sm font-medium outline-none",
     "before:absolute before:inset-x-0 before:-inset-y-px",
-    "text-zenth-default transition-[color] duration-150",
+    "text-aether-default transition-[color] duration-150",
     !active && "hover:bg-(--sidebar-active-bg)",
     active && "bg-(--sidebar-active-bg)",
-    "focus:outline-hidden focus-visible:bg-(--sidebar-active-bg) focus-visible:text-zenth-strong",
+    "focus:outline-hidden focus-visible:bg-(--sidebar-active-bg) focus-visible:text-aether-strong",
     className
   );
   const content = /* @__PURE__ */ jsx65("span", { className: "flex min-w-0 flex-1 items-center gap-2 overflow-hidden text-left", children: React12.Children.map(
@@ -14499,8 +14499,8 @@ var SidebarMenuSubButton = forwardRef32(({ className, active = false, href, targ
         target,
         "data-active": active || void 0,
         "data-sidebar": "menu-sub-button",
-        "data-zenth-component": "Sidebar",
-        "data-zenth-part": "menu-sub-button-link",
+        "data-aether-component": "Sidebar",
+        "data-aether-part": "menu-sub-button-link",
         children: content
       }
     );
@@ -14513,8 +14513,8 @@ var SidebarMenuSubButton = forwardRef32(({ className, active = false, href, targ
         className: buttonClasses,
         "data-active": active || void 0,
         "data-sidebar": "menu-sub-button",
-        "data-zenth-component": "Sidebar",
-        "data-zenth-part": "menu-sub-button",
+        "data-aether-component": "Sidebar",
+        "data-aether-part": "menu-sub-button",
         ...props,
         children: content
       }
@@ -14533,7 +14533,7 @@ var SidebarSeparator = forwardRef32(({ className, ...props }, ref) => /* @__PURE
     "data-sidebar": "separator",
     className: cn("my-3 px-2", className),
     ...props,
-    children: /* @__PURE__ */ jsx65("div", { className: "border-b border-zenth-line" })
+    children: /* @__PURE__ */ jsx65("div", { className: "border-b border-aether-line" })
   }
 ));
 SidebarSeparator.displayName = "Sidebar.Separator";
@@ -14577,14 +14577,14 @@ var SidebarTrigger = forwardRef32(({ className, children, onClick, ...props }, r
       ref,
       type: "button",
       "data-sidebar": "trigger",
-      "data-zenth-component": "Sidebar",
-      "data-zenth-part": "trigger",
+      "data-aether-component": "Sidebar",
+      "data-aether-part": "trigger",
       "aria-expanded": open,
       "aria-label": open ? "Collapse sidebar" : "Expand sidebar",
       className: cn(
         "flex size-8.5 shrink-0 cursor-pointer items-center justify-center rounded-lg",
-        "text-zenth-subtle hover:bg-(--sidebar-active-bg) hover:text-zenth-default",
-        "focus:outline-hidden focus-visible:ring-2 focus-visible:ring-zenth-brand focus-visible:ring-inset",
+        "text-aether-subtle hover:bg-(--sidebar-active-bg) hover:text-aether-default",
+        "focus:outline-hidden focus-visible:ring-2 focus-visible:ring-aether-brand focus-visible:ring-inset",
         className
       ),
       onClick: (e) => {
@@ -14607,8 +14607,8 @@ var SidebarClose = forwardRef32(({ className, onClick, ...props }, ref) => {
       shape: "square",
       size: "sm",
       "data-sidebar": "close",
-      "data-zenth-component": "Sidebar",
-      "data-zenth-part": "close",
+      "data-aether-component": "Sidebar",
+      "data-aether-part": "close",
       "aria-label": "Close navigation",
       className: cn("shrink-0", className),
       onClick: (e) => {
@@ -14629,14 +14629,14 @@ var SidebarRail = forwardRef32(({ className, ...props }, ref) => {
       ref,
       type: "button",
       "data-sidebar": "rail",
-      "data-zenth-component": "Sidebar",
-      "data-zenth-part": "rail",
+      "data-aether-component": "Sidebar",
+      "data-aether-part": "rail",
       "aria-label": "Toggle sidebar",
       tabIndex: -1,
       className: cn(
         "absolute inset-y-0 z-1 hidden w-4 -translate-x-1/2 cursor-pointer transition-all",
         "after:absolute after:inset-y-0 after:left-1/2 after:w-0.5",
-        "hover:after:bg-zenth-brand/20",
+        "hover:after:bg-aether-brand/20",
         "group-data-[side=left]/sidebar-wrapper:right-0",
         "group-data-[side=right]/sidebar-wrapper:left-0",
         "sm:flex",
@@ -14746,7 +14746,7 @@ var SidebarResizeHandle = forwardRef32(({ className, ...props }, ref) => {
         "absolute inset-y-0 z-2 hidden w-3 cursor-col-resize sm:block",
         "after:absolute after:inset-y-0 after:w-0.5",
         "after:bg-transparent after:transition-colors",
-        "hover:after:bg-zenth-hairline focus-visible:after:bg-zenth-hairline active:after:bg-zenth-hairline",
+        "hover:after:bg-aether-hairline focus-visible:after:bg-aether-hairline active:after:bg-aether-hairline",
         "focus:outline-hidden",
         side === "left" && "right-0 after:right-0",
         side === "right" && "left-0 after:left-0",
@@ -15077,11 +15077,11 @@ import { jsx as jsx66, jsxs as jsxs41 } from "react/jsx-runtime";
 var KUMO_TABLE_OF_CONTENTS_VARIANTS = {
   state: {
     default: {
-      classes: "text-zenth-subtle hover:border-zenth-line hover:text-zenth-default hover:font-medium",
+      classes: "text-aether-subtle hover:border-aether-line hover:text-aether-default hover:font-medium",
       description: "Inactive section link"
     },
     active: {
-      classes: "border-zenth-brand font-medium text-zenth-default",
+      classes: "border-aether-brand font-medium text-aether-default",
       description: "Currently visible / active section"
     }
   }
@@ -15098,7 +15098,7 @@ var TableOfContentsTitle = forwardRef33(({ className, ...props }, ref) => /* @__
   {
     ref,
     className: cn(
-      "mb-3 text-xs font-semibold tracking-wide text-zenth-subtle uppercase",
+      "mb-3 text-xs font-semibold tracking-wide text-aether-subtle uppercase",
       className
     ),
     ...props
@@ -15109,7 +15109,7 @@ var TableOfContentsList = forwardRef33(({ className, ...props }, ref) => /* @__P
   {
     ref,
     className: cn(
-      "flex flex-col gap-2 border-l-2 border-zenth-hairline",
+      "flex flex-col gap-2 border-l-2 border-aether-hairline",
       className
     ),
     ...props
@@ -15122,8 +15122,8 @@ var TableOfContentsItem = forwardRef33(({ active = false, className, children, r
   const sharedProps = {
     ref,
     "aria-current": active ? "true" : void 0,
-    "data-zenth-component": "TableOfContents",
-    "data-zenth-part": "item",
+    "data-aether-component": "TableOfContents",
+    "data-aether-part": "item",
     className: combinedClassName,
     children: innerContent,
     ...props
@@ -15133,7 +15133,7 @@ var TableOfContentsItem = forwardRef33(({ active = false, className, children, r
   }
   return /* @__PURE__ */ jsx66("li", { className: "-ml-0.5", children: /* @__PURE__ */ jsx66("a", { ...sharedProps }) });
 });
-var NESTED_UL_CLASSES = "flex flex-col gap-2 border-l-2 border-zenth-hairline [&>li>a]:pl-7 [&>li>button]:pl-7";
+var NESTED_UL_CLASSES = "flex flex-col gap-2 border-l-2 border-aether-hairline [&>li>a]:pl-7 [&>li>button]:pl-7";
 var TableOfContentsGroup = forwardRef33(
   ({ label, href, active = false, className, children, onClick, ...props }, ref) => {
     if (href) {
@@ -15151,8 +15151,8 @@ var TableOfContentsGroup = forwardRef33(
                 href,
                 onClick,
                 "aria-current": active ? "true" : void 0,
-                "data-zenth-component": "TableOfContents",
-                "data-zenth-part": "group-link",
+                "data-aether-component": "TableOfContents",
+                "data-aether-part": "group-link",
                 className: cn(ITEM_BASE, stateClasses),
                 children: /* @__PURE__ */ jsx66("span", { className: "block min-w-0 leading-5", children: label })
               }
@@ -15169,7 +15169,7 @@ var TableOfContentsGroup = forwardRef33(
         className: cn("-ml-0.5 flex flex-col gap-2", className),
         ...props,
         children: [
-          /* @__PURE__ */ jsx66("p", { className: "py-0.5 pl-4 text-sm leading-5 font-medium text-zenth-subtle", children: label }),
+          /* @__PURE__ */ jsx66("p", { className: "py-0.5 pl-4 text-sm leading-5 font-medium text-aether-subtle", children: label }),
           /* @__PURE__ */ jsx66("ul", { className: cn(NESTED_UL_CLASSES), children })
         ]
       }
@@ -15311,7 +15311,7 @@ var ButtonGroup = forwardRef34(
         ...props,
         ref,
         role: "group",
-        "data-zenth-component": "ButtonGroup",
+        "data-aether-component": "ButtonGroup",
         className: cn(KUMO_BUTTON_GROUP_STYLING.baseClasses, className),
         children
       }
@@ -15440,7 +15440,7 @@ var TagInput = forwardRef35(
     const fieldError = normalizeFieldError(error) ?? normalizeFieldError(message);
     const inputVariant = variant ?? (fieldError ? "error" : "default");
     const chipClassName = cn(
-      "flex w-fit max-w-full shrink-0 items-center gap-2.5 rounded-sm bg-zenth-overlay ring-1 ring-zenth-hairline",
+      "flex w-fit max-w-full shrink-0 items-center gap-2.5 rounded-sm bg-aether-overlay ring-1 ring-aether-hairline",
       "h-6 py-0 pr-[3px] pl-2 text-sm"
     );
     const input = (controlProps) => /* @__PURE__ */ jsx68(
@@ -15490,7 +15490,7 @@ var TagInput = forwardRef35(
           className
         ),
         children: [
-          values.map((item) => /* @__PURE__ */ jsxs42("span", { className: cn(chipClassName, "text-zenth-default"), children: [
+          values.map((item) => /* @__PURE__ */ jsxs42("span", { className: cn(chipClassName, "text-aether-default"), children: [
             /* @__PURE__ */ jsx68("span", { className: "truncate", children: item }),
             /* @__PURE__ */ jsx68(
               Button,
@@ -15701,7 +15701,7 @@ function LayerDialogContent({
       {
         forceRender: true,
         "data-layer-dialog-backdrop": true,
-        className: "fixed inset-0 bg-zenth-recessed opacity-80 transition-opacity duration-[450ms] ease-[cubic-bezier(0.32,0.72,0,1)] data-[ending-style]:opacity-0 data-[ending-style]:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-[starting-style]:opacity-0 data-[swiping]:duration-0 motion-reduce:transition-none sm:duration-200 sm:data-[ending-style]:duration-200"
+        className: "fixed inset-0 bg-aether-recessed opacity-80 transition-opacity duration-[450ms] ease-[cubic-bezier(0.32,0.72,0,1)] data-[ending-style]:opacity-0 data-[ending-style]:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-[starting-style]:opacity-0 data-[swiping]:duration-0 motion-reduce:transition-none sm:duration-200 sm:data-[ending-style]:duration-200"
       }
     ),
     /* @__PURE__ */ jsx69(
@@ -15720,8 +15720,8 @@ function LayerDialogContent({
               "fixed inset-x-0 bottom-0 flex max-h-[85dvh] min-h-0 w-full max-w-none [transform:translate3d(0,var(--drawer-swipe-movement-y,0px),0)] transform-gpu overflow-visible transition-[transform,opacity] duration-[450ms] ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform outline-none data-[ending-style]:[transform:translate3d(0,100%,0)] data-[ending-style]:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-[starting-style]:[transform:translate3d(0,100%,0)] data-[swiping]:duration-0 data-[swiping]:select-none motion-reduce:transition-none sm:static sm:max-h-full sm:[transform:translate3d(0,0,0)] sm:duration-200 sm:data-[ending-style]:[transform:translate3d(0,8px,0)] sm:data-[ending-style]:opacity-0 sm:data-[ending-style]:duration-200 sm:data-[starting-style]:[transform:translate3d(0,8px,0)] sm:data-[starting-style]:opacity-0",
               sizeConfig.classes
             ),
-            children: /* @__PURE__ */ jsxs43(LayerCard2, { className: "flex max-h-[85dvh] min-h-0 w-full flex-col overflow-hidden rounded-none bg-zenth-elevated p-1.5 shadow-[0_20px_25px_-5px_rgb(0_0_0/0.03),0_8px_10px_-6px_rgb(0_0_0/0.03)] max-sm:border-t max-sm:border-zenth-hairline max-sm:shadow-xs max-sm:ring-0 sm:max-h-full sm:rounded-xl", children: [
-              !isDesktop && !isAlert && /* @__PURE__ */ jsx69("div", { "aria-hidden": true, className: "flex justify-center pt-1.5 pb-3", children: /* @__PURE__ */ jsx69("div", { className: "h-1 w-10 rounded-full bg-zenth-fill" }) }),
+            children: /* @__PURE__ */ jsxs43(LayerCard2, { className: "flex max-h-[85dvh] min-h-0 w-full flex-col overflow-hidden rounded-none bg-aether-elevated p-1.5 shadow-[0_20px_25px_-5px_rgb(0_0_0/0.03),0_8px_10px_-6px_rgb(0_0_0/0.03)] max-sm:border-t max-sm:border-aether-hairline max-sm:shadow-xs max-sm:ring-0 sm:max-h-full sm:rounded-xl", children: [
+              !isDesktop && !isAlert && /* @__PURE__ */ jsx69("div", { "aria-hidden": true, className: "flex justify-center pt-1.5 pb-3", children: /* @__PURE__ */ jsx69("div", { className: "h-1 w-10 rounded-full bg-aether-fill" }) }),
               /* @__PURE__ */ jsxs43(DrawerBase.Content, { className: "flex min-h-0 flex-col overflow-visible", children: [
                 /* @__PURE__ */ jsx69(BodySlotsContext.Provider, { value: bodySlots, children: body.element }),
                 isDesktop && actions.element
@@ -15777,7 +15777,7 @@ function LayerDialogBody({ children }) {
   };
   const content = description ? children : /* @__PURE__ */ jsx69(DrawerBase.Description, { render: /* @__PURE__ */ jsx69("div", {}), children });
   return /* @__PURE__ */ jsxs43(LayerCard2.Primary, { className: "min-h-0 flex-1 gap-0 p-0", children: [
-    /* @__PURE__ */ jsxs43("div", { className: "z-10 flex shrink-0 items-start justify-between gap-4 rounded-t-lg bg-zenth-base px-4 py-4 sm:px-4.5", children: [
+    /* @__PURE__ */ jsxs43("div", { className: "z-10 flex shrink-0 items-start justify-between gap-4 rounded-t-lg bg-aether-base px-4 py-4 sm:px-4.5", children: [
       /* @__PURE__ */ jsxs43("div", { className: "flex min-w-0 flex-col", children: [
         title,
         description && // grid-template-rows 1fr -> 0fr animates an auto-height row, which
@@ -15801,7 +15801,7 @@ function LayerDialogBody({ children }) {
       /* @__PURE__ */ jsx69(
         ScrollAreaBase2.Viewport,
         {
-          className: "zenth-no-scrollbar min-h-0 flex-1 overscroll-none [mask-image:linear-gradient(to_bottom,transparent_0,black_min(24px,var(--scroll-area-overflow-y-start,0px)),black_calc(100%-min(24px,var(--scroll-area-overflow-y-end,24px))),transparent_100%)]",
+          className: "aether-no-scrollbar min-h-0 flex-1 overscroll-none [mask-image:linear-gradient(to_bottom,transparent_0,black_min(24px,var(--scroll-area-overflow-y-start,0px)),black_calc(100%-min(24px,var(--scroll-area-overflow-y-end,24px))),transparent_100%)]",
           onScroll: handleScroll,
           children: isDesktop ? /* @__PURE__ */ jsx69(ScrollAreaBase2.Content, { className: "px-4.5 pt-0.5 pb-4.5", children: content }) : /* @__PURE__ */ jsx69(ScrollAreaBase2.Content, { className: "px-4 pt-0.5 pb-4", children: content })
         }
@@ -15812,11 +15812,11 @@ function LayerDialogBody({ children }) {
           keepMounted: true,
           orientation: "vertical",
           className: "my-1.5 mr-0.5 hidden w-2 p-px opacity-0 transition-opacity data-[has-overflow-y]:block data-[hovering]:opacity-100 data-[scrolling]:opacity-100",
-          children: /* @__PURE__ */ jsx69(ScrollAreaBase2.Thumb, { className: "w-full rounded-full bg-zenth-contrast opacity-10 transition-opacity hover:opacity-20 active:opacity-30" })
+          children: /* @__PURE__ */ jsx69(ScrollAreaBase2.Thumb, { className: "w-full rounded-full bg-aether-contrast opacity-10 transition-opacity hover:opacity-20 active:opacity-30" })
         }
       )
     ] }),
-    !isDesktop && actions && /* @__PURE__ */ jsx69("div", { className: "shrink-0 border-t border-zenth-hairline p-4", children: actions })
+    !isDesktop && actions && /* @__PURE__ */ jsx69("div", { className: "shrink-0 border-t border-aether-hairline p-4", children: actions })
   ] });
 }
 LayerDialogBody.displayName = "LayerDialog.Body";
@@ -15825,7 +15825,7 @@ var LayerDialogSeparator = forwardRef36(({ className, ...props }, ref) => /* @__
   {
     ref,
     className: cn(
-      "-mx-4 my-4 h-px border-0 bg-zenth-hairline sm:-mx-4.5",
+      "-mx-4 my-4 h-px border-0 bg-aether-hairline sm:-mx-4.5",
       className
     ),
     ...props
@@ -15934,7 +15934,7 @@ function LayerDialogDismiss({
     Button,
     {
       ...closeProps,
-      className: "hover:bg-zenth-fill/50",
+      className: "hover:bg-aether-fill/50",
       disabled,
       variant: isDesktop ? "ghost" : "secondary",
       children: label
@@ -15977,7 +15977,7 @@ function sliderVariants({
   size = KUMO_SLIDER_DEFAULT_VARIANTS.size
 } = {}) {
   return cn(
-    "bg-zenth-recessed p-[3px] ring ring-zenth-line",
+    "bg-aether-recessed p-[3px] ring ring-aether-line",
     KUMO_SLIDER_VARIANTS.size[size].classes
   );
 }
@@ -16025,7 +16025,7 @@ function Slider({
         label ? /* @__PURE__ */ jsx70(
           BaseSlider.Label,
           {
-            className: cn("font-medium text-zenth-default", textSize),
+            className: cn("font-medium text-aether-default", textSize),
             children: label
           }
         ) : null,
@@ -16038,7 +16038,7 @@ function Slider({
                 // stretches it over the whole thumb, so it fills the track at
                 // either end of the range. `box-content` is forced because global
                 // `* { box-sizing: border-box }` resets would otherwise win.
-                "box-content! bg-zenth-overlay pr-2 shadow-sm ring ring-zenth-line",
+                "box-content! bg-aether-overlay pr-2 shadow-sm ring ring-aether-line",
                 isRange && "-ml-2 pl-2",
                 innerRadius
               )
@@ -16050,7 +16050,7 @@ function Slider({
               index: isRange ? index : void 0,
               getAriaLabel,
               className: cn(
-                "group h-full w-4 cursor-grab outline-none has-focus-visible:ring-2 has-focus-visible:ring-zenth-focus has-focus-visible:outline-hidden data-disabled:cursor-not-allowed data-dragging:cursor-grabbing",
+                "group h-full w-4 cursor-grab outline-none has-focus-visible:ring-2 has-focus-visible:ring-aether-focus has-focus-visible:outline-hidden data-disabled:cursor-not-allowed data-dragging:cursor-grabbing",
                 innerRadius
               ),
               children: [
@@ -16058,7 +16058,7 @@ function Slider({
                   "span",
                   {
                     "aria-hidden": true,
-                    className: "absolute top-1/2 left-1/2 h-1/2 w-0.5 -translate-1/2 rounded-full bg-zenth-contrast/25"
+                    className: "absolute top-1/2 left-1/2 h-1/2 w-0.5 -translate-1/2 rounded-full bg-aether-contrast/25"
                   }
                 ),
                 /* @__PURE__ */ jsx70(
@@ -16068,7 +16068,7 @@ function Slider({
                     className: cn(
                       // The 8px gap plus the control's 3px padding, so the badge lines up
                       // with the min and max labels below the control.
-                      "absolute top-full left-1/2 mt-[11px] -translate-x-1/2 rounded bg-zenth-contrast px-1.5 font-medium whitespace-nowrap text-zenth-inverse tabular-nums group-data-disabled:bg-zenth-fill group-data-disabled:text-zenth-default",
+                      "absolute top-full left-1/2 mt-[11px] -translate-x-1/2 rounded bg-aether-contrast px-1.5 font-medium whitespace-nowrap text-aether-inverse tabular-nums group-data-disabled:bg-aether-fill group-data-disabled:text-aether-default",
                       textSize
                     ),
                     children: /* @__PURE__ */ jsx70(BaseSlider.Value, { children: (formattedValues) => formattedValues[index] })
@@ -16084,7 +16084,7 @@ function Slider({
           {
             "aria-hidden": true,
             className: cn(
-              "flex justify-between text-zenth-subtle tabular-nums",
+              "flex justify-between text-aether-subtle tabular-nums",
               textSize
             ),
             children: [
@@ -16173,8 +16173,8 @@ export {
   KUMO_TABLE_OF_CONTENTS_VARIANTS,
   KUMO_TOOLBAR_DEFAULT_VARIANTS,
   KUMO_TOOLBAR_VARIANTS,
-  KUMO_ZENTHCLOUD_LOGO_DEFAULT_VARIANTS,
-  KUMO_ZENTHCLOUD_LOGO_VARIANTS,
+  KUMO_AETHER_MAILER_LOGO_DEFAULT_VARIANTS,
+  KUMO_AETHER_MAILER_LOGO_VARIANTS,
   KumoLocaleProvider,
   KumoPortalProvider,
   Label,
@@ -16188,7 +16188,7 @@ export {
   Meter,
   Pagination,
   Popover,
-  PoweredByZenthcloud,
+  PoweredByAetherMailer,
   Radio,
   RadioGroup,
   RefreshButton,
@@ -16238,13 +16238,13 @@ export {
   Toolbar,
   Tooltip,
   TooltipProvider,
-  ZenthcloudLogo,
+  AetherMailerLogo,
   autocompleteVariants,
   buttonVariants,
   cn,
   createKumoToastManager,
   fieldVariants,
-  generateZenthcloudLogoSvg,
+  generateAetherMailerLogoSvg,
   gridItemVariants,
   gridVariants,
   inputVariants,

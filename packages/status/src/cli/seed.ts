@@ -1,7 +1,7 @@
 /**
- * `pnpm seed [-- --slug zenthcloud]`
+ * `pnpm seed [-- --slug aether-mailer]`
  *
- * Creates the Zenthcloud status page and its components (Zenthcloud Cloud, API, MCP
+ * Creates the AetherMailer status page and its components (AetherMailer Cloud, API, MCP
  * Server, GitHub App, Website, Docs) from the shipped catalog. Idempotent: an
  * existing page or component is left untouched, so it is safe to re-run after
  * an upgrade or from a Make target.
@@ -13,7 +13,7 @@
  *   { "observedStatus": "operational" | "degraded" | "outage" | "unknown" }
  */
 import { loadConfig } from "../config";
-import { ZENTHCLOUD_STATUS_CATALOG } from "../core/catalog";
+import { AETHER_MAILER_STATUS_CATALOG } from "../core/catalog";
 import { createStatusContext } from "../services/context";
 import { seedCatalog } from "../services/seed";
 
@@ -30,7 +30,7 @@ const lines: string[] = [];
 try {
 	const result = seedCatalog(
 		ctx,
-		ZENTHCLOUD_STATUS_CATALOG,
+		AETHER_MAILER_STATUS_CATALOG,
 		{
 			slug: readFlag("slug"),
 			name: readFlag("name"),

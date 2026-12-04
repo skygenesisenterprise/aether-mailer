@@ -1,8 +1,8 @@
 import { statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import type { ParsedInputSettingsConfig } from "@zenthcloud/config";
+import type { ParsedInputSettingsConfig } from "@aether-mailer/config";
 
-export const ZENTHCLOUD_CONFIG_FILENAME = "zenthcloud.config.ts";
+export const AETHER_MAILER_CONFIG_FILENAME = "aether-mailer.config.ts";
 
 // TODO: Replace this with Zod's built in formatting.
 export function formatConfigIssues(
@@ -38,11 +38,11 @@ export function setProjectConfigMode(mode: string | undefined): void {
 	loadedSettings = undefined;
 }
 
-export function findZenthcloudConfig(startDir = process.cwd()): string | null {
+export function findAetherMailerConfig(startDir = process.cwd()): string | null {
 	let dir = resolve(startDir);
 
 	while (true) {
-		const configPath = join(dir, ZENTHCLOUD_CONFIG_FILENAME);
+		const configPath = join(dir, AETHER_MAILER_CONFIG_FILENAME);
 		try {
 			if (statSync(configPath).isFile()) {
 				return configPath;
@@ -67,20 +67,20 @@ export async function loadProjectSettings(
 	const isPreview = options.isPreview ?? false;
 	loadedSettings = undefined;
 
-	const configPath = findZenthcloudConfig(resolvedStartDir);
+	const configPath = findAetherMailerConfig(resolvedStartDir);
 	if (!configPath) {
 		loadedSettings = { startDir: resolvedStartDir, isPreview, result: null };
 		return null;
 	}
 
-	const { loadAndParseConfigSettings } = await import("@zenthcloud/config");
+	const { loadAndParseConfigSettings } = await import("@aether-mailer/config");
 	const loaded = await loadAndParseConfigSettings(configPath, {
 		isPreview,
 		mode: projectConfigMode,
 	});
 	if (!loaded.result.success) {
 		throw new Error(
-			`Invalid ${ZENTHCLOUD_CONFIG_FILENAME}:\n${formatConfigIssues(loaded.result.error.issues)}`
+			`Invalid ${AETHER_MAILER_CONFIG_FILENAME}:\n${formatConfigIssues(loaded.result.error.issues)}`
 		);
 	}
 

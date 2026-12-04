@@ -4,7 +4,7 @@ import {
 	getDefaultGatewayError,
 	getGatewayErrorByCode,
 	resolveGatewayError,
-} from "@zenthcloud/server";
+} from "@aether-mailer/server";
 import { describe, expect, test } from "vitest";
 
 describe("gateway error registry", () => {

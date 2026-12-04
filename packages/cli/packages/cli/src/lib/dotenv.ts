@@ -1,26 +1,26 @@
-import { loadEnv } from "@zenthcloud/workers-utils/local-env";
+import { loadEnv } from "@aether-mailer/workers-utils/local-env";
 import { DEPENDENCIES_INSTRUMENTATION_ENV_VAR } from "./dependencies-instrumentation.js";
 
-interface ZenthcloudDotEnvOptions {
+interface AetherMailerDotEnvOptions {
 	mode?: string;
 	local?: boolean;
 }
 
-const ZENTHCLOUD_DOTENV_VARIABLES = new Set([
-	"ZENTHCLOUD_ACCESS_CLIENT_ID",
-	"ZENTHCLOUD_ACCESS_CLIENT_SECRET",
-	"ZENTHCLOUD_ACCOUNT_ID",
-	"ZENTHCLOUD_API_TOKEN",
-	"ZENTHCLOUD_COMPLIANCE_REGION",
+const AETHER_MAILER_DOTENV_VARIABLES = new Set([
+	"AETHER_MAILER_ACCESS_CLIENT_ID",
+	"AETHER_MAILER_ACCESS_CLIENT_SECRET",
+	"AETHER_MAILER_ACCOUNT_ID",
+	"AETHER_MAILER_API_TOKEN",
+	"AETHER_MAILER_COMPLIANCE_REGION",
 	DEPENDENCIES_INSTRUMENTATION_ENV_VAR,
-	"ZENTHCLOUD_ZONE_ID",
-	// TODO: Remove once cf has a ZENTHCLOUD_ replacement for selecting the
+	"AETHER_MAILER_ZONE_ID",
+	// TODO: Remove once cf has a AETHER_MAILER_ replacement for selecting the
 	// API environment.
 	"WRANGLER_API_ENVIRONMENT",
 ]);
 
-function isSupportedZenthcloudDotEnvVariable(name: string): boolean {
-	return ZENTHCLOUD_DOTENV_VARIABLES.has(name);
+function isSupportedAetherMailerDotEnvVariable(name: string): boolean {
+	return AETHER_MAILER_DOTENV_VARIABLES.has(name);
 }
 
 /**
@@ -29,8 +29,8 @@ function isSupportedZenthcloudDotEnvVariable(name: string): boolean {
  * Existing process values retain loadEnv's higher precedence. The returned
  * callback removes the file values added by this invocation.
  */
-export async function applyZenthcloudDotEnv(
-	options: ZenthcloudDotEnvOptions = {}
+export async function applyAetherMailerDotEnv(
+	options: AetherMailerDotEnvOptions = {}
 ): Promise<() => void> {
 	if (options.local) {
 		return () => {};
@@ -41,7 +41,7 @@ export async function applyZenthcloudDotEnv(
 
 	for (const [name, value] of Object.entries(loaded.values)) {
 		if (
-			!isSupportedZenthcloudDotEnvVariable(name) ||
+			!isSupportedAetherMailerDotEnvVariable(name) ||
 			loaded.sources[name]?.type !== "file"
 		) {
 			continue;
@@ -57,12 +57,12 @@ export async function applyZenthcloudDotEnv(
 	};
 }
 
-/** Run a callback with Zenthcloud dotenv values applied. */
-export async function withZenthcloudDotEnv<T>(
-	options: ZenthcloudDotEnvOptions,
+/** Run a callback with AetherMailer dotenv values applied. */
+export async function withAetherMailerDotEnv<T>(
+	options: AetherMailerDotEnvOptions,
 	callback: () => T | Promise<T>
 ): Promise<T> {
-	const restore = await applyZenthcloudDotEnv(options);
+	const restore = await applyAetherMailerDotEnv(options);
 	try {
 		return await callback();
 	} finally {
@@ -104,7 +104,7 @@ const GLOBAL_DOTENV_EXCLUSIONS = new Set([
 ]);
 
 /** Whether cf may temporarily load local dotenv values for this command. */
-export function shouldApplyZenthcloudDotEnv(
+export function shouldApplyAetherMailerDotEnv(
 	command: string,
 	isLocal: boolean
 ): boolean {

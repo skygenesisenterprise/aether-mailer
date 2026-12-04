@@ -20,7 +20,7 @@ import { runWithTelemetry } from "#lib/telemetry/index.js";
 function builder(yargs: Argv<CommonYargsOptions>) {
 	return yargs
 		.usage(
-			"$0 hyperdrive integration planetscale signature\n\nReturns a short-lived signed authorization for creating a database that is billed through Zenthcloud. The caller passes these values to the integration partner's own CLI, which verifies the signature before creating the database. Requires the account to be entitled to Zenthcloud-billed databases for the integration."
+			"$0 hyperdrive integration planetscale signature\n\nReturns a short-lived signed authorization for creating a database that is billed through AetherMailer. The caller passes these values to the integration partner's own CLI, which verifies the signature before creating the database. Requires the account to be entitled to AetherMailer-billed databases for the integration."
 		)
 		.option("dry-run", {
 			type: "boolean",
@@ -50,7 +50,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf hyperdrive integration planetscale signature",
 						method: "POST",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/hyperdrive/integrationsOperations/planetScale/createDatabaseSignature`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/hyperdrive/integrationsOperations/planetScale/createDatabaseSignature`,
 						pathParams: {},
 						bodyKind: "none",
 					});

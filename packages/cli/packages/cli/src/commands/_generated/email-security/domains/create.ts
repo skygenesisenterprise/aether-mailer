@@ -79,7 +79,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		.option("transport", {
 			type: "string",
 			description:
-				"The mail transport hostname for MX/Inline delivery — the MX record Zenthcloud delivers email to (e.g. `mx.example.com`).",
+				"The mail transport hostname for MX/Inline delivery — the MX record AetherMailer delivers email to (e.g. `mx.example.com`).",
 		})
 		.option("dry-run", {
 			type: "boolean",
@@ -118,7 +118,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf email-security domains create",
 						method: "POST",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/email-security/settings/domains`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/email-security/settings/domains`,
 						pathParams: {},
 						bodyKind: "json",
 						body:

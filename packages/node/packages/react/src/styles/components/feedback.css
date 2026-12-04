@@ -1,48 +1,48 @@
 /**
- * ZenthCloud — feedback component styles
+ * AetherMailer — feedback component styles
  *
  * Non-Tailwind rules that are difficult to express with utilities:
  * shimmer gradients and chart loading overlays.
  */
 @layer components {
-  .zenth-skeleton {
+  .aether-skeleton {
     background: linear-gradient(
       90deg,
       transparent 0%,
-      color-mix(in oklch, var(--text-color-zenth-default) 6%, transparent) 50%,
+      color-mix(in oklch, var(--text-color-aether-default) 6%, transparent) 50%,
       transparent 100%
     );
     background-size: 200% 100%;
-    animation: zenth-skeleton 1.5s ease-in-out infinite;
+    animation: aether-skeleton 1.5s ease-in-out infinite;
   }
 
-  .zenth-skeleton-line {
+  .aether-skeleton-line {
     position: relative;
     overflow: hidden;
-    border-radius: var(--radius-zenth-xs);
-    height: var(--spacing-zenth-sm);
+    border-radius: var(--radius-aether-xs);
+    height: var(--spacing-aether-sm);
     width: var(--skeleton-width);
-    background-color: var(--color-zenth-fill);
+    background-color: var(--color-aether-fill);
   }
 
-  .zenth-skeleton-line::after {
+  .aether-skeleton-line::after {
     position: absolute;
     inset: 0;
     content: "";
     background: linear-gradient(
       90deg,
       transparent 0%,
-      color-mix(in oklch, var(--text-color-zenth-default) 8%, transparent) 50%,
+      color-mix(in oklch, var(--text-color-aether-default) 8%, transparent) 50%,
       transparent 100%
     );
-    animation: zenth-shimmer var(--shimmer-duration, 1.5s)
+    animation: aether-shimmer var(--shimmer-duration, 1.5s)
       var(--shimmer-delay, 0s) infinite ease-in-out;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .zenth-skeleton,
-  .zenth-skeleton-line::after {
+  .aether-skeleton,
+  .aether-skeleton-line::after {
     animation: none;
   }
 }

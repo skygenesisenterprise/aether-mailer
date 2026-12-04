@@ -1,13 +1,13 @@
 /**
- * @module @zenthcloud/react
+ * @module @aether-mailer/react
  *
- * ZenthCloud's React component library built on Base UI and Tailwind CSS v4.
+ * AetherMailer's React component library built on Base UI and Tailwind CSS v4.
  *
  * **Key rules:**
- * - Use **semantic tokens only** (`bg-zenth-base`, `text-zenth-default`, etc.) — never raw Tailwind colors.
+ * - Use **semantic tokens only** (`bg-aether-base`, `text-aether-default`, etc.) — never raw Tailwind colors.
  * - **No `dark:` variant** — light/dark mode is handled automatically via CSS `light-dark()`.
  * - Merge custom classes with the `cn()` utility exported from this package.
- * - Import the precompiled stylesheet once: `import "@zenthcloud/react/styles.css"`.
+ * - Import the precompiled stylesheet once: `import "@aether-mailer/react/styles.css"`.
  *   Tailwind is not required in the consuming application.
  *
  * **Component categories:**
@@ -21,12 +21,12 @@
  * - **Other:** Label, Link
  *
  * **Blocks** (composite page-level components) are NOT exported here.
- * Install them via the CLI: `npx @zenthcloud/react add <block-name>`.
+ * Install them via the CLI: `npx @aether-mailer/react add <block-name>`.
  *
- * **AI resources:** See `@zenthcloud/react/ai/component-registry.json` for full
+ * **AI resources:** See `@aether-mailer/react/ai/component-registry.json` for full
  * component metadata including prop descriptions, variant values, and examples.
  *
- * @see {@link https://github.com/skygenesisenterprise/zenthcloud} — Documentation
+ * @see {@link https://github.com/skygenesisenterprise/aether-mailer} — Documentation
  */
 
 // Components
@@ -232,21 +232,21 @@ export {
   type KumoGridGap,
 } from "./components/grid";
 export {
-  ZenthcloudLogo,
-  KUMO_ZENTHCLOUD_LOGO_VARIANTS,
-  KUMO_ZENTHCLOUD_LOGO_DEFAULT_VARIANTS,
-  type ZenthcloudLogoProps,
-  type ZenthcloudLogoVariant,
-  type ZenthcloudLogoColor,
-  // PoweredByZenthcloud component
-  PoweredByZenthcloud,
-  type PoweredByZenthcloudProps,
+  AetherMailerLogo,
+  KUMO_AETHER_MAILER_LOGO_VARIANTS,
+  KUMO_AETHER_MAILER_LOGO_DEFAULT_VARIANTS,
+  type AetherMailerLogoProps,
+  type AetherMailerLogoVariant,
+  type AetherMailerLogoColor,
+  // PoweredByAetherMailer component
+  PoweredByAetherMailer,
+  type PoweredByAetherMailerProps,
   // SVG generation helper
-  generateZenthcloudLogoSvg,
-  type GenerateZenthcloudLogoSvgOptions,
-  type ZenthcloudLogoSvgVariant,
-  type ZenthcloudLogoSvgColor,
-} from "./components/zenthcloud-logo";
+  generateAetherMailerLogoSvg,
+  type GenerateAetherMailerLogoSvgOptions,
+  type AetherMailerLogoSvgVariant,
+  type AetherMailerLogoSvgColor,
+} from "./components/aether-mailer-logo";
 // DatePicker
 export {
   DatePicker,

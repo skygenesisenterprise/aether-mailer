@@ -32,7 +32,7 @@ import themeData from "../generated/theme-data.json";
 import { createIconInstance, bindIconColor } from "./icon-utils";
 
 // Import component metadata from registry
-import registry from "@zenthcloud/kumo/ai/component-registry.json";
+import registry from "@aether-mailer/kumo/ai/component-registry.json";
 
 const paginationComponent = registry.components.Pagination;
 const paginationProps = paginationComponent.props;

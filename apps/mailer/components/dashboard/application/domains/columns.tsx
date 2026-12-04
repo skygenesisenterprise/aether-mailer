@@ -1,4 +1,4 @@
-import { getDomainRequirements } from "@zenthcloud/server/utils/domain-scope";
+import { getDomainRequirements } from "@aether-mailer/server/utils/domain-scope";
 import type { ColumnDef } from "@tanstack/react-table";
 import {
 	ArrowUpDown,

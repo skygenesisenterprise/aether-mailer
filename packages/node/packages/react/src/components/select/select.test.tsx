@@ -36,10 +36,10 @@ describe("Select", () => {
       const inputClasses = screen.getByRole("textbox").className.split(" ");
       const selectClasses = screen.getByRole("combobox").className.split(" ");
       const inputSurface = inputClasses.find((className) =>
-        className.startsWith("bg-zenth-"),
+        className.startsWith("bg-aether-"),
       );
       const selectSurface = selectClasses.find((className) =>
-        className.startsWith("bg-zenth-"),
+        className.startsWith("bg-aether-"),
       );
 
       expect(selectSurface).toBe(inputSurface);
@@ -53,23 +53,23 @@ describe("Select", () => {
       );
 
       const trigger = screen.getByRole("combobox");
-      expect(trigger.className).toContain("data-[state=open]:bg-zenth-control");
-      expect(trigger.className).toContain("disabled:bg-zenth-control/50");
-      expect(trigger.className).not.toContain("data-[state=open]:bg-zenth-base");
-      expect(trigger.className).not.toContain("disabled:bg-zenth-base/50");
+      expect(trigger.className).toContain("data-[state=open]:bg-aether-control");
+      expect(trigger.className).toContain("disabled:bg-aether-control/50");
+      expect(trigger.className).not.toContain("data-[state=open]:bg-aether-base");
+      expect(trigger.className).not.toContain("disabled:bg-aether-base/50");
     });
 
     it("allows className to override the default surface without important", () => {
       render(
-        <Select aria-label="Pick one" className="bg-zenth-elevated">
+        <Select aria-label="Pick one" className="bg-aether-elevated">
           <Select.Option value="a">Option A</Select.Option>
         </Select>,
       );
 
       const trigger = screen.getByRole("combobox");
       const classes = trigger.className.split(" ");
-      expect(classes).toContain("bg-zenth-elevated");
-      expect(classes).not.toContain("bg-zenth-control");
+      expect(classes).toContain("bg-aether-elevated");
+      expect(classes).not.toContain("bg-aether-control");
     });
   });
 
@@ -561,7 +561,7 @@ describe("Select", () => {
       });
 
       expect(separatorRef.current).toBeTruthy();
-      expect(separatorRef.current?.className).toContain("bg-zenth-hairline");
+      expect(separatorRef.current?.className).toContain("bg-aether-hairline");
     });
 
     it("renders multiple groups with separators", async () => {
@@ -603,7 +603,7 @@ describe("Select", () => {
       );
 
       const trigger = screen.getByRole("combobox");
-      expect(trigger.className).toContain("ring-zenth-danger");
+      expect(trigger.className).toContain("ring-aether-danger");
     });
   });
 
@@ -671,8 +671,8 @@ describe("Select", () => {
       const popup = listbox.parentElement;
       expect(popup?.getAttribute("role")).toBe("presentation");
       expect(popup?.className).toContain("max-h-[var(--available-height)]");
-      expect(popup?.className).toContain("bg-zenth-base");
-      expect(popup?.className).not.toContain("bg-zenth-control");
+      expect(popup?.className).toContain("bg-aether-base");
+      expect(popup?.className).not.toContain("bg-aether-control");
       expect(popup?.className).not.toContain("overscroll");
     });
 

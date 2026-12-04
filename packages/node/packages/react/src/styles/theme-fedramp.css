@@ -7,26 +7,26 @@
  */
 
 @layer base {
-  [data-zenth-theme="fedramp"],
+  [data-aether-theme="fedramp"],
   [data-theme="fedramp"] {
-    --color-zenth-canvas: light-dark(#5b697c, #5b697c);
-    --color-zenth-base: light-dark(#5b697c, #5b697c);
-    --color-zenth-hairline: light-dark(#c8d4e5, #c8d4e5);
+    --color-aether-canvas: light-dark(#5b697c, #5b697c);
+    --color-aether-base: light-dark(#5b697c, #5b697c);
+    --color-aether-hairline: light-dark(#c8d4e5, #c8d4e5);
   }
 
-  [data-zenth-theme="fedramp"],
+  [data-aether-theme="fedramp"],
   [data-theme="fedramp"] {
-    --color-zenth-canvas: #5b697c;
-    --color-zenth-base: #5b697c;
-    --color-zenth-hairline: #c8d4e5;
+    --color-aether-canvas: #5b697c;
+    --color-aether-base: #5b697c;
+    --color-aether-hairline: #c8d4e5;
   }
 
-  [data-zenth-mode="dark"] [data-zenth-theme="fedramp"],
-  [data-zenth-theme="fedramp"][data-zenth-mode="dark"],
+  [data-aether-mode="dark"] [data-aether-theme="fedramp"],
+  [data-aether-theme="fedramp"][data-aether-mode="dark"],
   [data-mode="dark"] [data-theme="fedramp"],
   [data-theme="fedramp"][data-mode="dark"] {
-    --color-zenth-canvas: #5b697c;
-    --color-zenth-base: #5b697c;
-    --color-zenth-hairline: #c8d4e5;
+    --color-aether-canvas: #5b697c;
+    --color-aether-base: #5b697c;
+    --color-aether-hairline: #c8d4e5;
   }
 }

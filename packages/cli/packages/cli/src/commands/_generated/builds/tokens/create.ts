@@ -31,9 +31,9 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 			type: "string",
 			description: "The build_token_secret field",
 		})
-		.option("zenthcloud-token-id", {
+		.option("aether-mailer-token-id", {
 			type: "string",
-			description: "The zenthcloud_token_id field",
+			description: "The aether-mailer_token_id field",
 		})
 		.option("dry-run", {
 			type: "boolean",
@@ -67,7 +67,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf builds tokens create",
 						method: "POST",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/builds/tokens`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/builds/tokens`,
 						pathParams: {},
 						bodyKind: "json",
 						body:
@@ -84,9 +84,9 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 											"build-token-secret",
 											"text"
 										),
-										zenthcloud_token_id: resolveFileToken(
-											argv["zenthcloud-token-id"] as string | undefined,
-											"zenthcloud-token-id",
+										aether-mailer_token_id: resolveFileToken(
+											argv["aether-mailer-token-id"] as string | undefined,
+											"aether-mailer-token-id",
 											"text"
 										),
 									}),
@@ -119,10 +119,10 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 						"The build_token_secret field"
 					);
 				}
-				if (argv["zenthcloud-token-id"] === undefined) {
-					argv["zenthcloud-token-id"] = await promptForRequiredField(
-						"zenthcloud-token-id",
-						"The zenthcloud_token_id field"
+				if (argv["aether-mailer-token-id"] === undefined) {
+					argv["aether-mailer-token-id"] = await promptForRequiredField(
+						"aether-mailer-token-id",
+						"The aether-mailer_token_id field"
 					);
 				}
 
@@ -138,9 +138,9 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 						"build-token-secret",
 						"text"
 					),
-					zenthcloud_token_id: resolveFileToken(
-						argv["zenthcloud-token-id"] as string | undefined,
-						"zenthcloud-token-id",
+					aether-mailer_token_id: resolveFileToken(
+						argv["aether-mailer-token-id"] as string | undefined,
+						"aether-mailer-token-id",
 						"text"
 					),
 				});

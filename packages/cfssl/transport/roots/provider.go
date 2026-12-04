@@ -6,9 +6,9 @@ import (
 	"errors"
 	"os"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/helpers"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/transport/core"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/transport/roots/system"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/transport/core"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/transport/roots/system"
 )
 
 // Providers is a mapping of supported providers and the functions

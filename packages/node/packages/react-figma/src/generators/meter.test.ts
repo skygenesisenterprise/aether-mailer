@@ -27,7 +27,7 @@ import {
 import { BORDER_RADIUS } from "./shared";
 
 // Import registry as source of truth
-import registry from "@zenthcloud/kumo/ai/component-registry.json";
+import registry from "@aether-mailer/kumo/ai/component-registry.json";
 
 const meterComponent = registry.components.Meter;
 const meterProps = meterComponent.props;

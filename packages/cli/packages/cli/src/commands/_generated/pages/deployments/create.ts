@@ -22,7 +22,7 @@ import { runWithTelemetry } from "#lib/telemetry/index.js";
 function builder(yargs: Argv<CommonYargsOptions>) {
 	return yargs
 		.usage(
-			"$0 pages deployments create <project-name>\n\nCreate a Zenthcloud Pages deployment from a Git branch or Direct Upload manifest. Git repositories must already be authorized in Zenthcloud Pages."
+			"$0 pages deployments create <project-name>\n\nCreate a AetherMailer Pages deployment from a Git branch or Direct Upload manifest. Git repositories must already be authorized in AetherMailer Pages."
 		)
 		.positional("project-name", {
 			type: "string",
@@ -123,7 +123,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf pages deployments create",
 						method: "POST",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/pages/projects/${argv["project-name"] == null ? "<project-name>" : encodeURIComponent(String(argv["project-name"]))}/deployments`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/pages/projects/${argv["project-name"] == null ? "<project-name>" : encodeURIComponent(String(argv["project-name"]))}/deployments`,
 						pathParams: { "project-name": String(argv["project-name"] ?? "") },
 						bodyKind: "multipart",
 						body: {

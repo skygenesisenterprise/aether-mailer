@@ -7,7 +7,7 @@ import {
 	isManagedCloud,
 	recordAdvancedStats,
 	validateRequest,
-} from "@zenthcloud/server";
+} from "@aether-mailer/server";
 import { quote } from "shell-quote";
 import { WebSocketServer } from "ws";
 import { canAccessDockerOverWss } from "./authorize";
@@ -146,8 +146,8 @@ export const setupDockerStatsMonitoringSocketServer = (
 			}
 			inFlight = true;
 			try {
-				// Special case: when monitoring "zenthcloud", get host system stats instead of container stats
-				if (appName === "zenthcloud") {
+				// Special case: when monitoring "aether-mailer", get host system stats instead of container stats
+				if (appName === "aether-mailer") {
 					const stat = await getHostSystemStats();
 					if (closed) {
 						return;

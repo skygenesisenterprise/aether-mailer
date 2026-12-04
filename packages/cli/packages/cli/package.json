@@ -1,14 +1,14 @@
 {
 	"name": "cf",
 	"version": "1.0.0-beta.28",
-	"description": "The Zenthcloud CLI",
+	"description": "The AetherMailer CLI",
 	"keywords": [
 		"ai",
 		"api",
 		"cdn",
 		"cf",
 		"cli",
-		"zenthcloud",
+		"aether-mailer",
 		"d1",
 		"dns",
 		"images",
@@ -21,20 +21,20 @@
 		"workers",
 		"zero-trust"
 	],
-	"homepage": "https://github.com/skygenesisenterprise/zenthcloud",
+	"homepage": "https://github.com/skygenesisenterprise/aether-mailer",
 	"bugs": {
-		"url": "https://github.com/skygenesisenterprise/zenthcloud"
+		"url": "https://github.com/skygenesisenterprise/aether-mailer"
 	},
 	"license": "MIT OR Apache-2.0",
-	"author": "Zenthcloud, Inc.",
+	"author": "AetherMailer, Inc.",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/skygenesisenterprise/zenthcloud",
+		"url": "https://github.com/skygenesisenterprise/aether-mailer",
 		"directory": "packages/cli"
 	},
 	"bin": {
 		"cf": "./bin/cf",
-		"zenthcloud": "./bin/cf"
+		"aether-mailer": "./bin/cf"
 	},
 	"files": [
 		"bin",
@@ -69,9 +69,9 @@
 		"test:imports": "vp run task:test:imports"
 	},
 	"dependencies": {
-		"@zenthcloud/build-output-utils": "npm:@zenthcloud/build-output-utils@0.9.10",
-		"@zenthcloud/config": "npm:@zenthcloud/config@0.30.2",
-		"@zenthcloud/runtime-types": "npm:@zenthcloud/runtime-types@0.1.23",
+		"@aether-mailer/build-output-utils": "npm:@aether-mailer/build-output-utils@0.9.10",
+		"@aether-mailer/config": "npm:@aether-mailer/config@0.30.2",
+		"@aether-mailer/runtime-types": "npm:@aether-mailer/runtime-types@0.1.23",
 		"blake3-wasm": "2.1.5",
 		"miniflare": "5.20261104.0-beta"
 	},
@@ -80,14 +80,14 @@
 		"@bytecodealliance/jco": "1.41.0",
 		"@clack/core": "1.5.1",
 		"@clack/prompts": "^1.8.1",
-		"@zenthcloud/autoconfig": "npm:@zenthcloud/autoconfig@0.9.3",
-		"@zenthcloud/cli-shared-helpers": "npm:@zenthcloud/cli-shared-helpers@0.3.4",
-		"@zenthcloud/codemods": "npm:@zenthcloud/codemods@0.7.4",
-		"@zenthcloud/containers-shared": "npm:@zenthcloud/containers-shared@0.23.9",
-		"@zenthcloud/deploy-helpers": "npm:@zenthcloud/deploy-helpers@0.26.0",
-		"@zenthcloud/forge": "https://pkg.pr.new/zenthcloud/forge/@zenthcloud/forge@0d1877431691b07cbe3b042a4b64cb0bd8e81c03",
-		"@zenthcloud/workers-auth": "npm:@zenthcloud/workers-auth@0.16.0",
-		"@zenthcloud/workers-utils": "npm:@zenthcloud/workers-utils@0.52.0",
+		"@aether-mailer/autoconfig": "npm:@aether-mailer/autoconfig@0.9.3",
+		"@aether-mailer/cli-shared-helpers": "npm:@aether-mailer/cli-shared-helpers@0.3.4",
+		"@aether-mailer/codemods": "npm:@aether-mailer/codemods@0.7.4",
+		"@aether-mailer/containers-shared": "npm:@aether-mailer/containers-shared@0.23.9",
+		"@aether-mailer/deploy-helpers": "npm:@aether-mailer/deploy-helpers@0.26.0",
+		"@aether-mailer/forge": "https://pkg.pr.new/aether-mailer/forge/@aether-mailer/forge@0d1877431691b07cbe3b042a4b64cb0bd8e81c03",
+		"@aether-mailer/workers-auth": "npm:@aether-mailer/workers-auth@0.16.0",
+		"@aether-mailer/workers-utils": "npm:@aether-mailer/workers-utils@0.52.0",
 		"@types/node": "26.6.6",
 		"@types/semver": "7.8.0",
 		"@types/shell-quote": "^1.7.5",

@@ -3,12 +3,12 @@ import { existsSync, readFileSync, readdirSync, symlinkSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import * as startupProfile from "@zenthcloud/deploy-helpers/startup-profile";
+import * as startupProfile from "@aether-mailer/deploy-helpers/startup-profile";
 import {
 	mockConsoleMethods,
 	runInTempDir,
 	seed,
-} from "@zenthcloud/workers-utils/test-helpers";
+} from "@aether-mailer/workers-utils/test-helpers";
 import {
 	afterEach,
 	beforeEach,
@@ -26,7 +26,7 @@ import {
 	workerConfig,
 } from "./deploy/helpers.js";
 
-vi.mock("@zenthcloud/deploy-helpers/startup-profile", { spy: true });
+vi.mock("@aether-mailer/deploy-helpers/startup-profile", { spy: true });
 
 // Keep the successful binding checks on-CPU long enough to appear in the
 // sampled profile; a fixed workload avoids workerd's frozen wall clock.
@@ -37,7 +37,7 @@ const WRANGLER_FIXTURE_ROOT = fileURLToPath(
 );
 const WRANGLER_FIXTURE_FILES = [
 	"package.json",
-	"zenthcloud.config.ts",
+	"aether-mailer.config.ts",
 	"src/worker.ts",
 ] as const;
 
@@ -69,8 +69,8 @@ describe("cf workers check", () => {
 
 	beforeEach(() => {
 		vi.clearAllMocks();
-		vi.stubEnv("ZENTHCLOUD_API_TOKEN", undefined);
-		vi.stubEnv("ZENTHCLOUD_ACCOUNT_ID", undefined);
+		vi.stubEnv("AETHER_MAILER_API_TOKEN", undefined);
+		vi.stubEnv("AETHER_MAILER_ACCOUNT_ID", undefined);
 	});
 
 	// Run before runInTempDir's cleanup removes the delegate's debug logs.
@@ -80,7 +80,7 @@ describe("cf workers check", () => {
 		}
 		process.stderr.write(
 			`\nWorkers check diagnostics: ${JSON.stringify({
-				buildOutputWritten: existsSync(".zenthcloud/output/v0/config.json"),
+				buildOutputWritten: existsSync(".aether-mailer/output/v0/config.json"),
 				profilingStarted:
 					vi.mocked(startupProfile.analyseBundle).mock.calls.length > 0,
 				profileWritten: existsSync("worker-startup.cpuprofile"),
@@ -105,19 +105,19 @@ describe("cf workers check", () => {
 		const helper = 'export const message = "ok";';
 
 		await seed({
-			".zenthcloud/output/v0/config.json": buildOutputRootConfig({
+			".aether-mailer/output/v0/config.json": buildOutputRootConfig({
 				buildContext: { isPreview: false, mode: "staging" },
 			}),
-			".zenthcloud/output/v0/workers/default/worker.config.json": workerConfig({
+			".aether-mailer/output/v0/workers/default/worker.config.json": workerConfig({
 				modules: {
 					"index.js": { type: "esm" },
 					"message.js": { type: "esm" },
 					"index.js.map": { type: "sourcemap" },
 				},
 			}),
-			".zenthcloud/output/v0/workers/default/bundle/index.js": entry,
-			".zenthcloud/output/v0/workers/default/bundle/message.js": helper,
-			".zenthcloud/output/v0/workers/default/bundle/index.js.map":
+			".aether-mailer/output/v0/workers/default/bundle/index.js": entry,
+			".aether-mailer/output/v0/workers/default/bundle/message.js": helper,
+			".aether-mailer/output/v0/workers/default/bundle/index.js.map":
 				JSON.stringify({
 					version: 3,
 					file: "index.js",
@@ -164,8 +164,8 @@ describe("cf workers check", () => {
 
 	// This runs a real Wrangler build (including type generation) before
 	// profiling. Cold Windows runners can exceed the unit tests' 30s budget.
-	it("builds and profiles a Worker from zenthcloud.config.ts", async () => {
-		const publicEntry = resolveZenthcloudConfigPublicEntry();
+	it("builds and profiles a Worker from aether-mailer.config.ts", async () => {
+		const publicEntry = resolveAetherMailerConfigPublicEntry();
 		await seed({
 			...Object.fromEntries(
 				WRANGLER_FIXTURE_FILES.map((file) => [
@@ -187,7 +187,7 @@ describe("cf workers check", () => {
 			resolve("node_modules/wrangler"),
 			"junction"
 		);
-		vi.stubEnv("ZENTHCLOUD_ENV", undefined);
+		vi.stubEnv("AETHER_MAILER_ENV", undefined);
 		vi.stubEnv("WRANGLER_LOG_PATH", resolve(".wrangler/logs"));
 
 		const { exitCode } = await runCf(["workers", "check", "--quiet"]);
@@ -207,17 +207,17 @@ describe("cf workers check", () => {
 
 	it("preserves a nested entrypoint path when resolving relative modules", async () => {
 		await seed({
-			".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-			".zenthcloud/output/v0/workers/default/worker.config.json": workerConfig({
+			".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+			".aether-mailer/output/v0/workers/default/worker.config.json": workerConfig({
 				mainModule: "worker/index.js",
 				modules: {
 					"worker/index.js": { type: "esm" },
 					"worker/helper.js": { type: "esm" },
 				},
 			}),
-			".zenthcloud/output/v0/workers/default/bundle/worker/index.js":
+			".aether-mailer/output/v0/workers/default/bundle/worker/index.js":
 				'import { message } from "./helper.js"; export default { fetch() { return new Response(message); } };',
-			".zenthcloud/output/v0/workers/default/bundle/worker/helper.js":
+			".aether-mailer/output/v0/workers/default/bundle/worker/helper.js":
 				'export const message = "ok";',
 		});
 
@@ -237,8 +237,8 @@ describe("cf workers check", () => {
 
 	it("makes Build Output bindings available during module evaluation", async () => {
 		await seed({
-			".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-			".zenthcloud/output/v0/workers/default/worker.config.json": workerConfig({
+			".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+			".aether-mailer/output/v0/workers/default/worker.config.json": workerConfig({
 				env: {
 					STARTUP_TEXT: { type: "text", value: "available" },
 					STARTUP_JSON: {
@@ -248,8 +248,8 @@ describe("cf workers check", () => {
 					STARTUP_KV: { type: "kv", id: "startup-kv" },
 				},
 			}),
-			".zenthcloud/output/v0/workers/default/bundle/index.js": /* javascript */ `
-					import { env } from "zenthcloud:workers";
+			".aether-mailer/output/v0/workers/default/bundle/index.js": /* javascript */ `
+					import { env } from "aether-mailer:workers";
 					if (env.STARTUP_TEXT !== "available") {
 						throw new Error("Expected STARTUP_TEXT during module evaluation");
 					}
@@ -306,12 +306,12 @@ describe("cf workers check", () => {
 
 	it("uses existing build output and writes a custom outfile", async () => {
 		await seed({
-			".zenthcloud/output/v0/config.json": buildOutputRootConfig({
+			".aether-mailer/output/v0/config.json": buildOutputRootConfig({
 				buildContext: { isPreview: false, mode: "staging" },
 			}),
-			".zenthcloud/output/v0/workers/default/worker.config.json":
+			".aether-mailer/output/v0/workers/default/worker.config.json":
 				workerConfig(),
-			".zenthcloud/output/v0/workers/default/bundle/index.js":
+			".aether-mailer/output/v0/workers/default/bundle/index.js":
 				"console.log('startup log'); export default { fetch() { return new Response('ok'); } };",
 		});
 
@@ -340,12 +340,12 @@ describe("cf workers check", () => {
 
 	it("checks prebuilt output with a recorded mode without --mode", async () => {
 		await seed({
-			".zenthcloud/output/v0/config.json": buildOutputRootConfig({
+			".aether-mailer/output/v0/config.json": buildOutputRootConfig({
 				buildContext: { isPreview: false, mode: "staging" },
 			}),
-			".zenthcloud/output/v0/workers/default/worker.config.json":
+			".aether-mailer/output/v0/workers/default/worker.config.json":
 				workerConfig(),
-			".zenthcloud/output/v0/workers/default/bundle/index.js":
+			".aether-mailer/output/v0/workers/default/bundle/index.js":
 				"export default { fetch() { return new Response('ok'); } };",
 		});
 
@@ -358,17 +358,17 @@ describe("cf workers check", () => {
 
 	it("profiles the Worker selected by --worker", async () => {
 		await seed({
-			".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-			".zenthcloud/output/v0/workers/default/worker.config.json":
+			".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+			".aether-mailer/output/v0/workers/default/worker.config.json":
 				workerConfig(),
-			".zenthcloud/output/v0/workers/default/bundle/index.js":
+			".aether-mailer/output/v0/workers/default/bundle/index.js":
 				"export default { fetch() { return new Response('ok'); } };",
-			".zenthcloud/output/v0/workers/api/worker.config.json": workerConfig({
+			".aether-mailer/output/v0/workers/api/worker.config.json": workerConfig({
 				name: "api",
 				mainModule: "api.js",
 				modules: { "api.js": { type: "esm" } },
 			}),
-			".zenthcloud/output/v0/workers/api/bundle/api.js":
+			".aether-mailer/output/v0/workers/api/bundle/api.js":
 				"export default { fetch() { return new Response('api'); } };",
 		});
 
@@ -387,12 +387,12 @@ describe("cf workers check", () => {
 
 	it("rejects assets-only build output", async () => {
 		await seed({
-			".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-			".zenthcloud/output/v0/workers/default/worker.config.json": workerConfig({
+			".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+			".aether-mailer/output/v0/workers/default/worker.config.json": workerConfig({
 				mainModule: undefined,
 				modules: undefined,
 			}),
-			".zenthcloud/output/v0/workers/default/assets/index.html":
+			".aether-mailer/output/v0/workers/default/assets/index.html":
 				"<h1>Hello</h1>",
 		});
 
@@ -404,22 +404,22 @@ describe("cf workers check", () => {
 
 	it("rejects service-worker format build output", async () => {
 		await seed({
-			".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-			".zenthcloud/output/v0/workers/default/worker.config.json": workerConfig({
+			".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
+			".aether-mailer/output/v0/workers/default/worker.config.json": workerConfig({
 				mainModule: "index.cjs",
 				modules: {
 					"index.cjs": { type: "cjs" },
 					"helper.cjs": { type: "cjs" },
 				},
 			}),
-			".zenthcloud/output/v0/workers/default/bundle/index.cjs":
+			".aether-mailer/output/v0/workers/default/bundle/index.cjs":
 				'const { message } = require("./helper.cjs"); addEventListener("fetch", (event) => event.respondWith(new Response(message)));',
-			".zenthcloud/output/v0/workers/default/bundle/helper.cjs":
+			".aether-mailer/output/v0/workers/default/bundle/helper.cjs":
 				'module.exports = { message: "ok" };',
 		});
 
 		await expect(runCf(["workers", "check", "--prebuilt"])).rejects.toThrow(
-			"Startup profiling does not support service-worker format Workers. Refer to https://github.com/skygenesisenterprise/zenthcloud for migration guidance."
+			"Startup profiling does not support service-worker format Workers. Refer to https://github.com/skygenesisenterprise/aether-mailer for migration guidance."
 		);
 		expect(startupProfile.analyseBundle).not.toHaveBeenCalled();
 		expect(existsSync("worker-startup.cpuprofile")).toBe(false);
@@ -433,10 +433,10 @@ describe("cf workers check", () => {
 	});
 });
 
-function resolveZenthcloudConfigPublicEntry(): string {
+function resolveAetherMailerConfigPublicEntry(): string {
 	const packageRoot = resolve(
 		__dirname,
-		"../../../node_modules/@zenthcloud/config"
+		"../../../node_modules/@aether-mailer/config"
 	);
 	const packageJson = JSON.parse(
 		readFileSync(join(packageRoot, "package.json"), "utf8")

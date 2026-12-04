@@ -1,7 +1,7 @@
 import { RootProvider } from "fumadocs-ui/provider/next";
 import "./global.css";
 import SearchDialog from "@/components/SearchDialog";
-import { zenthcloudTraffic } from "@/components/zenthcloudTraffic";
+import { aether-mailerTraffic } from "@/components/aether-mailerTraffic";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 
@@ -11,25 +11,25 @@ const inter = Inter({
 
 export const metadata: Metadata = {
 	metadataBase: new URL(
-		process.env.NEXT_PUBLIC_APP_URL || "https://docs.zenthcloud.com",
+		process.env.NEXT_PUBLIC_APP_URL || "https://docs.aether-mailer.com",
 	),
 	title: {
-		default: "zenthcloud Documentation",
-		template: "%s | zenthcloud Documentation",
+		default: "aether-mailer Documentation",
+		template: "%s | aether-mailer Documentation",
 	},
 	description:
 		"Open Source Alternative to Vercel, Netlify and Heroku. Deploy your applications with ease.",
 	keywords: [
-		"zenthcloud",
+		"aether-mailer",
 		"deployment",
 		"docker",
 		"hosting",
 		"devops",
 		"open source",
 	],
-	authors: [{ name: "zenthcloud Team" }],
+	authors: [{ name: "aether-mailer Team" }],
 	openGraph: {
-		title: "zenthcloud Documentation",
+		title: "aether-mailer Documentation",
 		description: "Open Source Alternative to Vercel, Netlify and Heroku",
 		type: "website",
 	},
@@ -40,7 +40,7 @@ export default function Layout({ children }: LayoutProps<"/">) {
 		<html lang="en" className={inter.className} suppressHydrationWarning>
 			<body className="flex flex-col min-h-screen">
 				{/* Traffic Manager instrumentation (no-op without the env vars). */}
-				<zenthcloudTraffic />
+				<aether-mailerTraffic />
 				<RootProvider
 					search={{
 						SearchDialog,

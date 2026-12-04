@@ -6,7 +6,7 @@ import {
 	CaretUpDownIcon,
 	MagnifyingGlassIcon,
 } from "@phosphor-icons/react";
-import { Button, DropdownMenu, LinkProvider, Sidebar } from "@zenthcloud/react";
+import { Button, DropdownMenu, LinkProvider, Sidebar } from "@aether-mailer/react";
 import { Check, X } from "lucide-react";
 import NextLink from "next/link";
 import { useRouter } from "next/router";
@@ -46,7 +46,7 @@ PanelLink.displayName = "PanelLink";
  * markup identical across the bundled and source versions of the sidebar.
  */
 const SUBMENU_CLASS =
-	"ml-4 border-l border-zenth-line pl-4 [&>li[aria-hidden]]:hidden";
+	"ml-4 border-l border-aether-line pl-4 [&>li[aria-hidden]]:hidden";
 const SIDEBAR_ITEM_TEXT_CLASS =
 	"text-sm font-normal text-[#3F3F46] data-[active=true]:text-[#18181B]";
 const SIDEBAR_SECTION_TEXT_CLASS =
@@ -69,7 +69,7 @@ const PANEL_FOOTER_LINKS = [
  */
 function PanelFooter() {
 	return (
-		<footer className="flex min-h-12 shrink-0 flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-zenth-line bg-background px-4 py-2 text-xs text-muted-foreground sm:h-12 sm:flex-nowrap sm:py-0">
+		<footer className="flex min-h-12 shrink-0 flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-aether-line bg-background px-4 py-2 text-xs text-muted-foreground sm:h-12 sm:flex-nowrap sm:py-0">
 			{PANEL_FOOTER_LINKS.map((link, index) => (
 				<span key={link} className="flex items-center gap-5">
 					{index > 0 && <span aria-hidden className="h-4 w-px bg-border" />}
@@ -91,7 +91,7 @@ function PanelFooter() {
 				</span>
 				Préférences relatives aux cookies
 			</button>
-			<span>© 2026 ZenthCloud, Inc.</span>
+			<span>© 2026 AetherMailer, Inc.</span>
 		</footer>
 	);
 }
@@ -129,7 +129,7 @@ function NavigationRow({
 			{item.expandable && (
 				<CaretRightIcon
 					aria-hidden
-					className="ml-auto size-3 shrink-0 text-zenth-subtle transition-transform group-data-[open]/menu-button:rotate-90 group-data-[state=collapsed]/sidebar:hidden"
+					className="ml-auto size-3 shrink-0 text-aether-subtle transition-transform group-data-[open]/menu-button:rotate-90 group-data-[state=collapsed]/sidebar:hidden"
 				/>
 			)}
 		</>
@@ -231,10 +231,10 @@ function NavigationRow({
 }
 
 /**
- * Shell of the `/{organizationId}` panel: the ZenthCloud navigation on the
+ * Shell of the `/{organizationId}` panel: the AetherMailer navigation on the
  * left, the workspace page on the right.
  *
- * It is built on the official `@zenthcloud/react` Sidebar, so the collapse
+ * It is built on the official `@aether-mailer/react` Sidebar, so the collapse
  * behaviour, mobile sheet, tooltips and tokens are the design system's, not a
  * local reimplementation. The shell only decides which destinations exist for
  * this account (permissions, licence) and renders them.
@@ -365,7 +365,7 @@ export function PanelShell({
 					aria-label={`Navigation for ${title}`}
 					className="sticky top-0 h-svh! self-start"
 				>
-					<Sidebar.Header className="h-[58px] shrink-0 justify-center border-b border-zenth-line group-data-[state=collapsed]/sidebar:justify-center group-data-[state=collapsed]/sidebar:px-0">
+					<Sidebar.Header className="h-[58px] shrink-0 justify-center border-b border-aether-line group-data-[state=collapsed]/sidebar:justify-center group-data-[state=collapsed]/sidebar:px-0">
 						{/* The workspace name opens the account switcher, as in the
 						    reference: one row, one affordance. It ellipsizes when the rail
 						    is narrow and disappears once the rail is collapsed to icons. */}
@@ -387,7 +387,7 @@ export function PanelShell({
 									</span>
 									<CaretUpDownIcon
 										aria-hidden
-										className="size-3.5 shrink-0 text-zenth-subtle group-data-[state=collapsed]/sidebar:hidden"
+										className="size-3.5 shrink-0 text-aether-subtle group-data-[state=collapsed]/sidebar:hidden"
 									/>
 								</Button>
 							</DropdownMenu.Trigger>
@@ -397,7 +397,7 @@ export function PanelShell({
 								className="w-64 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
 							>
 								<DropdownMenu.Group>
-									<DropdownMenu.Label className="text-[11px] font-semibold tracking-wider text-zenth-subtle uppercase">
+									<DropdownMenu.Label className="text-[11px] font-semibold tracking-wider text-aether-subtle uppercase">
 										Accounts
 									</DropdownMenu.Label>
 									{organizations ? (
@@ -430,10 +430,10 @@ export function PanelShell({
 
 					<Sidebar.Content>
 						<div className="px-1 pb-2">
-							<div className="flex items-center gap-2 rounded-lg border border-zenth-line bg-zenth-base px-2.5 py-1.5 focus-within:ring-2 focus-within:ring-zenth-brand focus-within:ring-inset">
+							<div className="flex items-center gap-2 rounded-lg border border-aether-line bg-aether-base px-2.5 py-1.5 focus-within:ring-2 focus-within:ring-aether-brand focus-within:ring-inset">
 								<MagnifyingGlassIcon
 									aria-hidden
-									className="size-3.5 shrink-0 text-zenth-subtle"
+									className="size-3.5 shrink-0 text-aether-subtle"
 								/>
 								<input
 									ref={searchRef}
@@ -442,9 +442,9 @@ export function PanelShell({
 									onChange={(event) => setQuery(event.target.value)}
 									placeholder="Quick Search"
 									aria-label="Search Navigation"
-									className="min-w-0 flex-1 bg-transparent text-sm text-zenth-default outline-none placeholder:text-zenth-subtle"
+									className="min-w-0 flex-1 bg-transparent text-sm text-aether-default outline-none placeholder:text-aether-subtle"
 								/>
-								<kbd className="shrink-0 rounded border border-zenth-line px-1 text-xs text-[#71717A] group-data-[state=collapsed]/sidebar:hidden">
+								<kbd className="shrink-0 rounded border border-aether-line px-1 text-xs text-[#71717A] group-data-[state=collapsed]/sidebar:hidden">
 									Ctrl K
 								</kbd>
 							</div>
@@ -491,7 +491,7 @@ export function PanelShell({
 						{navigation.exclusive &&
 							navigation.workspace.parent &&
 							contextual.length > 0 && (
-								<div className="mx-2 my-2 border-t border-zenth-line group-data-[state=collapsed]/sidebar:hidden" />
+								<div className="mx-2 my-2 border-t border-aether-line group-data-[state=collapsed]/sidebar:hidden" />
 							)}
 
 						{/* Contextual workspace: the URL decides which product surface is
@@ -500,11 +500,11 @@ export function PanelShell({
 						{contextual.length > 0 && (
 							<>
 								{!navigation.exclusive && (
-									<div className="mt-3 border-t border-zenth-line px-2 pt-3 pb-1 group-data-[state=collapsed]/sidebar:hidden">
+									<div className="mt-3 border-t border-aether-line px-2 pt-3 pb-1 group-data-[state=collapsed]/sidebar:hidden">
 										<p className="text-xs font-medium text-[#71717A]">
 											Workspace
 										</p>
-										<p className="min-w-0 truncate text-sm font-medium text-zenth-default">
+										<p className="min-w-0 truncate text-sm font-medium text-aether-default">
 											{navigation.workspace.label}
 										</p>
 									</div>
@@ -536,7 +536,7 @@ export function PanelShell({
 						    last section, the way the reference panel groups it. The
 						    collapse control stays outside the scroll area, at the very
 						    bottom of the rail. */}
-						<Sidebar.Group className="mt-3 border-t border-zenth-line pt-2">
+						<Sidebar.Group className="mt-3 border-t border-aether-line pt-2">
 							<Sidebar.Menu>
 								{navigation.footer.map((item) =>
 									item.id === "account" ? (
@@ -557,7 +557,7 @@ export function PanelShell({
 															</span>
 															<CaretRightIcon
 																aria-hidden
-																className="ml-auto size-3 shrink-0 text-zenth-subtle group-data-[state=collapsed]/sidebar:hidden"
+																className="ml-auto size-3 shrink-0 text-aether-subtle group-data-[state=collapsed]/sidebar:hidden"
 															/>
 														</Sidebar.MenuButton>
 													}
@@ -615,7 +615,7 @@ export function PanelShell({
 						{query.trim() &&
 							sections.length === 0 &&
 							contextual.length === 0 && (
-								<p className="px-3 py-4 text-xs text-zenth-subtle">
+								<p className="px-3 py-4 text-xs text-aether-subtle">
 									No navigation items match "{query.trim()}".
 								</p>
 							)}
@@ -628,7 +628,7 @@ export function PanelShell({
 						style={{ height: "auto" }}
 						className="mt-auto flex-col items-stretch gap-0 p-0!"
 					>
-						<div className="flex h-12 items-center border-t border-zenth-line px-[11px] group-not-data-[state=collapsed]/sidebar:px-3.5">
+						<div className="flex h-12 items-center border-t border-aether-line px-[11px] group-not-data-[state=collapsed]/sidebar:px-3.5">
 							{/* The design system's own collapse glyph, unframed: no border and
 							    no background, only the row the trigger already styles. */}
 							<Sidebar.Trigger />
@@ -642,13 +642,13 @@ export function PanelShell({
 						// area and the footer are three rows of one fixed column, so
 						// only the page content ever scrolls.
 						"flex h-svh min-w-0 flex-1 flex-col overflow-hidden",
-						"bg-zenth-base text-zenth-default",
+						"bg-aether-base text-aether-default",
 					)}
 				>
 					<PanelHeader user={user} domainName={domainName} />
 
 					{activation === "error" && (
-						<div className="flex items-center gap-3 border-b border-zenth-line px-4 py-2 text-xs text-zenth-subtle">
+						<div className="flex items-center gap-3 border-b border-aether-line px-4 py-2 text-xs text-aether-subtle">
 							<span>
 								La session n&apos;est pas encore rattachée à cet espace de
 								travail.

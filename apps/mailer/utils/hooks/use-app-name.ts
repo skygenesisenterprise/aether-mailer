@@ -9,7 +9,7 @@ import {
  * Branded application name of the current environment.
  *
  * A whitelabel app name wins when set; otherwise the product decides — so the
- * three environments read "Zenthcloud", "Zenthcloud Cloud" and "Zenthcloud Console".
+ * three environments read "AetherMailer", "AetherMailer Cloud" and "AetherMailer Console".
  * Used for the browser tab, page titles and branded surfaces.
  */
 export function useAppName(): string {

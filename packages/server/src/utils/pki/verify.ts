@@ -7,10 +7,10 @@ import {
 	type InstanceCertificateInfo,
 	type InstanceIdentityDocument,
 	type InstanceIdentityStatus,
-	isZenthcloudCapability,
-	isZenthcloudProduct,
-	ZENTHCLOUD_IDENTITY_EXTENSION_OID,
-	type ZenthcloudCapability,
+	isAetherMailerCapability,
+	isAetherMailerProduct,
+	AETHER_MAILER_IDENTITY_EXTENSION_OID,
+	type AetherMailerCapability,
 } from "./types";
 
 /**
@@ -40,17 +40,17 @@ const validateIdentityDocument = (
 		typeof document.instanceId !== "string" ||
 		!document.instanceId ||
 		typeof document.product !== "string" ||
-		!isZenthcloudProduct(document.product) ||
+		!isAetherMailerProduct(document.product) ||
 		!Array.isArray(document.capabilities) ||
 		typeof document.subjectKeyFingerprint !== "string" ||
 		typeof document.createdAt !== "string"
 	) {
-		throw new Error("The Zenthcloud instance identity document is malformed");
+		throw new Error("The AetherMailer instance identity document is malformed");
 	}
 
 	const capabilities = document.capabilities.filter(
-		(value): value is ZenthcloudCapability =>
-			typeof value === "string" && isZenthcloudCapability(value),
+		(value): value is AetherMailerCapability =>
+			typeof value === "string" && isAetherMailerCapability(value),
 	);
 
 	return {
@@ -64,7 +64,7 @@ const validateIdentityDocument = (
 };
 
 /**
- * Extracts the Zenthcloud identity document from an instance certificate. Throws
+ * Extracts the AetherMailer identity document from an instance certificate. Throws
  * when the certificate does not carry a valid document.
  */
 export const parseIdentityDocument = (
@@ -73,12 +73,12 @@ export const parseIdentityDocument = (
 	// @types/node-forge mistypes the `id` option as a number; at runtime forge
 	// looks it up as the dotted OID string, so the cast is required.
 	const extension = certificate.getExtension({
-		id: ZENTHCLOUD_IDENTITY_EXTENSION_OID,
+		id: AETHER_MAILER_IDENTITY_EXTENSION_OID,
 	} as unknown as { id: number }) as { value?: unknown } | undefined;
 
 	if (!extension || typeof extension.value !== "string") {
 		throw new Error(
-			"The certificate has no Zenthcloud instance identity extension",
+			"The certificate has no AetherMailer instance identity extension",
 		);
 	}
 
@@ -87,7 +87,7 @@ export const parseIdentityDocument = (
 		parsed = JSON.parse(extension.value);
 	} catch {
 		throw new Error(
-			"The Zenthcloud instance identity extension is not valid JSON",
+			"The AetherMailer instance identity extension is not valid JSON",
 		);
 	}
 
@@ -102,7 +102,7 @@ export const parseIdentityDocumentJson = (
 	try {
 		parsed = JSON.parse(raw);
 	} catch {
-		throw new Error("The Zenthcloud instance identity document is not valid JSON");
+		throw new Error("The AetherMailer instance identity document is not valid JSON");
 	}
 	return validateIdentityDocument(parsed);
 };

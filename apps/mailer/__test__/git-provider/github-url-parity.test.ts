@@ -1,9 +1,9 @@
-import { parseGithubBaseUrl } from "@zenthcloud/server/utils/providers/github";
+import { parseGithubBaseUrl } from "@aether-mailer/server/utils/providers/github";
 import { describe, expect, it } from "vitest";
 import { DEFAULT_GITHUB_URL, resolveGithubBaseUrl } from "@/utils/github-utils";
 
 /**
- * The client cannot import from @zenthcloud/server (node-only modules), so
+ * The client cannot import from @aether-mailer/server (node-only modules), so
  * resolveGithubBaseUrl duplicates parseGithubBaseUrl. Nothing but this file
  * stops the two from drifting apart — and they already did once, when the
  * client stripped trailing slashes but not paths and the form action disagreed

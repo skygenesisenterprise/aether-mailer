@@ -39,7 +39,7 @@ export declare function emptyVariants({ size, }?: KumoEmptyVariantsProps): strin
  *   icon={<PackageIcon size={48} />}
  *   title="No packages found"
  *   description="Get started by installing your first package."
- *   commandLine="npm install @zenthcloud/kumo"
+ *   commandLine="npm install @aether-mailer/kumo"
  * />
  * ```
  */

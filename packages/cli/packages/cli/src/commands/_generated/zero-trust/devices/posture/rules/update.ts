@@ -96,7 +96,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		})
 		.option("input-certificate-id", {
 			type: "string",
-			description: "UUID of Zenthcloud managed certificate.",
+			description: "UUID of AetherMailer managed certificate.",
 		})
 		.option("input-cn", {
 			type: "string",
@@ -2137,7 +2137,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf zero-trust devices posture rules update",
 						method: "PUT",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/devices/posture/${argv["rule-id"] == null ? "<rule-id>" : encodeURIComponent(String(argv["rule-id"]))}`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/devices/posture/${argv["rule-id"] == null ? "<rule-id>" : encodeURIComponent(String(argv["rule-id"]))}`,
 						pathParams: { "rule-id": String(argv["rule-id"] ?? "") },
 						bodyKind: "json",
 						body:

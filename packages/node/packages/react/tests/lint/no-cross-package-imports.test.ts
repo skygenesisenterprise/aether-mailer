@@ -81,7 +81,7 @@ describe("no-cross-package-imports", () => {
     });
 
     it("ignores package imports", () => {
-      expect(getCrossPackageImport("@zenthcloud/kumo")).toBeNull();
+      expect(getCrossPackageImport("@aether-mailer/kumo")).toBeNull();
     });
 
     it("ignores node_modules imports", () => {

@@ -276,7 +276,7 @@ export const AddInvitation = ({
 									<FormItem>
 										<FormLabel>Email</FormLabel>
 										<FormControl>
-											<Input placeholder={"email@zenthcloud.com"} {...field} />
+											<Input placeholder={"email@aether-mailer.com"} {...field} />
 										</FormControl>
 										<FormDescription>
 											This will be the email of the new user

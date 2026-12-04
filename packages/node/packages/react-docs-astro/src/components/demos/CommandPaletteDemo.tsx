@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CommandPalette, Button } from "@zenthcloud/kumo";
+import { CommandPalette, Button } from "@aether-mailer/kumo";
 import {
   GearIcon,
   FileIcon,

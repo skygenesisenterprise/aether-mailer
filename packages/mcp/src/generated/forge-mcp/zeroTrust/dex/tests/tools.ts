@@ -43,7 +43,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Unique Zenthcloud account ID.",
+              "description": "Unique AetherMailer account ID.",
               "type": "string"
             }
           },
@@ -91,7 +91,7 @@ export const tools: readonly Tool[] = [
       body: { mediaTypes: ["application/json"] },
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud DEX Write"
+          "AetherMailer DEX Write"
         ]
       },
       responses: {
@@ -127,7 +127,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Unique Zenthcloud account ID.",
+              "description": "Unique AetherMailer account ID.",
               "type": "string"
             },
             "dex_test_id": {
@@ -172,7 +172,7 @@ export const tools: readonly Tool[] = [
       pathOf: encodePath`/accounts/${"account_id"}/dex/devices/dex_tests/${"dex_test_id"}`,
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud DEX Write"
+          "AetherMailer DEX Write"
         ]
       },
       responses: {
@@ -208,7 +208,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Unique Zenthcloud account ID.",
+              "description": "Unique AetherMailer account ID.",
               "type": "string"
             },
             "dex_test_id": {
@@ -253,8 +253,8 @@ export const tools: readonly Tool[] = [
       pathOf: encodePath`/accounts/${"account_id"}/dex/devices/dex_tests/${"dex_test_id"}`,
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud DEX Write",
-          "Zenthcloud DEX Read",
+          "AetherMailer DEX Write",
+          "AetherMailer DEX Read",
           "Zero Trust Report",
           "Zero Trust Read"
         ]
@@ -292,7 +292,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Unique Zenthcloud account ID.",
+              "description": "Unique AetherMailer account ID.",
               "type": "string"
             }
           },
@@ -367,8 +367,8 @@ export const tools: readonly Tool[] = [
       ],
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud DEX Write",
-          "Zenthcloud DEX Read",
+          "AetherMailer DEX Write",
+          "AetherMailer DEX Read",
           "Zero Trust Report",
           "Zero Trust Read"
         ]
@@ -410,7 +410,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Unique Zenthcloud account ID.",
+              "description": "Unique AetherMailer account ID.",
               "type": "string"
             },
             "dex_test_id": {
@@ -463,7 +463,7 @@ export const tools: readonly Tool[] = [
       body: { mediaTypes: ["application/json"] },
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud DEX Write"
+          "AetherMailer DEX Write"
         ]
       },
       responses: {

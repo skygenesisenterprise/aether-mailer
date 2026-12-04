@@ -77,7 +77,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 			type: "string",
 			array: true,
 			description:
-				"Filters results by bot class. Refer to [Bot classes](https://github.com/skygenesisenterprise/zenthcloud).",
+				"Filters results by bot class. Refer to [Bot classes](https://github.com/skygenesisenterprise/aether-mailer).",
 		})
 		.option("device-type", {
 			type: "string",
@@ -160,7 +160,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf radar http locations browser-family get",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${argv["browser-family"] == null ? "<browser-family>" : encodeURIComponent(String(argv["browser-family"]))}`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${argv["browser-family"] == null ? "<browser-family>" : encodeURIComponent(String(argv["browser-family"]))}`,
 						pathParams: {
 							"browser-family": String(argv["browser-family"] ?? ""),
 						},

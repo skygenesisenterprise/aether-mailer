@@ -1,10 +1,10 @@
 #!/bin/bash
 
-# Script to replace zenthcloud, discord, and zenthcloud references with zenthcloud
+# Script to replace aether-mailer, discord, and aether-mailer references with aether-mailer
 
 set -euo pipefail
 
-REPO_ROOT="/home/liam/Bureau/enterprise/zenthcloud"
+REPO_ROOT="/home/liam/Bureau/enterprise/aether-mailer"
 cd "$REPO_ROOT"
 
 # Files to exclude
@@ -53,40 +53,40 @@ replace_in_files() {
     done <<< "$files"
 }
 
-# Replace zenthcloud with zenthcloud
-replace_in_files "zenthcloud" "zenthcloud"
-replace_in_files "ZENTHCLOUD" "ZENTHCLOUD"
-replace_in_files "zenthcloud" "zenthcloud"
+# Replace aether-mailer with aether-mailer
+replace_in_files "aether-mailer" "aether-mailer"
+replace_in_files "AETHER_MAILER" "AETHER_MAILER"
+replace_in_files "aether-mailer" "aether-mailer"
 
-# Replace zenthcloud with zenthcloud
-replace_in_files "zenthcloud" "zenthcloud"
-replace_in_files "Notploy" "Zenthcloud"
-replace_in_files "NOTPLOY" "ZENTHCLOUD"
+# Replace aether-mailer with aether-mailer
+replace_in_files "aether-mailer" "aether-mailer"
+replace_in_files "Notploy" "AetherMailer"
+replace_in_files "NOTPLOY" "AETHER_MAILER"
 
 # Replace discord references (but be careful with URLs)
 # We'll handle URLs separately
 
-# Replace discord webhook URLs with zenthcloud equivalents
-replace_in_files "discord.gg/GUkDugVh34" "zenthcloud.com/community"
-replace_in_files "discord.com/api/webhooks" "zenthcloud.com/api/webhooks"
+# Replace discord webhook URLs with aether-mailer equivalents
+replace_in_files "discord.gg/GUkDugVh34" "aether-mailer.com/community"
+replace_in_files "discord.com/api/webhooks" "aether-mailer.com/api/webhooks"
 
-# Replace discord notification type with zenthcloud
-replace_in_files 'notificationType: z.literal("discord")' 'notificationType: z.literal("zenthcloud")'
-replace_in_files 'type: z.literal("discord")' 'type: z.literal("zenthcloud")'
+# Replace discord notification type with aether-mailer
+replace_in_files 'notificationType: z.literal("discord")' 'notificationType: z.literal("aether-mailer")'
+replace_in_files 'type: z.literal("discord")' 'type: z.literal("aether-mailer")'
 
 # Replace discord table references
-replace_in_files 'discord: true,' 'zenthcloud: true,'
-replace_in_files 'discordId' 'zenthcloudId'
+replace_in_files 'discord: true,' 'aether-mailer: true,'
+replace_in_files 'discordId' 'aether-mailerId'
 
 # Replace package names
-replace_in_files "@zenthcloud/server" "@zenthcloud/server"
-replace_in_files "@zenthcloud/status" "@zenthcloud/status"
+replace_in_files "@aether-mailer/server" "@aether-mailer/server"
+replace_in_files "@aether-mailer/status" "@aether-mailer/status"
 
 # Replace directory names in comments
-replace_in_files "apps/astron" "apps/zenthcloud"
+replace_in_files "apps/astron" "apps/aether-mailer"
 
 # Replace in Docker image names
-replace_in_files "skygenesisenterprise/zenthcloud" "skygenesisenterprise/zenthcloud"
+replace_in_files "skygenesisenterprise/aether-mailer" "skygenesisenterprise/aether-mailer"
 
 echo ""
 echo "Replacement complete!"

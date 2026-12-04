@@ -22,19 +22,19 @@ export declare const KUMO_TEXT_VARIANTS: {
             readonly description: "Deprecated small heading for subsections; use heading instead";
         };
         readonly body: {
-            readonly classes: "text-zenth-default";
+            readonly classes: "text-aether-default";
             readonly description: "Default body text";
         };
         readonly secondary: {
-            readonly classes: "text-zenth-subtle";
+            readonly classes: "text-aether-subtle";
             readonly description: "Muted text for secondary information";
         };
         readonly success: {
-            readonly classes: "text-zenth-link";
+            readonly classes: "text-aether-link";
             readonly description: "Success state text";
         };
         readonly error: {
-            readonly classes: "text-zenth-danger";
+            readonly classes: "text-aether-danger";
             readonly description: "Error state text";
         };
         readonly mono: {
@@ -42,7 +42,7 @@ export declare const KUMO_TEXT_VARIANTS: {
             readonly description: "Monospace text for code";
         };
         readonly "mono-secondary": {
-            readonly classes: "font-mono text-zenth-subtle";
+            readonly classes: "font-mono text-aether-subtle";
             readonly description: "Muted monospace text";
         };
     };
@@ -94,14 +94,14 @@ export declare const KUMO_TEXT_STYLING: {
         readonly medium: 500;
         readonly semibold: 600;
     };
-    readonly baseColor: "text-zenth-default";
+    readonly baseColor: "text-aether-default";
     readonly variantColors: {
-        readonly body: "text-zenth-default";
-        readonly secondary: "text-zenth-subtle";
-        readonly success: "text-zenth-link";
-        readonly error: "text-zenth-danger";
-        readonly mono: "text-zenth-default";
-        readonly "mono-secondary": "text-zenth-subtle";
+        readonly body: "text-aether-default";
+        readonly secondary: "text-aether-subtle";
+        readonly success: "text-aether-link";
+        readonly error: "text-aether-danger";
+        readonly mono: "text-aether-default";
+        readonly "mono-secondary": "text-aether-subtle";
     };
     readonly fontFamilies: {
         readonly default: "sans-serif";

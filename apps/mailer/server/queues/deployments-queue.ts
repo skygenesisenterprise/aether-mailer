@@ -8,7 +8,7 @@ import {
 	updateApplicationStatus,
 	updateCompose,
 	updatePreviewDeployment,
-} from "@zenthcloud/server";
+} from "@aether-mailer/server";
 import type { InMemoryJob } from "./in-memory-queue";
 
 /**

@@ -10,7 +10,7 @@ import type { CommandModule } from "yargs";
 const command: CommandModule<CommonYargsOptions> = {
 	command: "diagnostics",
 	describe:
-		"Network diagnostic tools — traceroutes from Zenthcloud's edge and endpoint health checks",
+		"Network diagnostic tools — traceroutes from AetherMailer's edge and endpoint health checks",
 
 	builder: (yargs) => {
 		return yargs

@@ -1,4 +1,4 @@
-import { getEnvironmentVariablesObject } from "@zenthcloud/server/index";
+import { getEnvironmentVariablesObject } from "@aether-mailer/server/index";
 import { describe, expect, it } from "vitest";
 
 const projectEnv = `

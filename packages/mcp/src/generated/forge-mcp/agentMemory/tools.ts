@@ -30,7 +30,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud Account ID.",
+              "description": "AetherMailer Account ID.",
               "type": "string"
             }
           },
@@ -360,7 +360,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud Account ID.",
+              "description": "AetherMailer Account ID.",
               "type": "string"
             },
             "memory_id": {
@@ -753,7 +753,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud Account ID.",
+              "description": "AetherMailer Account ID.",
               "type": "string"
             },
             "namespace_name": {
@@ -1056,7 +1056,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud Account ID.",
+              "description": "AetherMailer Account ID.",
               "type": "string"
             },
             "namespace_name": {
@@ -1364,7 +1364,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud Account ID.",
+              "description": "AetherMailer Account ID.",
               "type": "string"
             },
             "namespace_name": {
@@ -1677,7 +1677,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud Account ID.",
+              "description": "AetherMailer Account ID.",
               "type": "string"
             },
             "memory_id": {
@@ -2070,7 +2070,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud Account ID.",
+              "description": "AetherMailer Account ID.",
               "type": "string"
             },
             "namespace_name": {
@@ -2453,7 +2453,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud Account ID.",
+              "description": "AetherMailer Account ID.",
               "type": "string"
             },
             "namespace_name": {
@@ -2763,7 +2763,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud Account ID.",
+              "description": "AetherMailer Account ID.",
               "type": "string"
             },
             "namespace_name": {
@@ -3211,7 +3211,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud Account ID.",
+              "description": "AetherMailer Account ID.",
               "type": "string"
             }
           },
@@ -3609,7 +3609,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud Account ID.",
+              "description": "AetherMailer Account ID.",
               "type": "string"
             },
             "namespace_name": {
@@ -4010,7 +4010,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud Account ID.",
+              "description": "AetherMailer Account ID.",
               "type": "string"
             },
             "namespace_name": {
@@ -4419,7 +4419,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud Account ID.",
+              "description": "AetherMailer Account ID.",
               "type": "string"
             },
             "namespace_name": {
@@ -4825,7 +4825,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud Account ID.",
+              "description": "AetherMailer Account ID.",
               "type": "string"
             },
             "namespace_name": {

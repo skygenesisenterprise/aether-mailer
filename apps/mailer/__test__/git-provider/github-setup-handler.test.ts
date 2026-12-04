@@ -7,8 +7,8 @@ const mockHasPermission = vi.hoisted(() => vi.fn());
 const mockCreateGithub = vi.hoisted(() => vi.fn());
 const mockOctokitRequest = vi.hoisted(() => vi.fn());
 
-vi.mock("@zenthcloud/server", async (importOriginal) => {
-	const actual = await importOriginal<typeof import("@zenthcloud/server")>();
+vi.mock("@aether-mailer/server", async (importOriginal) => {
+	const actual = await importOriginal<typeof import("@aether-mailer/server")>();
 	return {
 		...actual,
 		validateRequest: mockValidateRequest,
@@ -16,7 +16,7 @@ vi.mock("@zenthcloud/server", async (importOriginal) => {
 	};
 });
 
-vi.mock("@zenthcloud/server/services/permission", () => ({
+vi.mock("@aether-mailer/server/services/permission", () => ({
 	hasPermission: mockHasPermission,
 }));
 
@@ -77,8 +77,8 @@ describe("github setup handler — host validation", () => {
 		mockHasPermission.mockResolvedValue(true);
 		mockOctokitRequest.mockResolvedValue({
 			data: {
-				name: "Zenthcloud",
-				html_url: "https://acme.ghe.com/apps/zenthcloud",
+				name: "AetherMailer",
+				html_url: "https://acme.ghe.com/apps/aether-mailer",
 				id: 1,
 				client_id: "cid",
 				client_secret: "csecret",

@@ -24,7 +24,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Unique Zenthcloud account ID.",
+              "description": "Unique AetherMailer account ID.",
               "type": "string"
             },
             "test_result_id": {
@@ -77,8 +77,8 @@ export const tools: readonly Tool[] = [
       pathOf: encodePath`/accounts/${"account_id"}/dex/traceroute-test-results/${"test_result_id"}/network-path`,
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud DEX Write",
-          "Zenthcloud DEX Read",
+          "AetherMailer DEX Write",
+          "AetherMailer DEX Read",
           "Zero Trust Report",
           "Zero Trust Read"
         ]

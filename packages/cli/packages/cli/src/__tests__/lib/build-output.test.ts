@@ -2,8 +2,8 @@ import { join, resolve } from "node:path";
 import {
 	BuildOutputError,
 	readBuildOutput,
-} from "@zenthcloud/build-output-utils";
-import { runInTempDir, seed } from "@zenthcloud/workers-utils/test-helpers";
+} from "@aether-mailer/build-output-utils";
+import { runInTempDir, seed } from "@aether-mailer/workers-utils/test-helpers";
 import { describe, expect, it } from "vite-plus/test";
 import {
 	BuildOutputConfigError,
@@ -19,19 +19,19 @@ describe("build output", () => {
 
 	it("reads the default Worker from the Build Output Specification tree", async () => {
 		await seed({
-			".zenthcloud/output/v0/config.json": rootConfig,
-			".zenthcloud/output/v0/workers/default/worker.config.json":
+			".aether-mailer/output/v0/config.json": rootConfig,
+			".aether-mailer/output/v0/workers/default/worker.config.json":
 				JSON.stringify({
 					name: "my-worker",
 					compatibilityDate: "2026-04-25",
 				}),
-			".zenthcloud/output/v0/workers/default/bundle/index.js": "",
-			".zenthcloud/output/v0/workers/additional/worker.config.json":
+			".aether-mailer/output/v0/workers/default/bundle/index.js": "",
+			".aether-mailer/output/v0/workers/additional/worker.config.json":
 				JSON.stringify({
 					name: "additional-worker",
 					compatibilityDate: "2026-04-25",
 				}),
-			".zenthcloud/output/v0/workers/additional/bundle/index.js": "",
+			".aether-mailer/output/v0/workers/additional/bundle/index.js": "",
 		});
 
 		const {
@@ -45,8 +45,8 @@ describe("build output", () => {
 
 	it("converts the Worker config to wrangler config", async () => {
 		await seed({
-			".zenthcloud/output/v0/config.json": rootConfig,
-			".zenthcloud/output/v0/workers/default/worker.config.json":
+			".aether-mailer/output/v0/config.json": rootConfig,
+			".aether-mailer/output/v0/workers/default/worker.config.json":
 				JSON.stringify({
 					name: "my-worker",
 					compatibilityDate: "2026-04-25",
@@ -57,7 +57,7 @@ describe("build output", () => {
 						modules: { "index.js": { type: "esm" } },
 					},
 				}),
-			".zenthcloud/output/v0/workers/default/bundle/index.js": "",
+			".aether-mailer/output/v0/workers/default/bundle/index.js": "",
 		});
 
 		const {
@@ -72,14 +72,14 @@ describe("build output", () => {
 			compatibility_flags: ["nodejs_compat"],
 		});
 		expect(wranglerConfig.main).toBe(
-			resolve(".zenthcloud/output/v0/workers/default/bundle/index.js")
+			resolve(".aether-mailer/output/v0/workers/default/bundle/index.js")
 		);
 	});
 
 	it("keeps Build Output Containers separate from Worker validation", async () => {
 		await seed({
-			".zenthcloud/output/v0/config.json": rootConfig,
-			".zenthcloud/output/v0/workers/default/worker.config.json":
+			".aether-mailer/output/v0/config.json": rootConfig,
+			".aether-mailer/output/v0/workers/default/worker.config.json":
 				JSON.stringify({
 					name: "my-worker",
 					compatibilityDate: "2026-04-25",
@@ -91,8 +91,8 @@ describe("build output", () => {
 						},
 					},
 				}),
-			".zenthcloud/output/v0/workers/default/bundle/index.js": "",
-			".zenthcloud/output/v0/containers/api/container.config.json":
+			".aether-mailer/output/v0/workers/default/bundle/index.js": "",
+			".aether-mailer/output/v0/containers/api/container.config.json":
 				JSON.stringify({
 					name: "api-container",
 					image: { localReference: "api-container:built-by-wrangler" },
@@ -115,17 +115,17 @@ describe("build output", () => {
 
 	it("reads output mode without including it in converted config", async () => {
 		await seed({
-			".zenthcloud/output/v0/config.json": JSON.stringify({
+			".aether-mailer/output/v0/config.json": JSON.stringify({
 				accountId: "account-1",
 				complianceRegion: "fedramp-high",
 				buildContext: { isPreview: false, mode: "staging" },
 			}),
-			".zenthcloud/output/v0/workers/default/worker.config.json":
+			".aether-mailer/output/v0/workers/default/worker.config.json":
 				JSON.stringify({
 					name: "my-worker",
 					compatibilityDate: "2026-04-25",
 				}),
-			".zenthcloud/output/v0/workers/default/bundle/index.js": "",
+			".aether-mailer/output/v0/workers/default/bundle/index.js": "",
 		});
 
 		const {
@@ -209,14 +209,14 @@ describe("build output", () => {
 	describe("worker selection", () => {
 		async function seedWorkers(workers: Record<string, string>) {
 			await seed({
-				".zenthcloud/output/v0/config.json": rootConfig,
+				".aether-mailer/output/v0/config.json": rootConfig,
 				...Object.fromEntries(
 					Object.entries(workers).flatMap(([directory, name]) => [
 						[
-							`.zenthcloud/output/v0/workers/${directory}/worker.config.json`,
+							`.aether-mailer/output/v0/workers/${directory}/worker.config.json`,
 							JSON.stringify({ name, compatibilityDate: "2026-04-25" }),
 						],
-						[`.zenthcloud/output/v0/workers/${directory}/bundle/index.js`, ""],
+						[`.aether-mailer/output/v0/workers/${directory}/bundle/index.js`, ""],
 					])
 				),
 			});
@@ -269,8 +269,8 @@ describe("build output", () => {
 
 	it("normalizes wrangler config with built and user path", async () => {
 		await seed({
-			".zenthcloud/output/v0/config.json": rootConfig,
-			".zenthcloud/output/v0/workers/default/worker.config.json":
+			".aether-mailer/output/v0/config.json": rootConfig,
+			".aether-mailer/output/v0/workers/default/worker.config.json":
 				JSON.stringify({
 					name: "my-worker",
 					compatibilityDate: "2026-04-25",
@@ -280,7 +280,7 @@ describe("build output", () => {
 						modules: { "index.js": { type: "esm" } },
 					},
 				}),
-			".zenthcloud/output/v0/workers/default/bundle/index.js": "",
+			".aether-mailer/output/v0/workers/default/bundle/index.js": "",
 		});
 
 		const {
@@ -291,19 +291,19 @@ describe("build output", () => {
 		expect(wranglerConfig.name).toBe("my-worker");
 		expect(wranglerConfig.configPath).toBe(worker.configPath);
 		expect(wranglerConfig.userConfigPath).toBe(
-			join(process.cwd(), "zenthcloud.config.ts")
+			join(process.cwd(), "aether-mailer.config.ts")
 		);
 	});
 
 	it("rejects a schema-invalid Worker config while reading", async () => {
 		await seed({
-			".zenthcloud/output/v0/config.json": rootConfig,
-			".zenthcloud/output/v0/workers/default/worker.config.json":
+			".aether-mailer/output/v0/config.json": rootConfig,
+			".aether-mailer/output/v0/workers/default/worker.config.json":
 				JSON.stringify({
 					name: "my-worker",
 					main: "bundle/index.js",
 				}),
-			".zenthcloud/output/v0/workers/default/bundle/index.js": "",
+			".aether-mailer/output/v0/workers/default/bundle/index.js": "",
 		});
 
 		await expect(readBuildOutput(process.cwd())).rejects.toThrow(
@@ -313,8 +313,8 @@ describe("build output", () => {
 
 	it("converts normalization diagnostics errors to config errors", async () => {
 		await seed({
-			".zenthcloud/output/v0/config.json": rootConfig,
-			".zenthcloud/output/v0/workers/default/worker.config.json":
+			".aether-mailer/output/v0/config.json": rootConfig,
+			".aether-mailer/output/v0/workers/default/worker.config.json":
 				JSON.stringify({
 					name: "bad name!",
 					compatibilityDate: "2026-04-25",
@@ -324,7 +324,7 @@ describe("build output", () => {
 						modules: { "index.js": { type: "esm" } },
 					},
 				}),
-			".zenthcloud/output/v0/workers/default/bundle/index.js": "",
+			".aether-mailer/output/v0/workers/default/bundle/index.js": "",
 		});
 
 		const {

@@ -6,9 +6,9 @@ import (
 	"os"
 	"time"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/cli"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/cli/scan"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/config"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli/scan"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/config"
 )
 
 // main defines the scan usage and registers all defined commands and flags.

@@ -1,59 +1,59 @@
 /**
- * ZenthCloud — legacy compatibility layer
+ * AetherMailer — legacy compatibility layer
  *
  * This file intentionally keeps the historical `kumo-*` names so that
- * applications upgrading from `@zenthcloud/kumo` keep working:
+ * applications upgrading from `@aether-mailer/kumo` keep working:
  *
  * - `--color-kumo-*` / `--text-color-kumo-*` variables alias the new
- *   `--color-zenth-*` / `--text-color-zenth-*` tokens.
+ *   `--color-aether-*` / `--text-color-aether-*` tokens.
  * - `[data-kumo-component]` / `[data-kumo-part]` attributes keep receiving
  *   the base pointer and focus affordances.
  *
- * New code must use the `zenth-*` names. This layer is temporary and will be
+ * New code must use the `aether-*` names. This layer is temporary and will be
  * removed in a future major release.
  */
 @theme {
-  --color-kumo-canvas: var(--color-zenth-canvas);
-  --color-kumo-elevated: var(--color-zenth-elevated);
-  --color-kumo-recessed: var(--color-zenth-recessed);
-  --color-kumo-base: var(--color-zenth-base);
-  --color-kumo-tint: var(--color-zenth-tint);
-  --color-kumo-contrast: var(--color-zenth-contrast);
-  --color-kumo-overlay: var(--color-zenth-overlay);
-  --color-kumo-control: var(--color-zenth-control);
-  --color-kumo-interact: var(--color-zenth-interact);
-  --color-kumo-fill: var(--color-zenth-fill);
-  --color-kumo-fill-hover: var(--color-zenth-fill-hover);
-  --color-kumo-brand: var(--color-zenth-brand);
-  --color-kumo-brand-hover: var(--color-zenth-brand-hover);
-  --color-kumo-line: var(--color-zenth-line);
-  --color-kumo-hairline: var(--color-zenth-hairline);
-  --color-kumo-focus: var(--color-zenth-focus);
-  --color-kumo-shadow-edge: var(--color-zenth-shadow-edge);
-  --color-kumo-shadow-drop: var(--color-zenth-shadow-drop);
-  --color-kumo-arrow-edge: var(--color-zenth-arrow-edge);
-  --color-kumo-arrow-stroke: var(--color-zenth-arrow-stroke);
-  --color-kumo-info: var(--color-zenth-info);
-  --color-kumo-info-tint: var(--color-zenth-info-tint);
-  --color-kumo-warning: var(--color-zenth-warning);
-  --color-kumo-warning-tint: var(--color-zenth-warning-tint);
-  --color-kumo-danger: var(--color-zenth-danger);
-  --color-kumo-danger-tint: var(--color-zenth-danger-tint);
-  --color-kumo-success: var(--color-zenth-success);
-  --color-kumo-success-tint: var(--color-zenth-success-tint);
+  --color-kumo-canvas: var(--color-aether-canvas);
+  --color-kumo-elevated: var(--color-aether-elevated);
+  --color-kumo-recessed: var(--color-aether-recessed);
+  --color-kumo-base: var(--color-aether-base);
+  --color-kumo-tint: var(--color-aether-tint);
+  --color-kumo-contrast: var(--color-aether-contrast);
+  --color-kumo-overlay: var(--color-aether-overlay);
+  --color-kumo-control: var(--color-aether-control);
+  --color-kumo-interact: var(--color-aether-interact);
+  --color-kumo-fill: var(--color-aether-fill);
+  --color-kumo-fill-hover: var(--color-aether-fill-hover);
+  --color-kumo-brand: var(--color-aether-brand);
+  --color-kumo-brand-hover: var(--color-aether-brand-hover);
+  --color-kumo-line: var(--color-aether-line);
+  --color-kumo-hairline: var(--color-aether-hairline);
+  --color-kumo-focus: var(--color-aether-focus);
+  --color-kumo-shadow-edge: var(--color-aether-shadow-edge);
+  --color-kumo-shadow-drop: var(--color-aether-shadow-drop);
+  --color-kumo-arrow-edge: var(--color-aether-arrow-edge);
+  --color-kumo-arrow-stroke: var(--color-aether-arrow-stroke);
+  --color-kumo-info: var(--color-aether-info);
+  --color-kumo-info-tint: var(--color-aether-info-tint);
+  --color-kumo-warning: var(--color-aether-warning);
+  --color-kumo-warning-tint: var(--color-aether-warning-tint);
+  --color-kumo-danger: var(--color-aether-danger);
+  --color-kumo-danger-tint: var(--color-aether-danger-tint);
+  --color-kumo-success: var(--color-aether-success);
+  --color-kumo-success-tint: var(--color-aether-success-tint);
 
-  --text-color-kumo-default: var(--text-color-zenth-default);
-  --text-color-kumo-inverse: var(--text-color-zenth-inverse);
-  --text-color-kumo-strong: var(--text-color-zenth-strong);
-  --text-color-kumo-subtle: var(--text-color-zenth-subtle);
-  --text-color-kumo-inactive: var(--text-color-zenth-inactive);
-  --text-color-kumo-placeholder: var(--text-color-zenth-placeholder);
-  --text-color-kumo-brand: var(--text-color-zenth-brand);
-  --text-color-kumo-link: var(--text-color-zenth-link);
-  --text-color-kumo-info: var(--text-color-zenth-info);
-  --text-color-kumo-success: var(--text-color-zenth-success);
-  --text-color-kumo-danger: var(--text-color-zenth-danger);
-  --text-color-kumo-warning: var(--text-color-zenth-warning);
+  --text-color-kumo-default: var(--text-color-aether-default);
+  --text-color-kumo-inverse: var(--text-color-aether-inverse);
+  --text-color-kumo-strong: var(--text-color-aether-strong);
+  --text-color-kumo-subtle: var(--text-color-aether-subtle);
+  --text-color-kumo-inactive: var(--text-color-aether-inactive);
+  --text-color-kumo-placeholder: var(--text-color-aether-placeholder);
+  --text-color-kumo-brand: var(--text-color-aether-brand);
+  --text-color-kumo-link: var(--text-color-aether-link);
+  --text-color-kumo-info: var(--text-color-aether-info);
+  --text-color-kumo-success: var(--text-color-aether-success);
+  --text-color-kumo-danger: var(--text-color-aether-danger);
+  --text-color-kumo-warning: var(--text-color-aether-warning);
 }
 
 @layer base {
@@ -86,12 +86,12 @@
   }
 
   :where([data-kumo-component], [data-kumo-part]):focus-visible {
-    outline: 2px solid var(--color-zenth-focus);
+    outline: 2px solid var(--color-aether-focus);
     outline-offset: 2px;
   }
 }
 
-/* Legacy class aliases. Kept identical to their zenth-* counterparts. */
+/* Legacy class aliases. Kept identical to their aether-* counterparts. */
 @layer components {
   .kumo-shiki pre {
     background-color: transparent !important;
@@ -107,7 +107,7 @@
   .kumo-shiki {
     --kumo-code-highlight-bg: color-mix(
       in oklch,
-      var(--text-color-zenth-default) 5%,
+      var(--text-color-aether-default) 5%,
       transparent
     );
   }
@@ -115,7 +115,7 @@
   [data-mode="dark"] .kumo-shiki {
     --kumo-code-highlight-bg: color-mix(
       in oklch,
-      var(--text-color-zenth-default) 8%,
+      var(--text-color-aether-default) 8%,
       transparent
     );
   }
@@ -134,7 +134,7 @@
   }
 
   .kumo-input-placeholder::placeholder {
-    color: var(--text-color-zenth-placeholder);
+    color: var(--text-color-aether-placeholder);
   }
 
   .kumo-tabs-list {
@@ -147,7 +147,7 @@
   }
 
   .kumo-chart-shimmer {
-    animation: zenth-shimmer 1.8s ease-in-out infinite;
+    animation: aether-shimmer 1.8s ease-in-out infinite;
     transform-box: fill-box;
   }
 }
@@ -157,20 +157,20 @@
     background: linear-gradient(
       90deg,
       transparent 0%,
-      color-mix(in oklch, var(--text-color-zenth-default) 6%, transparent) 50%,
+      color-mix(in oklch, var(--text-color-aether-default) 6%, transparent) 50%,
       transparent 100%
     );
     background-size: 200% 100%;
-    animation: zenth-skeleton 1.5s ease-in-out infinite;
+    animation: aether-skeleton 1.5s ease-in-out infinite;
   }
 
   .skeleton-line {
     position: relative;
     overflow: hidden;
-    border-radius: var(--radius-zenth-xs);
-    height: var(--spacing-zenth-sm);
+    border-radius: var(--radius-aether-xs);
+    height: var(--spacing-aether-sm);
     width: var(--skeleton-width);
-    background-color: var(--color-zenth-fill);
+    background-color: var(--color-aether-fill);
   }
 
   .skeleton-line::after {
@@ -180,34 +180,34 @@
     background: linear-gradient(
       90deg,
       transparent 0%,
-      color-mix(in oklch, var(--text-color-zenth-default) 8%, transparent) 50%,
+      color-mix(in oklch, var(--text-color-aether-default) 8%, transparent) 50%,
       transparent 100%
     );
-    animation: zenth-shimmer var(--shimmer-duration, 1.5s)
+    animation: aether-shimmer var(--shimmer-duration, 1.5s)
       var(--shimmer-delay, 0s) infinite ease-in-out;
   }
 
   .animate-refresh {
-    animation: zenth-refresh 1s linear infinite;
+    animation: aether-refresh 1s linear infinite;
   }
 
   .animate-toast-bump {
-    animation: zenth-toast-bump 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: aether-toast-bump 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
     transform-origin: center;
   }
 
   .animate-toast-bump-alternate {
-    animation: zenth-toast-bump-alternate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: aether-toast-bump-alternate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
     transform-origin: center;
   }
 
   .animate-clipboard-toast-bump {
-    animation: zenth-clipboard-toast-bump 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: aether-clipboard-toast-bump 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     transform-origin: center;
   }
 
   .animate-bounce-in {
-    animation: zenth-bounce-in 0.4s ease-out;
+    animation: aether-bounce-in 0.4s ease-out;
   }
 
   .no-scrollbar::-webkit-scrollbar {
@@ -249,6 +249,6 @@
   }
 
   .float {
-    animation: zenth-float 5s linear infinite alternate;
+    animation: aether-float 5s linear infinite alternate;
   }
 }

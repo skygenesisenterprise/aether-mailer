@@ -25,7 +25,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "ID of the Zenthcloud account that owns the Workers KV namespaces.",
+              "description": "ID of the AetherMailer account that owns the Workers KV namespaces.",
               "type": "string"
             },
             "key_name": {

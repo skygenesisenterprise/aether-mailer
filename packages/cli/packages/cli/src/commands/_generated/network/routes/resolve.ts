@@ -69,7 +69,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf network routes resolve",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/teamnet/routes/ip/${argv["ip"] == null ? "<ip>" : encodeURIComponent(String(argv["ip"]))}`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/teamnet/routes/ip/${argv["ip"] == null ? "<ip>" : encodeURIComponent(String(argv["ip"]))}`,
 						pathParams: { ip: String(argv["ip"] ?? "") },
 						query: queryParams,
 						bodyKind: "none",

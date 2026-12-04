@@ -14,7 +14,7 @@ import type { UseShikiHighlighterResult } from "./types";
  *
  * @example
  * ```tsx
- * import { useShikiHighlighter } from "@zenthcloud/kumo/code";
+ * import { useShikiHighlighter } from "@aether-mailer/kumo/code";
  *
  * function CustomCodeBlock({ code, lang }) {
  *   const { highlight, isLoading, isReady, error } = useShikiHighlighter();
@@ -44,7 +44,7 @@ export function useShikiHighlighter(): UseShikiHighlighterResult {
   if (!context) {
     throw new Error(
       "useShikiHighlighter must be used within a ShikiProvider. " +
-        "Wrap your app with <ShikiProvider> from '@zenthcloud/kumo/code'.",
+        "Wrap your app with <ShikiProvider> from '@aether-mailer/kumo/code'.",
     );
   }
 

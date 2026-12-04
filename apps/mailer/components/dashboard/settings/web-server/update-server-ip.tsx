@@ -4,7 +4,7 @@ import {
 	describeIpScope,
 	isLocalIpScope,
 	isValidIpAddress,
-} from "@zenthcloud/server/utils/ip-address";
+} from "@aether-mailer/server/utils/ip-address";
 import { ChevronsUpDown } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -120,7 +120,7 @@ export const UpdateServerIp = ({ children }: Props) => {
 				<DialogHeader>
 					<DialogTitle>Update Server IP</DialogTitle>
 					<DialogDescription>
-						The address zenthcloud uses to build the URLs of your apps and domains.
+						The address aether-mailer uses to build the URLs of your apps and domains.
 						On a private network, declare the LAN address of this machine (for
 						example <code>192.168.1.122</code>) instead of the public IP.
 					</DialogDescription>
@@ -208,7 +208,7 @@ export const UpdateServerIp = ({ children }: Props) => {
 									</FormControl>
 									<FormDescription>
 										Use the LAN address of this machine so internal domains such
-										as <code>gitlab.zenthcloud.lan</code> resolve inside your
+										as <code>gitlab.aether-mailer.lan</code> resolve inside your
 										network.
 									</FormDescription>
 									{detectedScope && (

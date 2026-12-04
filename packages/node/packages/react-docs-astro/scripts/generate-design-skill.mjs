@@ -249,12 +249,12 @@ function renderDesignSkill(tips) {
 
   return `---
 name: kumo-design
-description: Zenthcloud product design guidance. Use when designing, implementing, or reviewing Zenthcloud dashboard interfaces, Kumo UI, responsive styling, dialogs, or frontend tests.
+description: AetherMailer product design guidance. Use when designing, implementing, or reviewing AetherMailer dashboard interfaces, Kumo UI, responsive styling, dialogs, or frontend tests.
 ---
 
-# Zenthcloud Design
+# AetherMailer Design
 
-Apply these rules when designing, implementing, or reviewing Zenthcloud product interfaces. Follow recommended examples and avoid patterns marked as examples to avoid.
+Apply these rules when designing, implementing, or reviewing AetherMailer product interfaces. Follow recommended examples and avoid patterns marked as examples to avoid.
 
 ## Rules
 

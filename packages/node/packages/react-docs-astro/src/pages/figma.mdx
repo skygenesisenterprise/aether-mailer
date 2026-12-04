@@ -21,7 +21,7 @@ Follow these steps to build and test the Figma plugin locally on any Figma file.
 From the repository root, run:
 
 ```bash
-pnpm --filter @zenthcloud/kumo-figma build
+pnpm --filter @aether-mailer/kumo-figma build
 ```
 
 This generates theme data, loader data, and icons, then bundles the plugin code into `src/code.js`.
@@ -94,7 +94,7 @@ Before generating components, sync Kumo's semantic color tokens to Figma. This c
 ### Run Token Sync
 
 ```bash
-pnpm --filter @zenthcloud/kumo-figma figma:sync
+pnpm --filter @aether-mailer/kumo-figma figma:sync
 ```
 
 This parses tokens from `theme-kumo.css`, resolves `light-dark()` values for both modes, and pushes them to Figma via the Variables API.
@@ -142,15 +142,15 @@ The typical workflow when updating components:
 
 # 2. Regenerate component registry
 
-pnpm --filter @zenthcloud/kumo codegen:registry
+pnpm --filter @aether-mailer/kumo codegen:registry
 
 # 3. Sync tokens to Figma (if colors changed)
 
-pnpm --filter @zenthcloud/kumo-figma figma:sync
+pnpm --filter @aether-mailer/kumo-figma figma:sync
 
 # 4. Build the plugin
 
-pnpm --filter @zenthcloud/kumo-figma build
+pnpm --filter @aether-mailer/kumo-figma build
 
 # 5. Run in Figma: Plugins > Development > Kumo UI Kit Generator
 
@@ -173,7 +173,7 @@ When you add a new component to Kumo, create a corresponding Figma generator:
 1. Create `src/generators/yourcomponent.ts`
 2. Import shared utilities from `shared.ts`
 3. Register in the `GENERATORS` array in `code.ts`
-4. Run `pnpm --filter @zenthcloud/kumo-figma validate` to verify drift detection passes
+4. Run `pnpm --filter @aether-mailer/kumo-figma validate` to verify drift detection passes
 
 If a component doesn't need Figma representation (utility or layout-only), add it to `EXCLUDED_COMPONENTS` in `drift-detection.test.ts`.
 
@@ -184,7 +184,7 @@ If a component doesn't need Figma representation (utility or layout-only), add i
 The target Figma file needs the variable collection. Run the token sync script first:
 
 ```bash
-pnpm --filter @zenthcloud/kumo-figma figma:sync
+pnpm --filter @aether-mailer/kumo-figma figma:sync
 ```
 
 ### "Variable not found: color-primary"

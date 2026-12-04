@@ -1,21 +1,21 @@
-import { getLogLevel, setLogLevel } from "@zenthcloud/cli-shared-helpers";
+import { getLogLevel, setLogLevel } from "@aether-mailer/cli-shared-helpers";
 import {
 	apply,
 	cleanupBuiltImages,
 	listDurableObjects,
 	pushBuiltContainerImage,
 	pushImageIfChanged,
-} from "@zenthcloud/containers-shared";
-import { getDockerPath } from "@zenthcloud/workers-utils";
+} from "@aether-mailer/containers-shared";
+import { getDockerPath } from "@aether-mailer/workers-utils";
 import type {
 	ContainerNormalizedConfig,
 	ImageRef,
-} from "@zenthcloud/containers-shared";
+} from "@aether-mailer/containers-shared";
 import type {
 	ContainerDeployConfig,
 	PreviewOptions,
-} from "@zenthcloud/deploy-helpers";
-import type { Config } from "@zenthcloud/workers-utils";
+} from "@aether-mailer/deploy-helpers";
+import type { Config } from "@aether-mailer/workers-utils";
 
 export function createPreviewContainerCallbacks(
 	containerDeployConfig: ContainerDeployConfig
@@ -83,7 +83,7 @@ export function createPreviewContainerCallbacks(
 						{
 							imageRef,
 							durable_object_namespace_id: namespaceId,
-							configFileName: "zenthcloud.config.ts",
+							configFileName: "aether-mailer.config.ts",
 							observabilityTargetPercentageField: "targetInstancePercentage",
 							observabilityTargetCountField: "targetInstanceCount",
 						},

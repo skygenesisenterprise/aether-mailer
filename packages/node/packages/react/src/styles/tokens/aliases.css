@@ -1,5 +1,5 @@
 /**
- * ZenthCloud — semantic aliases
+ * AetherMailer — semantic aliases
  *
  * Convenience aliases for the higher-level vocabulary requested by the
  * design system (background, surface, border, primary, secondary, disabled).
@@ -7,17 +7,17 @@
  * keep working without duplicating values.
  */
 @theme {
-  --color-zenth-background: var(--color-zenth-canvas);
-  --color-zenth-surface: var(--color-zenth-base);
-  --color-zenth-surface-elevated: var(--color-zenth-elevated);
-  --color-zenth-surface-muted: var(--color-zenth-recessed);
-  --color-zenth-border: var(--color-zenth-line);
-  --color-zenth-border-subtle: var(--color-zenth-hairline);
-  --color-zenth-primary: var(--color-zenth-brand);
-  --color-zenth-secondary: var(--color-zenth-fill);
-  --color-zenth-disabled: var(--color-zenth-interact);
+  --color-aether-background: var(--color-aether-canvas);
+  --color-aether-surface: var(--color-aether-base);
+  --color-aether-surface-elevated: var(--color-aether-elevated);
+  --color-aether-surface-muted: var(--color-aether-recessed);
+  --color-aether-border: var(--color-aether-line);
+  --color-aether-border-subtle: var(--color-aether-hairline);
+  --color-aether-primary: var(--color-aether-brand);
+  --color-aether-secondary: var(--color-aether-fill);
+  --color-aether-disabled: var(--color-aether-interact);
 
-  --text-color-zenth-foreground: var(--text-color-zenth-default);
-  --text-color-zenth-muted: var(--text-color-zenth-subtle);
-  --text-color-zenth-disabled: var(--text-color-zenth-inactive);
+  --text-color-aether-foreground: var(--text-color-aether-default);
+  --text-color-aether-muted: var(--text-color-aether-subtle);
+  --text-color-aether-disabled: var(--text-color-aether-inactive);
 }

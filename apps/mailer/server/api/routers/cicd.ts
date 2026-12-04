@@ -8,8 +8,8 @@ import {
 	readDeploymentLogs,
 	resolveCicdTarget,
 	toGithubDeploymentStatus,
-} from "@zenthcloud/server";
-import { db } from "@zenthcloud/server/db";
+} from "@aether-mailer/server";
+import { db } from "@aether-mailer/server/db";
 import {
 	apiCicdDeploy,
 	apiCicdDeploymentId,
@@ -23,7 +23,7 @@ import {
 	deployments,
 	environments,
 	projects,
-} from "@zenthcloud/server/db/schema";
+} from "@aether-mailer/server/db/schema";
 import {
 	assertCicdTarget,
 	buildCicdApiKeyMetadata,
@@ -31,16 +31,16 @@ import {
 	type CicdTokenScope,
 	parseCicdTokenScope,
 	resolveCicdActions,
-} from "@zenthcloud/server/lib/cicd-scope";
-import { findApplicationById } from "@zenthcloud/server/services/application";
-import { findDeploymentById } from "@zenthcloud/server/services/deployment";
+} from "@aether-mailer/server/lib/cicd-scope";
+import { findApplicationById } from "@aether-mailer/server/services/application";
+import { findDeploymentById } from "@aether-mailer/server/services/deployment";
 import {
 	checkPermission,
 	checkServicePermissionAndAccess,
 	findMemberByUserId,
 	type PermissionCtx,
-} from "@zenthcloud/server/services/permission";
-import { createApiKey } from "@zenthcloud/server/services/user";
+} from "@aether-mailer/server/services/permission";
+import { createApiKey } from "@aether-mailer/server/services/user";
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq, inArray, like } from "drizzle-orm";
 import { nanoid } from "nanoid";
@@ -69,7 +69,7 @@ import { createTRPCRouter, protectedProcedure, withCicdAction } from "../trpc";
  * 3. `assertCicdTarget` → the target is inside the token's project (and inside
  *    its environment/application/repository restrictions when set).
  * 4. `checkServicePermissionAndAccess` → the token's user still has the
- *    underlying Zenthcloud permission, so revoking a member's access immediately
+ *    underlying AetherMailer permission, so revoking a member's access immediately
  *    stops their workflows from deploying.
  */
 
@@ -290,7 +290,7 @@ export const cicdRouter = createTRPCRouter({
 				tags: ["cicd"],
 				summary: "Deploy a commit",
 				description:
-					"Queues a deployment for an exact commit sha and returns the Zenthcloud deployment id, which can be polled with the status endpoint.",
+					"Queues a deployment for an exact commit sha and returns the AetherMailer deployment id, which can be polled with the status endpoint.",
 			},
 		})
 		.mutation(async ({ ctx, input }) => {
@@ -376,7 +376,7 @@ export const cicdRouter = createTRPCRouter({
 					deploymentUrl: target.dashboardUrl,
 					applicationUrl: target.dashboardUrl,
 					environmentUrl: target.environmentUrl,
-					message: "Zenthcloud could not start the deployment",
+					message: "AetherMailer could not start the deployment",
 				};
 			}
 
@@ -442,7 +442,7 @@ export const cicdRouter = createTRPCRouter({
 				tags: ["cicd"],
 				summary: "Get a deployment status",
 				description:
-					"Returns the Zenthcloud status, the GitHub Deployments state to publish, and the links to the deployment and its logs.",
+					"Returns the AetherMailer status, the GitHub Deployments state to publish, and the links to the deployment and its logs.",
 			},
 		})
 		.query(async ({ ctx, input }) => {
@@ -460,7 +460,7 @@ export const cicdRouter = createTRPCRouter({
 				tags: ["cicd"],
 				summary: "Read deployment logs",
 				description:
-					"Returns the last lines of the build log, so a workflow can surface a failing build without asking the user to open Zenthcloud.",
+					"Returns the last lines of the build log, so a workflow can surface a failing build without asking the user to open AetherMailer.",
 			},
 		})
 		.query(async ({ ctx, input }) => {
@@ -584,7 +584,7 @@ export const cicdRouter = createTRPCRouter({
 			if (!deploymentId) {
 				throw new TRPCError({
 					code: "BAD_REQUEST",
-					message: "Zenthcloud could not start the redeployment",
+					message: "AetherMailer could not start the redeployment",
 				});
 			}
 

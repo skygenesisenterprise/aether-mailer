@@ -89,7 +89,7 @@ export const teams$$devices_exclude_split_tunnel_with_host: JSONObject = {
  * The schema of `teams-devices_global_acceleration`.
  */
 export const teams$$devices_global_acceleration: JSONObject = {
-  "description": "Global Acceleration settings for China. When configured, WARP clients connect to the Global Accelerator addresses instead of the default ones. Please contact your account representative to enable this feature on your account. See https://github.com/skygenesisenterprise/zenthcloud",
+  "description": "Global Acceleration settings for China. When configured, WARP clients connect to the Global Accelerator addresses instead of the default ones. Please contact your account representative to enable this feature on your account. See https://github.com/skygenesisenterprise/aether-mailer",
   "oneOf": [
     {
       "properties": {

@@ -47,7 +47,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		.option("colo", {
 			type: "string",
 			description:
-				"Optionally filter result stats to a Zenthcloud colo. Cannot be used in combination with deviceId param.",
+				"Optionally filter result stats to a AetherMailer colo. Cannot be used in combination with deviceId param.",
 		})
 		.option("dry-run", {
 			type: "boolean",
@@ -84,7 +84,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 						command:
 							"cf zero-trust dex test-results traceroute percentiles get",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/dex/traceroute-tests/${argv["test-id"] == null ? "<test-id>" : encodeURIComponent(String(argv["test-id"]))}/percentiles`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/dex/traceroute-tests/${argv["test-id"] == null ? "<test-id>" : encodeURIComponent(String(argv["test-id"]))}/percentiles`,
 						pathParams: { "test-id": String(argv["test-id"] ?? "") },
 						query: queryParams,
 						bodyKind: "none",

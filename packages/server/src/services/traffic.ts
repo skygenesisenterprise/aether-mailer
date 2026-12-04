@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { paths } from "@zenthcloud/server/constants";
-import { db } from "@zenthcloud/server/db";
+import { paths } from "@aether-mailer/server/constants";
+import { db } from "@aether-mailer/server/db";
 import {
 	type NewTrafficHttpAggregate,
 	type TrafficSource,
@@ -17,17 +17,17 @@ import {
 	trafficSources,
 	type WebProperty,
 	webProperties,
-} from "@zenthcloud/server/db/schema";
+} from "@aether-mailer/server/db/schema";
 import {
 	aggregateHttpEvents,
 	emptyLatencyHistogram,
 	type HttpAggregateRow,
 	LATENCY_BUCKET_COUNT,
-} from "@zenthcloud/server/utils/traffic/aggregate";
+} from "@aether-mailer/server/utils/traffic/aggregate";
 import {
 	type AudienceIngestPayload,
 	normalizeAudienceEvents,
-} from "@zenthcloud/server/utils/traffic/audience";
+} from "@aether-mailer/server/utils/traffic/audience";
 import {
 	bucketStartFor,
 	DEFAULT_BUCKET_SECONDS,
@@ -37,7 +37,7 @@ import {
 	parseTraefikAccessLog,
 	resolvePropertyId,
 	type TrafficHttpEvent,
-} from "@zenthcloud/server/utils/traffic/parse";
+} from "@aether-mailer/server/utils/traffic/parse";
 import {
 	and,
 	asc,
@@ -474,16 +474,16 @@ export const upsertTrafficSource = async (
 };
 
 /**
- * The four web properties of an SGE instance, declared with the sources Zenthcloud
+ * The four web properties of an SGE instance, declared with the sources AetherMailer
  * knows how to feed. Declaring a property only says "we watch this domain":
  * every source starts in `not-configured`, and the dashboard keeps showing the
  * absence of data until a collector actually receives something.
  */
 export const RECOMMENDED_SGE_PROPERTIES = [
-	{ platform: "website", domain: "zenthcloud.com", name: "Zenthcloud Website" },
-	{ platform: "docs", domain: "docs.zenthcloud.com", name: "Zenthcloud Docs" },
-	{ platform: "app", domain: "dash.zenthcloud.com", name: "Zenthcloud Cloud" },
-	{ platform: "api", domain: "api.zenthcloud.com", name: "Zenthcloud API" },
+	{ platform: "website", domain: "aether-mailer.com", name: "AetherMailer Website" },
+	{ platform: "docs", domain: "docs.aether-mailer.com", name: "AetherMailer Docs" },
+	{ platform: "app", domain: "dash.aether-mailer.com", name: "AetherMailer Cloud" },
+	{ platform: "api", domain: "api.aether-mailer.com", name: "AetherMailer API" },
 ] as const;
 
 export const declareRecommendedProperties = async (

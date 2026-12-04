@@ -19,7 +19,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Your Zenthcloud account ID.",
+              "description": "Your AetherMailer account ID.",
               "type": "string"
             }
           },

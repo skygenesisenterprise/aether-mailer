@@ -2,9 +2,9 @@ import { getTelemetrySourceLabel } from "../../lib/telemetry/config.js";
 import { theme } from "../../lib/ui/index.js";
 import type { ResolvedTelemetry } from "../../lib/telemetry/config.js";
 
-// TODO: Publish telemetry documentation on the official Zenthcloud docs site and update this URL.
+// TODO: Publish telemetry documentation on the official AetherMailer docs site and update this URL.
 export const TELEMETRY_DOCS_URL =
-	"https://github.com/skygenesisenterprise/zenthcloud";
+	"https://github.com/skygenesisenterprise/aether-mailer";
 
 export function telemetryStatusLine({
 	enabled,

@@ -17,8 +17,8 @@ import {
 	type IdentityDiagnostic,
 	type InstanceIdentity,
 	type InstanceIdentityDocument,
-	type ZenthcloudCapability,
-	type ZenthcloudProduct,
+	type AetherMailerCapability,
+	type AetherMailerProduct,
 	productCapabilities,
 } from "./types";
 import {
@@ -32,14 +32,14 @@ import {
 /**
  * Local instance identity store (issue #75 §1, §3).
  *
- * Everything lives under `identityDir` (default `/etc/zenthcloud/identity`):
+ * Everything lives under `identityDir` (default `/etc/aether-mailer/identity`):
  *
  *   instance.key  — private key, mode 0600, never leaves the instance
  *   instance.crt  — signed instance certificate
  *   ca.crt        — trust anchor to validate the identity chain
  *   ca.key        — local CA signing key (self-hosted only), mode 0600
  *   identity.json — non-secret identity metadata
- *   entitlement.token — optional Zenthcloud-signed entitlement (cloud/console)
+ *   entitlement.token — optional AetherMailer-signed entitlement (cloud/console)
  *
  * Private keys are never returned by a public API and never included in the
  * secret-free `InstanceIdentity` projection.
@@ -94,7 +94,7 @@ const writePublic = (filePath: string, contents: string) => {
 
 export interface GenerateIdentityOptions {
 	identityDir: string;
-	product?: ZenthcloudProduct;
+	product?: AetherMailerProduct;
 	instanceId?: string;
 	keySize?: number;
 	validityDays?: number;
@@ -116,7 +116,7 @@ export interface GeneratedInstanceIdentity {
 /**
  * Bootstraps a self-hosted instance identity entirely locally: generates the key
  * pair, creates a local trust anchor and signs the instance certificate. No
- * network access is required and no Zenthcloud account is involved.
+ * network access is required and no AetherMailer account is involved.
  */
 export const generateLocalInstanceIdentity = (
 	options: GenerateIdentityOptions,
@@ -129,13 +129,13 @@ export const generateLocalInstanceIdentity = (
 	}
 
 	const product = options.product ?? "self";
-	const capabilities: ZenthcloudCapability[] = [...productCapabilities[product]];
+	const capabilities: AetherMailerCapability[] = [...productCapabilities[product]];
 	const instanceId = options.instanceId ?? randomUUID();
 	const now = options.now ?? new Date();
 
 	const keyPair = generateInstanceKeyPair(options.keySize ?? DEFAULT_KEY_SIZE);
 	const trustAnchor = createRootCertificateAuthority({
-		commonName: "Zenthcloud Local Instance Root CA",
+		commonName: "AetherMailer Local Instance Root CA",
 		now,
 	});
 	const issued = issueInstanceCertificate({
@@ -238,7 +238,7 @@ export const readRawIdentityFiles = (identityDir: string): RawIdentityFiles => {
 
 export interface InstanceIdentityLoadResult {
 	identity: InstanceIdentity | null;
-	/** Raw Zenthcloud-signed token, still to be verified by the caller. */
+	/** Raw AetherMailer-signed token, still to be verified by the caller. */
 	entitlementToken: string | null;
 	diagnostics: IdentityDiagnostic[];
 	files: IdentityFiles;
@@ -299,7 +299,7 @@ export const loadInstanceIdentity = (
 			severity: "error",
 			message:
 				chain.errors[0] ??
-				"The instance certificate carries no Zenthcloud identity document",
+				"The instance certificate carries no AetherMailer identity document",
 			remediation:
 				"Re-bootstrap the instance identity; the certificate cannot be parsed.",
 		});
@@ -394,7 +394,7 @@ export const loadInstanceIdentity = (
 	};
 };
 
-/** Persists a Zenthcloud-signed entitlement token, mode 0600. */
+/** Persists a AetherMailer-signed entitlement token, mode 0600. */
 export const writeEntitlementToken = (
 	identityDir: string,
 	token: string,

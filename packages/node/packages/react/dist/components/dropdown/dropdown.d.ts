@@ -10,7 +10,7 @@ export declare const KUMO_DROPDOWN_VARIANTS: {
             readonly description: "Default dropdown item appearance";
         };
         readonly danger: {
-            readonly classes: "text-zenth-danger data-highlighted:bg-zenth-danger/5 data-highlighted:text-zenth-danger";
+            readonly classes: "text-aether-danger data-highlighted:bg-aether-danger/5 data-highlighted:text-aether-danger";
             readonly description: "Destructive action item";
         };
     };

@@ -25,7 +25,7 @@ import { parseTailwindClasses } from "../parsers/tailwind-to-figma";
 import { logInfo, logWarn } from "../logger";
 
 // Import variant data from the registry
-import registry from "@zenthcloud/kumo/ai/component-registry.json";
+import registry from "@aether-mailer/kumo/ai/component-registry.json";
 
 const breadcrumbsComponent = registry.components.Breadcrumbs;
 const breadcrumbsProps = breadcrumbsComponent.props;

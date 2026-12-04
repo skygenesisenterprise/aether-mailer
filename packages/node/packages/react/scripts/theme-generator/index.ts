@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * ZenthCloud Theme Generator CLI
+ * AetherMailer Theme Generator CLI
  *
  * Generates theme CSS files from the centralized configuration.
  *
@@ -35,7 +35,7 @@ function parseArgs(args: string[]) {
 
 function printHelp() {
   console.log(`
-ZenthCloud Theme Generator
+AetherMailer Theme Generator
 
 Usage:
   tsx scripts/theme-generator/index.ts [options]
@@ -48,7 +48,7 @@ Options:
 
 Output:
   Generates theme CSS files in src/styles/:
-  - theme-zenth.css     Base theme with all tokens
+  - theme-aether.css     Base theme with all tokens
   - theme-fedramp.css   FedRAMP theme overrides
   - themes/light.css    Light-mode token values
   - themes/dark.css     Dark-mode token values
@@ -95,7 +95,7 @@ async function main() {
     process.exit(0);
   }
 
-  console.log("ZenthCloud Theme Generator\n");
+  console.log("AetherMailer Theme Generator\n");
   console.log(`Output directory: ${STYLES_DIR}`);
   console.log("");
 

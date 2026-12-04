@@ -31,16 +31,16 @@
 		{
 			description: "Update packages published from workers-sdk together",
 			matchPackageNames: [
-				"@zenthcloud/autoconfig",
-				"@zenthcloud/build-output-utils",
-				"@zenthcloud/cli-shared-helpers",
-				"@zenthcloud/codemods",
-				"@zenthcloud/config",
-				"@zenthcloud/containers-shared",
-				"@zenthcloud/deploy-helpers",
-				"@zenthcloud/runtime-types",
-				"@zenthcloud/workers-auth",
-				"@zenthcloud/workers-utils",
+				"@aether-mailer/autoconfig",
+				"@aether-mailer/build-output-utils",
+				"@aether-mailer/cli-shared-helpers",
+				"@aether-mailer/codemods",
+				"@aether-mailer/config",
+				"@aether-mailer/containers-shared",
+				"@aether-mailer/deploy-helpers",
+				"@aether-mailer/runtime-types",
+				"@aether-mailer/workers-auth",
+				"@aether-mailer/workers-utils",
 				"miniflare",
 			],
 			enabled: true,
@@ -58,8 +58,8 @@
 		{
 			description: "Update workers-sdk dependencies used only by tests and fixtures together",
 			matchPackageNames: [
-				"@zenthcloud/vite-plugin",
-				"@zenthcloud/workers-types",
+				"@aether-mailer/vite-plugin",
+				"@aether-mailer/workers-types",
 				"wrangler",
 			],
 			groupName: "workers-sdk derived test and fixture dependencies",
@@ -74,7 +74,7 @@
 		},
 		{
 			description: "Follow the Vite plugin's beta release",
-			matchPackageNames: ["@zenthcloud/vite-plugin"],
+			matchPackageNames: ["@aether-mailer/vite-plugin"],
 			followTag: "beta",
 		},
 		{
@@ -86,7 +86,7 @@
 		{
 			description: "Update the Forge build, then regenerate the commands from the pinned OpenAPI release (scripts/update-openapi.ts moves that pin)",
 			matchManagers: ["custom.regex"],
-			matchDepNames: ["@zenthcloud/forge"],
+			matchDepNames: ["@aether-mailer/forge"],
 			groupName: "Forge",
 			groupSlug: "forge",
 			minimumReleaseAge: "0 minutes",
@@ -114,16 +114,16 @@
 	customManagers: [
 		{
 			customType: "regex",
-			description: "Track the newest @zenthcloud/forge build published from Forge's main branch",
+			description: "Track the newest @aether-mailer/forge build published from Forge's main branch",
 			managerFilePatterns: ["/^packages/cli/package\\.json$/"],
 			matchStrings: [
-				'"@zenthcloud/forge": "https://pkg\\.pr\\.new/zenthcloud/forge/@zenthcloud/forge@(?<currentDigest>[0-9a-f]{40})"',
+				'"@aether-mailer/forge": "https://pkg\\.pr\\.new/aether-mailer/forge/@aether-mailer/forge@(?<currentDigest>[0-9a-f]{40})"',
 			],
-			depNameTemplate: "@zenthcloud/forge",
+			depNameTemplate: "@aether-mailer/forge",
 			currentValueTemplate: "main",
 			datasourceTemplate: "custom.forge-main",
 			versioningTemplate: "exact",
-			autoReplaceStringTemplate: '"@zenthcloud/forge": "https://github.com/skygenesisenterprise/zenthcloud{{{newDigest}}}"',
+			autoReplaceStringTemplate: '"@aether-mailer/forge": "https://github.com/skygenesisenterprise/aether-mailer{{{newDigest}}}"',
 		},
 	],
 	// Reports one release whose digest is the commit to pin, as pkg.pr.new builds
@@ -132,9 +132,9 @@
 		"forge-main": {
 			// Forge's main pushes only publish when the package's inputs change, so
 			// follow successful publish runs rather than the head of main.
-			defaultRegistryUrlTemplate: "https://github.com/skygenesisenterprise/zenthcloud",
+			defaultRegistryUrlTemplate: "https://github.com/skygenesisenterprise/aether-mailer",
 			transformTemplates: [
-				'$count(workflow_runs) > 0 ? {"releases": [{"version": "main", "digest": workflow_runs[0].head_sha, "releaseTimestamp": workflow_runs[0].updated_at, "sourceUrl": "https://github.com/skygenesisenterprise/zenthcloud"}], "sourceUrl": "https://github.com/skygenesisenterprise/zenthcloud"} : {"releases": []}',
+				'$count(workflow_runs) > 0 ? {"releases": [{"version": "main", "digest": workflow_runs[0].head_sha, "releaseTimestamp": workflow_runs[0].updated_at, "sourceUrl": "https://github.com/skygenesisenterprise/aether-mailer"}], "sourceUrl": "https://github.com/skygenesisenterprise/aether-mailer"} : {"releases": []}',
 			],
 		},
 	},

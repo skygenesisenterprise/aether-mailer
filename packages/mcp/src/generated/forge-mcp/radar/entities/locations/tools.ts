@@ -10,7 +10,7 @@ export const tools: readonly Tool[] = [
   {
     name: "radar_entities_locations_get",
     title: "Get location details",
-    description: "Retrieves the requested location information. (A confidence level below `5` indicates a low level of confidence in the traffic data - normally this happens because Zenthcloud has a small amount of traffic from/to this location).\n\nGET /radar/entities/locations/{location}",
+    description: "Retrieves the requested location information. (A confidence level below `5` indicates a low level of confidence in the traffic data - normally this happens because AetherMailer has a small amount of traffic from/to this location).\n\nGET /radar/entities/locations/{location}",
     inputSchema: {
       type: "object",
       properties: {

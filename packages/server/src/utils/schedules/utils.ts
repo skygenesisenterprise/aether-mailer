@@ -1,14 +1,14 @@
 import { createWriteStream } from "node:fs";
 import path from "node:path";
-import { paths } from "@zenthcloud/server/constants";
-import { isManagedCloud } from "@zenthcloud/server/services/instance-identity";
-import type { Schedule } from "@zenthcloud/server/db/schema/schedule";
+import { paths } from "@aether-mailer/server/constants";
+import { isManagedCloud } from "@aether-mailer/server/services/instance-identity";
+import type { Schedule } from "@aether-mailer/server/db/schema/schedule";
 import {
 	createDeploymentSchedule,
 	updateDeployment,
 	updateDeploymentStatus,
-} from "@zenthcloud/server/services/deployment";
-import { findScheduleById } from "@zenthcloud/server/services/schedule";
+} from "@aether-mailer/server/services/deployment";
+import { findScheduleById } from "@aether-mailer/server/services/schedule";
 import { scheduledJobs, scheduleJob as scheduleJobNode } from "node-schedule";
 import { quote } from "shell-quote";
 import { getComposeContainer, getServiceContainer } from "../docker/utils";
@@ -146,7 +146,7 @@ export const runCommand = async (scheduleId: string) => {
 					throw error;
 				}
 			}
-		} else if (scheduleType === "zenthcloud-server") {
+		} else if (scheduleType === "aether-mailer-server") {
 			const writeStream = createWriteStream(deployment.logPath, { flags: "a" });
 			const { SCHEDULES_PATH } = paths();
 			const fullPath = path.join(SCHEDULES_PATH, appName || "");

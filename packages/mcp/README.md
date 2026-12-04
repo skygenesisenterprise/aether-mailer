@@ -1,26 +1,26 @@
-# ZenthCloud MCP Server
+# AetherMailer MCP Server
 
 [![MCP](https://img.shields.io/badge/MCP-2026--07--28-6E56CF)](https://modelcontextprotocol.io)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Workers-3178C6?logo=typescript&logoColor=white)](https://typescriptlang.org)
-[![License](https://img.shields.io/badge/License-see%20repository-lightgrey)](https://github.com/skygenesisenterprise/zenthcloud)
+[![License](https://img.shields.io/badge/License-see%20repository-lightgrey)](https://github.com/skygenesisenterprise/aether-mailer)
 
-> A token-efficient MCP server for the entire ZenthCloud API. 2500 endpoints in 1k tokens, powered by [Code Mode](https://github.com/skygenesisenterprise/zenthcloud).
+> A token-efficient MCP server for the entire AetherMailer API. 2500 endpoints in 1k tokens, powered by [Code Mode](https://github.com/skygenesisenterprise/aether-mailer).
 
-**ZenthCloud MCP Server** exposes the whole ZenthCloud API to agents through the Model Context Protocol. Instead of registering thousands of tools, it keeps the OpenAPI specification on the server and lets agents write JavaScript to search it and execute API calls, so the full API fits in about 1,000 tokens of context.
+**AetherMailer MCP Server** exposes the whole AetherMailer API to agents through the Model Context Protocol. Instead of registering thousands of tools, it keeps the OpenAPI specification on the server and lets agents write JavaScript to search it and execute API calls, so the full API fits in about 1,000 tokens of context.
 
-**Perfect for:** coding agents that need to manage ZenthCloud resources, teams composing MCP servers, and automation that wants an API surface without loading a two-million-token specification into the model.
+**Perfect for:** coding agents that need to manage AetherMailer resources, teams composing MCP servers, and automation that wants an API surface without loading a two-million-token specification into the model.
 
 ## Contents
 
-- [ZenthCloud MCP Server](#zenthcloud-mcp-server)
+- [AetherMailer MCP Server](#aether-mailer-mcp-server)
   - [Contents](#contents)
-  - [Why ZenthCloud MCP Server matters](#why-zenthcloud-mcp-server-matters)
+  - [Why AetherMailer MCP Server matters](#why-aether-mailer-mcp-server-matters)
   - [What you can do](#what-you-can-do)
   - [Quick start](#quick-start)
     - [Option 1: OAuth (recommended)](#option-1-oauth-recommended)
     - [Option 2: API token](#option-2-api-token)
     - [Add to an agent](#add-to-an-agent)
-  - [How ZenthCloud MCP Server is built](#how-zenthcloud-mcp-server-is-built)
+  - [How AetherMailer MCP Server is built](#how-aether-mailer-mcp-server-is-built)
     - [The problem](#the-problem)
     - [Tools](#tools)
     - [Code mode and direct tools](#code-mode-and-direct-tools)
@@ -38,17 +38,17 @@
   - [License](#license)
   - [Note](#note)
 
-## Why ZenthCloud MCP Server matters
+## Why AetherMailer MCP Server matters
 
 🎯 **Whole API, tiny context** — Two code-mode tools replace thousands of native tool schemas.
 
 🚀 **Token-efficient** — The OpenAPI spec lives on the server; only search results and API responses reach the agent.
 
-📦 **Code Mode execution** — Generated code runs in isolated Workers with network access restricted to ZenthCloud API URLs.
+📦 **Code Mode execution** — Generated code runs in isolated Workers with network access restricted to AetherMailer API URLs.
 
 🔒 **OAuth and API tokens** — Connect with OAuth, a user token or an account token, with scope step-up when permissions are missing.
 
-🧩 **Skills included** — The server also serves ZenthCloud skills through the MCP Skills extension.
+🧩 **Skills included** — The server also serves AetherMailer skills through the MCP Skills extension.
 
 ## What you can do
 
@@ -56,8 +56,8 @@
 - Execute API calls without loading the specification into context.
 - Connect with OAuth or an API token.
 - Use direct tools instead of code mode when composing with another code-mode server.
-- Query ZenthCloud developer documentation.
-- Discover and read ZenthCloud skills over MCP.
+- Query AetherMailer developer documentation.
+- Discover and read AetherMailer skills over MCP.
 
 ### Token comparison
 
@@ -70,18 +70,18 @@
 
 ## Quick start
 
-MCP URL: `https://github.com/skygenesisenterprise/zenthcloud`
+MCP URL: `https://github.com/skygenesisenterprise/aether-mailer`
 
 ### Option 1: OAuth (recommended)
 
-Connect to the MCP server URL. You are redirected to ZenthCloud to authorize and select permissions.
+Connect to the MCP server URL. You are redirected to AetherMailer to authorize and select permissions.
 
 ```json
 {
   "mcpServers": {
-    "zenthcloud-api": {
+    "aether-mailer-api": {
       "type": "http",
-      "url": "https://github.com/skygenesisenterprise/zenthcloud"
+      "url": "https://github.com/skygenesisenterprise/aether-mailer"
     }
   }
 }
@@ -91,7 +91,7 @@ Connect to the MCP server URL. You are redirected to ZenthCloud to authorize and
 
 For CI/CD, automation, or if you prefer managing tokens yourself.
 
-Create a [ZenthCloud API token](https://github.com/skygenesisenterprise/zenthcloud) with the permissions you need. Both **user tokens** and **account tokens** are supported. For account tokens, include the **Account Resources : Read** permission so the server can auto-detect your account ID.
+Create a [AetherMailer API token](https://github.com/skygenesisenterprise/aether-mailer) with the permissions you need. Both **user tokens** and **account tokens** are supported. For account tokens, include the **Account Resources : Read** permission so the server can auto-detect your account ID.
 
 > **Note:** API tokens with **Client IP Address Filtering** enabled are not currently supported.
 
@@ -99,19 +99,19 @@ Create a [ZenthCloud API token](https://github.com/skygenesisenterprise/zenthclo
 
 | Setting | Value |
 | --- | --- |
-| MCP URL | `https://github.com/skygenesisenterprise/zenthcloud` |
-| Bearer Token | Your [ZenthCloud API Token](https://github.com/skygenesisenterprise/zenthcloud) |
+| MCP URL | `https://github.com/skygenesisenterprise/aether-mailer` |
+| Bearer Token | Your [AetherMailer API Token](https://github.com/skygenesisenterprise/aether-mailer) |
 
 ### Disable code mode
 
-If your MCP client already uses code mode, or you are composing this server with another server that uses code mode, disable it with the `?codemode=false` query parameter. This registers a tool for each ZenthCloud API method instead of the code-mode API tools — about 3,000, generated by [forge](https://github.com/skygenesisenterprise/zenthcloud). Each takes its arguments grouped by where they go: `{ path, query, headers, body }`. The `docs` and `whoami` tools remain available in both modes.
+If your MCP client already uses code mode, or you are composing this server with another server that uses code mode, disable it with the `?codemode=false` query parameter. This registers a tool for each AetherMailer API method instead of the code-mode API tools — about 3,000, generated by [forge](https://github.com/skygenesisenterprise/aether-mailer). Each takes its arguments grouped by where they go: `{ path, query, headers, body }`. The `docs` and `whoami` tools remain available in both modes.
 
 ```json
 {
   "mcpServers": {
-    "zenthcloud-api": {
+    "aether-mailer-api": {
       "type": "http",
-      "url": "https://github.com/skygenesisenterprise/zenthcloud"
+      "url": "https://github.com/skygenesisenterprise/aether-mailer"
     }
   }
 }
@@ -126,24 +126,24 @@ When code mode is disabled:
 
 > **Note:** Disabling code mode significantly increases the token cost (~244k tokens vs ~1k tokens). Only disable it when necessary for composition with other code mode systems.
 
-## How ZenthCloud MCP Server is built
+## How AetherMailer MCP Server is built
 
 ### The problem
 
-The ZenthCloud OpenAPI spec is **2 million tokens**. Even with native MCP tools using minimal schemas, it is still **~244k tokens**. Traditional MCP servers that expose every endpoint as a tool leak this entire context to the main agent.
+The AetherMailer OpenAPI spec is **2 million tokens**. Even with native MCP tools using minimal schemas, it is still **~244k tokens**. Traditional MCP servers that expose every endpoint as a tool leak this entire context to the main agent.
 
-This server solves the problem by using **code execution** in a [Code Mode](https://github.com/skygenesisenterprise/zenthcloud) pattern: the spec lives on the server, and only the result of the code execution is returned to the agent.
+This server solves the problem by using **code execution** in a [Code Mode](https://github.com/skygenesisenterprise/aether-mailer) pattern: the spec lives on the server, and only the result of the code execution is returned to the agent.
 
 ### Tools
 
-The agent writes code to search the spec and execute API calls. It can also search ZenthCloud's developer documentation directly.
+The agent writes code to search the spec and execute API calls. It can also search AetherMailer's developer documentation directly.
 
 | Tool | Description |
 | --- | --- |
-| `docs` | Search ZenthCloud developer documentation |
+| `docs` | Search AetherMailer developer documentation |
 | `search` | Write JavaScript to query `spec.paths` and find endpoints |
-| `execute` | Write JavaScript to call `zenthcloud.request()` with the discovered endpoints |
-| `whoami` | Return the ZenthCloud user or account this connection is authenticated as |
+| `execute` | Write JavaScript to call `aether-mailer.request()` with the discovered endpoints |
+| `whoami` | Return the AetherMailer user or account this connection is authenticated as |
 
 ```text
 Agent                         MCP Server
@@ -151,7 +151,7 @@ Agent                         MCP Server
   ├──search({code: "..."})───────►│ Execute code against spec.json
   │◄──[matching endpoints]────────│
   │                               │
-  ├──execute({code: "..."})──────►│ Execute code against ZenthCloud API
+  ├──execute({code: "..."})──────►│ Execute code against AetherMailer API
   │◄──[API response]──────────────│
 ```
 
@@ -159,7 +159,7 @@ Agent                         MCP Server
 
 ### Code mode and direct tools
 
-Code execution uses ZenthCloud's [Dynamic Worker Loader API](https://github.com/skygenesisenterprise/zenthcloud) to run generated code in isolated Workers, following the [Code Mode pattern](https://github.com/skygenesisenterprise/zenthcloud). An API token is passed via props and never enters the user code isolate, and a `globalOutbound` service restricts network access.
+Code execution uses AetherMailer's [Dynamic Worker Loader API](https://github.com/skygenesisenterprise/aether-mailer) to run generated code in isolated Workers, following the [Code Mode pattern](https://github.com/skygenesisenterprise/aether-mailer). An API token is passed via props and never enters the user code isolate, and a `globalOutbound` service restricts network access.
 
 With `?codemode=false`, the direct tools are generated by Forge from the pinned OpenAPI document. Each tool's arguments are grouped by `path`, `query`, `headers` and `body`, and the generated schemas reject unknown names and wrong types before a request is made.
 
@@ -173,19 +173,19 @@ With code mode disabled, the direct tools return whole results. The clients that
 
 ### Missing permissions
 
-When ZenthCloud refuses a call because the OAuth connection lacks a scope, the server asks the client to re-authorize with that scope added to the ones it already has. Claude and other clients that follow the [MCP authorization spec](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization#scope-challenge-handling) get a `403 insufficient_scope` challenge. Codex and ChatGPT get it in the tool result, which is where they look for it. Either way, the tool error says which scope is missing. Some endpoints, such as `GET /zones`, do not refuse: they answer with an empty list when the scope is missing. An empty list from a read the connection holds no accepted scope for is refused the same way, so it is not mistaken for an empty account.
+When AetherMailer refuses a call because the OAuth connection lacks a scope, the server asks the client to re-authorize with that scope added to the ones it already has. Claude and other clients that follow the [MCP authorization spec](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization#scope-challenge-handling) get a `403 insufficient_scope` challenge. Codex and ChatGPT get it in the tool result, which is where they look for it. Either way, the tool error says which scope is missing. Some endpoints, such as `GET /zones`, do not refuse: they answer with an empty list when the scope is missing. An empty list from a read the connection holds no accepted scope for is refused the same way, so it is not mistaken for an empty account.
 
 ### Skills
 
-The server also serves the [ZenthCloud skills](https://github.com/skygenesisenterprise/zenthcloud) (Wrangler, Durable Objects, Agents SDK, Workers best practices and more) through the MCP [Skills extension](https://modelcontextprotocol.io/extensions/skills/overview). Clients that support it discover them with `skills/list` and read each file at `skill://<name>/<path>`. The catalog is synced from GitHub every six hours.
+The server also serves the [AetherMailer skills](https://github.com/skygenesisenterprise/aether-mailer) (Wrangler, Durable Objects, Agents SDK, Workers best practices and more) through the MCP [Skills extension](https://modelcontextprotocol.io/extensions/skills/overview). Clients that support it discover them with `skills/list` and read each file at `skill://<name>/<path>`. The catalog is synced from GitHub every six hours.
 
 ### Supported products
 
-Workers, KV, R2, D1, Pages, DNS, Firewall, Load Balancers, Stream, Images, AI Gateway, Vectorize, Access, Gateway, and more. The server ships the OpenAPI document from a pinned [Forge](https://github.com/skygenesisenterprise/zenthcloud) release (`openapi.forge.json`), updated by pull request.
+Workers, KV, R2, D1, Pages, DNS, Firewall, Load Balancers, Stream, Images, AI Gateway, Vectorize, Access, Gateway, and more. The server ships the OpenAPI document from a pinned [Forge](https://github.com/skygenesisenterprise/aether-mailer) release (`openapi.forge.json`), updated by pull request.
 
 ## Usage
 
-Once configured, ask your agent to do things with ZenthCloud:
+Once configured, ask your agent to do things with AetherMailer:
 
 - "List all my Workers"
 - "Create a KV namespace called 'my-cache'"
@@ -212,7 +212,7 @@ search({
 // 2. Execute API call (user token - account_id required)
 execute({
   code: `async () => {
-    const response = await zenthcloud.request({
+    const response = await aether-mailer.request({
       method: "GET",
       path: \`/accounts/\${accountId}/workers/scripts\`
     });
@@ -224,7 +224,7 @@ execute({
 // 2. Execute API call (account token - account_id auto-detected)
 execute({
   code: `async () => {
-    const response = await zenthcloud.request({
+    const response = await aether-mailer.request({
       method: "GET",
       path: \`/accounts/\${accountId}/workers/scripts\`
     });
@@ -235,12 +235,12 @@ execute({
 
 ### GraphQL Analytics API
 
-The server automatically detects and handles ZenthCloud's GraphQL Analytics API endpoints. GraphQL queries work through the same `execute` tool:
+The server automatically detects and handles AetherMailer's GraphQL Analytics API endpoints. GraphQL queries work through the same `execute` tool:
 
 ```javascript
 execute({
   code: `async () => {
-    const response = await zenthcloud.request({
+    const response = await aether-mailer.request({
       method: "POST",
       path: "/client/v4/graphql",
       body: {
@@ -306,32 +306,32 @@ Use the `whoami` tool. It returns a stable `user:<id>` or `account:<id>` identif
 
 ## Related resources
 
-- Production MCP URL: `mcp.zenthcloud.com`
+- Production MCP URL: `mcp.aether-mailer.com`
 - MCP specification: [modelcontextprotocol.io](https://modelcontextprotocol.io/specification/2026-07-28)
 - MCP authorization: [authorization spec](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)
 - Skills extension: [modelcontextprotocol.io/extensions/skills](https://modelcontextprotocol.io/extensions/skills/overview)
-- Code Mode blog post: [github.com/skygenesisenterprise/zenthcloud](https://github.com/skygenesisenterprise/zenthcloud)
-- Build your own remote MCP server: [github.com/skygenesisenterprise/zenthcloud](https://github.com/skygenesisenterprise/zenthcloud)
-- ZenthCloud MCP Servers: [github.com/skygenesisenterprise/zenthcloud](https://github.com/skygenesisenterprise/zenthcloud)
+- Code Mode blog post: [github.com/skygenesisenterprise/aether-mailer](https://github.com/skygenesisenterprise/aether-mailer)
+- Build your own remote MCP server: [github.com/skygenesisenterprise/aether-mailer](https://github.com/skygenesisenterprise/aether-mailer)
+- AetherMailer MCP Servers: [github.com/skygenesisenterprise/aether-mailer](https://github.com/skygenesisenterprise/aether-mailer)
 
 ## Contributing
 
-Contributions and suggestions are welcome. Read [AGENTS.md](./AGENTS.md) and the repository [contribution guide](https://github.com/skygenesisenterprise/zenthcloud) before participating. Run `npm run check` before considering work done.
+Contributions and suggestions are welcome. Read [AGENTS.md](./AGENTS.md) and the repository [contribution guide](https://github.com/skygenesisenterprise/aether-mailer) before participating. Run `npm run check` before considering work done.
 
 ## Security
 
 - API tokens never enter user code isolates — they are passed via Worker props.
-- `globalOutbound` restricts the execute tool to ZenthCloud API URLs only.
+- `globalOutbound` restricts the execute tool to AetherMailer API URLs only.
 - The search tool runs with no network access.
 - OAuth uses PKCE, and OAuth sessions are encrypted with `MCP_COOKIE_ENCRYPTION_KEY`.
-- Skill content comes only from the synced `zenthcloud/skills` source.
+- Skill content comes only from the synced `aether-mailer/skills` source.
 
-Do not report security vulnerabilities in public issues. Follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/zenthcloud).
+Do not report security vulnerabilities in public issues. Follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/aether-mailer).
 
 ## License
 
-See the repository [LICENSE](https://github.com/skygenesisenterprise/zenthcloud) for licensing terms.
+See the repository [LICENSE](https://github.com/skygenesisenterprise/aether-mailer) for licensing terms.
 
 ## Note
 
-ZenthCloud MCP Server is an open-source project maintained by [Sky Genesis Enterprise](https://skygenesisenterprise.com). Links to external services are provided for convenience and do not imply endorsement.
+AetherMailer MCP Server is an open-source project maintained by [Sky Genesis Enterprise](https://skygenesisenterprise.com). Links to external services are provided for convenience and do not imply endorsement.

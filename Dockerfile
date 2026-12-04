@@ -1,19 +1,19 @@
 # syntax=docker/dockerfile:1
 #
-# Zenthcloud — single canonical Dockerfile for the platform.
+# AetherMailer — single canonical Dockerfile for the platform.
 #
 # Built from the repository root: the whole monorepo is one pnpm workspace with
 # a single `pnpm-lock.yaml`, so only the root context is ever used.
 #
-#   docker build -t zenthcloud .                    # the platform image (default target)
-#   docker build --target dev -t zenthcloud-dev .   # development image
-#   docker build --target status -t zenthcloud-status .
+#   docker build -t aether-mailer .                    # the platform image (default target)
+#   docker build --target dev -t aether-mailer-dev .   # development image
+#   docker build --target status -t aether-mailer-status .
 #   docker buildx build --target platform .
 #
 # Stages / targets
 #   base        Node + pnpm toolchain
 #   dev         dependencies only, runs `next dev` or the backend dev server
-#   builder     installs + compiles the app, deploys a pruned /prod/zenthcloud
+#   builder     installs + compiles the app, deploys a pruned /prod/aether-mailer
 #   status      standalone status page (separate product, not part of the stack)
 #   platform    client AND api in one artifact — LAST => default target
 #
@@ -21,9 +21,9 @@
 # publish a single image (.github/workflows/docker-publish.yml), and the role of a
 # container is chosen at runtime rather than at build time:
 #
-#   ZENTHCLOUD_ROLE=client   `next start`                    (port 3000)
-#   ZENTHCLOUD_ROLE=api      `node dist/server.mjs`          (port 4000)
-#   ZENTHCLOUD_ROLE=migrate  one-shot migrations, then exit
+#   AETHER_MAILER_ROLE=client   `next start`                    (port 3000)
+#   AETHER_MAILER_ROLE=api      `node dist/server.mjs`          (port 4000)
+#   AETHER_MAILER_ROLE=migrate  one-shot migrations, then exit
 #
 # Client and API therefore always come from the same digest and can never drift
 # apart. The production images never run as root, never carry build tooling, and
@@ -50,9 +50,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
 
 # ---------------------------------------------------------------------------
 # Development image (dependencies + sources, never a production build). The
-# `dev` Compose services synchronise apps/zenthcloud and packages over this stage's
+# `dev` Compose services synchronise apps/aether-mailer and packages over this stage's
 # sources, so the dev servers always run the code on the host and hot-reload it.
-# `ZENTHCLOUD_ROLE` selects which one the entrypoint starts.
+# `AETHER_MAILER_ROLE` selects which one the entrypoint starts.
 # ---------------------------------------------------------------------------
 FROM base AS dev
 COPY . /usr/src/app
@@ -90,19 +90,19 @@ ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 
 # Server bundle (esbuild: dist/server.mjs, dist/migration.mjs, …) and Next build.
-RUN pnpm --filter=./apps/zenthcloud run build
+RUN pnpm --filter=./apps/aether-mailer run build
 
 # Pruned production deployment: package.json + the node_modules subset the runtime
 # needs, with the workspace packages resolved. Every runtime artifact copies from here.
-RUN pnpm --filter=./apps/zenthcloud --prod deploy --legacy /prod/zenthcloud
+RUN pnpm --filter=./apps/aether-mailer --prod deploy --legacy /prod/aether-mailer
 
 # ---------------------------------------------------------------------------
-# Zenthcloud Status — the standalone status page (apps/status + the
+# AetherMailer Status — the standalone status page (apps/status + the
 # packages/status engine). Deliberately independent from the platform: no
 # PostgreSQL, no Redis, no workers. The engine owns a dedicated SQLite file under
 # STATUS_DATA_DIR, so the whole product is one container and one volume.
 #
-#   docker build --target status -t zenthcloud-status .
+#   docker build --target status -t aether-mailer-status .
 #
 # Kept before `platform` so `platform` stays the default target (the last stage).
 # ---------------------------------------------------------------------------
@@ -113,8 +113,8 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 # Status engine bundle (seed CLI included) and the Next status app.
-RUN pnpm --filter=@zenthcloud/status run build
-RUN pnpm --filter=@zenthcloud/status-app run build
+RUN pnpm --filter=@aether-mailer/status run build
+RUN pnpm --filter=@aether-mailer/status-app run build
 # Pruned production deployment of the status app.
 RUN pnpm --filter=./apps/status --prod deploy --legacy /prod/status
 
@@ -134,21 +134,21 @@ COPY --from=status-builder /usr/src/app/apps/status/next.config.mjs ./next.confi
 # Seed CLI (bundled): resolves its dependencies from the node_modules above.
 COPY --from=status-builder /usr/src/app/packages/status/dist ./engine-dist
 
-ARG ZENTHCLOUD_VERSION=dev
-LABEL org.opencontainers.image.title="zenthcloud-status" \
-      org.opencontainers.image.description="Zenthcloud Status — status page, incidents and uptime history" \
-      org.opencontainers.image.source="https://github.com/skygenesisenterprise/zenthcloud" \
-      org.opencontainers.image.version="${ZENTHCLOUD_VERSION}" \
+ARG AETHER_MAILER_VERSION=dev
+LABEL org.opencontainers.image.title="aether-mailer-status" \
+      org.opencontainers.image.description="AetherMailer Status — status page, incidents and uptime history" \
+      org.opencontainers.image.source="https://github.com/skygenesisenterprise/aether-mailer" \
+      org.opencontainers.image.version="${AETHER_MAILER_VERSION}" \
       org.opencontainers.image.licenses="Apache-2.0"
 
 EXPOSE 4200
 
-# The probe is role-aware (entrypoint.sh healthcheck reads ZENTHCLOUD_ROLE).
+# The probe is role-aware (entrypoint.sh healthcheck reads AETHER_MAILER_ROLE).
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=5 \
   CMD ["/usr/local/bin/entrypoint.sh", "healthcheck"]
 
 COPY --chmod=0755 entrypoint.sh /usr/local/bin/entrypoint.sh
-ENV ZENTHCLOUD_ROLE=status
+ENV AETHER_MAILER_ROLE=status
 ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/entrypoint.sh"]
 
 # ---------------------------------------------------------------------------
@@ -164,8 +164,8 @@ ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/entrypoint.sh"]
 #                 jobs. It is the only role that receives database and Redis
 #                 credentials, and the only one that applies migrations.
 #
-# The edition is baked in as a default (`ZENTHCLOUD_FLAVOR` /
-# `ZENTHCLOUD_PRODUCT`, the values docker-publish.yml passes) and can be
+# The edition is baked in as a default (`AETHER_MAILER_FLAVOR` /
+# `AETHER_MAILER_PRODUCT`, the values docker-publish.yml passes) and can be
 # overridden at runtime, which is what `make docker-up self|cloud|console` does.
 # ---------------------------------------------------------------------------
 FROM base AS platform
@@ -179,30 +179,30 @@ RUN apt-get update && apt-get install -y --no-install-recommends tini \
     && rm -rf /var/lib/apt/lists/*
 
 # --- Backend artifacts ------------------------------------------------------
-COPY --from=builder /prod/zenthcloud/package.json ./package.json
-COPY --from=builder /prod/zenthcloud/node_modules ./node_modules
-COPY --from=builder /prod/zenthcloud/drizzle ./drizzle
-COPY --from=builder /usr/src/app/apps/zenthcloud/dist ./dist
+COPY --from=builder /prod/aether-mailer/package.json ./package.json
+COPY --from=builder /prod/aether-mailer/node_modules ./node_modules
+COPY --from=builder /prod/aether-mailer/drizzle ./drizzle
+COPY --from=builder /usr/src/app/apps/aether-mailer/dist ./dist
 
 # --- Frontend artifacts -----------------------------------------------------
-COPY --from=builder /prod/zenthcloud/next.config.mjs ./next.config.mjs
-COPY --from=builder /prod/zenthcloud/public ./public
-COPY --from=builder /usr/src/app/apps/zenthcloud/.next ./.next
+COPY --from=builder /prod/aether-mailer/next.config.mjs ./next.config.mjs
+COPY --from=builder /prod/aether-mailer/public ./public
+COPY --from=builder /usr/src/app/apps/aether-mailer/.next ./.next
 
 # Unprivileged runtime: neither role writes outside its temp directory.
-RUN groupadd --system --gid 1001 zenthcloud \
-    && useradd --system --uid 1001 --gid zenthcloud --home-dir /app zenthcloud \
-    && chown -R zenthcloud:zenthcloud /app
+RUN groupadd --system --gid 1001 aether-mailer \
+    && useradd --system --uid 1001 --gid aether-mailer --home-dir /app aether-mailer \
+    && chown -R aether-mailer:aether-mailer /app
 
-ARG ZENTHCLOUD_VERSION=dev
-ARG ZENTHCLOUD_FLAVOR=selfhosted
-ARG ZENTHCLOUD_PRODUCT=self
-ENV ZENTHCLOUD_FLAVOR=${ZENTHCLOUD_FLAVOR}
-ENV ZENTHCLOUD_PRODUCT=${ZENTHCLOUD_PRODUCT}
-LABEL org.opencontainers.image.title="zenthcloud" \
-      org.opencontainers.image.description="Zenthcloud platform — client and API in one image" \
-      org.opencontainers.image.source="https://github.com/skygenesisenterprise/zenthcloud" \
-      org.opencontainers.image.version="${ZENTHCLOUD_VERSION}" \
+ARG AETHER_MAILER_VERSION=dev
+ARG AETHER_MAILER_FLAVOR=selfhosted
+ARG AETHER_MAILER_PRODUCT=self
+ENV AETHER_MAILER_FLAVOR=${AETHER_MAILER_FLAVOR}
+ENV AETHER_MAILER_PRODUCT=${AETHER_MAILER_PRODUCT}
+LABEL org.opencontainers.image.title="aether-mailer" \
+      org.opencontainers.image.description="AetherMailer platform — client and API in one image" \
+      org.opencontainers.image.source="https://github.com/skygenesisenterprise/aether-mailer" \
+      org.opencontainers.image.version="${AETHER_MAILER_VERSION}" \
       org.opencontainers.image.licenses="Apache-2.0"
 
 # Both roles are served by this image; Compose publishes the one the service needs.
@@ -214,7 +214,7 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=90s --retries=5 \
 
 COPY --chmod=0755 entrypoint.sh /usr/local/bin/entrypoint.sh
 # Default role; every Compose service states its own explicitly.
-ENV ZENTHCLOUD_ROLE=api
+ENV AETHER_MAILER_ROLE=api
 
-USER zenthcloud
+USER aether-mailer
 ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/entrypoint.sh"]

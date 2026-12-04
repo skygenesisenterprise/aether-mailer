@@ -1,7 +1,7 @@
 import { existsSync, promises as fsPromises } from "node:fs";
 import path from "node:path";
-import { IS_CLOUD, paths } from "@zenthcloud/server/constants";
-import { db } from "@zenthcloud/server/db";
+import { IS_CLOUD, paths } from "@aether-mailer/server/constants";
+import { db } from "@aether-mailer/server/db";
 import {
 	type apiCreateDeployment,
 	type apiCreateDeploymentBackup,
@@ -15,13 +15,13 @@ import {
 	deployments,
 	environments,
 	projects,
-} from "@zenthcloud/server/db/schema";
-import { removeDirectoryIfExistsContent } from "@zenthcloud/server/utils/filesystem/directory";
+} from "@aether-mailer/server/db/schema";
+import { removeDirectoryIfExistsContent } from "@aether-mailer/server/utils/filesystem/directory";
 import {
 	execAsync,
 	execAsyncRemote,
-} from "@zenthcloud/server/utils/process/execAsync";
-import { redactSecrets } from "@zenthcloud/server/utils/security/redact";
+} from "@aether-mailer/server/utils/process/execAsync";
+import { redactSecrets } from "@aether-mailer/server/utils/security/redact";
 import { TRPCError } from "@trpc/server";
 import { format } from "date-fns";
 import {
@@ -198,7 +198,7 @@ export const createDeployment = async (
 			const command = `
 				mkdir -p ${LOGS_PATH}/${application.appName};
             	echo "Initializing deployment" >> ${logFilePath};
-			    echo "Building on ${serverId ? "Build Server" : "Zenthcloud Server"}" >> ${logFilePath};
+			    echo "Building on ${serverId ? "Build Server" : "AetherMailer Server"}" >> ${logFilePath};
 			`;
 
 			await execAsyncRemote(server.serverId, command);

@@ -6,11 +6,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/certdb"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/certdb/sql"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/certdb/testdb"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/cli"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb/sql"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb/testdb"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
 	"golang.org/x/crypto/ocsp"
 )
 

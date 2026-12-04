@@ -3,28 +3,28 @@ import {
 	isExternalJobsEnabled,
 	removeScheduleJob,
 	scheduleJob,
-} from "@zenthcloud/server";
-import { db } from "@zenthcloud/server/db";
-import { deployments } from "@zenthcloud/server/db/schema/deployment";
+} from "@aether-mailer/server";
+import { db } from "@aether-mailer/server/db";
+import { deployments } from "@aether-mailer/server/db/schema/deployment";
 import {
 	createScheduleSchema,
 	schedules,
 	updateScheduleSchema,
-} from "@zenthcloud/server/db/schema/schedule";
-import { runCommand } from "@zenthcloud/server/index";
+} from "@aether-mailer/server/db/schema/schedule";
+import { runCommand } from "@aether-mailer/server/index";
 import {
 	checkPermission,
 	checkServicePermissionAndAccess,
 	findMemberByUserId,
-} from "@zenthcloud/server/services/permission";
+} from "@aether-mailer/server/services/permission";
 import {
 	assertHostScheduleAccess,
 	createSchedule,
 	deleteSchedule,
 	findScheduleById,
 	updateSchedule,
-} from "@zenthcloud/server/services/schedule";
-import { findServerById } from "@zenthcloud/server/services/server";
+} from "@aether-mailer/server/services/schedule";
+import { findServerById } from "@aether-mailer/server/services/server";
 import { TRPCError } from "@trpc/server";
 import { asc, desc, eq } from "drizzle-orm";
 import { z } from "zod";
@@ -64,7 +64,7 @@ export const scheduleRouter = createTRPCRouter({
 			}
 			const newSchedule = await createSchedule({
 				...input,
-				...(input.scheduleType === "zenthcloud-server" && {
+				...(input.scheduleType === "aether-mailer-server" && {
 					organizationId: ctx.session.activeOrganizationId,
 				}),
 			});
@@ -213,7 +213,7 @@ export const scheduleRouter = createTRPCRouter({
 					"application",
 					"compose",
 					"server",
-					"zenthcloud-server",
+					"aether-mailer-server",
 				]),
 			}),
 		)
@@ -240,7 +240,7 @@ export const scheduleRouter = createTRPCRouter({
 					}
 				}
 
-				if (input.scheduleType === "zenthcloud-server") {
+				if (input.scheduleType === "aether-mailer-server") {
 					const member = await findMemberByUserId(
 						ctx.user.id,
 						ctx.session.activeOrganizationId,
@@ -257,7 +257,7 @@ export const scheduleRouter = createTRPCRouter({
 				application: eq(schedules.applicationId, input.id),
 				compose: eq(schedules.composeId, input.id),
 				server: eq(schedules.serverId, input.id),
-				"zenthcloud-server": eq(
+				"aether-mailer-server": eq(
 					schedules.organizationId,
 					ctx.session.activeOrganizationId,
 				),

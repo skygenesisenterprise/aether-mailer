@@ -1,4 +1,4 @@
-import { Link } from "@zenthcloud/kumo";
+import { Link } from "@aether-mailer/kumo";
 
 export function LinkBasicDemo() {
   return (
@@ -27,12 +27,12 @@ export function LinkInParagraphDemo() {
 export function LinkExternalDemo() {
   return (
     <Link
-      href="https://github.com/skygenesisenterprise/zenthcloud"
+      href="https://github.com/skygenesisenterprise/aether-mailer"
       target="_blank"
       rel="noopener noreferrer"
       className="text-base"
     >
-      Visit Zenthcloud <Link.ExternalIcon />
+      Visit AetherMailer <Link.ExternalIcon />
     </Link>
   );
 }
@@ -68,14 +68,14 @@ export function LinkRenderDemo() {
       <Link
         render={
           <CustomRouterLink
-            href="https://github.com/skygenesisenterprise/zenthcloud"
+            href="https://github.com/skygenesisenterprise/aether-mailer"
             target="_blank"
             rel="noopener noreferrer"
           />
         }
         variant="inline"
       >
-        Zenthcloud Docs <Link.ExternalIcon />
+        AetherMailer Docs <Link.ExternalIcon />
       </Link>
     </div>
   );

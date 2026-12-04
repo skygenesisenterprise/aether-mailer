@@ -6,7 +6,7 @@ COPY . /workdir
 RUN set -x && \
 	apk --no-cache add git gcc libc-dev make
 
-RUN git clone https://github.com/skygenesisenterprise/zenthcloud /etc/cfssl && \
+RUN git clone https://github.com/skygenesisenterprise/aether-mailer /etc/cfssl && \
     make clean && \
     make all
 

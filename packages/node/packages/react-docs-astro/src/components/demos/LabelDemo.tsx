@@ -4,7 +4,7 @@ import {
   Select,
   Checkbox,
   KumoLocaleProvider,
-} from "@zenthcloud/kumo";
+} from "@aether-mailer/kumo";
 
 export function LabelBasicDemo() {
   return (

@@ -15,7 +15,7 @@ import { runWithTelemetry } from "#lib/telemetry/index.js";
 function builder(yargs: Argv<CommonYargsOptions>) {
 	return yargs
 		.usage(
-			"$0 radar quality speed top ases\n\nRetrieves the top autonomous systems by bandwidth, latency, jitter, or packet loss, from the previous 90 days of Zenthcloud Speed Test data."
+			"$0 radar quality speed top ases\n\nRetrieves the top autonomous systems by bandwidth, latency, jitter, or packet loss, from the previous 90 days of AetherMailer Speed Test data."
 		)
 		.option("limit", {
 			type: "number",
@@ -109,7 +109,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf radar quality speed top ases",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer`,
 						pathParams: {},
 						query: queryParams,
 						bodyKind: "none",

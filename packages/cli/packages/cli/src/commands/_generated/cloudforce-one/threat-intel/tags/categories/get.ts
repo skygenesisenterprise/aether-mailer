@@ -55,7 +55,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf cloudforce-one threat-intel tags categories get",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/cloudforce-one/events/tag-categories/${argv["category-uuid"] == null ? "<category-uuid>" : encodeURIComponent(String(argv["category-uuid"]))}`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/cloudforce-one/events/tag-categories/${argv["category-uuid"] == null ? "<category-uuid>" : encodeURIComponent(String(argv["category-uuid"]))}`,
 						pathParams: {
 							"category-uuid": String(argv["category-uuid"] ?? ""),
 						},

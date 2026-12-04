@@ -1,4 +1,4 @@
-import type { bunnyDnsConfigSchema } from "@zenthcloud/server/db/schema";
+import type { bunnyDnsConfigSchema } from "@aether-mailer/server/db/schema";
 import type { z } from "zod";
 import { createDnsHttp, stripTrailingDot, toSubdomain } from "../http";
 import type { DnsClient } from "../types";

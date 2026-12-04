@@ -215,7 +215,7 @@ export const RestoreBackup = ({
 			backupFile: "",
 			databaseName:
 				databaseType === "web-server"
-					? "zenthcloud"
+					? "aether-mailer"
 					: databaseType === "libsql"
 						? "iku.db"
 						: "",

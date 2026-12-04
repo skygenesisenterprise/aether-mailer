@@ -1,29 +1,29 @@
-import { addZenthcloudNetworkToRoot } from "@zenthcloud/server";
+import { addAetherMailerNetworkToRoot } from "@aether-mailer/server";
 import { describe, expect, it } from "vitest";
 
-describe("addZenthcloudNetworkToRoot", () => {
+describe("addAetherMailerNetworkToRoot", () => {
 	it("should create network object if networks is undefined", () => {
-		const result = addZenthcloudNetworkToRoot(undefined);
-		expect(result).toEqual({ "zenthcloud-network": { external: true } });
+		const result = addAetherMailerNetworkToRoot(undefined);
+		expect(result).toEqual({ "aether-mailer-network": { external: true } });
 	});
 
 	it("should add network to an empty object", () => {
-		const result = addZenthcloudNetworkToRoot({});
-		expect(result).toEqual({ "zenthcloud-network": { external: true } });
+		const result = addAetherMailerNetworkToRoot({});
+		expect(result).toEqual({ "aether-mailer-network": { external: true } });
 	});
 
 	it("should not modify existing network configuration", () => {
-		const existing = { "zenthcloud-network": { external: false } };
-		const result = addZenthcloudNetworkToRoot(existing);
-		expect(result).toEqual({ "zenthcloud-network": { external: true } });
+		const existing = { "aether-mailer-network": { external: false } };
+		const result = addAetherMailerNetworkToRoot(existing);
+		expect(result).toEqual({ "aether-mailer-network": { external: true } });
 	});
 
 	it("should add network alongside existing networks", () => {
 		const existing = { "other-network": { external: true } };
-		const result = addZenthcloudNetworkToRoot(existing);
+		const result = addAetherMailerNetworkToRoot(existing);
 		expect(result).toEqual({
 			"other-network": { external: true },
-			"zenthcloud-network": { external: true },
+			"aether-mailer-network": { external: true },
 		});
 	});
 });

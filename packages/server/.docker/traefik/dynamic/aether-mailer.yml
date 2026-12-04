@@ -1,0 +1,13 @@
+http:
+  routers:
+    aether-mailer-router-app:
+      rule: Host(`aether-mailer.docker.localhost`) && PathPrefix(`/`)
+      service: aether-mailer-service-app
+      entryPoints:
+        - web
+  services:
+    aether-mailer-service-app:
+      loadBalancer:
+        servers:
+          - url: http://aether-mailer:3000
+        passHostHeader: true

@@ -1,4 +1,4 @@
-import { Button, LinkButton } from "@zenthcloud/kumo";
+import { Button, LinkButton } from "@aether-mailer/kumo";
 import { ArrowSquareOutIcon, PlusIcon } from "@phosphor-icons/react";
 
 export function ButtonBasicDemo() {
@@ -138,12 +138,12 @@ export function ButtonLinkAsButtonDemo() {
         Read Link docs
       </LinkButton>
       <LinkButton
-        href="https://github.com/skygenesisenterprise/zenthcloud"
+        href="https://github.com/skygenesisenterprise/aether-mailer"
         variant="ghost"
         icon={ArrowSquareOutIcon}
         external
       >
-        Zenthcloud Docs
+        AetherMailer Docs
       </LinkButton>
     </div>
   );

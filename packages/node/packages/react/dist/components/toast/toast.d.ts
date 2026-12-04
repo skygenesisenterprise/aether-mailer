@@ -8,43 +8,43 @@ import { type PortalContainer } from "../../utils/portal-provider";
  */
 export declare const KUMO_TOAST_VARIANTS: {
     readonly root: {
-        readonly classes: "rounded-lg border border-zenth-fill bg-zenth-control p-4 shadow-lg text-zenth-default";
+        readonly classes: "rounded-lg border border-aether-fill bg-aether-control p-4 shadow-lg text-aether-default";
         readonly description: "Toast container with background, border, and shadow";
     };
     readonly title: {
-        readonly classes: "text-[0.975rem] leading-5 font-medium text-zenth-default";
+        readonly classes: "text-[0.975rem] leading-5 font-medium text-aether-default";
         readonly description: "Toast title with primary text color";
     };
     readonly description: {
-        readonly classes: "text-[0.925rem] leading-5 text-zenth-subtle";
+        readonly classes: "text-[0.925rem] leading-5 text-aether-subtle";
         readonly description: "Toast description with muted text color";
     };
     readonly close: {
-        readonly classes: "absolute top-2 right-2 size-5 rounded text-zenth-subtle hover:bg-current/15";
+        readonly classes: "absolute top-2 right-2 size-5 rounded text-aether-subtle hover:bg-current/15";
         readonly description: "Button-based close control with variant-aware hover tint";
     };
     readonly variant: {
         readonly default: {
-            readonly classes: "border-zenth-fill bg-zenth-base";
+            readonly classes: "border-aether-fill bg-aether-base";
             readonly description: "Default toast style";
         };
         readonly success: {
-            readonly classes: "ring-[0.3px] ring-zenth-success bg-zenth-base [&_[data-toast-icon]]:text-zenth-success [&_[data-toast-title]]:text-zenth-success";
+            readonly classes: "ring-[0.3px] ring-aether-success bg-aether-base [&_[data-toast-icon]]:text-aether-success [&_[data-toast-title]]:text-aether-success";
             readonly description: "Success toast for confirmations and positive outcomes";
             readonly icon: import("@phosphor-icons/react").Icon;
         };
         readonly error: {
-            readonly classes: "ring-[0.3px] ring-zenth-danger bg-zenth-base [&_[data-toast-icon]]:text-zenth-danger [&_[data-toast-title]]:text-zenth-danger";
+            readonly classes: "ring-[0.3px] ring-aether-danger bg-aether-base [&_[data-toast-icon]]:text-aether-danger [&_[data-toast-title]]:text-aether-danger";
             readonly description: "Error toast for critical issues";
             readonly icon: import("@phosphor-icons/react").Icon;
         };
         readonly warning: {
-            readonly classes: "ring-[0.3px] ring-zenth-warning bg-zenth-base [&_[data-toast-icon]]:text-zenth-warning [&_[data-toast-title]]:text-zenth-warning";
+            readonly classes: "ring-[0.3px] ring-aether-warning bg-aether-base [&_[data-toast-icon]]:text-aether-warning [&_[data-toast-title]]:text-aether-warning";
             readonly description: "Warning toast for cautionary messages";
             readonly icon: import("@phosphor-icons/react").Icon;
         };
         readonly info: {
-            readonly classes: "ring-[0.3px] ring-zenth-info bg-zenth-control [&_[data-toast-icon]]:text-zenth-info [&_[data-toast-title]]:text-zenth-info";
+            readonly classes: "ring-[0.3px] ring-aether-info bg-aether-control [&_[data-toast-icon]]:text-aether-info [&_[data-toast-title]]:text-aether-info";
             readonly description: "Info toast for neutral informational messages";
             readonly icon: import("@phosphor-icons/react").Icon;
         };
@@ -62,8 +62,8 @@ export declare const KUMO_TOAST_STYLING: {
         readonly width: 300;
         readonly padding: 16;
         readonly borderRadius: 8;
-        readonly background: "bg-zenth-base";
-        readonly border: "ring-[0.3px] ring-zenth-hairline";
+        readonly background: "bg-aether-base";
+        readonly border: "ring-[0.3px] ring-aether-hairline";
         readonly shadow: "shadow-lg";
         readonly gap: 4;
     };
@@ -113,7 +113,7 @@ export declare function toastVariants({ variant, }?: KumoToastVariantsProps): st
  * @example Dispatching toasts from non-React-component code
  * ```tsx
  * // 1. Create a manager at module scope
- * import { createKumoToastManager } from "@zenthcloud/kumo";
+ * import { createKumoToastManager } from "@aether-mailer/kumo";
  * export const appToastManager = createKumoToastManager();
  *
  * // 2. Pass it to <Toasty>

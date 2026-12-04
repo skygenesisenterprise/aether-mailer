@@ -3,13 +3,13 @@
 		"target": "esnext",
 		"module": "esnext",
 		"moduleResolution": "bundler",
-		"types": ["@zenthcloud/workers-types"],
+		"types": ["@aether-mailer/workers-types"],
 		"strict": true,
 		"skipLibCheck": true
 	},
 	"include": [
 		"src",
-		"zenthcloud.config.ts",
+		"aether-mailer.config.ts",
 		"vite.config.ts",
 		"worker-configuration.d.ts"
 	]

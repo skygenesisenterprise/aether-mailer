@@ -11,7 +11,7 @@ export const kumoVersion =
 
 ## NPM Registry
 
-The `@zenthcloud/kumo` package is published to the public npm registry. No special configuration is required for installation.
+The `@aether-mailer/kumo` package is published to the public npm registry. No special configuration is required for installation.
 
 ## Install Package
 
@@ -20,19 +20,19 @@ Install Kumo using your preferred package manager. The current version is <code>
 #### npm
 
 ```bash
-npm install @zenthcloud/kumo
+npm install @aether-mailer/kumo
 ```
 
 #### pnpm
 
 ```bash
-pnpm add @zenthcloud/kumo
+pnpm add @aether-mailer/kumo
 ```
 
 #### yarn
 
 ```bash
-yarn add @zenthcloud/kumo
+yarn add @aether-mailer/kumo
 ```
 
 #### Peer Dependencies
@@ -51,14 +51,14 @@ Import components from the main package or use granular imports for better tree-
 #### Main Package Import
 
 ```tsx
-import { Button, Input, LayerCard } from "@zenthcloud/kumo";
+import { Button, Input, LayerCard } from "@aether-mailer/kumo";
 ```
 
 #### Granular Import (Recommended)
 
 ```tsx
-import { Button } from "@zenthcloud/kumo/components/button";
-import { Input } from "@zenthcloud/kumo/components/input";
+import { Button } from "@aether-mailer/kumo/components/button";
+import { Input } from "@aether-mailer/kumo/components/input";
 ```
 
 ## Base UI Primitives
@@ -69,16 +69,16 @@ Kumo is built on top of [Base UI](https://base-ui.com), a library of unstyled, a
 
 ```tsx
 // Import multiple primitives at once
-import { Popover, Slider, Accordion } from "@zenthcloud/kumo/primitives";
+import { Popover, Slider, Accordion } from "@aether-mailer/kumo/primitives";
 ```
 
 #### Granular Imports (Recommended for Performance)
 
 ```tsx
 // Import individual primitives for better tree-shaking
-import { Popover } from "@zenthcloud/kumo/primitives/popover";
-import { Slider } from "@zenthcloud/kumo/primitives/slider";
-import { Accordion } from "@zenthcloud/kumo/primitives/accordion";
+import { Popover } from "@aether-mailer/kumo/primitives/popover";
+import { Slider } from "@aether-mailer/kumo/primitives/slider";
+import { Accordion } from "@aether-mailer/kumo/primitives/accordion";
 ```
 
 Granular imports result in smaller bundle sizes by only including the primitives you actually use.
@@ -116,8 +116,8 @@ If your application uses Tailwind CSS, add Kumo's source files to your content c
 
 ```css
 /* app.css or main.css */
-@source "../node_modules/@zenthcloud/kumo/dist/**/*.{js,jsx,ts,tsx}";
-@import "@zenthcloud/kumo/styles/tailwind";
+@source "../node_modules/@aether-mailer/kumo/dist/**/*.{js,jsx,ts,tsx}";
+@import "@aether-mailer/kumo/styles/tailwind";
 @import "tailwindcss";
 
 /* Your custom styles */
@@ -126,10 +126,10 @@ If your application uses Tailwind CSS, add Kumo's source files to your content c
 <Callout type="info">
   The `@source` path is relative to your CSS file. Adjust it based on your
   project structure — e.g. if your CSS is in `src/styles/`, you may need
-  `../../node_modules/@zenthcloud/kumo/dist/**/*.{"{"}js,jsx,ts,tsx{"}"}`.
+  `../../node_modules/@aether-mailer/kumo/dist/**/*.{"{"}js,jsx,ts,tsx{"}"}`.
 </Callout>
 
-Note: You can also use the default export `@zenthcloud/kumo/styles` which is equivalent to `styles/tailwind`.
+Note: You can also use the default export `@aether-mailer/kumo/styles` which is equivalent to `styles/tailwind`.
 
 ### For Non-Tailwind Users (Standalone)
 
@@ -137,7 +137,7 @@ If your application doesn't use Tailwind CSS, use the standalone build which inc
 
 ```tsx
 // In your app entry point (e.g., main.tsx, index.tsx)
-import "@zenthcloud/kumo/styles/standalone";
+import "@aether-mailer/kumo/styles/standalone";
 ```
 
 The standalone build includes all Tailwind utilities and Kumo component styles pre-compiled. No Tailwind configuration needed!
@@ -179,8 +179,8 @@ Here's a complete example of using Kumo components with Tailwind CSS:
 #### CSS File (app.css)
 
 ```css
-@source "../node_modules/@zenthcloud/kumo/dist/**/*.{js,jsx,ts,tsx}";
-@import "@zenthcloud/kumo/styles/tailwind";
+@source "../node_modules/@aether-mailer/kumo/dist/**/*.{js,jsx,ts,tsx}";
+@import "@aether-mailer/kumo/styles/tailwind";
 @import "tailwindcss";
 ```
 
@@ -189,7 +189,7 @@ Note: The `@source` path is relative to your CSS file. Adjust it based on your p
 #### Component File (App.tsx)
 
 ```tsx
-import { Button, Input, LayerCard } from "@zenthcloud/kumo";
+import { Button, Input, LayerCard } from "@aether-mailer/kumo";
 import "./app.css";
 
 export default function App() {
@@ -212,7 +212,7 @@ Kumo provides two types of building blocks for your application:
 Components are published as NPM exports and can be imported directly from the package. These are the core UI primitives like `Button`, `Input`, and `Dialog`.
 
 ```tsx
-import { Button, Input, Dialog } from "@zenthcloud/kumo";
+import { Button, Input, Dialog } from "@aether-mailer/kumo";
 ```
 
 Use components when you need consistent, pre-styled UI primitives that integrate seamlessly with your application. Components are versioned, tree-shakeable, and receive automatic updates.
@@ -225,18 +225,18 @@ Blocks are higher-level compositions (like `PageHeader` and `ResourceListPage`) 
 
 # Initialize Kumo configuration
 
-npx @zenthcloud/kumo init
+npx @aether-mailer/kumo init
 
 # List available blocks
 
-npx @zenthcloud/kumo blocks
+npx @aether-mailer/kumo blocks
 
 # Install a block
 
-npx @zenthcloud/kumo add PageHeader
+npx @aether-mailer/kumo add PageHeader
 ```
 
-After installation, blocks live in your project (e.g., `src/components/kumo/`) and can be customized as needed. The CLI automatically transforms imports from relative paths to `@zenthcloud/kumo` for seamless integration.
+After installation, blocks live in your project (e.g., `src/components/kumo/`) and can be customized as needed. The CLI automatically transforms imports from relative paths to `@aether-mailer/kumo` for seamless integration.
 
 ```tsx
 import { PageHeader } from "src/components/kumo/page-header/page-header";
@@ -257,7 +257,7 @@ import { PageHeader } from "src/components/kumo/page-header/page-header";
 Kumo also exports utility functions for common tasks:
 
 ```tsx
-import { cn, safeRandomId, LinkProvider } from "@zenthcloud/kumo";
+import { cn, safeRandomId, LinkProvider } from "@aether-mailer/kumo";
 
 // Merge class names with Tailwind
 const className = cn("base-class", condition && "conditional-class");

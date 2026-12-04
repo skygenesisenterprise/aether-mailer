@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { Slider } from '@zenthcloud/kumo/primitives/slider';
+ * import { Slider } from '@aether-mailer/kumo/primitives/slider';
  * ```
  */
 

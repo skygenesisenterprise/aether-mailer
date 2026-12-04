@@ -2,7 +2,7 @@ import { execFileSync, execSync } from "node:child_process";
 import { chmodSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { defaultCommand, reportDockerVersion } from "@zenthcloud/server";
+import { defaultCommand, reportDockerVersion } from "@aether-mailer/server";
 import { describe, expect, it } from "vitest";
 
 const resolveBin = (name: string) =>
@@ -13,7 +13,7 @@ const resolveBin = (name: string) =>
  * binary (or nothing), regardless of what the host has installed.
  */
 const makeSandbox = (dockerShim?: string) => {
-	const dir = mkdtempSync(path.join(tmpdir(), "zenthcloud-server-setup-"));
+	const dir = mkdtempSync(path.join(tmpdir(), "aether-mailer-server-setup-"));
 	for (const tool of ["awk", "tr"]) {
 		const shim = path.join(dir, tool);
 		writeFileSync(shim, `#!/bin/sh\nexec ${resolveBin(tool)} "$@"\n`);

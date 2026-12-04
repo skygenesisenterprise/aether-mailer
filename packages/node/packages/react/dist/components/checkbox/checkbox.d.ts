@@ -6,11 +6,11 @@ export type CheckboxChangeEventDetails = Parameters<NonNullable<BaseCheckbox.Roo
 export declare const KUMO_CHECKBOX_VARIANTS: {
     readonly variant: {
         readonly default: {
-            readonly classes: "[&:focus-within>span]:ring-zenth-focus [&:hover>span]:ring-zenth-hairline";
+            readonly classes: "[&:focus-within>span]:ring-aether-focus [&:hover>span]:ring-aether-hairline";
             readonly description: "Default checkbox appearance";
         };
         readonly error: {
-            readonly classes: "[&>span]:ring-zenth-danger";
+            readonly classes: "[&>span]:ring-aether-danger";
             readonly description: "Error state for validation failures";
         };
     };
@@ -20,7 +20,7 @@ export declare const KUMO_CHECKBOX_VARIANTS: {
             readonly description: "Standard inline checkbox item";
         };
         readonly card: {
-            readonly classes: "rounded-lg border border-zenth-hairline bg-zenth-base p-3 hover:not-has-[[data-checked]]:bg-zenth-elevated has-[[data-checked]]:border-zenth-interact has-[[data-checked]]:bg-zenth-tint";
+            readonly classes: "rounded-lg border border-aether-hairline bg-aether-base p-3 hover:not-has-[[data-checked]]:bg-aether-elevated has-[[data-checked]]:border-aether-interact has-[[data-checked]]:bg-aether-tint";
             readonly description: "Choice card appearance with border, padding, and highlighted selection state";
         };
     };

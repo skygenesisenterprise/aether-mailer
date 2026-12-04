@@ -1,6 +1,6 @@
 ---
-"@zenthcloud/server": patch
-"@zenthcloud/app": patch
+"@aether-mailer/server": patch
+"@aether-mailer/app": patch
 ---
 
 Harden logical service moves: refuse cross-organization targets, require

@@ -219,8 +219,8 @@ function executeCommand(
   // Parse kumo command
   let commandIndex = 1;
   if (baseCommand === "npx") {
-    // Skip "@zenthcloud/kumo" part
-    if (parts[1] === "@zenthcloud/kumo") {
+    // Skip "@aether-mailer/kumo" part
+    if (parts[1] === "@aether-mailer/kumo") {
       commandIndex = 2;
     } else {
       return {
@@ -466,11 +466,11 @@ function executeCommand(
       if (block.dependencies && block.dependencies.length > 0) {
         output.push("This block depends on the following Kumo components:");
         for (const dep of block.dependencies) {
-          output.push(`  - ${dep} (from @zenthcloud/kumo)`);
+          output.push(`  - ${dep} (from @aether-mailer/kumo)`);
         }
         output.push("");
-        output.push("Make sure @zenthcloud/kumo is installed in your project:");
-        output.push("  pnpm add @zenthcloud/kumo");
+        output.push("Make sure @aether-mailer/kumo is installed in your project:");
+        output.push("  pnpm add @aether-mailer/kumo");
         output.push("");
       }
 

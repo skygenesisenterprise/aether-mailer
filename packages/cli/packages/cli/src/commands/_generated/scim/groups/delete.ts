@@ -21,12 +21,12 @@ import { runWithTelemetry } from "#lib/telemetry/index.js";
 function builder(yargs: Argv<CommonYargsOptions>) {
 	return yargs
 		.usage(
-			"$0 scim groups delete <group-id>\n\nDeletes a SCIM Group (custom user groups only). System groups backed by Zenthcloud permission groups cannot be deleted via SCIM. Returns 204 No Content on success."
+			"$0 scim groups delete <group-id>\n\nDeletes a SCIM Group (custom user groups only). System groups backed by AetherMailer permission groups cannot be deleted via SCIM. Returns 204 No Content on success."
 		)
 		.positional("group-id", {
 			type: "string",
 			description:
-				"The group identifier for a SCIM Group resource. For system groups this is prefixed \`zenthcloud-v1-<permissionGroupTag>\`; for custom user groups this is a UUID-style tag.",
+				"The group identifier for a SCIM Group resource. For system groups this is prefixed \`aether-mailer-v1-<permissionGroupTag>\`; for custom user groups this is a UUID-style tag.",
 			demandOption: true,
 		})
 		.option("dry-run", {
@@ -64,7 +64,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf scim groups delete",
 						method: "DELETE",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/scim/v2/Groups/${argv["group-id"] == null ? "<group-id>" : encodeURIComponent(String(argv["group-id"]))}`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/scim/v2/Groups/${argv["group-id"] == null ? "<group-id>" : encodeURIComponent(String(argv["group-id"]))}`,
 						pathParams: { "group-id": String(argv["group-id"] ?? "") },
 						bodyKind: "none",
 					});

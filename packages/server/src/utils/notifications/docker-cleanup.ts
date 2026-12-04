@@ -1,6 +1,6 @@
-import { db } from "@zenthcloud/server/db";
-import { notifications } from "@zenthcloud/server/db/schema";
-import DockerCleanupEmail from "@zenthcloud/server/emails/emails/docker-cleanup";
+import { db } from "@aether-mailer/server/db";
+import { notifications } from "@aether-mailer/server/db/schema";
+import DockerCleanupEmail from "@aether-mailer/server/emails/emails/docker-cleanup";
 import { render } from "@react-email/components";
 import { format } from "date-fns";
 import { and, eq } from "drizzle-orm";
@@ -21,7 +21,7 @@ import {
 
 export const sendDockerCleanupNotifications = async (
 	organizationId: string,
-	message = "Docker cleanup for zenthcloud",
+	message = "Docker cleanup for aether-mailer",
 ) => {
 	const date = new Date();
 	const unixDate = ~~(Number(date) / 1000);
@@ -32,7 +32,7 @@ export const sendDockerCleanupNotifications = async (
 		),
 		with: {
 			email: true,
-			zenthcloud: true,
+			aether-mailer: true,
 			telegram: true,
 			slack: true,
 			resend: true,
@@ -50,7 +50,7 @@ export const sendDockerCleanupNotifications = async (
 		const {
 			email,
 			resend,
-			zenthcloud,
+			aether-mailer,
 			telegram,
 			slack,
 			gotify,
@@ -70,7 +70,7 @@ export const sendDockerCleanupNotifications = async (
 				if (email) {
 					await sendEmailNotification(
 						email,
-						"Docker cleanup for zenthcloud",
+						"Docker cleanup for aether-mailer",
 						template,
 					);
 				}
@@ -78,17 +78,17 @@ export const sendDockerCleanupNotifications = async (
 				if (resend) {
 					await sendResendNotification(
 						resend,
-						"Docker cleanup for zenthcloud",
+						"Docker cleanup for aether-mailer",
 						template,
 					);
 				}
 			}
 
-			if (zenthcloud) {
+			if (aether-mailer) {
 				const decorate = (decoration: string, text: string) =>
-					`${zenthcloud.decoration ? decoration : ""} ${text}`.trim();
+					`${aether-mailer.decoration ? decoration : ""} ${text}`.trim();
 
-				await sendDiscordNotification(zenthcloud, {
+				await sendDiscordNotification(aether-mailer, {
 					title: decorate(">", "`✅` Docker Cleanup"),
 					color: 0x57f287,
 					fields: [
@@ -114,7 +114,7 @@ export const sendDockerCleanupNotifications = async (
 					],
 					timestamp: date.toISOString(),
 					footer: {
-						text: "Zenthcloud Docker Cleanup Notification",
+						text: "AetherMailer Docker Cleanup Notification",
 					},
 				});
 			}
@@ -175,7 +175,7 @@ export const sendDockerCleanupNotifications = async (
 				await sendMattermostNotification(mattermost, {
 					text: `**✅ Docker Cleanup**\n\n**Message:** ${message}\n**Date:** ${format(date, "PP")}\n**Time:** ${format(date, "pp")}`,
 					channel: mattermost.channel,
-					username: mattermost.username || "Zenthcloud",
+					username: mattermost.username || "AetherMailer",
 				});
 			}
 

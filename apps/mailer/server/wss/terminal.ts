@@ -4,7 +4,7 @@ import {
 	findServerById,
 	isManagedCloud,
 	validateRequest,
-} from "@zenthcloud/server";
+} from "@aether-mailer/server";
 import { publicIpv4, publicIpv6 } from "public-ip";
 import { Client, type ConnectConfig } from "ssh2";
 import { WebSocketServer } from "ws";
@@ -23,13 +23,13 @@ mkdir -p $HOME/.ssh && \\
 chmod 700 $HOME/.ssh && \\
 touch $HOME/.ssh/authorized_keys && \\
 chmod 600 $HOME/.ssh/authorized_keys && \\
-cat /etc/zenthcloud/ssh/auto_generated-zenthcloud-local.pub >> $HOME/.ssh/authorized_keys && \\
-echo "✓ Zenthcloud SSH key added successfully. Reopen the terminal in Zenthcloud to reconnect."
+cat /etc/aether-mailer/ssh/auto_generated-aether-mailer-local.pub >> $HOME/.ssh/authorized_keys && \\
+echo "✓ AetherMailer SSH key added successfully. Reopen the terminal in AetherMailer to reconnect."
 # ----------------------------------------`;
 
 const COMMAND_TO_GRANT_PERMISSION_ACCESS = `
 # ----------------------------------------
-sudo chown -R $USER:$USER /etc/zenthcloud/ssh
+sudo chown -R $USER:$USER /etc/aether-mailer/ssh
 # ----------------------------------------
 `;
 

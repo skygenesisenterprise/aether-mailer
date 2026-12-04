@@ -20,10 +20,10 @@ describe("Link", () => {
 
   it("should apply inline variant classes", () => {
     expect(KUMO_LINK_VARIANTS.variant.inline.classes).toContain(
-      "text-zenth-link",
+      "text-aether-link",
     );
     expect(KUMO_LINK_VARIANTS.variant.inline.classes).toContain("underline");
-    expect(KUMO_LINK_VARIANTS.variant.inline.classes).toContain("zenth-link-current");
+    expect(KUMO_LINK_VARIANTS.variant.inline.classes).toContain("aether-link-current");
   });
 
   it("should apply current variant classes", () => {
@@ -32,13 +32,13 @@ describe("Link", () => {
     );
     expect(KUMO_LINK_VARIANTS.variant.current.classes).toContain("underline");
     expect(KUMO_LINK_VARIANTS.variant.current.classes).toContain(
-      "zenth-link-current",
+      "aether-link-current",
     );
   });
 
   it("should apply plain variant classes", () => {
     expect(KUMO_LINK_VARIANTS.variant.plain.classes).toContain(
-      "text-zenth-link",
+      "text-aether-link",
     );
     expect(KUMO_LINK_VARIANTS.variant.plain.classes).not.toContain("underline");
   });
@@ -87,18 +87,18 @@ describe("Link", () => {
     );
 
     expect(screen.getByRole("link").classList).toContain(
-      "has-[>[data-zenth-component=Badge]]:rounded-full",
+      "has-[>[data-aether-component=Badge]]:rounded-full",
     );
   });
 
   it("should generate variant classes via linkVariants helper", () => {
-    expect(linkVariants({ variant: "inline" })).toContain("text-zenth-link");
+    expect(linkVariants({ variant: "inline" })).toContain("text-aether-link");
     expect(linkVariants({ variant: "current" })).toContain("text-current");
-    expect(linkVariants({ variant: "plain" })).toContain("text-zenth-link");
+    expect(linkVariants({ variant: "plain" })).toContain("text-aether-link");
   });
 
   it("should default to inline variant", () => {
-    expect(linkVariants()).toContain("text-zenth-link");
+    expect(linkVariants()).toContain("text-aether-link");
     expect(linkVariants()).toContain("underline");
   });
 
@@ -108,11 +108,11 @@ describe("Link", () => {
 
   it("should render with ExternalIcon as child", () => {
     const props = {
-      href: "https://github.com/skygenesisenterprise/zenthcloud",
+      href: "https://github.com/skygenesisenterprise/aether-mailer",
       target: "_blank",
       rel: "noopener noreferrer",
       children: [
-        "Visit Zenthcloud ",
+        "Visit AetherMailer ",
         createElement(Link.ExternalIcon, { key: "icon" }),
       ],
     };

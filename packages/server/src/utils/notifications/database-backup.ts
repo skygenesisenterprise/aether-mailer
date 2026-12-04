@@ -1,7 +1,7 @@
-import { db } from "@zenthcloud/server/db";
-import { notifications } from "@zenthcloud/server/db/schema";
-import DatabaseBackupEmail from "@zenthcloud/server/emails/emails/database-backup";
-import { redactSecrets } from "@zenthcloud/server/utils/security/redact";
+import { db } from "@aether-mailer/server/db";
+import { notifications } from "@aether-mailer/server/db/schema";
+import DatabaseBackupEmail from "@aether-mailer/server/emails/emails/database-backup";
+import { redactSecrets } from "@aether-mailer/server/utils/security/redact";
 import { render } from "@react-email/components";
 import { format } from "date-fns";
 import { and, eq } from "drizzle-orm";
@@ -51,7 +51,7 @@ export const sendDatabaseBackupNotifications = async ({
 		),
 		with: {
 			email: true,
-			zenthcloud: true,
+			aether-mailer: true,
 			telegram: true,
 			slack: true,
 			resend: true,
@@ -69,7 +69,7 @@ export const sendDatabaseBackupNotifications = async ({
 		const {
 			email,
 			resend,
-			zenthcloud,
+			aether-mailer,
 			telegram,
 			slack,
 			gotify,
@@ -96,7 +96,7 @@ export const sendDatabaseBackupNotifications = async ({
 				if (email) {
 					await sendEmailNotification(
 						email,
-						"Database backup for zenthcloud",
+						"Database backup for aether-mailer",
 						template,
 					);
 				}
@@ -104,17 +104,17 @@ export const sendDatabaseBackupNotifications = async ({
 				if (resend) {
 					await sendResendNotification(
 						resend,
-						"Database backup for zenthcloud",
+						"Database backup for aether-mailer",
 						template,
 					);
 				}
 			}
 
-			if (zenthcloud) {
+			if (aether-mailer) {
 				const decorate = (decoration: string, text: string) =>
-					`${zenthcloud.decoration ? decoration : ""} ${text}`.trim();
+					`${aether-mailer.decoration ? decoration : ""} ${text}`.trim();
 
-				await sendDiscordNotification(zenthcloud, {
+				await sendDiscordNotification(aether-mailer, {
 					title:
 						type === "success"
 							? decorate(">", "`✅` Database Backup Successful")
@@ -169,7 +169,7 @@ export const sendDatabaseBackupNotifications = async ({
 					],
 					timestamp: date.toISOString(),
 					footer: {
-						text: "Zenthcloud Database Backup Notification",
+						text: "AetherMailer Database Backup Notification",
 					},
 				});
 			}
@@ -292,7 +292,7 @@ export const sendDatabaseBackupNotifications = async ({
 				await sendMattermostNotification(mattermost, {
 					text: `**${statusEmoji} Database Backup ${typeStatus}**\n\n**Project:** ${projectName}\n**Application:** ${applicationName}\n**Type:** ${databaseType}\n**Database Name:** ${databaseName}\n**Date:** ${format(date, "PP")}\n**Time:** ${format(date, "pp")}${errorMsg}`,
 					channel: mattermost.channel,
-					username: mattermost.username || "Zenthcloud",
+					username: mattermost.username || "AetherMailer",
 				});
 			}
 

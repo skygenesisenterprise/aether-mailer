@@ -5,7 +5,7 @@ export default {
 	name: "diag",
 	fullPath: ["tunnels", "diag"],
 	category: "action",
-	description: "Create a diagnostic report from a local zenthcloudd instance.",
+	description: "Create a diagnostic report from a local aether-mailerd instance.",
 	usage: "cf tunnels diag [options]",
 	arguments: [],
 	options: [
@@ -13,7 +13,7 @@ export default {
 			name: "metrics",
 			type: "string",
 			required: false,
-			description: "Metrics server address for the zenthcloudd instance",
+			description: "Metrics server address for the aether-mailerd instance",
 		},
 		{
 			name: "diag-container-id",

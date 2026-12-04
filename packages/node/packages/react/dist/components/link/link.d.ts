@@ -19,15 +19,15 @@ declare const ExternalIcon: {
 export declare const KUMO_LINK_VARIANTS: {
     readonly variant: {
         readonly inline: {
-            readonly classes: "text-zenth-link underline underline-offset-[0.15em] decoration-[0.0625em] zenth-link-current transition-colors";
+            readonly classes: "text-aether-link underline underline-offset-[0.15em] decoration-[0.0625em] aether-link-current transition-colors";
             readonly description: "Inline text link that flows with content";
         };
         readonly current: {
-            readonly classes: "text-current underline underline-offset-[0.15em] decoration-[0.0625em] zenth-link-current transition-colors";
+            readonly classes: "text-current underline underline-offset-[0.15em] decoration-[0.0625em] aether-link-current transition-colors";
             readonly description: "Link that inherits color from parent text";
         };
         readonly plain: {
-            readonly classes: "text-zenth-link hover:text-zenth-link/70 transition-colors";
+            readonly classes: "text-aether-link hover:text-aether-link/70 transition-colors";
             readonly description: "Link without underline decoration";
         };
     };
@@ -60,8 +60,8 @@ export declare function linkVariants({ variant, }?: KumoLinkVariantsProps): stri
  *
  * @example External link
  * ```tsx
- * <Link href="https://github.com/skygenesisenterprise/zenthcloud" target="_blank" rel="noopener noreferrer">
- *   Visit Zenthcloud <Link.ExternalIcon />
+ * <Link href="https://github.com/skygenesisenterprise/aether-mailer" target="_blank" rel="noopener noreferrer">
+ *   Visit AetherMailer <Link.ExternalIcon />
  * </Link>
  * ```
  *

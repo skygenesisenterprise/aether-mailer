@@ -22,11 +22,11 @@ export declare const KUMO_SENSITIVE_INPUT_VARIANTS: {
     };
     readonly variant: {
         readonly default: {
-            readonly classes: "focus:ring-zenth-focus/50 focus:ring-[1.5px]";
+            readonly classes: "focus:ring-aether-focus/50 focus:ring-[1.5px]";
             readonly description: "Default input appearance";
         };
         readonly error: {
-            readonly classes: "!ring-zenth-danger focus:ring-zenth-danger/50 focus:ring-[1.5px]";
+            readonly classes: "!ring-aether-danger focus:ring-aether-danger/50 focus:ring-[1.5px]";
             readonly description: "Error state for validation failures";
         };
     };

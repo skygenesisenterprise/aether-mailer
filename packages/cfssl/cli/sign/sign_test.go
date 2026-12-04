@@ -3,14 +3,14 @@ package sign
 import (
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/certdb/sql"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/certdb/testdb"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/cli"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb/sql"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb/testdb"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli"
 )
 
 func TestSignFromConfig(t *testing.T) {
 	_, err := SignerFromConfig(cli.Config{CAFile: "../../testdata/server.crt",
-		CAKeyFile: "../../testdata/server.key", Hostname: "www.zenthcloud.com", Remote: "127.0.0.1:8888"})
+		CAKeyFile: "../../testdata/server.key", Hostname: "www.aether-mailer.com", Remote: "127.0.0.1:8888"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -18,7 +18,7 @@ func TestSignFromConfig(t *testing.T) {
 
 func TestSignerMain(t *testing.T) {
 	err := signerMain([]string{"../../testdata/server.csr"}, cli.Config{CAFile: "../../testdata/server.crt",
-		CAKeyFile: "../../testdata/server.key", Hostname: "www.zenthcloud.com"})
+		CAKeyFile: "../../testdata/server.key", Hostname: "www.aether-mailer.com"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -42,7 +42,7 @@ func TestSignerWithDB(t *testing.T) {
 		cli.Config{
 			CAFile:       "../../testdata/server.crt",
 			CAKeyFile:    "../../testdata/server.key",
-			Hostname:     "www.zenthcloud.com",
+			Hostname:     "www.aether-mailer.com",
 			DBConfigFile: "../testdata/db-config.json"})
 	if err != nil {
 		t.Fatal(err)

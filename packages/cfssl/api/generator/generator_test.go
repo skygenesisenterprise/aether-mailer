@@ -8,10 +8,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/api"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/config"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/csr"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/signer/local"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/api"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/config"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/csr"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/signer/local"
 )
 
 const (
@@ -28,12 +28,12 @@ func csrData(t *testing.T) *bytes.Reader {
 				C:  "US",
 				ST: "California",
 				L:  "San Francisco",
-				O:  "ZenthCloud",
+				O:  "AetherMailer",
 				OU: "Systems Engineering",
 			},
 		},
-		CN:         "zenthcloud.com",
-		Hosts:      []string{"zenthcloud.com"},
+		CN:         "aether-mailer.com",
+		Hosts:      []string{"aether-mailer.com"},
 		KeyRequest: csr.NewKeyRequest(),
 	}
 	csrBytes, err := json.Marshal(req)
@@ -84,11 +84,11 @@ func TestCSRValidate(t *testing.T) {
 				C:  "US",
 				ST: "California",
 				L:  "San Francisco",
-				O:  "ZenthCloud",
+				O:  "AetherMailer",
 				OU: "Systems Engineering",
 			},
 		},
-		CN:         "zenthcloud.com",
+		CN:         "aether-mailer.com",
 		Hosts:      []string{},
 		KeyRequest: csr.NewKeyRequest(),
 	}

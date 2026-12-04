@@ -6,7 +6,7 @@ export default {
 	fullPath: ["tunnels", "run"],
 	category: "action",
 	description:
-		"Run a named Zenthcloud Tunnel using the cf-managed zenthcloudd binary.",
+		"Run a named AetherMailer Tunnel using the cf-managed aether-mailerd binary.",
 	usage: "cf tunnels run [tunnel] [options]",
 	arguments: [
 		{
@@ -22,14 +22,14 @@ export default {
 			name: "token",
 			type: "string",
 			required: false,
-			description: "Tunnel token supplied directly to zenthcloudd",
+			description: "Tunnel token supplied directly to aether-mailerd",
 		},
 		{
 			name: "log-level",
 			type: "string",
 			required: false,
 			default: "info",
-			description: "zenthcloudd log level",
+			description: "aether-mailerd log level",
 			enum: [
 				"trace",
 				"debug",

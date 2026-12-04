@@ -1,6 +1,6 @@
-import { resolveServiceNetworks } from "@zenthcloud/server/services/network";
-import { findRegistryByIdWithCredentials } from "@zenthcloud/server/services/registry";
-import type { InferResultType } from "@zenthcloud/server/types/with";
+import { resolveServiceNetworks } from "@aether-mailer/server/services/network";
+import { findRegistryByIdWithCredentials } from "@aether-mailer/server/services/registry";
+import type { InferResultType } from "@aether-mailer/server/types/with";
 import type { CreateServiceOptions } from "dockerode";
 import { getRegistryTag, uploadImageRemoteCommand } from "../cluster/upload";
 import {

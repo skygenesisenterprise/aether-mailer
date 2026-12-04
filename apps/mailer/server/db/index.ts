@@ -1,5 +1,5 @@
-import { dbUrl } from "@zenthcloud/server/db/constants";
-import * as schema from "@zenthcloud/server/db/schema";
+import { dbUrl } from "@aether-mailer/server/db/constants";
+import * as schema from "@aether-mailer/server/db/schema";
 import { and, eq } from "drizzle-orm";
 import { drizzle, type PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import postgres from "postgres";

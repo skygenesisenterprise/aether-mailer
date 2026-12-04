@@ -2,7 +2,7 @@ import { lazyCommand } from "#lib/lazy-command.js";
 
 export default lazyCommand(
 	"quick-start <url>",
-	"Expose a local URL with a temporary tryzenthcloud.com tunnel. The tunnel remains active until cf exits.",
+	"Expose a local URL with a temporary tryaether-mailer.com tunnel. The tunnel remains active until cf exits.",
 	() => import("./command.js"),
 	{ command: "tunnels quick-start", recordArgs: false }
 );

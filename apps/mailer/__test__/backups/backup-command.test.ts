@@ -1,5 +1,5 @@
-import type { BackupSchedule } from "@zenthcloud/server/services/backup";
-import { getBackupCommand } from "@zenthcloud/server/utils/backups/utils";
+import type { BackupSchedule } from "@aether-mailer/server/services/backup";
+import { getBackupCommand } from "@aether-mailer/server/utils/backups/utils";
 import { describe, expect, it } from "vitest";
 
 const buildBackup = (

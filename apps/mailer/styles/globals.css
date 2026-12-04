@@ -1,5 +1,5 @@
 /*
- * ZenthCloud website styles.
+ * AetherMailer website styles.
  *
  * Tailwind v4, CSS-first: the token contract is defined here, not in a JS
  * config. Follows the same approach as the documentation
@@ -8,7 +8,7 @@
  * and design tokens declared in `:root` / `.dark`.
  *
  * Themes: colour, surface and elevation tokens come from
- * `@zenthcloud/react`; the bridge at the end maps the site aliases onto them.
+ * `@aether-mailer/react`; the bridge at the end maps the site aliases onto them.
  * Status colours are reserved for availability and never used decoratively.
  */
 
@@ -18,7 +18,7 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
-@custom-variant dark (&:where(.dark, .dark *, [data-zenth-mode="dark"], [data-zenth-mode="dark"] *));
+@custom-variant dark (&:where(.dark, .dark *, [data-aether-mode="dark"], [data-aether-mode="dark"] *));
 
 @source "../app";
 @source "../components";
@@ -206,7 +206,7 @@
  * Design tokens
  * ------------------------------------------------------------------------- */
 
-/* Colour, surface and overlay tokens come from @zenthcloud/react.
+/* Colour, surface and overlay tokens come from @aether-mailer/react.
  * The bridge at the end of this file maps the site aliases onto library tokens. */
 
 /* ---------------------------------------------------------------------------
@@ -347,54 +347,54 @@
 /* ---------------------------------------------------------------------------
  * Design-system bridge
  *
- * `@zenthcloud/react` is the source of truth for colour, elevation, radius and
+ * `@aether-mailer/react` is the source of truth for colour, elevation, radius and
  * motion. The site keeps its semantic variable names so existing pages do not
  * need rewriting, but every value now resolves to a library token. Because the
  * library uses light-dark(), the same aliases switch with color-scheme.
  * ------------------------------------------------------------------------- */
 
 :root,
-[data-zenth-mode='light'] {
+[data-aether-mode='light'] {
 	color-scheme: light;
 
-	--background: var(--color-zenth-canvas);
-	--foreground: var(--text-color-zenth-default);
+	--background: var(--color-aether-canvas);
+	--foreground: var(--text-color-aether-default);
 
-	--ink: var(--color-zenth-graphite-950);
-	--ink-foreground: var(--color-zenth-neutral-25);
+	--ink: var(--color-aether-graphite-950);
+	--ink-foreground: var(--color-aether-neutral-25);
 
-	--card: var(--color-zenth-elevated);
-	--card-foreground: var(--text-color-zenth-default);
-	--popover: var(--color-zenth-elevated);
-	--popover-foreground: var(--text-color-zenth-default);
+	--card: var(--color-aether-elevated);
+	--card-foreground: var(--text-color-aether-default);
+	--popover: var(--color-aether-elevated);
+	--popover-foreground: var(--text-color-aether-default);
 
-	--primary: var(--color-zenth-brand);
+	--primary: var(--color-aether-brand);
 	--primary-foreground: #ffffff;
-	--signal: var(--color-zenth-blue-400);
-	--brand: var(--color-zenth-brand);
+	--signal: var(--color-aether-blue-400);
+	--brand: var(--color-aether-brand);
 	--brand-foreground: #ffffff;
-	--brand-subtle: var(--color-zenth-brand-subtle);
+	--brand-subtle: var(--color-aether-brand-subtle);
 
-	--secondary: var(--color-zenth-fill);
-	--secondary-foreground: var(--text-color-zenth-strong);
-	--muted: var(--color-zenth-recessed);
-	--muted-foreground: var(--text-color-zenth-subtle);
-	--accent: var(--color-zenth-tint);
-	--accent-foreground: var(--text-color-zenth-strong);
+	--secondary: var(--color-aether-fill);
+	--secondary-foreground: var(--text-color-aether-strong);
+	--muted: var(--color-aether-recessed);
+	--muted-foreground: var(--text-color-aether-subtle);
+	--accent: var(--color-aether-tint);
+	--accent-foreground: var(--text-color-aether-strong);
 
-	--destructive: var(--color-zenth-danger);
+	--destructive: var(--color-aether-danger);
 	--destructive-foreground: #ffffff;
-	--success: var(--color-zenth-success);
+	--success: var(--color-aether-success);
 	--success-foreground: #ffffff;
-	--warning: var(--color-zenth-warning);
+	--warning: var(--color-aether-warning);
 	--warning-foreground: #1c1917;
-	--info: var(--color-zenth-info);
+	--info: var(--color-aether-info);
 	--info-foreground: #ffffff;
 
-	--border: var(--color-zenth-line);
-	--input: var(--color-zenth-control);
-	--ring: var(--color-zenth-focus);
-	--overlay: var(--color-zenth-overlay);
+	--border: var(--color-aether-line);
+	--input: var(--color-aether-control);
+	--ring: var(--color-aether-focus);
+	--overlay: var(--color-aether-overlay);
 
 	--radius: 0.5rem;
 	--tracking-normal: 0;
@@ -407,7 +407,7 @@
 	--ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-[data-zenth-mode='dark'],
+[data-aether-mode='dark'],
 .dark {
 	color-scheme: dark;
 }

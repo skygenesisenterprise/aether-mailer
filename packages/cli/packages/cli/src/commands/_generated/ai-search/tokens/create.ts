@@ -23,7 +23,7 @@ import { runWithTelemetry } from "#lib/telemetry/index.js";
 function builder(yargs: Argv<CommonYargsOptions>) {
 	return yargs
 		.usage(
-			"$0 ai-search tokens create <name>\n\nCreate a stored Zenthcloud credential for an AI Search instance to access its data source."
+			"$0 ai-search tokens create <name>\n\nCreate a stored AetherMailer credential for an AI Search instance to access its data source."
 		)
 		.positional("name", {
 			type: "string",
@@ -32,11 +32,11 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		})
 		.option("api-token-id", {
 			type: "string",
-			description: "Zenthcloud API token ID.",
+			description: "AetherMailer API token ID.",
 		})
 		.option("api-token", {
 			type: "string",
-			description: "Zenthcloud API token value.",
+			description: "AetherMailer API token value.",
 		})
 		.option("legacy", {
 			type: "boolean",
@@ -75,7 +75,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf ai-search tokens create",
 						method: "POST",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/ai-search/tokens`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/ai-search/tokens`,
 						pathParams: {},
 						bodyKind: "json",
 						body:
@@ -116,13 +116,13 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 				if (argv["api-token-id"] === undefined) {
 					argv["api-token-id"] = await promptForRequiredField(
 						"api-token-id",
-						"Zenthcloud API token ID."
+						"AetherMailer API token ID."
 					);
 				}
 				if (argv["api-token"] === undefined) {
 					argv["api-token"] = await promptForRequiredField(
 						"api-token",
-						"Zenthcloud API token value.",
+						"AetherMailer API token value.",
 						{ kind: "secret" }
 					);
 				}

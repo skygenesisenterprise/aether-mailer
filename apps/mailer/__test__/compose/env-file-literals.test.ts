@@ -1,10 +1,10 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { getCreateEnvFileCommand } from "@zenthcloud/server/utils/builders/compose";
+import { getCreateEnvFileCommand } from "@aether-mailer/server/utils/builders/compose";
 import { afterEach, describe, expect, it } from "vitest";
 
-// Regression coverage for https://github.com/skygenesisenterprise/zenthcloud/issues/4694 —
+// Regression coverage for https://github.com/skygenesisenterprise/aether-mailer/issues/4694 —
 // values must survive Docker Compose's own `.env` parsing, not just base64 decode.
 const appName = `env-file-literals-${process.pid}`;
 const projectPath = join(process.cwd(), ".docker", "compose", appName);

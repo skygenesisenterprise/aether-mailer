@@ -1,10 +1,10 @@
 // TODO: The logic in this file is to make sure that for vinext projects we run
 // `vite dev` and `vite build` instead of `next dev` and `next build`.
 // This is done here for a quick fix but a more proper change should be applied
-// to @zenthcloud/autoconfig (and this file should then be deleted).
+// to @aether-mailer/autoconfig (and this file should then be deleted).
 
-import { isPackageInstalled } from "@zenthcloud/workers-utils";
-import type { AutoConfigDetails } from "@zenthcloud/autoconfig";
+import { isPackageInstalled } from "@aether-mailer/workers-utils";
+import type { AutoConfigDetails } from "@aether-mailer/autoconfig";
 
 type VinextProjectDetails = AutoConfigDetails & {
 	framework: NonNullable<AutoConfigDetails["framework"]>;
@@ -20,7 +20,7 @@ export function maybeApplyVinextCommandOverrides(
 	return {
 		...details,
 		// Skip Next.js autoconfiguration, which would run the incompatible
-		// @opennextjs/zenthcloud migration before delegating to Vite.
+		// @opennextjs/aether-mailer migration before delegating to Vite.
 		configured: true,
 		framework: Object.assign(Object.create(details.framework), {
 			supportsMode: true,
@@ -29,7 +29,7 @@ export function maybeApplyVinextCommandOverrides(
 		buildCommand: getVinextCommand(details, "build"),
 		env: {
 			...details.env,
-			ZENTHCLOUD_VITE_FORCE_BUILD_OUTPUT: "true",
+			AETHER_MAILER_VITE_FORCE_BUILD_OUTPUT: "true",
 		},
 	};
 }

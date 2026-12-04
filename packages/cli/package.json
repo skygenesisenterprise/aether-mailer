@@ -1,12 +1,12 @@
 {
-	"name": "@zenthcloud/cli",
+	"name": "@aether-mailer/cli",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/skygenesisenterprise/zenthcloud.git"
+		"url": "git+https://github.com/skygenesisenterprise/aether-mailer.git"
 	},
-	"homepage": "https://github.com/skygenesisenterprise/zenthcloud",
+	"homepage": "https://github.com/skygenesisenterprise/aether-mailer",
 	"bugs": {
-		"url": "https://github.com/skygenesisenterprise/zenthcloud/issues"
+		"url": "https://github.com/skygenesisenterprise/aether-mailer/issues"
 	},
 	"private": true,
 	"type": "module",

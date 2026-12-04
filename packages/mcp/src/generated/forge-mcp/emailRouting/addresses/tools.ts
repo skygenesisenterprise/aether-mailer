@@ -82,7 +82,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.account.email.routing.address.create"
+            "com.aether-mailer.api.account.email.routing.address.create"
           ]
         },
         "x-cfPlanAvailability": {
@@ -165,7 +165,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.account.email.routing.address.delete"
+            "com.aether-mailer.api.account.email.routing.address.delete"
           ]
         },
         "x-cfPlanAvailability": {
@@ -249,7 +249,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.account.email.routing.address.read"
+            "com.aether-mailer.api.account.email.routing.address.read"
           ]
         },
         "x-cfPlanAvailability": {
@@ -369,7 +369,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.account.email.routing.address.list"
+            "com.aether-mailer.api.account.email.routing.address.list"
           ]
         },
         "x-cfPlanAvailability": {
@@ -461,7 +461,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.account.email.routing.address.update"
+            "com.aether-mailer.api.account.email.routing.address.update"
           ]
         },
         "x-cfPlanAvailability": {

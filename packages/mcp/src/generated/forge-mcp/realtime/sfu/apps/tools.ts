@@ -114,7 +114,7 @@ export const tools: readonly Tool[] = [
               "type": "string"
             },
             "app_id": {
-              "description": "A Zenthcloud-generated unique identifier for a item.",
+              "description": "A AetherMailer-generated unique identifier for a item.",
               "type": "string"
             }
           },
@@ -186,7 +186,7 @@ export const tools: readonly Tool[] = [
               "type": "string"
             },
             "app_id": {
-              "description": "A Zenthcloud-generated unique identifier for a item.",
+              "description": "A AetherMailer-generated unique identifier for a item.",
               "type": "string"
             }
           },
@@ -250,7 +250,7 @@ export const tools: readonly Tool[] = [
   {
     name: "realtime_sfu_apps_list",
     title: "List apps",
-    description: "Lists all apps in the Zenthcloud account\n\nGET /accounts/{account_id}/calls/apps",
+    description: "Lists all apps in the AetherMailer account\n\nGET /accounts/{account_id}/calls/apps",
     inputSchema: {
       type: "object",
       properties: {
@@ -336,7 +336,7 @@ export const tools: readonly Tool[] = [
               "type": "string"
             },
             "app_id": {
-              "description": "A Zenthcloud-generated unique identifier for a item.",
+              "description": "A AetherMailer-generated unique identifier for a item.",
               "type": "string"
             }
           },

@@ -1,17 +1,17 @@
 import * as fsp from "node:fs/promises";
 import * as path from "node:path";
-import { generateTypes, loadAndParseConfig } from "@zenthcloud/config";
+import { generateTypes, loadAndParseConfig } from "@aether-mailer/config";
 import {
 	generateRuntimeTypes,
 	RUNTIME_TYPES_MARKER,
-} from "@zenthcloud/runtime-types";
+} from "@aether-mailer/runtime-types";
 import {
-	ZENTHCLOUD_CONFIG_FILENAME,
+	AETHER_MAILER_CONFIG_FILENAME,
 	formatConfigIssues,
 } from "#lib/project-settings.js";
 
 export const TYPES_OUTPUT_PATH = path.join(
-	".zenthcloud",
+	".aether-mailer",
 	"types",
 	"index.d.ts"
 );
@@ -31,7 +31,7 @@ function importPath(fromDirectory: string, target: string): string {
 }
 
 /**
- * Writes `.zenthcloud/types/index.d.ts` next to `configPath` and returns its
+ * Writes `.aether-mailer/types/index.d.ts` next to `configPath` and returns its
  * absolute path. Shared by `cf workers types` and the `cf init` scaffold.
  */
 export async function generateWorkerTypes(
@@ -44,14 +44,14 @@ export async function generateWorkerTypes(
 	});
 	if (!loaded.result.success) {
 		throw new Error(
-			`Invalid ${ZENTHCLOUD_CONFIG_FILENAME}:\n${formatConfigIssues(loaded.result.error.issues)}`
+			`Invalid ${AETHER_MAILER_CONFIG_FILENAME}:\n${formatConfigIssues(loaded.result.error.issues)}`
 		);
 	}
 
 	const worker = loaded.result.data.worker;
 	if (worker === undefined) {
 		throw new Error(
-			`${ZENTHCLOUD_CONFIG_FILENAME} must define a Worker to generate types.`
+			`${AETHER_MAILER_CONFIG_FILENAME} must define a Worker to generate types.`
 		);
 	}
 

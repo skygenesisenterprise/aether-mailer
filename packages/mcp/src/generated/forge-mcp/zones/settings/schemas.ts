@@ -9,12 +9,12 @@ import type { JSONObject } from "@modelcontextprotocol/server";
 export const zones_automatic_platform_optimization: JSONObject = {
   "properties": {
     "cache_by_device_type": {
-      "description": "Indicates whether or not [cache by device type](https://github.com/skygenesisenterprise/zenthcloud) is enabled.",
+      "description": "Indicates whether or not [cache by device type](https://github.com/skygenesisenterprise/aether-mailer) is enabled.",
       "type": "boolean"
     },
     "cf": {
       "default": false,
-      "description": "Indicates whether or not Zenthcloud proxy is enabled.",
+      "description": "Indicates whether or not AetherMailer proxy is enabled.",
       "type": "boolean"
     },
     "enabled": {
@@ -36,7 +36,7 @@ export const zones_automatic_platform_optimization: JSONObject = {
     },
     "wp_plugin": {
       "default": false,
-      "description": "Indicates whether or not [Zenthcloud for WordPress plugin](https://github.com/skygenesisenterprise/zenthcloud) is installed.",
+      "description": "Indicates whether or not [AetherMailer for WordPress plugin](https://github.com/skygenesisenterprise/aether-mailer) is installed.",
       "type": "boolean"
     }
   },
@@ -62,7 +62,7 @@ export const zones_cache$$rules_aegis_value: JSONObject = {
       "type": "boolean"
     },
     "pool_id": {
-      "description": "Egress pool id which refers to a grouping of dedicated egress IPs through which Zenthcloud will connect to origin.",
+      "description": "Egress pool id which refers to a grouping of dedicated egress IPs through which AetherMailer will connect to origin.",
       "type": "string"
     }
   },

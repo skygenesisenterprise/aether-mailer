@@ -14,15 +14,15 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/certdb/dbconf"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/config"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/helpers"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/helpers/derhelpers"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/log"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/whitelist"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb/dbconf"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/config"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers/derhelpers"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/whitelist"
 
-	"github.com/skygenesisenterprise/zenthcloud/redoctober/client"
-	"github.com/skygenesisenterprise/zenthcloud/redoctober/core"
+	"github.com/skygenesisenterprise/aether-mailer/redoctober/client"
+	"github.com/skygenesisenterprise/aether-mailer/redoctober/core"
 	"github.com/jmoiron/sqlx"
 )
 

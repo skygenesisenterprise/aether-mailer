@@ -78,7 +78,7 @@ ensureDir(join(distDir, "themes"));
 
 // ---------------------------------------------------------------------------
 // 1. Copy the raw Tailwind source tree into dist so that
-//    `@zenthcloud/react/styles/tailwind` resolves its relative imports.
+//    `@aether-mailer/react/styles/tailwind` resolves its relative imports.
 // ---------------------------------------------------------------------------
 const RAW_ENTRY_FILES = new Set(["index.css", "tokens.css"]);
 
@@ -124,11 +124,11 @@ try {
 const distTailwindEntry = join(distDir, "tailwind.css");
 writeFileSync(
   join(distDir, "kumo.css"),
-  '/**\n * @deprecated Use "@zenthcloud/react/styles/tailwind".\n */\n@import "./tailwind.css";\n',
+  '/**\n * @deprecated Use "@aether-mailer/react/styles/tailwind".\n */\n@import "./tailwind.css";\n',
 );
 writeFileSync(
   join(distDir, "kumo-binding.css"),
-  '/**\n * @deprecated Use "@zenthcloud/react/styles/tailwind".\n */\n@import "./tailwind.css";\n',
+  '/**\n * @deprecated Use "@aether-mailer/react/styles/tailwind".\n */\n@import "./tailwind.css";\n',
 );
 
 if (existsSync(join(distDir, "styles.css"))) {
@@ -145,7 +145,7 @@ const REQUIRED_DIST_FILES = [
   "styles.css",
   "tokens.css",
   "tailwind.css",
-  "theme-zenth.css",
+  "theme-aether.css",
   "theme-fedramp.css",
   "theme-kumo.css",
   "themes/light.css",
@@ -165,11 +165,11 @@ for (const file of REQUIRED_DIST_FILES) {
 assertContains(
   join(distDir, "styles.css"),
   [
-    "--color-zenth-base",
-    "--text-color-zenth-default",
-    ".bg-zenth-base",
-    ".text-zenth-default",
-    ".ring-zenth-line",
+    "--color-aether-base",
+    "--text-color-aether-default",
+    ".bg-aether-base",
+    ".text-aether-default",
+    ".ring-aether-line",
     "@layer theme, base, components, utilities;",
   ],
   "compiled styles.css",
@@ -187,23 +187,23 @@ for (const forbidden of ['@import "tailwindcss"', "@import 'tailwindcss'", "@sou
 
 assertContains(
   join(distDir, "tokens.css"),
-  ["--color-zenth-base", "--text-color-zenth-default"],
+  ["--color-aether-base", "--text-color-aether-default"],
   "compiled tokens.css",
 );
 
 assertContains(
   join(distDir, "themes/light.css"),
-  ["--color-zenth-base"],
+  ["--color-aether-base"],
   "themes/light.css",
 );
 assertContains(
   join(distDir, "themes/dark.css"),
-  ["--color-zenth-base"],
+  ["--color-aether-base"],
   "themes/dark.css",
 );
 assertContains(
   join(distDir, "theme-kumo.css"),
-  ["--color-kumo-base: var(--color-zenth-base)"],
+  ["--color-kumo-base: var(--color-aether-base)"],
   "legacy theme-kumo.css",
 );
 

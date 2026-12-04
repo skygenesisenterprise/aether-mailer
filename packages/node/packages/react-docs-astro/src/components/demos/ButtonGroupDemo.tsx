@@ -1,4 +1,4 @@
-import { Button, ButtonGroup, DropdownMenu } from "@zenthcloud/kumo";
+import { Button, ButtonGroup, DropdownMenu } from "@aether-mailer/kumo";
 import { CaretDownIcon } from "@phosphor-icons/react";
 
 /**

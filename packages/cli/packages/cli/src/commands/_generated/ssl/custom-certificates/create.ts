@@ -63,7 +63,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		.option("private-key", {
 			type: "string",
 			description:
-				"The zone's private key. Not required if custom_csr_id is provided, in which case the private key is retrieved from the CSR record held by Zenthcloud.",
+				"The zone's private key. Not required if custom_csr_id is provided, in which case the private key is retrieved from the CSR record held by AetherMailer.",
 		})
 		.option("type", {
 			type: "string",
@@ -110,7 +110,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf ssl custom-certificates create",
 						method: "POST",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${argv.zone ?? argv.zoneId ?? "<zone>"}/custom_certificates`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${argv.zone ?? argv.zoneId ?? "<zone>"}/custom_certificates`,
 						pathParams: {
 							"zone-id": String(argv.zone ?? argv["zone-id"] ?? ""),
 						},

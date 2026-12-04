@@ -7,12 +7,12 @@ import (
 	"math/big"
 	"net/http"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/api"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/auth"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/bundler"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/errors"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/log"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/signer"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/api"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/auth"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/bundler"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/errors"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/signer"
 )
 
 // NoBundlerMessage is used to alert the user that the server does not have a bundler initialized.

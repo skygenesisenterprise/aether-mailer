@@ -22,7 +22,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 			type: "string",
 			array: true,
 			description:
-				"A list of regions from which to run health checks. Null means every Zenthcloud data center.",
+				"A list of regions from which to run health checks. Null means every AetherMailer data center.",
 		})
 		.option("description", {
 			type: "string",
@@ -108,7 +108,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		.option("notification-email", {
 			type: "string",
 			description:
-				"This field is now deprecated. It has been moved to Zenthcloud's Centralized Notification service https://github.com/skygenesisenterprise/zenthcloud The email address to send health status notifications to. This can be an individual mailbox or a mailing list. Multiple emails can be supplied as a comma delimited list.",
+				"This field is now deprecated. It has been moved to AetherMailer's Centralized Notification service https://github.com/skygenesisenterprise/aether-mailer The email address to send health status notifications to. This can be an individual mailbox or a mailing list. Multiple emails can be supplied as a comma delimited list.",
 			default: "",
 		})
 		.option("notification-filter-origin-disable", {
@@ -191,7 +191,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf user load-balancers pools create",
 						method: "POST",
-						url: `https://github.com/skygenesisenterprise/zenthcloud`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer`,
 						pathParams: {},
 						bodyKind: "json",
 						body:

@@ -82,26 +82,26 @@ When Kumo releases breaking changes to token names, use this command
 to get the rename map for updating your codebase.
 
 USAGE:
-  npx @zenthcloud/kumo migrate [options]
+  npx @aether-mailer/kumo migrate [options]
 
 OPTIONS:
   --json         Output machine-readable JSON (default)
-  --classes      Output as class-level mapping (bg-zenth-base -> bg-zenth-base)
+  --classes      Output as class-level mapping (bg-aether-base -> bg-aether-base)
   --to-old       Reverse mapping (new names -> old names)
   --help         Show this help message
 
 EXAMPLES:
   # Check if there are pending migrations
-  npx @zenthcloud/kumo migrate
+  npx @aether-mailer/kumo migrate
 
   # Get class-level mapping for sed/find-replace
-  npx @zenthcloud/kumo migrate --classes
+  npx @aether-mailer/kumo migrate --classes
 
   # Get JSON for custom codemod
-  npx @zenthcloud/kumo migrate --json > rename-map.json
+  npx @aether-mailer/kumo migrate --json > rename-map.json
 
 USING WITH sed:
-  npx @zenthcloud/kumo migrate --classes | grep "^bg-\\|^text-" | \\
+  npx @aether-mailer/kumo migrate --classes | grep "^bg-\\|^text-" | \\
     while IFS= read -r line; do
       old=$(echo "$line" | awk '{print $1}')
       new=$(echo "$line" | awk '{print $3}')

@@ -1,4 +1,4 @@
-import type { vaultwardenVaultConfigSchema } from "@zenthcloud/server/db/schema";
+import type { vaultwardenVaultConfigSchema } from "@aether-mailer/server/db/schema";
 import type { z } from "zod";
 import { type VaultClient, vaultFetch } from "./types";
 

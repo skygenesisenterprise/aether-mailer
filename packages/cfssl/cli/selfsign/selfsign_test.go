@@ -3,18 +3,18 @@ package selfsign
 import (
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/cli"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli"
 )
 
 func TestSelfSignMain(t *testing.T) {
-	err := selfSignMain([]string{"zenthcloud.com", "../../testdata/csr.json"}, cli.Config{Hostname: ""})
+	err := selfSignMain([]string{"aether-mailer.com", "../../testdata/csr.json"}, cli.Config{Hostname: ""})
 	if err != nil {
 		t.Fatal(err)
 	}
 }
 
 func TestBadSelfSignMain(t *testing.T) {
-	err := selfSignMain([]string{"zenthcloud.com"}, cli.Config{Hostname: ""})
+	err := selfSignMain([]string{"aether-mailer.com"}, cli.Config{Hostname: ""})
 	if err == nil {
 		t.Fatal("No CSR, should report error")
 	}
@@ -24,7 +24,7 @@ func TestBadSelfSignMain(t *testing.T) {
 		t.Fatal("No server, should report error")
 	}
 
-	err = selfSignMain([]string{"zenthcloud.com", "../../testdata/garbage.key"}, cli.Config{Hostname: ""})
+	err = selfSignMain([]string{"aether-mailer.com", "../../testdata/garbage.key"}, cli.Config{Hostname: ""})
 	if err == nil {
 		t.Fatal("Wrong CSR file, should report error")
 	}

@@ -1,4 +1,4 @@
-import { VALID_HOSTNAME_REGEX } from "@zenthcloud/server";
+import { VALID_HOSTNAME_REGEX } from "@aether-mailer/server";
 import { describe, expect, it } from "vitest";
 
 describe("VALID_HOSTNAME_REGEX", () => {
@@ -10,12 +10,12 @@ describe("VALID_HOSTNAME_REGEX", () => {
 		"xn--80ak6aa92e.com",
 		"123.example.com",
 		"example",
-		"zenthcloud-server",
+		"aether-mailer-server",
 		"localhost",
 		"app.localhost",
 		"api.lan",
 		"app.local",
-		"gitlab.zenthcloud.local",
+		"gitlab.aether-mailer.local",
 		"server-01.lan",
 		"service.internal.example",
 		"app.home.arpa",

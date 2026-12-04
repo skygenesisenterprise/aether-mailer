@@ -9,7 +9,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/api"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/api"
 )
 
 const (
@@ -176,7 +176,7 @@ var bundleTests = []bundleTest{
 	},
 	{
 		CertFile:           testLeafCertFile,
-		Domain:             "zenthcloud-leaf.com",
+		Domain:             "aether-mailer-leaf.com",
 		ExpectedHTTPStatus: http.StatusBadRequest,
 		ExpectedSuccess:    false,
 		ExpectedErrorCode:  1200,

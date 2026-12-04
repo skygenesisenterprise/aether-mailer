@@ -17,7 +17,7 @@
  *   initCatalog,
  *   evaluateVisibility,
  *   resolveProps,
- * } from '@zenthcloud/kumo/catalog';
+ * } from '@aether-mailer/kumo/catalog';
  *
  * // Create catalog with actions
  * const catalog = createKumoCatalog({

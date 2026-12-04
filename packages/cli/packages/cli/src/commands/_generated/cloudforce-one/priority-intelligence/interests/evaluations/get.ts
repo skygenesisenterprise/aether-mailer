@@ -57,7 +57,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 						command:
 							"cf cloudforce-one priority-intelligence interests evaluations get",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/cloudforce-one/v2/priority-intelligence/interests/evaluations/${argv["evaluation-id"] == null ? "<evaluation-id>" : encodeURIComponent(String(argv["evaluation-id"]))}`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/cloudforce-one/v2/priority-intelligence/interests/evaluations/${argv["evaluation-id"] == null ? "<evaluation-id>" : encodeURIComponent(String(argv["evaluation-id"]))}`,
 						pathParams: {
 							"evaluation-id": String(argv["evaluation-id"] ?? ""),
 						},

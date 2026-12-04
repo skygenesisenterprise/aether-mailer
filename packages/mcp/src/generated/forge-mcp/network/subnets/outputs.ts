@@ -37,7 +37,7 @@ export const tunnel_subnet: JSONObject = {
     },
     "subnet_type": {
       "enum": [
-        "zenthcloud_source",
+        "aether-mailer_source",
         "initial_resolved_ip",
         "warp"
       ],

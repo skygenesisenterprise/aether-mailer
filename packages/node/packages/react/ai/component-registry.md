@@ -10,7 +10,7 @@ Autocomplete — free-form text input with an optional filtered suggestion list.
 
 **Type:** component
 
-**Import:** `import { Autocomplete } from "@zenthcloud/kumo";`
+**Import:** `import { Autocomplete } from "@aether-mailer/kumo";`
 
 **Category:** Other
 
@@ -39,7 +39,7 @@ Autocomplete — free-form text input with an optional filtered suggestion list.
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-control`, `bg-zenth-line`, `bg-zenth-tint`, `border-zenth-line`, `ring-zenth-line`, `text-zenth-default`, `text-zenth-strong`
+`bg-aether-control`, `bg-aether-line`, `bg-aether-tint`, `border-aether-line`, `ring-aether-line`, `text-aether-default`, `text-aether-strong`
 
 **Sub-Components:**
 
@@ -103,7 +103,7 @@ Small status label for categorizing or highlighting content.
 
 **Type:** component
 
-**Import:** `import { Badge } from "@zenthcloud/kumo";`
+**Import:** `import { Badge } from "@aether-mailer/kumo";`
 
 **Category:** Display
 
@@ -139,7 +139,7 @@ Small status label for categorizing or highlighting content.
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-badge-blue`, `bg-zenth-badge-green`, `bg-zenth-badge-inverted`, `bg-zenth-badge-neutral`, `bg-zenth-badge-orange`, `bg-zenth-badge-purple`, `bg-zenth-badge-red`, `bg-zenth-badge-teal`, `bg-zenth-badge-teal-subtle`, `bg-zenth-base`, `bg-zenth-danger-tint`, `bg-zenth-fill`, `bg-zenth-info-tint`, `bg-zenth-success`, `bg-zenth-success-tint`, `bg-zenth-warning-tint`, `border-zenth-brand`, `border-zenth-fill`, `ring-zenth-hairline`, `text-zenth-badge-inverted`, `text-zenth-badge-neutral-subtle`, `text-zenth-badge-teal-subtle`, `text-zenth-danger`, `text-zenth-default`, `text-zenth-info`, `text-zenth-link`, `text-zenth-success`, `text-zenth-warning`
+`bg-aether-badge-blue`, `bg-aether-badge-green`, `bg-aether-badge-inverted`, `bg-aether-badge-neutral`, `bg-aether-badge-orange`, `bg-aether-badge-purple`, `bg-aether-badge-red`, `bg-aether-badge-teal`, `bg-aether-badge-teal-subtle`, `bg-aether-base`, `bg-aether-danger-tint`, `bg-aether-fill`, `bg-aether-info-tint`, `bg-aether-success`, `bg-aether-success-tint`, `bg-aether-warning-tint`, `border-aether-brand`, `border-aether-fill`, `ring-aether-hairline`, `text-aether-badge-inverted`, `text-aether-badge-neutral-subtle`, `text-aether-badge-teal-subtle`, `text-aether-danger`, `text-aether-default`, `text-aether-info`, `text-aether-link`, `text-aether-success`, `text-aether-warning`
 
 ---
 
@@ -149,7 +149,7 @@ Full-width message bar with an optional trailing CTA slot.
 
 **Type:** component
 
-**Import:** `import { Banner } from "@zenthcloud/kumo";`
+**Import:** `import { Banner } from "@aether-mailer/kumo";`
 
 **Category:** Feedback
 
@@ -180,7 +180,7 @@ Full-width message bar with an optional trailing CTA slot.
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-contrast`, `bg-zenth-danger-tint`, `bg-zenth-info-tint`, `bg-zenth-warning-tint`, `fill-zenth-danger`, `fill-zenth-info`, `fill-zenth-interact`, `fill-zenth-warning`, `text-zenth-danger`, `text-zenth-default`, `text-zenth-info`, `text-zenth-warning`
+`bg-aether-contrast`, `bg-aether-danger-tint`, `bg-aether-info-tint`, `bg-aether-warning-tint`, `fill-aether-danger`, `fill-aether-info`, `fill-aether-interact`, `fill-aether-warning`, `text-aether-danger`, `text-aether-default`, `text-aether-info`, `text-aether-warning`
 
 **Sub-Components:**
 
@@ -199,7 +199,7 @@ Breadcrumbs component
 
 **Type:** component
 
-**Import:** `import { Breadcrumbs } from "@zenthcloud/kumo";`
+**Import:** `import { Breadcrumbs } from "@aether-mailer/kumo";`
 
 **Category:** Display
 
@@ -214,7 +214,7 @@ Breadcrumbs component
 
 **Colors (kumo tokens used):**
 
-`text-zenth-inactive`, `text-zenth-subtle`, `text-zenth-success`
+`text-aether-inactive`, `text-aether-subtle`, `text-aether-success`
 
 **Sub-Components:**
 
@@ -248,7 +248,7 @@ BubbleMap component
 
 **Type:** component
 
-**Import:** `import { BubbleMap } from "@zenthcloud/kumo";`
+**Import:** `import { BubbleMap } from "@aether-mailer/kumo";`
 
 **Category:** Data Visualization
 
@@ -267,7 +267,7 @@ Primary action trigger. Supports multiple variants, sizes, shapes, icons, and lo
 
 **Type:** component
 
-**Import:** `import { Button } from "@zenthcloud/kumo";`
+**Import:** `import { Button } from "@aether-mailer/kumo";`
 
 **Category:** Action
 
@@ -292,25 +292,25 @@ Primary action trigger. Supports multiple variants, sizes, shapes, icons, and lo
 
   **State Classes:**
   - `"primary"`:
-    - `focus`: `focus:ring-(--zenth-button-emphasis-ring) focus-visible:ring-(--zenth-button-emphasis-ring)`
-    - `active`: `active:ring-(--zenth-button-emphasis-ring)`
+    - `focus`: `focus:ring-(--aether-button-emphasis-ring) focus-visible:ring-(--aether-button-emphasis-ring)`
+    - `active`: `active:ring-(--aether-button-emphasis-ring)`
     - `disabled`: `disabled:opacity-50`
   - `"secondary"`:
-    - `not-disabled`: `not-disabled:hover:bg-zenth-tint`
-    - `disabled`: `disabled:bg-zenth-base/50 disabled:!text-zenth-default/70`
-    - `data-state`: `data-[state=open]:bg-zenth-base`
+    - `not-disabled`: `not-disabled:hover:bg-aether-tint`
+    - `disabled`: `disabled:bg-aether-base/50 disabled:!text-aether-default/70`
+    - `data-state`: `data-[state=open]:bg-aether-base`
   - `"ghost"`:
-    - `hover`: `hover:bg-zenth-tint`
+    - `hover`: `hover:bg-aether-tint`
   - `"destructive"`:
-    - `focus`: `focus:ring-(--zenth-button-emphasis-ring) focus-visible:ring-(--zenth-button-emphasis-ring)`
-    - `active`: `active:ring-(--zenth-button-emphasis-ring)`
+    - `focus`: `focus:ring-(--aether-button-emphasis-ring) focus-visible:ring-(--aether-button-emphasis-ring)`
+    - `active`: `active:ring-(--aether-button-emphasis-ring)`
     - `disabled`: `disabled:opacity-50`
   - `"secondary-destructive"`:
-    - `not-disabled`: `not-disabled:hover:!text-zenth-danger not-disabled:hover:ring-zenth-danger/30`
-    - `disabled`: `disabled:bg-zenth-base/50 disabled:!text-zenth-danger/70`
-    - `data-state`: `data-[state=open]:bg-zenth-base`
+    - `not-disabled`: `not-disabled:hover:!text-aether-danger not-disabled:hover:ring-aether-danger/30`
+    - `disabled`: `disabled:bg-aether-base/50 disabled:!text-aether-danger/70`
+    - `data-state`: `data-[state=open]:bg-aether-base`
   - `"outline"`:
-    - `not-disabled`: `not-disabled:hover:text-zenth-strong not-disabled:hover:ring-zenth-focus/25`
+    - `not-disabled`: `not-disabled:hover:text-aether-strong not-disabled:hover:ring-aether-focus/25`
 - `children`: ReactNode
 - `className`: string
 - `icon`: ReactNode
@@ -327,7 +327,7 @@ Primary action trigger. Supports multiple variants, sizes, shapes, icons, and lo
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-base`, `bg-zenth-tint`, `ring-zenth-brand`, `ring-zenth-danger`, `ring-zenth-focus`, `ring-zenth-line`, `text-zenth-danger`, `text-zenth-default`, `text-zenth-strong`, `text-zenth-subtle`
+`bg-aether-base`, `bg-aether-tint`, `ring-aether-brand`, `ring-aether-danger`, `ring-aether-focus`, `ring-aether-line`, `text-aether-danger`, `text-aether-default`, `text-aether-strong`, `text-aether-subtle`
 
 ---
 
@@ -337,7 +337,7 @@ Joins a small set of tightly-coupled buttons into a single control — most comm
 
 **Type:** component
 
-**Import:** `import { ButtonGroup } from "@zenthcloud/kumo";`
+**Import:** `import { ButtonGroup } from "@aether-mailer/kumo";`
 
 **Category:** Action
 
@@ -359,7 +359,7 @@ Chart — a low-level wrapper around [Apache ECharts](https://echarts.apache.org
 
 **Type:** component
 
-**Import:** `import { Chart } from "@zenthcloud/kumo";`
+**Import:** `import { Chart } from "@aether-mailer/kumo";`
 
 **Category:** Data Visualization
 
@@ -378,7 +378,7 @@ Checkbox component
 
 **Type:** component
 
-**Import:** `import { Checkbox } from "@zenthcloud/kumo";`
+**Import:** `import { Checkbox } from "@aether-mailer/kumo";`
 
 **Category:** Input
 
@@ -390,8 +390,8 @@ Checkbox component
 
   **State Classes:**
   - `"default"`:
-    - `focus`: `[&:focus-within>span]:ring-zenth-focus`
-    - `hover`: `[&:hover>span]:ring-zenth-hairline`
+    - `focus`: `[&:focus-within>span]:ring-aether-focus`
+    - `hover`: `[&:hover>span]:ring-aether-hairline`
 - `label`: ReactNode
   Label content for the checkbox (enables built-in Field wrapper) - can be a string or any React node
 - `labelTooltip`: ReactNode
@@ -413,7 +413,7 @@ Checkbox component
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-base`, `bg-zenth-contrast`, `bg-zenth-elevated`, `bg-zenth-tint`, `border-zenth-danger`, `border-zenth-hairline`, `border-zenth-interact`, `border-zenth-line`, `ring-zenth-brand`, `ring-zenth-contrast`, `ring-zenth-danger`, `ring-zenth-focus`, `ring-zenth-hairline`, `ring-zenth-line`, `text-zenth-danger`, `text-zenth-default`, `text-zenth-inverse`, `text-zenth-subtle`
+`bg-aether-base`, `bg-aether-contrast`, `bg-aether-elevated`, `bg-aether-tint`, `border-aether-danger`, `border-aether-hairline`, `border-aether-interact`, `border-aether-line`, `ring-aether-brand`, `ring-aether-contrast`, `ring-aether-danger`, `ring-aether-focus`, `ring-aether-hairline`, `ring-aether-line`, `text-aether-danger`, `text-aether-default`, `text-aether-inverse`, `text-aether-subtle`
 
 **Styling:**
 
@@ -456,7 +456,7 @@ ChoroplethMap component
 
 **Type:** component
 
-**Import:** `import { ChoroplethMap } from "@zenthcloud/kumo";`
+**Import:** `import { ChoroplethMap } from "@aether-mailer/kumo";`
 
 **Category:** Data Visualization
 
@@ -475,7 +475,7 @@ Read-only text field with a one-click copy-to-clipboard button.
 
 **Type:** component
 
-**Import:** `import { ClipboardText } from "@zenthcloud/kumo";`
+**Import:** `import { ClipboardText } from "@aether-mailer/kumo";`
 
 **Category:** Action
 
@@ -500,7 +500,7 @@ Read-only text field with a one-click copy-to-clipboard button.
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-base`, `border-zenth-line`, `outline-zenth-line`, `ring-zenth-brand`, `ring-zenth-focus`, `text-zenth-default`
+`bg-aether-base`, `border-aether-line`, `outline-aether-line`, `ring-aether-brand`, `ring-aether-focus`, `text-aether-default`
 
 **Styling:**
 
@@ -556,7 +556,7 @@ Code component
 
 **Type:** component
 
-**Import:** `import { Code } from "@zenthcloud/kumo";`
+**Import:** `import { Code } from "@aether-mailer/kumo";`
 
 **Category:** Display
 
@@ -577,12 +577,12 @@ Code component
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-base`, `border-zenth-fill`, `text-zenth-subtle`
+`bg-aether-base`, `border-aether-fill`, `text-aether-subtle`
 
 **Styling:**
 
 - **Dimensions:** `[object Object]`
-- **Base Tokens:** `text-zenth-subtle`
+- **Base Tokens:** `text-aether-subtle`
 
 **Sub-Components:**
 
@@ -601,7 +601,7 @@ Collapsible — a composable disclosure component for showing/hiding content.
 
 **Type:** component
 
-**Import:** `import { Collapsible } from "@zenthcloud/kumo";`
+**Import:** `import { Collapsible } from "@aether-mailer/kumo";`
 
 **Category:** Display
 
@@ -614,7 +614,7 @@ Collapsible — a composable disclosure component for showing/hiding content.
 
 **Colors (kumo tokens used):**
 
-`border-zenth-fill`, `text-zenth-default`
+`border-aether-fill`, `text-aether-default`
 
 **Sub-Components:**
 
@@ -649,7 +649,7 @@ Combobox — autocomplete input with filterable dropdown list.
 
 **Type:** component
 
-**Import:** `import { Combobox } from "@zenthcloud/kumo";`
+**Import:** `import { Combobox } from "@aether-mailer/kumo";`
 
 **Category:** Input
 
@@ -691,7 +691,7 @@ Combobox — autocomplete input with filterable dropdown list.
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-base`, `bg-zenth-fill-hover`, `bg-zenth-overlay`, `bg-zenth-tint`, `border-zenth-hairline`, `ring-zenth-hairline`, `ring-zenth-line`, `text-zenth-default`, `text-zenth-placeholder`, `text-zenth-subtle`
+`bg-aether-base`, `bg-aether-fill-hover`, `bg-aether-overlay`, `bg-aether-tint`, `border-aether-hairline`, `ring-aether-hairline`, `ring-aether-line`, `text-aether-default`, `text-aether-placeholder`, `text-aether-subtle`
 
 **Sub-Components:**
 
@@ -795,7 +795,7 @@ CommandPalette — accessible command palette / spotlight search overlay.
 
 **Type:** component
 
-**Import:** `import { CommandPalette } from "@zenthcloud/kumo";`
+**Import:** `import { CommandPalette } from "@aether-mailer/kumo";`
 
 **Category:** Navigation
 
@@ -810,7 +810,7 @@ CommandPalette — accessible command palette / spotlight search overlay.
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-base`, `bg-zenth-elevated`, `bg-zenth-overlay`, `bg-zenth-warning`, `ring-zenth-brand`, `ring-zenth-hairline`, `text-zenth-default`, `text-zenth-subtle`
+`bg-aether-base`, `bg-aether-elevated`, `bg-aether-overlay`, `bg-aether-warning`, `ring-aether-brand`, `ring-aether-hairline`, `text-aether-default`, `text-aether-subtle`
 
 ---
 
@@ -820,7 +820,7 @@ DatePicker — a date selection calendar.
 
 **Type:** component
 
-**Import:** `import { DatePicker } from "@zenthcloud/kumo";`
+**Import:** `import { DatePicker } from "@aether-mailer/kumo";`
 
 **Category:** Other
 
@@ -833,7 +833,7 @@ DatePicker — a date selection calendar.
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-base`, `bg-zenth-contrast`, `bg-zenth-fill`, `bg-zenth-interact`, `bg-zenth-tint`, `ring-zenth-brand`, `ring-zenth-line`, `text-zenth-default`, `text-zenth-inactive`, `text-zenth-inverse`, `text-zenth-link`, `text-zenth-subtle`
+`bg-aether-base`, `bg-aether-contrast`, `bg-aether-fill`, `bg-aether-interact`, `bg-aether-tint`, `ring-aether-brand`, `ring-aether-line`, `text-aether-default`, `text-aether-inactive`, `text-aether-inverse`, `text-aether-link`, `text-aether-subtle`
 
 ---
 
@@ -843,7 +843,7 @@ DateRangePicker — dual-calendar date range selector.
 
 **Type:** component
 
-**Import:** `import { DateRangePicker } from "@zenthcloud/kumo";`
+**Import:** `import { DateRangePicker } from "@aether-mailer/kumo";`
 
 **Category:** Input
 
@@ -867,7 +867,7 @@ DateRangePicker — dual-calendar date range selector.
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-base`, `bg-zenth-contrast`, `bg-zenth-fill`, `bg-zenth-interact`, `bg-zenth-overlay`, `ring-zenth-focus`, `text-zenth-default`, `text-zenth-inverse`, `text-zenth-subtle`
+`bg-aether-base`, `bg-aether-contrast`, `bg-aether-fill`, `bg-aether-interact`, `bg-aether-overlay`, `ring-aether-focus`, `text-aether-default`, `text-aether-inverse`, `text-aether-subtle`
 
 **Styling:**
 
@@ -911,7 +911,7 @@ Dialog component
 
 **Type:** component
 
-**Import:** `import { Dialog } from "@zenthcloud/kumo";`
+**Import:** `import { Dialog } from "@aether-mailer/kumo";`
 
 **Category:** Overlay
 
@@ -931,7 +931,7 @@ Dialog component
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-base`, `bg-zenth-recessed`, `ring-zenth-line`, `text-zenth-default`
+`bg-aether-base`, `bg-aether-recessed`, `ring-aether-line`, `text-aether-default`
 
 **Styling:**
 
@@ -970,7 +970,7 @@ DropdownMenu — accessible dropdown menu anchored to a trigger.
 
 **Type:** component
 
-**Import:** `import { DropdownMenu } from "@zenthcloud/kumo";`
+**Import:** `import { DropdownMenu } from "@aether-mailer/kumo";`
 
 **Category:** Overlay
 
@@ -982,7 +982,7 @@ DropdownMenu — accessible dropdown menu anchored to a trigger.
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-control`, `bg-zenth-danger`, `bg-zenth-hairline`, `bg-zenth-tint`, `ring-zenth-brand`, `ring-zenth-line`, `text-zenth-danger`, `text-zenth-default`
+`bg-aether-control`, `bg-aether-danger`, `bg-aether-hairline`, `bg-aether-tint`, `ring-aether-brand`, `ring-aether-line`, `text-aether-danger`, `text-aether-default`
 
 **Sub-Components:**
 
@@ -1117,7 +1117,7 @@ Placeholder shown when a list, table, or page has no content to display.
 
 **Type:** component
 
-**Import:** `import { Empty } from "@zenthcloud/kumo";`
+**Import:** `import { Empty } from "@aether-mailer/kumo";`
 
 **Category:** Display
 
@@ -1142,7 +1142,7 @@ Placeholder shown when a list, table, or page has no content to display.
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-control`, `bg-zenth-overlay`, `border-zenth-fill`, `ring-zenth-line`, `text-zenth-default`, `text-zenth-subtle`, `text-zenth-success`
+`bg-aether-control`, `bg-aether-overlay`, `border-aether-fill`, `ring-aether-line`, `text-aether-default`, `text-aether-subtle`, `text-aether-success`
 
 ---
 
@@ -1152,7 +1152,7 @@ Form field wrapper that provides a label, optional description, and error displa
 
 **Type:** component
 
-**Import:** `import { Field } from "@zenthcloud/kumo";`
+**Import:** `import { Field } from "@aether-mailer/kumo";`
 
 **Category:** Input
 
@@ -1177,7 +1177,7 @@ Form field wrapper that provides a label, optional description, and error displa
 
 **Colors (kumo tokens used):**
 
-`text-zenth-danger`, `text-zenth-default`, `text-zenth-subtle`
+`text-aether-danger`, `text-aether-default`, `text-aether-subtle`
 
 ---
 
@@ -1187,7 +1187,7 @@ GlobeMap — an SVG orthographic globe with hatched land and geographic markers.
 
 **Type:** component
 
-**Import:** `import { GlobeMap } from "@zenthcloud/kumo";`
+**Import:** `import { GlobeMap } from "@aether-mailer/kumo";`
 
 **Category:** Data Visualization
 
@@ -1222,7 +1222,7 @@ GlobeMap — an SVG orthographic globe with hatched land and geographic markers.
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-base`, `border-zenth-line`, `text-zenth-default`, `text-zenth-subtle`
+`bg-aether-base`, `border-aether-line`, `text-aether-default`, `text-aether-subtle`
 
 ---
 
@@ -1232,7 +1232,7 @@ Responsive CSS grid layout container with preset column configurations.
 
 **Type:** component
 
-**Import:** `import { Grid } from "@zenthcloud/kumo";`
+**Import:** `import { Grid } from "@aether-mailer/kumo";`
 
 **Category:** Layout
 
@@ -1265,7 +1265,7 @@ Responsive CSS grid layout container with preset column configurations.
 
 **Colors (kumo tokens used):**
 
-`border-zenth-hairline`
+`border-aether-hairline`
 
 ---
 
@@ -1275,7 +1275,7 @@ Compact, borderless copy control for IDs and other short values displayed inline
 
 **Type:** component
 
-**Import:** `import { InlineCopyText } from "@zenthcloud/kumo";`
+**Import:** `import { InlineCopyText } from "@aether-mailer/kumo";`
 
 **Category:** Action
 
@@ -1311,7 +1311,7 @@ Compact, borderless copy control for IDs and other short values displayed inline
 
 **Colors (kumo tokens used):**
 
-`ring-zenth-brand`, `text-zenth-default`
+`ring-aether-brand`, `text-aether-default`
 
 **Styling:**
 
@@ -1324,7 +1324,7 @@ Input component
 
 **Type:** component
 
-**Import:** `import { Input } from "@zenthcloud/kumo";`
+**Import:** `import { Input } from "@aether-mailer/kumo";`
 
 **Category:** Input
 
@@ -1351,13 +1351,13 @@ Input component
 
   **State Classes:**
   - `"default"`:
-    - `focus`: `focus:ring-zenth-focus/50 focus:ring-[1.5px]`
+    - `focus`: `focus:ring-aether-focus/50 focus:ring-[1.5px]`
   - `"error"`:
-    - `focus`: `focus:ring-zenth-danger/50 focus:ring-[1.5px]`
+    - `focus`: `focus:ring-aether-danger/50 focus:ring-[1.5px]`
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-control`, `ring-zenth-danger`, `ring-zenth-focus`, `ring-zenth-line`, `text-zenth-default`, `text-zenth-inactive`
+`bg-aether-control`, `ring-aether-danger`, `ring-aether-focus`, `ring-aether-line`, `text-aether-default`, `text-aether-inactive`
 
 **Styling:**
 
@@ -1371,7 +1371,7 @@ InputGroup component
 
 **Type:** component
 
-**Import:** `import { InputGroup } from "@zenthcloud/kumo";`
+**Import:** `import { InputGroup } from "@aether-mailer/kumo";`
 
 **Category:** Input
 
@@ -1401,7 +1401,7 @@ InputGroup component
 
 **Colors (kumo tokens used):**
 
-`border-zenth-focus`, `border-zenth-line`, `ring-zenth-danger`, `ring-zenth-focus`, `ring-zenth-line`
+`border-aether-focus`, `border-aether-line`, `ring-aether-danger`, `ring-aether-focus`, `ring-aether-line`
 
 **Sub-Components:**
 
@@ -1453,7 +1453,7 @@ Label component for form fields.
 
 **Type:** component
 
-**Import:** `import { Label } from "@zenthcloud/kumo";`
+**Import:** `import { Label } from "@aether-mailer/kumo";`
 
 **Category:** Other
 
@@ -1478,7 +1478,7 @@ Label component for form fields.
 
 **Colors (kumo tokens used):**
 
-`text-zenth-default`, `text-zenth-subtle`
+`text-aether-default`, `text-aether-subtle`
 
 ---
 
@@ -1488,7 +1488,7 @@ LayerCard component
 
 **Type:** component
 
-**Import:** `import { LayerCard } from "@zenthcloud/kumo";`
+**Import:** `import { LayerCard } from "@aether-mailer/kumo";`
 
 **Category:** Display
 
@@ -1506,7 +1506,7 @@ Accepts a `ReactElement` or a function that returns the element to render.
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-base`, `bg-zenth-elevated`, `ring-zenth-fill`, `ring-zenth-hairline`, `ring-zenth-line`, `text-zenth-subtle`
+`bg-aether-base`, `bg-aether-elevated`, `ring-aether-fill`, `ring-aether-hairline`, `ring-aether-line`, `text-aether-subtle`
 
 **Styling:**
 
@@ -1532,7 +1532,7 @@ LayerDialog component
 
 **Type:** component
 
-**Import:** `import { LayerDialog } from "@zenthcloud/kumo";`
+**Import:** `import { LayerDialog } from "@aether-mailer/kumo";`
 
 **Category:** Overlay
 
@@ -1543,7 +1543,7 @@ LayerDialog component
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-base`, `bg-zenth-contrast`, `bg-zenth-elevated`, `bg-zenth-fill`, `bg-zenth-hairline`, `bg-zenth-recessed`, `border-zenth-hairline`
+`bg-aether-base`, `bg-aether-contrast`, `bg-aether-elevated`, `bg-aether-fill`, `bg-aether-hairline`, `bg-aether-recessed`, `border-aether-hairline`
 
 **Sub-Components:**
 
@@ -1598,7 +1598,7 @@ Link component
 
 **Type:** component
 
-**Import:** `import { Link } from "@zenthcloud/kumo";`
+**Import:** `import { Link } from "@aether-mailer/kumo";`
 
 **Category:** Other
 
@@ -1629,7 +1629,7 @@ Accepts a `ReactElement` or a function that returns the element to render.
 
 **Colors (kumo tokens used):**
 
-`text-zenth-link`
+`text-aether-link`
 
 **Sub-Components:**
 
@@ -1648,7 +1648,7 @@ Animated circular spinner for indicating loading states.
 
 **Type:** component
 
-**Import:** `import { Loader } from "@zenthcloud/kumo";`
+**Import:** `import { Loader } from "@aether-mailer/kumo";`
 
 **Category:** Feedback
 
@@ -1669,7 +1669,7 @@ MenuBar — horizontal icon-button toolbar with keyboard arrow-key navigation.
 
 **Type:** component
 
-**Import:** `import { MenuBar } from "@zenthcloud/kumo";`
+**Import:** `import { MenuBar } from "@aether-mailer/kumo";`
 
 **Category:** Navigation
 
@@ -1686,7 +1686,7 @@ MenuBar — horizontal icon-button toolbar with keyboard arrow-key navigation.
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-base`, `bg-zenth-recessed`, `border-zenth-recessed`, `ring-zenth-brand`, `ring-zenth-focus`, `ring-zenth-line`
+`bg-aether-base`, `bg-aether-recessed`, `border-aether-recessed`, `ring-aether-brand`, `ring-aether-focus`, `ring-aether-line`
 
 **Styling:**
 
@@ -1699,7 +1699,7 @@ Progress bar showing a measured value within a known range (e.g. quota usage).
 
 **Type:** component
 
-**Import:** `import { Meter } from "@zenthcloud/kumo";`
+**Import:** `import { Meter } from "@aether-mailer/kumo";`
 
 **Category:** Display
 
@@ -1724,7 +1724,7 @@ Progress bar showing a measured value within a known range (e.g. quota usage).
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-fill`, `text-zenth-default`, `text-zenth-subtle`
+`bg-aether-fill`, `text-aether-default`, `text-aether-subtle`
 
 ---
 
@@ -1734,7 +1734,7 @@ Pagination component
 
 **Type:** component
 
-**Import:** `import { Pagination } from "@zenthcloud/kumo";`
+**Import:** `import { Pagination } from "@aether-mailer/kumo";`
 
 **Category:** Navigation
 
@@ -1767,7 +1767,7 @@ For visible text like "Showing X of Y", use render props on sub-components:
 
 **Colors (kumo tokens used):**
 
-`border-zenth-hairline`, `ring-zenth-hairline`, `text-zenth-subtle`
+`border-aether-hairline`, `ring-aether-hairline`, `text-aether-subtle`
 
 **Styling:**
 
@@ -1801,7 +1801,7 @@ Popover component for displaying accessible popup content anchored to a trigger.
 
 **Type:** component
 
-**Import:** `import { Popover } from "@zenthcloud/kumo";`
+**Import:** `import { Popover } from "@aether-mailer/kumo";`
 
 **Category:** Overlay
 
@@ -1815,7 +1815,7 @@ Popover component for displaying accessible popup content anchored to a trigger.
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-base`, `fill-zenth-arrow-edge`, `fill-zenth-arrow-stroke`, `fill-zenth-base`, `outline-zenth-line`, `text-zenth-default`, `text-zenth-subtle`
+`bg-aether-base`, `fill-aether-arrow-edge`, `fill-aether-arrow-stroke`, `fill-aether-base`, `outline-aether-line`, `text-aether-default`, `text-aether-subtle`
 
 **Sub-Components:**
 
@@ -1878,7 +1878,7 @@ Radio — radio button group for single-select choices.
 
 **Type:** component
 
-**Import:** `import { Radio } from "@zenthcloud/kumo";`
+**Import:** `import { Radio } from "@aether-mailer/kumo";`
 
 **Category:** Input
 
@@ -1894,9 +1894,9 @@ Radio — radio button group for single-select choices.
 
   **State Classes:**
   - `"card"`:
-    - `hover`: `hover:not-has-data-checked:bg-zenth-elevated`
+    - `hover`: `hover:not-has-data-checked:bg-aether-elevated`
   - `"segmented"`:
-    - `hover`: `hover:not-has-data-disabled:not-has-data-checked:before:bg-zenth-contrast/7`
+    - `hover`: `hover:not-has-data-disabled:not-has-data-checked:before:bg-aether-contrast/7`
 - `className`: string
   Additional CSS classes
 - `children`: ReactNode
@@ -1910,7 +1910,7 @@ Radio — radio button group for single-select choices.
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-base`, `bg-zenth-contrast`, `bg-zenth-control`, `bg-zenth-elevated`, `bg-zenth-tint`, `border-zenth-danger`, `border-zenth-hairline`, `border-zenth-interact`, `border-zenth-line`, `outline-zenth-brand`, `ring-zenth-brand`, `ring-zenth-danger`, `ring-zenth-focus`, `ring-zenth-hairline`, `ring-zenth-line`, `text-zenth-danger`, `text-zenth-default`, `text-zenth-inverse`, `text-zenth-subtle`
+`bg-aether-base`, `bg-aether-contrast`, `bg-aether-control`, `bg-aether-elevated`, `bg-aether-tint`, `border-aether-danger`, `border-aether-hairline`, `border-aether-interact`, `border-aether-line`, `outline-aether-brand`, `ring-aether-brand`, `ring-aether-danger`, `ring-aether-focus`, `ring-aether-hairline`, `ring-aether-line`, `text-aether-danger`, `text-aether-default`, `text-aether-inverse`, `text-aether-subtle`
 
 **Sub-Components:**
 
@@ -1942,7 +1942,7 @@ SankeyChart component
 
 **Type:** component
 
-**Import:** `import { SankeyChart } from "@zenthcloud/kumo";`
+**Import:** `import { SankeyChart } from "@aether-mailer/kumo";`
 
 **Category:** Data Visualization
 
@@ -1961,7 +1961,7 @@ Select component
 
 **Type:** component
 
-**Import:** `import { Select } from "@zenthcloud/kumo";`
+**Import:** `import { Select } from "@aether-mailer/kumo";`
 
 **Category:** Input
 
@@ -2064,7 +2064,7 @@ The function takes a `data` object parameter with the following properties:
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-base`, `bg-zenth-control`, `bg-zenth-hairline`, `bg-zenth-tint`, `border-zenth-line`, `ring-zenth-brand`, `ring-zenth-danger`, `ring-zenth-focus`, `ring-zenth-line`, `text-zenth-danger`, `text-zenth-default`, `text-zenth-placeholder`, `text-zenth-subtle`
+`bg-aether-base`, `bg-aether-control`, `bg-aether-hairline`, `bg-aether-tint`, `border-aether-line`, `ring-aether-brand`, `ring-aether-danger`, `ring-aether-focus`, `ring-aether-line`, `text-aether-danger`, `text-aether-default`, `text-aether-placeholder`, `text-aether-subtle`
 
 **Styling:**
 
@@ -2098,7 +2098,7 @@ Password/secret input that masks its value by default and reveals on click. Incl
 
 **Type:** component
 
-**Import:** `import { SensitiveInput } from "@zenthcloud/kumo";`
+**Import:** `import { SensitiveInput } from "@aether-mailer/kumo";`
 
 **Category:** Other
 
@@ -2143,7 +2143,7 @@ Password/secret input that masks its value by default and reveals on click. Incl
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-brand`, `bg-zenth-control`, `outline-zenth-focus`, `ring-zenth-brand`, `ring-zenth-focus`, `text-zenth-default`, `text-zenth-subtle`
+`bg-aether-brand`, `bg-aether-control`, `outline-aether-focus`, `ring-aether-brand`, `ring-aether-focus`, `text-aether-default`, `text-aether-subtle`
 
 ---
 
@@ -2153,7 +2153,7 @@ Sidebar — responsive navigation panel with expand/collapse support.
 
 **Type:** component
 
-**Import:** `import { Sidebar } from "@zenthcloud/kumo";`
+**Import:** `import { Sidebar } from "@aether-mailer/kumo";`
 
 **Category:** Other
 
@@ -2197,7 +2197,7 @@ Sidebar — responsive navigation panel with expand/collapse support.
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-brand`, `bg-zenth-hairline`, `bg-zenth-line`, `bg-zenth-recessed`, `border-zenth-line`, `ring-zenth-brand`, `text-zenth-default`, `text-zenth-strong`, `text-zenth-subtle`
+`bg-aether-brand`, `bg-aether-hairline`, `bg-aether-line`, `bg-aether-recessed`, `border-aether-line`, `ring-aether-brand`, `text-aether-default`, `text-aether-strong`, `text-aether-subtle`
 
 **Styling:**
 
@@ -2318,7 +2318,7 @@ Slider component
 
 **Type:** component
 
-**Import:** `import { Slider } from "@zenthcloud/kumo";`
+**Import:** `import { Slider } from "@aether-mailer/kumo";`
 
 **Category:** Input
 
@@ -2350,7 +2350,7 @@ Slider component
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-contrast`, `bg-zenth-fill`, `bg-zenth-overlay`, `bg-zenth-recessed`, `ring-zenth-focus`, `ring-zenth-line`, `text-zenth-default`, `text-zenth-inverse`, `text-zenth-subtle`
+`bg-aether-contrast`, `bg-aether-fill`, `bg-aether-overlay`, `bg-aether-recessed`, `ring-aether-focus`, `ring-aether-line`, `text-aether-default`, `text-aether-inverse`, `text-aether-subtle`
 
 ---
 
@@ -2360,7 +2360,7 @@ Surface component
 
 **Type:** component
 
-**Import:** `import { Surface } from "@zenthcloud/kumo";`
+**Import:** `import { Surface } from "@aether-mailer/kumo";`
 
 **Category:** Layout
 
@@ -2385,7 +2385,7 @@ Switch component
 
 **Type:** component
 
-**Import:** `import { Switch } from "@zenthcloud/kumo";`
+**Import:** `import { Switch } from "@aether-mailer/kumo";`
 
 **Category:** Input
 
@@ -2421,7 +2421,7 @@ Switch component
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-base`, `ring-zenth-brand`, `ring-zenth-focus`, `ring-zenth-hairline`, `text-zenth-danger`, `text-zenth-default`, `text-zenth-subtle`
+`bg-aether-base`, `ring-aether-brand`, `ring-aether-focus`, `ring-aether-hairline`, `text-aether-danger`, `text-aether-default`, `text-aether-subtle`
 
 **Sub-Components:**
 
@@ -2448,7 +2448,7 @@ Table — semantic HTML table with styled rows, cells, and selection support.
 
 **Type:** component
 
-**Import:** `import { Table } from "@zenthcloud/kumo";`
+**Import:** `import { Table } from "@aether-mailer/kumo";`
 
 **Category:** Other
 
@@ -2470,7 +2470,7 @@ Table — semantic HTML table with styled rows, cells, and selection support.
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-base`, `bg-zenth-elevated`, `bg-zenth-hairline`, `bg-zenth-tint`, `border-zenth-fill`, `ring-zenth-brand`, `text-zenth-default`, `text-zenth-strong`
+`bg-aether-base`, `bg-aether-elevated`, `bg-aether-hairline`, `bg-aether-tint`, `border-aether-fill`, `ring-aether-brand`, `text-aether-default`, `text-aether-strong`
 
 **Sub-Components:**
 
@@ -2521,7 +2521,7 @@ TableOfContents — presentational compound component for section navigation.
 
 **Type:** component
 
-**Import:** `import { TableOfContents } from "@zenthcloud/kumo";`
+**Import:** `import { TableOfContents } from "@aether-mailer/kumo";`
 
 **Category:** Other
 
@@ -2535,7 +2535,7 @@ TableOfContents — presentational compound component for section navigation.
 
 **Colors (kumo tokens used):**
 
-`border-zenth-brand`, `border-zenth-hairline`, `border-zenth-line`, `text-zenth-default`, `text-zenth-subtle`
+`border-aether-brand`, `border-aether-hairline`, `border-aether-line`, `text-aether-default`, `text-aether-subtle`
 
 **Sub-Components:**
 
@@ -2566,7 +2566,7 @@ Tab navigation component with segmented or underline style. Built on Base UI Tab
 
 **Type:** component
 
-**Import:** `import { Tabs } from "@zenthcloud/kumo";`
+**Import:** `import { Tabs } from "@aether-mailer/kumo";`
 
 **Category:** Navigation
 
@@ -2601,7 +2601,7 @@ Tab navigation component with segmented or underline style. Built on Base UI Tab
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-base`, `bg-zenth-brand`, `bg-zenth-recessed`, `bg-zenth-tint`, `border-zenth-hairline`, `ring-zenth-brand`, `ring-zenth-focus`, `ring-zenth-hairline`, `ring-zenth-line`, `text-zenth-default`, `text-zenth-subtle`
+`bg-aether-base`, `bg-aether-brand`, `bg-aether-recessed`, `bg-aether-tint`, `border-aether-hairline`, `ring-aether-brand`, `ring-aether-focus`, `ring-aether-hairline`, `ring-aether-line`, `text-aether-default`, `text-aether-subtle`
 
 **Styling:**
 
@@ -2614,7 +2614,7 @@ TagInput component
 
 **Type:** component
 
-**Import:** `import { TagInput } from "@zenthcloud/kumo";`
+**Import:** `import { TagInput } from "@aether-mailer/kumo";`
 
 **Category:** Other
 
@@ -2655,7 +2655,7 @@ TagInput component
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-overlay`, `ring-zenth-hairline`, `text-zenth-default`
+`bg-aether-overlay`, `ring-aether-hairline`, `text-aether-default`
 
 **Styling:**
 
@@ -2668,7 +2668,7 @@ Text component
 
 **Type:** component
 
-**Import:** `import { Text } from "@zenthcloud/kumo";`
+**Import:** `import { Text } from "@aether-mailer/kumo";`
 
 **Category:** Display
 
@@ -2705,7 +2705,7 @@ Text component
 
 **Colors (kumo tokens used):**
 
-`text-zenth-danger`, `text-zenth-default`, `text-zenth-link`, `text-zenth-subtle`
+`text-aether-danger`, `text-aether-default`, `text-aether-link`, `text-aether-subtle`
 
 **Styling:**
 
@@ -2718,7 +2718,7 @@ TimeseriesChart — a time-series line or bar chart.
 
 **Type:** component
 
-**Import:** `import { TimeseriesChart } from "@zenthcloud/kumo";`
+**Import:** `import { TimeseriesChart } from "@aether-mailer/kumo";`
 
 **Category:** Data Visualization
 
@@ -2731,7 +2731,7 @@ TimeseriesChart — a time-series line or bar chart.
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-base`, `outline-zenth-line`
+`bg-aether-base`, `outline-aether-line`
 
 ---
 
@@ -2741,7 +2741,7 @@ Toasty — toast notification provider and viewport.
 
 **Type:** component
 
-**Import:** `import { Toasty } from "@zenthcloud/kumo";`
+**Import:** `import { Toasty } from "@aether-mailer/kumo";`
 
 **Category:** Feedback
 
@@ -2760,7 +2760,7 @@ Toasty — toast notification provider and viewport.
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-base`, `bg-zenth-control`, `bg-zenth-danger-tint`, `bg-zenth-info-tint`, `bg-zenth-success-tint`, `bg-zenth-warning-tint`, `border-zenth-fill`, `ring-zenth-danger`, `ring-zenth-hairline`, `ring-zenth-info`, `ring-zenth-line`, `ring-zenth-success`, `ring-zenth-warning`, `text-zenth-danger`, `text-zenth-default`, `text-zenth-info`, `text-zenth-subtle`, `text-zenth-success`, `text-zenth-warning`
+`bg-aether-base`, `bg-aether-control`, `bg-aether-danger-tint`, `bg-aether-info-tint`, `bg-aether-success-tint`, `bg-aether-warning-tint`, `border-aether-fill`, `ring-aether-danger`, `ring-aether-hairline`, `ring-aether-info`, `ring-aether-line`, `ring-aether-success`, `ring-aether-warning`, `text-aether-danger`, `text-aether-default`, `text-aether-info`, `text-aether-subtle`, `text-aether-success`, `text-aether-warning`
 
 **Styling:**
 
@@ -2773,7 +2773,7 @@ Toolbar component
 
 **Type:** component
 
-**Import:** `import { Toolbar } from "@zenthcloud/kumo";`
+**Import:** `import { Toolbar } from "@aether-mailer/kumo";`
 
 **Category:** Other
 
@@ -2803,7 +2803,7 @@ Accepts a `ReactElement` or a function that returns the element to render.
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-control`, `border-zenth-line`, `ring-zenth-line`
+`bg-aether-control`, `border-aether-line`, `ring-aether-line`
 
 **Sub-Components:**
 
@@ -2834,7 +2834,7 @@ Accessible popup that shows additional information on hover/focus. Wrap your app
 
 **Type:** component
 
-**Import:** `import { Tooltip } from "@zenthcloud/kumo";`
+**Import:** `import { Tooltip } from "@aether-mailer/kumo";`
 
 **Category:** Overlay
 
@@ -2854,7 +2854,7 @@ Accessible popup that shows additional information on hover/focus. Wrap your app
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-base`, `fill-zenth-arrow-edge`, `fill-zenth-arrow-stroke`, `fill-zenth-base`, `outline-zenth-line`, `text-zenth-default`
+`bg-aether-base`, `fill-aether-arrow-edge`, `fill-aether-arrow-stroke`, `fill-aether-base`, `outline-aether-line`, `text-aether-default`
 
 **Sub-Components:**
 
@@ -2879,13 +2879,13 @@ Usage:
 
 ---
 
-### ZenthcloudLogo
+### AetherMailerLogo
 
-Zenthcloud logo component.
+AetherMailer logo component.
 
 **Type:** component
 
-**Import:** `import { ZenthcloudLogo } from "@zenthcloud/kumo";`
+**Import:** `import { AetherMailerLogo } from "@aether-mailer/kumo";`
 
 **Category:** Other
 
@@ -3150,7 +3150,7 @@ Zenthcloud logo component.
 
 **Colors (kumo tokens used):**
 
-`bg-zenth-base`, `ring-zenth-hairline`, `text-zenth-default`
+`bg-aether-base`, `ring-aether-hairline`, `text-aether-default`
 
 ---
 
@@ -3160,7 +3160,7 @@ Multi-line textarea input with Input variants and InputArea-specific dimensions
 
 **Type:** component
 
-**Import:** `import { InputArea } from "@zenthcloud/kumo (synthetic - uses Input component)";`
+**Import:** `import { InputArea } from "@aether-mailer/kumo (synthetic - uses Input component)";`
 
 **Category:** Input
 
@@ -3201,7 +3201,7 @@ Multi-line textarea input with Input variants and InputArea-specific dimensions
 ## Quick Reference
 
 **Components by Category:**
-- **Other:** Autocomplete, DatePicker, Label, Link, SensitiveInput, Sidebar, Table, TableOfContents, TagInput, Toolbar, ZenthcloudLogo, DeleteResource
+- **Other:** Autocomplete, DatePicker, Label, Link, SensitiveInput, Sidebar, Table, TableOfContents, TagInput, Toolbar, AetherMailerLogo, DeleteResource
 - **Display:** Badge, Breadcrumbs, Code, Collapsible, Empty, LayerCard, Meter, Text
 - **Feedback:** Banner, Loader, Toasty
 - **Data Visualization:** BubbleMap, Chart, ChoroplethMap, GlobeMap, SankeyChart, TimeseriesChart

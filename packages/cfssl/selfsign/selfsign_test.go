@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/config"
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/config"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
 )
 
 const (
@@ -49,7 +49,7 @@ func TestDefaultSign(t *testing.T) {
 }
 
 func TestSANs(t *testing.T) {
-	t.Skip("broken relating to https://github.com/skygenesisenterprise/zenthcloud")
+	t.Skip("broken relating to https://github.com/skygenesisenterprise/aether-mailer")
 	csrBytes, err := os.ReadFile(csr2File)
 	if err != nil {
 		t.Fatal(err)
@@ -88,7 +88,7 @@ func TestSANs(t *testing.T) {
 		t.Errorf("cert should have contained EmailAddresses %#v but had %#v", expectedEmailAddresses, cert.EmailAddresses)
 	}
 
-	expectedDNSNames := []string{"zenthcloud.com", "www.zenthcloud.com"}
+	expectedDNSNames := []string{"aether-mailer.com", "www.aether-mailer.com"}
 	if !reflect.DeepEqual(cert.DNSNames, expectedDNSNames) {
 		t.Errorf("cert should have contained DNSNames %#v but had %#v", expectedDNSNames, cert.DNSNames)
 	}
@@ -98,7 +98,7 @@ func TestSANs(t *testing.T) {
 		t.Errorf("cert should have contained IPAddresses %#v but had %#v", expectedIPAddresses, cert.IPAddresses)
 	}
 
-	expectedURIs := []*url.URL{{Scheme: "https", Host: "www.zenthcloud.com"}}
+	expectedURIs := []*url.URL{{Scheme: "https", Host: "www.aether-mailer.com"}}
 	if !reflect.DeepEqual(cert.URIs, expectedURIs) {
 		t.Errorf("cert should have contained URIs %#v but had %#v", expectedURIs, cert.URIs)
 	}

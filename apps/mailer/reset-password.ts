@@ -1,6 +1,6 @@
-import { findOwner, generateRandomPassword } from "@zenthcloud/server";
-import { db } from "@zenthcloud/server/db";
-import { account, user } from "@zenthcloud/server/db/schema";
+import { findOwner, generateRandomPassword } from "@aether-mailer/server";
+import { db } from "@aether-mailer/server/db";
+import { account, user } from "@aether-mailer/server/db/schema";
 import { and, eq } from "drizzle-orm";
 
 (async () => {

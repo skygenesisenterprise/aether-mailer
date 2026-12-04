@@ -526,7 +526,7 @@ const ExpandableNode = forwardRef<
     <li
       ref={ref}
       {...props}
-      className="overflow-hidden rounded-lg bg-zenth-base ring ring-zenth-hairline"
+      className="overflow-hidden rounded-lg bg-aether-base ring ring-aether-hairline"
     >
       <button
         type="button"
@@ -536,7 +536,7 @@ const ExpandableNode = forwardRef<
         {title}
       </button>
       {open && (
-        <div className="border-t border-zenth-hairline px-3 py-2 text-sm">
+        <div className="border-t border-aether-hairline px-3 py-2 text-sm">
           {children}
         </div>
       )}

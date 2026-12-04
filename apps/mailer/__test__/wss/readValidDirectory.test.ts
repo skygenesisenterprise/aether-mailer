@@ -3,9 +3,9 @@ import { describe, expect, it, vi } from "vitest";
 
 const BASE = "/base";
 
-vi.mock("@zenthcloud/server/constants", async (importOriginal) => {
+vi.mock("@aether-mailer/server/constants", async (importOriginal) => {
 	const actual =
-		await importOriginal<typeof import("@zenthcloud/server/constants")>();
+		await importOriginal<typeof import("@aether-mailer/server/constants")>();
 	return {
 		...actual,
 		paths: () => ({
@@ -18,7 +18,7 @@ vi.mock("@zenthcloud/server/constants", async (importOriginal) => {
 });
 
 // Import after mock so paths() uses our BASE
-const { readValidDirectory } = await import("@zenthcloud/server");
+const { readValidDirectory } = await import("@aether-mailer/server");
 
 describe("readValidDirectory (path traversal)", () => {
 	it("returns true when directory is exactly BASE_PATH", () => {

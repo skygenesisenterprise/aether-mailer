@@ -1,12 +1,12 @@
-import { findAllDeploymentsByApplicationId } from "@zenthcloud/server/services/deployment";
+import { findAllDeploymentsByApplicationId } from "@aether-mailer/server/services/deployment";
 import {
 	findRegistryByIdWithCredentials,
 	type Registry,
 	resolveRegistryCredentials,
 	safeDockerLoginCommand,
-} from "@zenthcloud/server/services/registry";
-import { createRollback } from "@zenthcloud/server/services/rollbacks";
-import { registryProviderLabels } from "@zenthcloud/server/utils/registry";
+} from "@aether-mailer/server/services/registry";
+import { createRollback } from "@aether-mailer/server/services/rollbacks";
+import { registryProviderLabels } from "@aether-mailer/server/utils/registry";
 import { quote } from "shell-quote";
 import type { ApplicationNested } from "../builders";
 

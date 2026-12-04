@@ -55,7 +55,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf cloudforce-one binary-storage get",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/cloudforce-one/binary/${argv["hash"] == null ? "<hash>" : encodeURIComponent(String(argv["hash"]))}`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/cloudforce-one/binary/${argv["hash"] == null ? "<hash>" : encodeURIComponent(String(argv["hash"]))}`,
 						pathParams: { hash: String(argv["hash"] ?? "") },
 						bodyKind: "none",
 					});

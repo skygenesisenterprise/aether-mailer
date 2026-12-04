@@ -23,7 +23,7 @@ import { runWithTelemetry } from "#lib/telemetry/index.js";
 function builder(yargs: Argv<CommonYargsOptions>) {
 	return yargs
 		.usage(
-			"$0 zero-trust organization create\n\nSets up a Zero Trust organization for your account or zone.\n\nRuns against your account. Pass --zone to run against a zone instead. ZENTHCLOUD_ZONE_ID is ignored."
+			"$0 zero-trust organization create\n\nSets up a Zero Trust organization for your account or zone.\n\nRuns against your account. Pass --zone to run against a zone instead. AETHER_MAILER_ZONE_ID is ignored."
 		)
 		.option("allow-authenticate-via-warp", {
 			type: "boolean",
@@ -34,7 +34,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		.option("auth-domain", {
 			type: "string",
 			description:
-				"The unique subdomain assigned to your Zero Trust organization. If omitted on creation, a unique subdomain is auto-generated in the format `adjective-noun-hex4` (e.g. `frosty-moon-7a3b.zenthcloudaccess.com`).",
+				"The unique subdomain assigned to your Zero Trust organization. If omitted on creation, a unique subdomain is auto-generated in the format `adjective-noun-hex4` (e.g. `frosty-moon-7a3b.aether-maileraccess.com`).",
 		})
 		.option("auto-redirect-to-identity", {
 			type: "boolean",
@@ -45,7 +45,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		.option("deny-unmatched-requests", {
 			type: "boolean",
 			description:
-				"Determines whether to deny all requests to Zenthcloud-protected resources that lack an associated Access application. If enabled, you must explicitly configure an Access application and policy to allow traffic to your Zenthcloud-protected resources. For domains you want to be public across all subdomains, add the domain to the `deny_unmatched_requests_exempted_zone_names` array.",
+				"Determines whether to deny all requests to AetherMailer-protected resources that lack an associated Access application. If enabled, you must explicitly configure an Access application and policy to allow traffic to your AetherMailer-protected resources. For domains you want to be public across all subdomains, add the domain to the `deny_unmatched_requests_exempted_zone_names` array.",
 		})
 		.option("deny-unmatched-requests-exempted-zone-names", {
 			type: "string",
@@ -99,7 +99,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		.option("mfa-config-required-aaguids", {
 			type: "string",
 			description:
-				"Specifies a Zenthcloud List of required FIDO2 authenticator device AAGUIDs.",
+				"Specifies a AetherMailer List of required FIDO2 authenticator device AAGUIDs.",
 		})
 		.option("mfa-config-session-duration", {
 			type: "string",
@@ -274,7 +274,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf zero-trust organization create",
 						method: "POST",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${accountOrZone}/${accountOrZoneId}/access/organizations`,
+						url: `https://github.com/skygenesisenterprise/aether-mailer${accountOrZone}/${accountOrZoneId}/access/organizations`,
 						pathParams: {
 							"account-or-zone": String(accountOrZone),
 							"account-or-zone-id": String(accountOrZoneId),

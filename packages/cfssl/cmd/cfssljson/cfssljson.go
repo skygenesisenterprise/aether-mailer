@@ -10,7 +10,7 @@ import (
 	"io"
 	"os"
 
-	"github.com/skygenesisenterprise/zenthcloud/cfssl/cli/version"
+	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli/version"
 )
 
 func readFile(filespec string) ([]byte, error) {

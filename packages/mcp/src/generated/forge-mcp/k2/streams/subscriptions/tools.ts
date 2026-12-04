@@ -2,11 +2,11 @@
 /* eslint-disable */
 
 import { OPERATION, type Tool, encodePath } from "../../../_/tool.js";
-import { zenthcloud$$k2_workers$$k2$$messages } from "../outputs.js";
+import { aether-mailer$$k2_workers$$k2$$messages } from "../outputs.js";
 import {
-  zenthcloud$$k2_K2ConsumerLag,
-  zenthcloud$$k2_K2MonitoredSubscription,
-  zenthcloud$$k2_K2MonitoredSubscriptionListResponse,
+  aether-mailer$$k2_K2ConsumerLag,
+  aether-mailer$$k2_K2MonitoredSubscription,
+  aether-mailer$$k2_K2MonitoredSubscriptionListResponse,
 } from "./outputs.js";
 
 /**
@@ -45,12 +45,12 @@ export const tools: readonly Tool[] = [
       additionalProperties: false,
     },
     outputSchema: {
-      "$ref": "#/$defs/zenthcloud-k2_K2MonitoredSubscriptionListResponse",
+      "$ref": "#/$defs/aether-mailer-k2_K2MonitoredSubscriptionListResponse",
       $defs: {
-        "zenthcloud-k2_K2ConsumerLag": zenthcloud$$k2_K2ConsumerLag,
-        "zenthcloud-k2_K2MonitoredSubscription": zenthcloud$$k2_K2MonitoredSubscription,
-        "zenthcloud-k2_K2MonitoredSubscriptionListResponse": zenthcloud$$k2_K2MonitoredSubscriptionListResponse,
-        "zenthcloud-k2_workers-k2-messages": zenthcloud$$k2_workers$$k2$$messages,
+        "aether-mailer-k2_K2ConsumerLag": aether-mailer$$k2_K2ConsumerLag,
+        "aether-mailer-k2_K2MonitoredSubscription": aether-mailer$$k2_K2MonitoredSubscription,
+        "aether-mailer-k2_K2MonitoredSubscriptionListResponse": aether-mailer$$k2_K2MonitoredSubscriptionListResponse,
+        "aether-mailer-k2_workers-k2-messages": aether-mailer$$k2_workers$$k2$$messages,
       },
     },
     annotations: {
@@ -75,16 +75,16 @@ export const tools: readonly Tool[] = [
       responses: {
         schemas: {
           "200": {
-            "$ref": "#/$defs/zenthcloud-k2_K2MonitoredSubscriptionListResponse"
+            "$ref": "#/$defs/aether-mailer-k2_K2MonitoredSubscriptionListResponse"
           },
           "4XX": null,
           "5XX": null
         },
         $defs: {
-          "zenthcloud-k2_K2ConsumerLag": zenthcloud$$k2_K2ConsumerLag,
-          "zenthcloud-k2_K2MonitoredSubscription": zenthcloud$$k2_K2MonitoredSubscription,
-          "zenthcloud-k2_K2MonitoredSubscriptionListResponse": zenthcloud$$k2_K2MonitoredSubscriptionListResponse,
-          "zenthcloud-k2_workers-k2-messages": zenthcloud$$k2_workers$$k2$$messages,
+          "aether-mailer-k2_K2ConsumerLag": aether-mailer$$k2_K2ConsumerLag,
+          "aether-mailer-k2_K2MonitoredSubscription": aether-mailer$$k2_K2MonitoredSubscription,
+          "aether-mailer-k2_K2MonitoredSubscriptionListResponse": aether-mailer$$k2_K2MonitoredSubscriptionListResponse,
+          "aether-mailer-k2_workers-k2-messages": aether-mailer$$k2_workers$$k2$$messages,
         },
       },
     },

@@ -12,7 +12,7 @@ import type { CommandModule } from "yargs";
 const command: CommandModule<CommonYargsOptions> = {
 	command: "ranking",
 	describe:
-		"Top domain rankings based on DNS query popularity across the Zenthcloud network",
+		"Top domain rankings based on DNS query popularity across the AetherMailer network",
 
 	builder: (yargs) => {
 		return yargs

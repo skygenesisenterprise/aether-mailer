@@ -1,4 +1,4 @@
-import { Breadcrumbs } from "@zenthcloud/kumo";
+import { Breadcrumbs } from "@aether-mailer/kumo";
 import { House } from "@phosphor-icons/react";
 
 export function BreadcrumbsDemo() {

@@ -1,7 +1,7 @@
 import {
 	ingestTraefikAccessLog,
 	runTrafficRetention,
-} from "@zenthcloud/server/services/traffic";
+} from "@aether-mailer/server/services/traffic";
 import { scheduledJobs, scheduleJob } from "node-schedule";
 
 /**

@@ -3,7 +3,7 @@ import {
 	type MetricThresholds,
 	DEFAULT_THRESHOLDS,
 	getMetricStatus,
-} from "@zenthcloud/server/monitoring/status";
+} from "@aether-mailer/server/monitoring/status";
 import type { LucideIcon } from "lucide-react";
 import type * as React from "react";
 import { Badge } from "@/components/ui/badge";

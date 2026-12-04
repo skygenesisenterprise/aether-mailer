@@ -1,0 +1,417 @@
+/*
+ * ZenthCloud website styles.
+ *
+ * Tailwind v4, CSS-first: the token contract is defined here, not in a JS
+ * config. Follows the same approach as the documentation
+ * (`web/apps/docs/app/global.css`): a `@theme inline` mapping for colours,
+ * radii and tracking, a `@theme` block for elevation and the typographic scale,
+ * and design tokens declared in `:root` / `.dark`.
+ *
+ * Themes: colour, surface and elevation tokens come from
+ * `@zenthcloud/react`; the bridge at the end maps the site aliases onto them.
+ * Status colours are reserved for availability and never used decoratively.
+ */
+
+/* Establish the layer order before the library stylesheet is evaluated. */
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:where(.dark, .dark *, [data-zenth-mode="dark"], [data-zenth-mode="dark"] *));
+
+@source "../app";
+@source "../components";
+@source "../lib";
+
+/* Test fixtures contain symlinks (e.g. a zip-slip payload pointing at
+ * /etc/passwd). Tailwind's automatic source detection follows them, and
+ * Turbopack then rejects the out-of-root path while processing this file.
+ * Tests never produce utility classes, so keep them out of the scan. */
+@source not "../__test__";
+
+/* ---------------------------------------------------------------------------
+ * Tailwind theme mapping
+ * ------------------------------------------------------------------------- */
+
+@theme inline {
+	/* Radii — derived from --radius. */
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+	--radius-2xl: calc(var(--radius) + 8px);
+	--radius-4xl: 2rem;
+
+	/* Colours — exposed as `bg-*`, `text-*`, `border-*`, … */
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-ink: var(--ink);
+	--color-ink-foreground: var(--ink-foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-signal: var(--signal);
+	--color-brand: var(--brand);
+	--color-brand-foreground: var(--brand-foreground);
+	--color-brand-subtle: var(--brand-subtle);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-success: var(--success);
+	--color-success-foreground: var(--success-foreground);
+	--color-warning: var(--warning);
+	--color-warning-foreground: var(--warning-foreground);
+	--color-info: var(--info);
+	--color-info-foreground: var(--info-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-overlay: var(--overlay);
+
+	/* Typography. */
+	--font-sans: var(--font-inter);
+	--font-display: var(--font-lexend);
+
+	/* Letter-spacing scale, anchored on --tracking-normal. */
+	--tracking-tighter: calc(var(--tracking-normal) - 0.05em);
+	--tracking-tight: calc(var(--tracking-normal) - 0.025em);
+	--tracking-wide: calc(var(--tracking-normal) + 0.025em);
+	--tracking-wider: calc(var(--tracking-normal) + 0.05em);
+	--tracking-widest: calc(var(--tracking-normal) + 0.1em);
+}
+
+@theme {
+	/* Elevation — light theme. Overridden in `.dark` below. */
+	--shadow-2xs: 0px 4px 10px 0px hsl(0 0% 0% / 0.05);
+	--shadow-xs: 0px 4px 10px 0px hsl(0 0% 0% / 0.05);
+	--shadow-sm: 0px 4px 10px 0px hsl(0 0% 0% / 0.1), 0px 1px 2px -1px hsl(0 0% 0% / 0.1);
+	--shadow: 0px 4px 10px 0px hsl(0 0% 0% / 0.1), 0px 1px 2px -1px hsl(0 0% 0% / 0.1);
+	--shadow-md: 0px 4px 10px 0px hsl(0 0% 0% / 0.1), 0px 2px 4px -1px hsl(0 0% 0% / 0.1);
+	--shadow-lg: 0px 4px 10px 0px hsl(0 0% 0% / 0.1), 0px 4px 6px -1px hsl(0 0% 0% / 0.1);
+	--shadow-xl: 0px 4px 10px 0px hsl(0 0% 0% / 0.1), 0px 8px 10px -1px hsl(0 0% 0% / 0.1);
+	--shadow-2xl: 0px 4px 10px 0px hsl(0 0% 0% / 0.25);
+
+	/* Typography scale. */
+	--text-xs: 0.75rem;
+	--text-xs--line-height: 1rem;
+	--text-sm: 0.875rem;
+	--text-sm--line-height: 1.5rem;
+	--text-base: 1rem;
+	--text-base--line-height: 1.75rem;
+	--text-lg: 1.125rem;
+	--text-lg--line-height: 2rem;
+	--text-xl: 1.25rem;
+	--text-xl--line-height: 2rem;
+	--text-2xl: 1.5rem;
+	--text-2xl--line-height: 2rem;
+	--text-3xl: 2rem;
+	--text-3xl--line-height: 2.5rem;
+	--text-4xl: 2.5rem;
+	--text-4xl--line-height: 3.5rem;
+	--text-5xl: 3rem;
+	--text-5xl--line-height: 3.5rem;
+	--text-6xl: 3.75rem;
+	--text-6xl--line-height: 1;
+	--text-7xl: 4.5rem;
+	--text-7xl--line-height: 1.1;
+	--text-8xl: 6rem;
+	--text-8xl--line-height: 1;
+	--text-9xl: 8rem;
+	--text-9xl--line-height: 1;
+
+	/* Motion. */
+	--animate-accordion-down: accordion-down 0.2s ease-out;
+	--animate-accordion-up: accordion-up 0.2s ease-out;
+	--animate-shiny-text: shiny-text 8s infinite;
+	--animate-marquee: marquee var(--duration) linear infinite;
+	--animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+	--animate-gradient: gradient 8s linear infinite;
+	--animate-ripple: ripple var(--duration, 2s) ease calc(var(--i, 0) * 0.2s) infinite;
+
+	@keyframes accordion-down {
+		from {
+			height: 0;
+		}
+		to {
+			height: var(--radix-accordion-content-height);
+		}
+	}
+
+	@keyframes accordion-up {
+		from {
+			height: var(--radix-accordion-content-height);
+		}
+		to {
+			height: 0;
+		}
+	}
+
+	@keyframes marquee {
+		from {
+			transform: translateX(0);
+		}
+		to {
+			transform: translateX(calc(-100% - var(--gap)));
+		}
+	}
+
+	@keyframes marquee-vertical {
+		from {
+			transform: translateY(0);
+		}
+		to {
+			transform: translateY(calc(-100% - var(--gap)));
+		}
+	}
+
+	@keyframes shiny-text {
+		0%,
+		90%,
+		100% {
+			background-position: calc(-100% - var(--shiny-width)) 0;
+		}
+		30%,
+		60% {
+			background-position: calc(100% + var(--shiny-width)) 0;
+		}
+	}
+
+	@keyframes gradient {
+		to {
+			background-position: var(--bg-size) 0;
+		}
+	}
+
+	@keyframes ripple {
+		0%,
+		100% {
+			transform: translate(-50%, -50%) scale(1);
+		}
+		50% {
+			transform: translate(-50%, -50%) scale(0.9);
+		}
+	}
+}
+
+/* ---------------------------------------------------------------------------
+ * Design tokens
+ * ------------------------------------------------------------------------- */
+
+/* Colour, surface and overlay tokens come from @zenthcloud/react.
+ * The bridge at the end of this file maps the site aliases onto library tokens. */
+
+/* ---------------------------------------------------------------------------
+ * Base styles
+ * ------------------------------------------------------------------------- */
+
+@layer base {
+	html {
+		scrollbar-gutter: stable;
+		-webkit-text-size-adjust: 100%;
+		scroll-padding-top: 2rem;
+	}
+
+	* {
+		@apply border-border outline-ring/50;
+	}
+
+	body {
+		@apply bg-background text-foreground antialiased;
+		letter-spacing: var(--tracking-normal);
+		text-rendering: optimizeLegibility;
+	}
+
+	::selection {
+		background-color: color-mix(in oklab, var(--primary) 30%, transparent);
+	}
+
+	:focus-visible {
+		@apply ring-ring ring-offset-background outline-none ring-2 ring-offset-2;
+	}
+
+	button:not([disabled]),
+	[role='button']:not([disabled]) {
+		cursor: pointer;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		@apply font-display text-foreground tracking-tight;
+		text-wrap: balance;
+	}
+
+	h3,
+	h4 {
+		letter-spacing: -0.012em;
+	}
+
+	p {
+		text-wrap: pretty;
+	}
+
+	::-webkit-scrollbar {
+		width: 0.3125rem;
+		height: 0.3125rem;
+	}
+
+	::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	::-webkit-scrollbar-thumb {
+		background: var(--border);
+		border-radius: 0.3125rem;
+	}
+
+	* {
+		scrollbar-width: thin;
+		scrollbar-color: var(--border) transparent;
+	}
+}
+
+@layer components {
+	/* Official hero texture: a fine dot field that fades before the edges. */
+	.signal-dots {
+		background-image: radial-gradient(
+			color-mix(in oklab, #ffffff 26%, transparent) 1px,
+			transparent 1px
+		);
+		background-size: 14px 14px;
+		-webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 82%);
+		mask-image: radial-gradient(ellipse at center, black 30%, transparent 82%);
+	}
+
+	/* Editorial hairline grid used by catalogue and spec tables. */
+	.hairline-grid {
+		@apply border-border border-l border-t;
+	}
+
+	.hairline-grid > * {
+		@apply border-border border-b border-r;
+	}
+
+	.prose-site {
+		@apply text-muted-foreground text-base leading-relaxed;
+	}
+
+	.prose-site p + p {
+		@apply mt-4;
+	}
+
+	/* FAQ: the native <details> keeps its keyboard and screen-reader semantics;
+	 * the wrapper only animates the answer when the question opens. */
+	.faq-answer {
+		overflow: hidden;
+	}
+
+	details[open] .faq-answer {
+		animation: faq-answer-open 260ms var(--ease-smooth-out);
+	}
+
+	@keyframes faq-answer-open {
+		from {
+			opacity: 0;
+			transform: translateY(-4px);
+			max-height: 0;
+		}
+		to {
+			opacity: 1;
+			transform: none;
+			max-height: 40rem;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.001ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.001ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* ---------------------------------------------------------------------------
+ * Design-system bridge
+ *
+ * `@zenthcloud/react` is the source of truth for colour, elevation, radius and
+ * motion. The site keeps its semantic variable names so existing pages do not
+ * need rewriting, but every value now resolves to a library token. Because the
+ * library uses light-dark(), the same aliases switch with color-scheme.
+ * ------------------------------------------------------------------------- */
+
+:root,
+[data-zenth-mode='light'] {
+	color-scheme: light;
+
+	--background: var(--color-zenth-canvas);
+	--foreground: var(--text-color-zenth-default);
+
+	--ink: var(--color-zenth-graphite-950);
+	--ink-foreground: var(--color-zenth-neutral-25);
+
+	--card: var(--color-zenth-elevated);
+	--card-foreground: var(--text-color-zenth-default);
+	--popover: var(--color-zenth-elevated);
+	--popover-foreground: var(--text-color-zenth-default);
+
+	--primary: var(--color-zenth-brand);
+	--primary-foreground: #ffffff;
+	--signal: var(--color-zenth-blue-400);
+	--brand: var(--color-zenth-brand);
+	--brand-foreground: #ffffff;
+	--brand-subtle: var(--color-zenth-brand-subtle);
+
+	--secondary: var(--color-zenth-fill);
+	--secondary-foreground: var(--text-color-zenth-strong);
+	--muted: var(--color-zenth-recessed);
+	--muted-foreground: var(--text-color-zenth-subtle);
+	--accent: var(--color-zenth-tint);
+	--accent-foreground: var(--text-color-zenth-strong);
+
+	--destructive: var(--color-zenth-danger);
+	--destructive-foreground: #ffffff;
+	--success: var(--color-zenth-success);
+	--success-foreground: #ffffff;
+	--warning: var(--color-zenth-warning);
+	--warning-foreground: #1c1917;
+	--info: var(--color-zenth-info);
+	--info-foreground: #ffffff;
+
+	--border: var(--color-zenth-line);
+	--input: var(--color-zenth-control);
+	--ring: var(--color-zenth-focus);
+	--overlay: var(--color-zenth-overlay);
+
+	--radius: 0.5rem;
+	--tracking-normal: 0;
+
+	/* Motion primitives used by site transitions. */
+	--duration-quick: 120ms;
+	--duration-fast: 180ms;
+	--duration-medium: 260ms;
+	--duration-slow: 360ms;
+	--ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-zenth-mode='dark'],
+.dark {
+	color-scheme: dark;
+}
+
+/* The server resolves the persisted choice from the cookie before the first
+ * paint. No system-preference override: the public site defaults to light and
+ * the explicit toggle is the only way to switch modes. */

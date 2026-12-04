@@ -1,31 +1,33 @@
 # syntax=docker/dockerfile:1
 #
-# Notploy — single canonical Dockerfile for the main product.
+# Zenthcloud — single canonical Dockerfile for the platform.
 #
 # Built from the repository root: the whole monorepo is one pnpm workspace with
 # a single `pnpm-lock.yaml`, so only the root context is ever used.
 #
-#   docker build -t notploy .                      # self-hosted (default target)
-#   docker build --target cloud -t notploy-cloud . # cloud (no build tooling)
-#   docker build --target dev -t notploy-dev .     # development image
-#   docker buildx build --target selfhosted .
+#   docker build -t zenthcloud .                    # the platform image (default target)
+#   docker build --target dev -t zenthcloud-dev .   # development image
+#   docker build --target status -t zenthcloud-status .
+#   docker buildx build --target platform .
 #
 # Stages / targets
 #   base        Node + pnpm toolchain
-#   dev         dependencies only, runs `pnpm dev` (hot-reload via compose)
-#   builder     installs + compiles the app, deploys a pruned /prod/notploy
-#   runtime     shared production runtime (artifacts, healthcheck, entrypoint)
-#   cloud       FROM runtime; Notploy Cloud (same app, no self-hosted tooling)
-#   selfhosted  FROM runtime + Docker/nixpacks/railpack/pack (LAST => default)
+#   dev         dependencies only, runs `next dev` or the backend dev server
+#   builder     installs + compiles the app, deploys a pruned /prod/zenthcloud
+#   status      standalone status page (separate product, not part of the stack)
+#   platform    client AND api in one artifact — LAST => default target
 #
-# The deployment tooling (docker CLI, nixpacks, railpack, git-lfs, ...) is
-# installed by docker/install-deploy-tooling.sh, shared by the `dev` and
-# `selfhosted` stages so a dev container drives Docker exactly like production.
+# One image per edition, never one per service: `self`, `cloud` and `console` each
+# publish a single image (.github/workflows/docker-publish.yml), and the role of a
+# container is chosen at runtime rather than at build time:
 #
-# Runtime note: Notploy manages the host Docker Engine through the mounted
-# /var/run/docker.sock and writes state to /etc/notploy and /root/.docker, both
-# of which require root inside the container. This is socket access to the host
-# engine, NOT Docker-in-Docker.
+#   ZENTHCLOUD_ROLE=client   `next start`                    (port 3000)
+#   ZENTHCLOUD_ROLE=api      `node dist/server.mjs`          (port 4000)
+#   ZENTHCLOUD_ROLE=migrate  one-shot migrations, then exit
+#
+# Client and API therefore always come from the same digest and can never drift
+# apart. The production images never run as root, never carry build tooling, and
+# never need the host Docker socket. All launch logic lives in entrypoint.sh.
 
 # ---------------------------------------------------------------------------
 # Toolchain
@@ -33,151 +35,76 @@
 FROM node:24.4.0-slim AS base
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
-RUN corepack enable
-RUN corepack prepare pnpm@10.22.0 --activate
-# openssl signs the local instance identity at container start (see
-# entrypoint.sh) with the same code path as install.sh; ca-certificates keeps
-# outbound TLS verification working in the slim image.
-RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates \
+# Compile native addons (node-pty, bcrypt, ssh2, cpu-features) against the
+# headers already shipped in the Node image. Without this node-gyp downloads
+# node-v24.4.0-headers.tar.gz from nodejs.org during pnpm install, which fails
+# on networks that only allow the npm registry.
+ENV npm_config_nodedir=/usr/local
+# Matches the `packageManager` field of the root package.json and therefore the
+# lockfile that `--frozen-lockfile` validates against.
+ARG PNPM_VERSION=12.16.1
+RUN npm install -g pnpm@${PNPM_VERSION}
+# ca-certificates keeps outbound TLS verification working in the slim image.
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
 # ---------------------------------------------------------------------------
-# Development image (dependencies + the deployment tooling; never runs Next's
-# production build). The `dev` compose service bind-mounts apps/notploy and
-# packages over this stage's sources, so the server always runs the code on
-# the host and hot-reloads it.
+# Development image (dependencies + sources, never a production build). The
+# `dev` Compose services synchronise apps/zenthcloud and packages over this stage's
+# sources, so the dev servers always run the code on the host and hot-reload it.
+# `ZENTHCLOUD_ROLE` selects which one the entrypoint starts.
 # ---------------------------------------------------------------------------
 FROM base AS dev
 COPY . /usr/src/app
 WORKDIR /usr/src/app
 
-# Build toolchain (native modules) plus the deployment tooling, so a dev
-# container behaves like the production one (docker CLI, nixpacks, railpack,
-# pack): without it every Docker page fails with `docker: not found`.
-RUN apt-get update && apt-get install -y python3 make g++ git python3-pip pkg-config libsecret-1-dev && rm -rf /var/lib/apt/lists/*
-
-COPY --chmod=0755 docker/install-deploy-tooling.sh /tmp/install-deploy-tooling.sh
-RUN /tmp/install-deploy-tooling.sh && rm -f /tmp/install-deploy-tooling.sh
-
-COPY --from=buildpacksio/pack:0.39.1 /usr/local/bin/pack /usr/local/bin/pack
+# Build toolchain for the native modules installed by pnpm.
+RUN apt-get update && apt-get install -y python3 make g++ git pkg-config libsecret-1-dev \
+    && rm -rf /var/lib/apt/lists/*
 
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 
 ENV NODE_ENV=development
+ENV NEXT_TELEMETRY_DISABLED=1
 
-# All launch logic (wait for DB, migrations, server) lives in entrypoint.sh.
+# All launch logic (wait for DB, optional migrations, server) lives in entrypoint.sh.
 COPY --chmod=0755 entrypoint.sh /usr/local/bin/entrypoint.sh
-# install.sh doubles as a library (NOTPLOY_SOURCE_ONLY=1): the entrypoint sources
-# it to bootstrap the instance identity with a single source of truth.
-COPY --chmod=0755 install.sh /usr/local/bin/notploy-install.sh
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 
 # ---------------------------------------------------------------------------
-# Builder (production artifacts)
+# Builder (production artifacts, shared by every runtime artifact below)
 # ---------------------------------------------------------------------------
 FROM base AS builder
 COPY . /usr/src/app
 WORKDIR /usr/src/app
 
-RUN apt-get update && apt-get install -y python3 make g++ git python3-pip pkg-config libsecret-1-dev && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y python3 make g++ git pkg-config libsecret-1-dev \
+    && rm -rf /var/lib/apt/lists/*
 
 # Install dependencies
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 
-# Public build-time configuration (cloud builds only; empty for self-hosted).
-ARG NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
-ENV NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=$NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
-
-# The build reads .env.production (esbuild bakes its values as build-time
-# defines, and the file becomes /app/.env at runtime). The committed example
-# only carries safe defaults (PORT, NODE_ENV), which keeps this stage
-# reproducible and lets `docker build .` work with an unprepared context.
-COPY apps/notploy/.env.production.example ./.env.production
-
-# Next.js otherwise phones home (telemetry) and tries to enable its own
-# anonymous usage reporting during the build; disabling it removes a network
-# round-trip from every CI build without changing the produced artifacts.
+# Next.js otherwise phones home (telemetry) during the build; disabling it removes
+# a network round-trip from every build without changing the produced artifacts.
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN pnpm --filter=@notploy/server build
-RUN pnpm --filter=./apps/notploy run build
 
-RUN pnpm --filter=./apps/notploy --prod deploy --legacy /prod/notploy
+# Server bundle (esbuild: dist/server.mjs, dist/migration.mjs, …) and Next build.
+RUN pnpm --filter=./apps/zenthcloud run build
 
-RUN cp -R /usr/src/app/apps/notploy/.next /prod/notploy/.next
-RUN cp -R /usr/src/app/apps/notploy/dist /prod/notploy/dist
-
-# ---------------------------------------------------------------------------
-# Shared production runtime
-# ---------------------------------------------------------------------------
-FROM base AS runtime
-WORKDIR /app
-
-ENV NODE_ENV=production
-
-RUN apt-get update && apt-get install -y tini curl unzip zip apache2-utils && rm -rf /var/lib/apt/lists/*
-
-# Copy only what the runtime needs
-COPY --from=builder /prod/notploy/.next ./.next
-COPY --from=builder /prod/notploy/dist ./dist
-COPY --from=builder /prod/notploy/next.config.mjs ./next.config.mjs
-COPY --from=builder /prod/notploy/public ./public
-COPY --from=builder /prod/notploy/package.json ./package.json
-COPY --from=builder /prod/notploy/drizzle ./drizzle
-COPY --from=builder /prod/notploy/components.json ./components.json
-COPY --from=builder /prod/notploy/node_modules ./node_modules
-# Safe defaults only (PORT, NODE_ENV); real configuration is injected at runtime.
-COPY apps/notploy/.env.production.example ./.env
-
-# rclone (backup destinations) and tsx (runtime scripts) are shared by both
-# cloud and self-hosted.
-RUN curl https://rclone.org/install.sh | bash && pnpm install -g tsx
-
-ARG NOTPLOY_VERSION=dev
-LABEL org.opencontainers.image.title="notploy" \
-      org.opencontainers.image.description="Notploy (dashboard, server and build tooling)" \
-      org.opencontainers.image.source="https://github.com/skygenesisenterprise/notploy" \
-      org.opencontainers.image.version="${NOTPLOY_VERSION}" \
-      org.opencontainers.image.licenses="Apache-2.0"
-
-EXPOSE 3000
-
-HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=5 \
-  CMD curl -fs http://localhost:3000/api/trpc/settings.health || exit 1
-
-# All launch logic (wait for DB, migrations, server) lives in entrypoint.sh.
-COPY --chmod=0755 entrypoint.sh /usr/local/bin/entrypoint.sh
-# Same identity bootstrap as install.sh (see the dev stage above).
-COPY --chmod=0755 install.sh /usr/local/bin/notploy-install.sh
-
-# tini reaps child processes that the entrypoint/server leave defunct.
-ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/entrypoint.sh"]
+# Pruned production deployment: package.json + the node_modules subset the runtime
+# needs, with the workspace packages resolved. Every runtime artifact copies from here.
+RUN pnpm --filter=./apps/zenthcloud --prod deploy --legacy /prod/zenthcloud
 
 # ---------------------------------------------------------------------------
-# Notploy Cloud — same application without the self-hosted build tooling.
-# ---------------------------------------------------------------------------
-FROM runtime AS cloud
-
-# ---------------------------------------------------------------------------
-# Notploy Console — the instance/fleet management plane. Same runtime as Cloud;
-# what it may do is decided by its `console` product entitlement at runtime, not
-# by the image contents. Kept before `selfhosted` so `selfhosted` stays the
-# default target (the last stage in the file).
-# ---------------------------------------------------------------------------
-FROM runtime AS console
-
-# ---------------------------------------------------------------------------
-# Notploy Status — the standalone status page (apps/status + the packages/status
-# engine). Deliberately independent from the control plane: no PostgreSQL, no
-# Redis, no Docker socket, no instance identity. The engine owns a dedicated
-# SQLite file under STATUS_DATA_DIR, so the whole product is one container and
-# one volume.
+# Zenthcloud Status — the standalone status page (apps/status + the
+# packages/status engine). Deliberately independent from the platform: no
+# PostgreSQL, no Redis, no workers. The engine owns a dedicated SQLite file under
+# STATUS_DATA_DIR, so the whole product is one container and one volume.
 #
-#   docker build --target status     -t notploy-status .      # production
-#   docker build --target status-dev -t notploy-status-dev .  # development
+#   docker build --target status -t zenthcloud-status .
 #
-# The production image ships Next's `output: "standalone"` bundle, so it does
-# not carry the monorepo or its pnpm store.
+# Kept before `platform` so `platform` stays the default target (the last stage).
 # ---------------------------------------------------------------------------
 FROM base AS status-builder
 COPY . /usr/src/app
@@ -185,62 +112,109 @@ WORKDIR /usr/src/app
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
-# Status app bundle: apps/status/.next/standalone (traced dependencies included).
-RUN pnpm --filter=./apps/status run build
-# Engine bundle: packs the seed CLI so the runtime image can bootstrap its
-# catalog without a TypeScript runner.
-RUN pnpm --filter=@notploy/status run build
+# Status engine bundle (seed CLI included) and the Next status app.
+RUN pnpm --filter=@zenthcloud/status run build
+RUN pnpm --filter=@zenthcloud/status-app run build
+# Pruned production deployment of the status app.
+RUN pnpm --filter=./apps/status --prod deploy --legacy /prod/status
 
 FROM base AS status
 WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
-ENV PORT=4100
-ENV HOSTNAME=0.0.0.0
-RUN apt-get update && apt-get install -y --no-install-recommends tini curl ca-certificates \
+ENV PORT=4200
+RUN apt-get update && apt-get install -y --no-install-recommends tini \
     && rm -rf /var/lib/apt/lists/*
-# Self-contained server: node_modules is the traced subset, not the workspace.
-COPY --from=status-builder /usr/src/app/apps/status/.next/standalone ./
-COPY --from=status-builder /usr/src/app/apps/status/.next/static ./apps/status/.next/static
-# Seed CLI (bundled): resolves `zod`/`hono` from the traced node_modules above.
+
+COPY --from=status-builder /prod/status/package.json ./package.json
+COPY --from=status-builder /prod/status/node_modules ./node_modules
+COPY --from=status-builder /usr/src/app/apps/status/.next ./.next
+COPY --from=status-builder /usr/src/app/apps/status/public ./public
+COPY --from=status-builder /usr/src/app/apps/status/next.config.mjs ./next.config.mjs
+# Seed CLI (bundled): resolves its dependencies from the node_modules above.
 COPY --from=status-builder /usr/src/app/packages/status/dist ./engine-dist
 
-ARG NOTPLOY_VERSION=dev
-LABEL org.opencontainers.image.title="notploy-status" \
-      org.opencontainers.image.description="Notploy Status — status page, incidents and uptime history" \
-      org.opencontainers.image.source="https://github.com/skygenesisenterprise/notploy" \
-      org.opencontainers.image.version="${NOTPLOY_VERSION}" \
+ARG ZENTHCLOUD_VERSION=dev
+LABEL org.opencontainers.image.title="zenthcloud-status" \
+      org.opencontainers.image.description="Zenthcloud Status — status page, incidents and uptime history" \
+      org.opencontainers.image.source="https://github.com/skygenesisenterprise/zenthcloud" \
+      org.opencontainers.image.version="${ZENTHCLOUD_VERSION}" \
       org.opencontainers.image.licenses="Apache-2.0"
 
-EXPOSE 4100
+EXPOSE 4200
 
+# The probe is role-aware (entrypoint.sh healthcheck reads ZENTHCLOUD_ROLE).
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=5 \
-  CMD curl -fs http://localhost:4100/api/v1/pages || exit 1
+  CMD ["/usr/local/bin/entrypoint.sh", "healthcheck"]
 
-# Same entrypoint as every other image: it detects the status application
-# (NOTPLOY_APP=status) and execs the standalone server.
 COPY --chmod=0755 entrypoint.sh /usr/local/bin/entrypoint.sh
+ENV ZENTHCLOUD_ROLE=status
 ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/entrypoint.sh"]
 
 # ---------------------------------------------------------------------------
-# Notploy Status (development) — reuses the `dev` stage (workspace sources +
-# dependencies + entrypoint) and only selects the status application. Compose
-# bind-mounts apps/status and packages/status over it for hot reload.
+# Platform — the single image of an edition (`self`, `cloud`, `console`).
+#
+# It carries both runtimes, and nothing else:
+#
+#   client role   `.next`, `public`, `next.config.mjs`. `next start` serves the UI
+#                 and rewrites `/api/*` to the API service (API_INTERNAL_URL).
+#                 No DATABASE_URL, no REDIS_URL: it cannot do backend work.
+#   api role      `dist/` (server + migration bundles) and `drizzle/`. tRPC and
+#                 OpenAPI routes, better-auth, WebSockets, BullMQ workers and cron
+#                 jobs. It is the only role that receives database and Redis
+#                 credentials, and the only one that applies migrations.
+#
+# The edition is baked in as a default (`ZENTHCLOUD_FLAVOR` /
+# `ZENTHCLOUD_PRODUCT`, the values docker-publish.yml passes) and can be
+# overridden at runtime, which is what `make docker-up self|cloud|console` does.
 # ---------------------------------------------------------------------------
-FROM dev AS status-dev
-ENV NOTPLOY_APP=status
+FROM base AS platform
+WORKDIR /app
+ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
+# Default port of the api role; the client role runs with PORT=3000 (Compose sets it).
+ENV PORT=4000
 
-# ---------------------------------------------------------------------------
-# Notploy self-hosted — Cloud plus the tooling deployments need on the host.
-# This is the default target (last stage in the file).
-# ---------------------------------------------------------------------------
-FROM runtime AS selfhosted
+RUN apt-get update && apt-get install -y --no-install-recommends tini \
+    && rm -rf /var/lib/apt/lists/*
 
-# Cloud plus the tooling deployments need on the host — same script as the dev
-# image, so both flavours expose the same commands.
-COPY --chmod=0755 docker/install-deploy-tooling.sh /tmp/install-deploy-tooling.sh
-RUN /tmp/install-deploy-tooling.sh && rm -f /tmp/install-deploy-tooling.sh
+# --- Backend artifacts ------------------------------------------------------
+COPY --from=builder /prod/zenthcloud/package.json ./package.json
+COPY --from=builder /prod/zenthcloud/node_modules ./node_modules
+COPY --from=builder /prod/zenthcloud/drizzle ./drizzle
+COPY --from=builder /usr/src/app/apps/zenthcloud/dist ./dist
 
-# Install buildpacks
-COPY --from=buildpacksio/pack:0.39.1 /usr/local/bin/pack /usr/local/bin/pack
+# --- Frontend artifacts -----------------------------------------------------
+COPY --from=builder /prod/zenthcloud/next.config.mjs ./next.config.mjs
+COPY --from=builder /prod/zenthcloud/public ./public
+COPY --from=builder /usr/src/app/apps/zenthcloud/.next ./.next
+
+# Unprivileged runtime: neither role writes outside its temp directory.
+RUN groupadd --system --gid 1001 zenthcloud \
+    && useradd --system --uid 1001 --gid zenthcloud --home-dir /app zenthcloud \
+    && chown -R zenthcloud:zenthcloud /app
+
+ARG ZENTHCLOUD_VERSION=dev
+ARG ZENTHCLOUD_FLAVOR=selfhosted
+ARG ZENTHCLOUD_PRODUCT=self
+ENV ZENTHCLOUD_FLAVOR=${ZENTHCLOUD_FLAVOR}
+ENV ZENTHCLOUD_PRODUCT=${ZENTHCLOUD_PRODUCT}
+LABEL org.opencontainers.image.title="zenthcloud" \
+      org.opencontainers.image.description="Zenthcloud platform — client and API in one image" \
+      org.opencontainers.image.source="https://github.com/skygenesisenterprise/zenthcloud" \
+      org.opencontainers.image.version="${ZENTHCLOUD_VERSION}" \
+      org.opencontainers.image.licenses="Apache-2.0"
+
+# Both roles are served by this image; Compose publishes the one the service needs.
+EXPOSE 3000 4000
+
+# Role-aware probe: `client` checks `/`, `api` checks `/api/health`.
+HEALTHCHECK --interval=30s --timeout=10s --start-period=90s --retries=5 \
+  CMD ["/usr/local/bin/entrypoint.sh", "healthcheck"]
+
+COPY --chmod=0755 entrypoint.sh /usr/local/bin/entrypoint.sh
+# Default role; every Compose service states its own explicitly.
+ENV ZENTHCLOUD_ROLE=api
+
+USER zenthcloud
+ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/entrypoint.sh"]

@@ -1,0 +1,4 @@
+{
+	"title": "DNS Providers",
+	"pages": ["index", "zenthcloud", "route53"]
+}

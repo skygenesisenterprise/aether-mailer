@@ -1,5 +1,5 @@
 name: 🐛 Bug report
-description: Something in Notploy behaves incorrectly — a regression, an error, or an unexpected result.
+description: Something in zenthcloud behaves incorrectly — a regression, an error, or an unexpected result.
 title: "[Bug]: "
 labels: ["bug"]
 
@@ -9,22 +9,22 @@ body:
       value: |
         Something is broken. The more precisely you describe it, the faster it gets fixed.
 
-        - Not sure this is a bug? Check the [troubleshooting docs](https://docs.notploy.com/docs/core/troubleshooting) and the [Notploy Discord](https://discord.gg/2tBnJ3jDJc).
+        - Not sure this is a bug? Check the [troubleshooting docs](https://docs.zenthcloud.com/docs/core/troubleshooting) and the [zenthcloud Discord](https://zenthcloud.com/community).
         - Already reported? Close your issue and add a comment to the existing one — duplicates are closed.
 
         > **Do not paste secrets, tokens, API keys, database credentials, `.env` contents, private hostnames or personal data into this issue.**
         > Never include real values from a production instance. Redact hostnames, IPs, emails and paths.
         >
         > If the problem **is** a security vulnerability, do not report it here at all: open a
-        > [private security advisory](https://github.com/skygenesisenterprise/notploy/security/advisories/new)
+        > [private security advisory](https://github.com/skygenesisenterprise/zenthcloud/security/advisories/new)
         > or use the private address in
-        > [SECURITY.md](https://github.com/skygenesisenterprise/notploy/blob/master/SECURITY.md).
+        > [SECURITY.md](https://github.com/skygenesisenterprise/zenthcloud/blob/master/SECURITY.md).
 
   - type: dropdown
     id: area
     attributes:
       label: Affected area
-      description: Which part of Notploy is involved?
+      description: Which part of zenthcloud is involved?
       options:
         - Applications — builds, deployments, auto-deploy, sources, rollbacks, patches
         - Docker Compose / Swarm stacks
@@ -37,11 +37,11 @@ body:
         - Dashboard (web UI)
         - Authentication and access — users, sessions, organizations, roles, permissions
         - API — REST/OpenAPI surface, SDK, MCP server
-        - CLI — the `notploy` command-line client
+        - CLI — the `zenthcloud` command-line client
         - Self-hosting and installation — Docker image, Compose stack, upgrades
         - Automation — monitors, schedule jobs, notifications
         - Secrets — environment variables, secret/vault providers
-        - Templates gallery — blueprints at templates.notploy.com
+        - Templates gallery — blueprints at templates.zenthcloud.com
         - Something else
     validations:
       required: true
@@ -51,7 +51,7 @@ body:
     attributes:
       label: Environment
       description: >-
-        Which Notploy are you running, how is it installed, on what host? For a build
+        Which zenthcloud are you running, how is it installed, on what host? For a build
         problem, also give the build type (Dockerfile, Nixpacks, Railpack, buildpacks,
         static) and the source type.
       placeholder: >-

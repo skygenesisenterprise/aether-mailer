@@ -1,0 +1,109 @@
+# zenthcloud web frontends — website + docs, in dev and prod modes.
+#
+# The monorepo has a single pnpm workspace at the repository root, so:
+#   * prod images are built from the repository root context (see the
+#     `web/Dockerfile.website` / `web/Dockerfile.docs` headers), and
+#   * dev containers mount the repository root at /workspace.
+#
+# Usage (run from the repository root):
+#   Dev:    docker compose -f web/docker-compose.yml --profile dev  up
+#   Prod:   docker compose -f web/docker-compose.yml --profile prod up --build
+#   Single: docker compose -f web/docker-compose.yml --profile prod up website-prod
+#
+# Default ports:
+#   website dev  http://localhost:3000   docs dev  http://localhost:3000   support dev  http://localhost:3000
+#   website prod http://localhost:3000   docs prod http://localhost:3000   support prod http://localhost:3000
+#
+# Port 3000 is the universal one: the Makefile publishes whichever service you
+# select (dev or prod, website or docs) on it, one service at a time. Because
+# both prod services default to 3000, running them together requires overriding
+# one of the two (WEBSITE_PORT / DOCS_PORT).
+#
+# Override ports with WEBSITE_DEV_PORT, DOCS_DEV_PORT, WEBSITE_PORT, DOCS_PORT.
+
+name: zenthcloud-web
+
+x-dev: &dev
+  image: node:24.4-alpine
+  working_dir: /workspace
+  init: true
+  environment:
+    PNPM_HOME: /pnpm
+    PATH: /pnpm:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    CI: "true"
+  volumes:
+    # Repository root — hot reload for both apps.
+    - ..:/workspace
+    # Persist the pnpm store between container runs.
+    - pnpm-store:/pnpm/store
+
+services:
+  # Installs workspace dependencies once so the two dev servers do not race on
+  # the shared node_modules.
+  deps:
+    <<: *dev
+    profiles: ["dev"]
+    command: >-
+      sh -lc "npm install -g pnpm@10.22.0 &&
+      pnpm install
+      --filter=@zenthcloud/website...
+      --filter=@zenthcloud/docs...
+      --frozen-lockfile"
+    restart: "no"
+
+  # --- website -------------------------------------------------------------
+  website-dev:
+    <<: *dev
+    profiles: ["dev"]
+    depends_on:
+      deps:
+        condition: service_completed_successfully
+    command: >-
+      sh -lc "npm install -g pnpm@10.22.0 &&
+      pnpm --filter=@zenthcloud/website exec next dev --port 3000 --hostname 0.0.0.0"
+    ports:
+      - "${WEBSITE_DEV_PORT:-3000}:3000"
+
+  website-prod:
+    profiles: ["prod"]
+    build:
+      context: ..
+      dockerfile: web/Dockerfile.website
+    image: zenthcloud/website:${TAG:-latest}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+    ports:
+      - "${WEBSITE_PORT:-3000}:3000"
+
+  # --- docs ----------------------------------------------------------------
+  docs-dev:
+    <<: *dev
+    profiles: ["dev"]
+    depends_on:
+      deps:
+        condition: service_completed_successfully
+    command: >-
+      sh -lc "npm install -g pnpm@10.22.0 &&
+      pnpm --filter=@zenthcloud/docs exec next dev --port 3000 --hostname 0.0.0.0"
+    ports:
+      - "${DOCS_DEV_PORT:-3000}:3000"
+
+  docs-prod:
+    profiles: ["prod"]
+    build:
+      context: ..
+      dockerfile: web/Dockerfile.docs
+    image: zenthcloud/docs:${TAG:-latest}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+    ports:
+      - "${DOCS_PORT:-3000}:3000"
+
+volumes:
+  pnpm-store:

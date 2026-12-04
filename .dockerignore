@@ -2,7 +2,14 @@
 node_modules
 **/node_modules
 **/.next
-**/dist
+# Build artifacts are not needed by the runtime image. The design-system dist is
+# the exception: `packages/node` sits outside the pnpm workspace, so
+# `@zenthcloud/react` is consumed as a prebuilt package and must ship with the
+# image (the app imports both its JS and its styles.css).
+apps/zenthcloud/dist
+packages/server/dist
+packages/speedtest/dist
+packages/vinext/packages/types/next/upstream/dist
 **/*.tsbuildinfo
 .turbo
 coverage
@@ -16,10 +23,10 @@ packages/status/data
 
 # Desktop (Electron) and website packaging artifacts: several GB of local build
 # output that the server image never needs. Without these the build context is
-# ~2.4GB instead of a few MB. The desktop client now lives inside the Notploy
-# app package, under `apps/notploy/electron/`.
-apps/notploy/electron/release
-apps/notploy/electron/out
+# ~2.4GB instead of a few MB. The desktop client now lives inside the Zenthcloud
+# app package, under `apps/zenthcloud/electron/`.
+apps/zenthcloud/electron/release
+apps/zenthcloud/electron/out
 web/apps/docs/out
 web/apps/website/.next
 

@@ -52,16 +52,17 @@ jobs:
 
           case "$suffix" in
             cli)
-              matrix="$(jq -cn '{include:[{package:"@notploy/cli",dir:"packages/cli"}]}')"
+              # CLI patch releases (`vX.Y.Z-cli`) go to npmjs only.
+              matrix="$(jq -cn '{include:[{package:"@zenthcloud/cli",dir:"packages/cli"}]}')"
               ;;
             sdk)
-              matrix="$(jq -cn '{include:[{package:"@notploy/sdk",dir:"packages/sdk"}]}')"
+              matrix="$(jq -cn '{include:[{package:"@zenthcloud/sdk",dir:"packages/sdk"}]}')"
               ;;
             trpc-openapi)
-              matrix="$(jq -cn '{include:[{package:"@notploy/trpc-openapi",dir:"packages/trpc-openapi"}]}')"
+              matrix="$(jq -cn '{include:[{package:"@zenthcloud/trpc-openapi",dir:"packages/trpc-openapi"}]}')"
               ;;
             node)
-              matrix="$(jq -cn '{include:[{package:"@notploy/cli",dir:"packages/cli"},{package:"@notploy/sdk",dir:"packages/sdk"},{package:"@notploy/trpc-openapi",dir:"packages/trpc-openapi"}]}')"
+              matrix="$(jq -cn '{include:[{package:"@zenthcloud/cli",dir:"packages/cli"},{package:"@zenthcloud/sdk",dir:"packages/sdk"},{package:"@zenthcloud/trpc-openapi",dir:"packages/trpc-openapi"}]}')"
               ;;
           esac
 
@@ -96,6 +97,25 @@ jobs:
 
       - name: Enable npm trusted publishing
         run: npm install --global npm@^11.5.1
+
+      - name: Pin the @zenthcloud scope to npmjs
+        env:
+          NPMJS_REGISTRY: ${{ env.NPMJS_REGISTRY }}
+        run: |
+          set -euo pipefail
+
+          # `npm publish --registry` changes only the default registry: a scoped
+          # `@zenthcloud:registry` entry takes precedence. Pin the scope explicitly
+          # so a CLI patch cannot be redirected to GitHub Packages by an
+          # inherited npm configuration.
+          npmrc="${NPM_CONFIG_USERCONFIG:-$HOME/.npmrc}"
+          registry="${NPMJS_REGISTRY%/}"
+          touch "$npmrc"
+          if grep -q '^@zenthcloud:registry=' "$npmrc"; then
+            sed -i "s|^@zenthcloud:registry=.*|@zenthcloud:registry=${registry}/|" "$npmrc"
+          else
+            printf '\n@zenthcloud:registry=%s/\n' "$registry" >> "$npmrc"
+          fi
 
       - name: Install dependencies
         env:
@@ -178,7 +198,7 @@ jobs:
             exit 1
           fi
 
-          if lookup="$(npm view "$PACKAGE@$VERSION" version --registry "$NPMJS_REGISTRY" 2>&1)"; then
+          if lookup="$(npm view "$PACKAGE@$VERSION" version --registry "$NPMJS_REGISTRY" --prefer-online 2>&1)"; then
             echo "::notice::$PACKAGE@$VERSION is already on npmjs"
             exit 0
           elif [[ "$lookup" == *E404* || "$lookup" == *"404 Not Found"* || "$lookup" == *"Not Found - GET"* ]]; then
@@ -189,18 +209,46 @@ jobs:
             exit 1
           fi
 
+          publish_status=0
           if npm publish "$TARBALL" \
             --registry "$NPMJS_REGISTRY" \
             --access public \
             --tag "$DIST_TAG"; then
-            exit 0
+            publish_status=0
           else
             publish_status=$?
           fi
 
-          if npm view "$PACKAGE@$VERSION" version --registry "$NPMJS_REGISTRY" > /dev/null 2>&1; then
-            echo "::notice::$PACKAGE@$VERSION is now on npmjs; treating the publish as already completed"
+          # Verify the exact version on npmjs, not just the exit status of
+          # `npm publish`. npm accepts a publish before the version is served
+          # by the registry ("being processed and may take a few minutes"), so
+          # poll for a bounded time instead of failing on the first lookup.
+          published=false
+          for attempt in $(seq 1 30); do
+            if npm view "$PACKAGE@$VERSION" version \
+              --registry "$NPMJS_REGISTRY" \
+              --prefer-online > /dev/null 2>&1; then
+              published=true
+              break
+            fi
+            if [[ "$attempt" -lt 30 ]]; then
+              echo "Waiting for npmjs to serve $PACKAGE@$VERSION (attempt $attempt/30)..."
+              sleep 10
+            fi
+          done
+
+          if [[ "$published" == "true" ]]; then
+            if [[ "$publish_status" -eq 0 ]]; then
+              echo "::notice::$PACKAGE@$VERSION is published on npmjs"
+            else
+              echo "::notice::$PACKAGE@$VERSION is now on npmjs; treating the publish as already completed"
+            fi
             exit 0
+          fi
+
+          if [[ "$publish_status" -eq 0 ]]; then
+            echo "::error::$PACKAGE@$VERSION was not found on npmjs after a successful publish (waited up to 5 minutes)"
+            exit 1
           fi
 
           exit "$publish_status"

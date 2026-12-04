@@ -1,473 +1,374 @@
-# Notploy — root Docker Compose stack.
+# Zenthcloud — root Docker Compose stack.
 #
-# This is the single entry point for running Notploy from the repository root.
+# This is the single entry point for running Zenthcloud from the repository root.
 # It builds the root `Dockerfile` and exposes the dashboard in the browser.
 #
-#   docker compose up -d          # self-hosted (build + run)  -> http://localhost:3000
-#   docker compose logs -f
-#   docker compose down
+# Exactly four services:
 #
-# Switching modes (three products, one Dockerfile):
+#   GROUP 1 — DATABASE   postgres   PostgreSQL, persistent storage of the platform
+#   GROUP 2 — CACHE      redis      Redis, cache, BullMQ queues and coordination
+#   GROUP 3 — FRONTEND   client     Next.js dashboard (UI only: no PostgreSQL, no Redis)
+#   GROUP 4 — BACKEND    api        Backend: tRPC/OpenAPI, auth, WebSockets, workers
 #
-#   self-hosted  docker compose up -d                                (default)
-#   cloud        NOTPLOY_FLAVOR=cloud NOTPLOY_IMAGE=ghcr.io/skygenesisenterprise/notploy-cloud docker compose up -d --build
-#   console      NOTPLOY_FLAVOR=console NOTPLOY_IMAGE=ghcr.io/skygenesisenterprise/notploy-console docker compose up -d --build
-#   pinned image NOTPLOY_IMAGE=ghcr.io/skygenesisenterprise/notploy NOTPLOY_VERSION=v0.30.6 docker compose up -d
-#   development  docker compose --profile dev up --watch notploy-dev  -> http://localhost:3000
+# There is no per-mode duplicate (`api-dev`, `client-dev`, …) and no sidecar: the
+# mode is an environment of these four services, set by the `prod` or `dev` profile.
+# Nothing here needs Traefik, Docker Swarm or the host Docker socket.
 #
-# Cloud and console are protected products: their container entrypoint requires
-# a Notploy-signed entitlement (see the identity section) and fails closed without
-# one. `make docker-up -- --<product>` sets the flavor, image and product for you.
+# ---------------------------------------------------------------------------
+# Profiles and environments
+# ---------------------------------------------------------------------------
+#   prod   docker compose --profile prod up -d --build    (default, COMPOSE_PROFILES)
+#   dev    ZENTHCLOUD_MODE=development ZENTHCLOUD_BUILD_TARGET=dev \
+#          NODE_ENV=development docker compose --profile dev up --build --watch
 #
-# The `dev` service bind-mounts `apps/notploy` and `packages` from the host and
-# restores the image's node_modules through anonymous volumes, so the dev
-# server always runs the sources on disk (and hot-reloads them) while keeping
-# the dependencies resolved from pnpm-lock.yaml.
+# `make docker-up [self|cloud|console]` and `make docker-dev [self|cloud|console]` set that whole
+# environment for you — they are the supported entry points, because a Compose file
+# cannot switch a service's build target from a profile.
 #
-# Both `notploy` and `notploy-dev` declare `depends_on: [postgres, redis, traefik]`,
-# so a single command (even a service-scoped one such as
-# `docker compose --profile dev up --watch notploy-dev`) always brings up the
-# whole support stack: PostgreSQL, Redis, Traefik and Notploy itself.
+# Each service belongs to both profiles and reads its mode from the environment:
 #
-# `notploy` (production) and `notploy-dev` (development) both publish the
-# dashboard on ${NOTPLOY_PORT:-3000}, so the app is always reachable at
-# http://localhost:3000 whatever the mode. They are mutually exclusive: only
-# one of them can own the port at a time.
+#   ZENTHCLOUD_MODE          production | development (entrypoint behaviour)
+#   ZENTHCLOUD_BUILD_TARGET  api | client (prod) or dev (hot reload)
+#   NODE_ENV                        production | development
 #
-# Both also bind-mount `templates/blueprints` read-only and point
-# NOTPLOY_TEMPLATES_DIR at it, so the template gallery keeps working when
-# https://templates.notploy.com is unreachable (the production image ships
-# without the blueprints, only the dev image carries the repo sources).
+# `ZENTHCLOUD_BUILD_TARGET` therefore has a different default per service:
+# unset means "build this service's production target", `dev` means "build the
+# development stage", which ships the sources and dependencies the dev servers need.
 #
-# Or use the Makefile wrappers: `make docker-up`, `make docker-up NOTPLOY_FLAVOR=cloud`,
-# `make docker-dev`.
+# In development the client bind-mounts `apps/zenthcloud` and `packages` over the
+# sources baked into the dev image, exactly like web/docker-compose.yml does for
+# the website: `next dev` sees an edit the moment it is saved, with no `compose
+# watch` process required and no copy delay. The image keeps its own node_modules
+# and `.next/dev` (the Next 16 development output), so host dependencies never
+# shadow the Linux ones it installed.
+# The API keeps `develop.watch` sync (`tsx watch` reloads it in place). Only a
+# lockfile change rebuilds the image.
 #
-# Architecture: Notploy talks to the *host* Docker Engine through the mounted
-# socket — it is not Docker-in-Docker. Traefik is declared natively below and
-# shares the `notploy-config` volume with the app, so Notploy writes its
-# Traefik/dynamic config where the Compose-managed Traefik can read it even when
-# Notploy itself runs in a container (NOTPLOY_CONFIG_PATH points there).
+# Both modes publish the same two ports, so they are mutually exclusive: stop one
+# before starting the other with `make docker-down`.
+#
+# ---------------------------------------------------------------------------
+# How the client talks to the API
+# ---------------------------------------------------------------------------
+# The browser calls the client origin. Next.js rewrites `/api/*` to `API_INTERNAL_URL`
+# (the `api` service on the internal network), so session cookies stay first-party and
+# the client never needs database or Redis credentials. WebSockets cannot be proxied by
+# a rewrite: they connect straight to the published API port using
+# NEXT_PUBLIC_API_URL (baked into the browser bundle at build time).
+#
+# Only these two ports are published. PostgreSQL and Redis are reachable exclusively on
+# the `zenthcloud-internal` network.
 
-name: notploy
+name: zenthcloud
+
+# Shared backend configuration: the `api` service owns the credentials and the
+# migrations, in both modes.
+x-api-environment: &api-environment
+  NODE_ENV: ${NODE_ENV:-production}
+  TZ: ${TZ:-UTC}
+  # --- PostgreSQL ----------------------------------------------------------
+  # `postgres` is the internal service name — never localhost from inside a container.
+  DATABASE_URL: postgres://${POSTGRES_USER:-zenthcloud}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required — see .env.example}@postgres:5432/${POSTGRES_DB:-zenthcloud}
+  POSTGRES_HOST: postgres
+  POSTGRES_PORT: "5432"
+  # --- Redis ---------------------------------------------------------------
+  REDIS_URL: redis://:${REDIS_PASSWORD:?REDIS_PASSWORD is required — see .env.example}@redis:6379
+  # --- Authentication ------------------------------------------------------
+  # The API refuses to boot with a missing, short or well-known secret, so a
+  # placeholder copied from .env.example stops the stack instead of shipping a
+  # forgeable session cookie.
+  BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?BETTER_AUTH_SECRET is required — see .env.example}
+  # Auth callbacks and cookies must use the origin the browser actually visits.
+  # localhost:3000 stays trusted for direct access.
+  BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://dash.zenthcloud.localhost}
+  BETTER_AUTH_TRUSTED_ORIGINS: ${BETTER_AUTH_TRUSTED_ORIGINS:-http://dash.zenthcloud.localhost,http://localhost:3000,http://127.0.0.1:3000}
+  # --- Environment (self | cloud | console) --------------------------------
+  # `self` is the self-hosted platform, `cloud` is Zenthcloud Cloud and
+  # `console` is Zenthcloud Console (the cloud-side fleet manager). All three
+  # run the exact same images and services: the environment only changes runtime
+  # behaviour (IS_CLOUD and ZENTHCLOUD_PRODUCT), never the container
+  # topology. Selected by the Makefile:
+  #   make docker-up self | make docker-up cloud | make docker-up console
+  ZENTHCLOUD_FLAVOR: ${ZENTHCLOUD_FLAVOR:-selfhosted}
+  ZENTHCLOUD_PRODUCT: ${ZENTHCLOUD_PRODUCT:-self}
+  IS_CLOUD: ${IS_CLOUD:-false}
+  # Browser-facing origin of the API, used for the WebSocket connection.
+  NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
+  # --- Optional integrations (empty values disable them) -------------------
+  OAUTH_GOOGLE_CLIENT_ID: ${OAUTH_GOOGLE_CLIENT_ID:-}
+  OAUTH_GOOGLE_CLIENT_SECRET: ${OAUTH_GOOGLE_CLIENT_SECRET:-}
+  OAUTH_GITHUB_CLIENT_ID: ${OAUTH_GITHUB_CLIENT_ID:-}
+  OAUTH_GITHUB_CLIENT_SECRET: ${OAUTH_GITHUB_CLIENT_SECRET:-}
+  OAUTH_DISCORD_CLIENT_ID: ${OAUTH_DISCORD_CLIENT_ID:-}
+  OAUTH_DISCORD_CLIENT_SECRET: ${OAUTH_DISCORD_CLIENT_SECRET:-}
 
 services:
   # -------------------------------------------------------------------------
-  # PostgreSQL 16 — the database Notploy stores its state in.
+  # GROUP 1 — DATABASE
+  #
+  # PostgreSQL 16, official image. No host port is published: only the services
+  # attached to `zenthcloud-internal` can reach it.
   # -------------------------------------------------------------------------
   postgres:
+    profiles: ["prod", "dev"]
     image: postgres:16-alpine
+    container_name: zenthcloud-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-notploy}
-      POSTGRES_DB: ${POSTGRES_DB:-notploy}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-notploy}
+      POSTGRES_USER: ${POSTGRES_USER:-zenthcloud}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required — see .env.example}
+      POSTGRES_DB: ${POSTGRES_DB:-zenthcloud}
+      # Deterministic encoding, independent from the host locale.
+      POSTGRES_INITDB_ARGS: ${POSTGRES_INITDB_ARGS:---encoding=UTF8}
     volumes:
-      - notploy-postgres-data:/var/lib/postgresql/data
+      - zenthcloud-postgres-data:/var/lib/postgresql/data
     healthcheck:
       test:
         [
           "CMD-SHELL",
-          "pg_isready -U ${POSTGRES_USER:-notploy} -d ${POSTGRES_DB:-notploy}",
+          "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    networks:
+      - zenthcloud
+
+  # -------------------------------------------------------------------------
+  # GROUP 2 — CACHE / QUEUE
+  #
+  # Redis 7, official image. Cache, BullMQ queues and coordination. Append-only
+  # persistence keeps queued jobs across a restart; the volume makes it durable.
+  # Internal only: no host port is published.
+  # -------------------------------------------------------------------------
+  redis:
+    profiles: ["prod", "dev"]
+    image: redis:7-alpine
+    container_name: zenthcloud-redis
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required — see .env.example}
+    command:
+      - sh
+      - -c
+      - exec redis-server --appendonly yes --appendfsync everysec --requirepass "$${REDIS_PASSWORD}"
+    volumes:
+      - zenthcloud-redis-data:/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          'redis-cli --no-auth-warning -a "$${REDIS_PASSWORD}" ping | grep -q PONG',
         ]
       interval: 10s
       timeout: 5s
       retries: 10
       start_period: 10s
     networks:
-      - notploy
+      - zenthcloud
 
   # -------------------------------------------------------------------------
-  # Redis 7 — queues and cache for the control plane (deployment queue,
-  # scheduled jobs, background work). Declared here (like `postgres` and
-  # `traefik`) so Compose owns its lifecycle instead of the app creating it on
-  # demand. It is internal only: no host port is published, so only services on
-  # the `notploy` network can reach it at redis://redis:6379. Persistence is
-  # enabled (append-only file) and kept in the `notploy-redis-data` volume.
+  # GROUP 3 — FRONTEND
+  #
+  # Next.js dashboard. `next start` in production, `next dev` in development. Both
+  # are the same platform image: `platform` is the production target, `dev` ships
+  # the sources and dependencies the dev server watches. The target comes from
+  # ZENTHCLOUD_BUILD_TARGET, the mode from ZENTHCLOUD_MODE.
+  #
+  # Deliberately without DATABASE_URL or REDIS_URL — even a mistakenly reached API
+  # route cannot run backend work in this container.
   # -------------------------------------------------------------------------
-  redis:
-    image: redis:7-alpine
-    container_name: notploy-redis
-    restart: unless-stopped
-    command:
-      - redis-server
-      - --appendonly
-      - "yes"
-    volumes:
-      - notploy-redis-data:/data
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 10s
-    networks:
-      - notploy
-
-  # -------------------------------------------------------------------------
-  # Traefik — the edge router for every deployed application. Declared here so
-  # Compose creates it alongside Notploy (like `postgres`), instead of the app
-  # creating its own container on demand: bind sources created from inside a
-  # container resolve on the host and would not exist there. It reads its static
-  # config and dynamic files from the shared `notploy-config` volume.
-  # -------------------------------------------------------------------------
-  traefik:
-    image: traefik:v${TRAEFIK_VERSION:-3.6.25}
-    container_name: notploy-traefik
-    restart: unless-stopped
-    command:
-      - --configFile=/etc/notploy/traefik/traefik.yml
-    ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp"
-      # Traefik dashboard/API (api.insecure is enabled in the generated config).
-      - "8080:8080"
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-      - notploy-config:/etc/notploy
-    networks:
-      - notploy
-
-  # -------------------------------------------------------------------------
-  # Notploy — the application. Flavor is selected by NOTPLOY_FLAVOR
-  # (selfhosted | cloud), which maps to a Dockerfile target.
-  # -------------------------------------------------------------------------
-  notploy:
+  client:
+    profiles: ["prod", "dev"]
     build:
       context: .
       dockerfile: Dockerfile
-      target: ${NOTPLOY_FLAVOR:-selfhosted}
-    image: ${NOTPLOY_IMAGE:-ghcr.io/skygenesisenterprise/notploy}:${NOTPLOY_VERSION:-latest}
+      target: ${ZENTHCLOUD_BUILD_TARGET:-platform}
+      args:
+        # Baked into the browser bundle: origin used for the WebSocket connection.
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
+        ZENTHCLOUD_VERSION: ${ZENTHCLOUD_VERSION:-latest}
+    # The same image as `api`: the edition (self | cloud | console) picks the tag,
+    # the role decides what the container runs.
+    image: ${ZENTHCLOUD_IMAGE:-ghcr.io/skygenesisenterprise/zenthcloud}:${ZENTHCLOUD_VERSION:-latest}
+    container_name: zenthcloud-client
     restart: unless-stopped
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-      # Same support stack in production and in development: the Compose-managed
-      # Traefik is always started, never left to be created on demand by the app.
-      traefik:
-        condition: service_started
     environment:
-      NODE_ENV: production
+      # The dashboard renders pages server-side: getServerSideProps queries the
+      # database and better-auth validates sessions, so the client needs the same
+      # backend configuration as the API. It still runs no migrations/worker.
+      <<: *api-environment
+      NODE_ENV: ${NODE_ENV:-production}
+      # Selects the frontend role in the shared entrypoint.
+      ZENTHCLOUD_ROLE: client
+      ZENTHCLOUD_MODE: ${ZENTHCLOUD_MODE:-production}
       PORT: 3000
       HOST: 0.0.0.0
-      # Internal service name — never localhost from inside the container.
-      POSTGRES_HOST: postgres
-      POSTGRES_PORT: 5432
-      DATABASE_URL: postgres://${POSTGRES_USER:-notploy}:${POSTGRES_PASSWORD:-notploy}@postgres:5432/${POSTGRES_DB:-notploy}
-      # Redis backs the control plane queues and cache (see the `redis` service).
-      REDIS_URL: ${REDIS_URL:-redis://redis:6379}
-      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-notploy-insecure-default-change-me}
-      # Cloud flavor (FLAVOR=cloud / NOTPLOY_FLAVOR=cloud) sets this to true.
-      IS_CLOUD: ${IS_CLOUD:-false}
-      # --- Instance identity (PKI) ------------------------------------------
-      # The entrypoint bootstraps the local identity into the notploy-config
-      # volume before the app starts, using the same code as install.sh.
-      # Product defaults to self-hosted, or cloud when IS_CLOUD=true above;
-      # set NOTPLOY_PRODUCT=console to override. Cloud/console additionally
-      # require a signed entitlement (NOTPLOY_ENTITLEMENT / _FILE) verified
-      # against NOTPLOY_ENTITLEMENT_PUBLIC_KEY_FILE and fail closed without it.
-      # NOTPLOY_FLAVOR is the single mode switch: selfhosted (default), cloud or
-      # console. It also selects the Dockerfile build target above.
-      NOTPLOY_FLAVOR: ${NOTPLOY_FLAVOR:-selfhosted}
-      NOTPLOY_PRODUCT: ${NOTPLOY_PRODUCT:-}
-      NOTPLOY_SKIP_IDENTITY: ${NOTPLOY_SKIP_IDENTITY:-0}
-      NOTPLOY_ENTITLEMENT: ${NOTPLOY_ENTITLEMENT:-}
-      NOTPLOY_ENTITLEMENT_FILE: ${NOTPLOY_ENTITLEMENT_FILE:-}
-      NOTPLOY_ENTITLEMENT_PUBLIC_KEY_FILE: ${NOTPLOY_ENTITLEMENT_PUBLIC_KEY_FILE:-/etc/notploy/identity/entitlement-ca.pub}
       TZ: ${TZ:-UTC}
-      # Internal DNS: serves the Notploy Internal DNS zones (e.g.
-      # gitlab.notploy.lan) to the LAN and forwards the rest upstream.
-      NOTPLOY_DNS_SERVER: ${NOTPLOY_DNS_SERVER:-true}
-      NOTPLOY_DNS_PORT: 53
-      NOTPLOY_DNS_UPSTREAM: ${NOTPLOY_DNS_UPSTREAM:-1.1.1.1,8.8.8.8}
-      # Share the Traefik config with the Compose-managed `traefik` service.
-      NOTPLOY_CONFIG_PATH: /etc/notploy
-      # Blueprints bind-mounted read-only below: they are served locally
-      # instead of https://templates.notploy.com, so templates still resolve
-      # when that domain is down (same setup as `notploy-dev`).
-      NOTPLOY_TEMPLATES_DIR: /app/templates/blueprints
+      # Server-side proxy target for `/api/*`. Internal service name, never localhost.
+      API_INTERNAL_URL: http://api:4000
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
+      NEXT_TELEMETRY_DISABLED: "1"
+      # Polling, not inotify: file events raised on the host do not reach the
+      # container's watcher through the bind mount, so `next dev` kept serving its
+      # first compilation after every edit. Polling is inert in production.
+      CHOKIDAR_USEPOLLING: "true"
+      WATCHPACK_POLLING: "true"
     ports:
       # Host port is configurable; the container always listens on 3000.
-      - "${NOTPLOY_PORT:-3000}:3000"
-      # DNS for LAN clients. Point your router/DHCP DNS at this host. The host
-      # side defaults to 53, so it must be free: systemd-resolved, dnsmasq or
-      # Pi-hole hold it on most distros and the container then fails with
-      # "listen tcp4 0.0.0.0:53: bind: address already in use". Shift the host
-      # port with NOTPLOY_DNS_HOST_PORT in .env (the container always stays 53).
-      - "${NOTPLOY_DNS_HOST_PORT:-53}:53/udp"
-      - "${NOTPLOY_DNS_HOST_PORT:-53}:53/tcp"
+      - "${ZENTHCLOUD_PORT:-3000}:3000"
+      # Also served on port 80 so the dashboard is reachable at
+      # http://dash.zenthcloud.localhost: browsers resolve every *.localhost
+      # name to loopback (RFC 6761), so no /etc/hosts entry is needed.
+      - "${ZENTHCLOUD_DASH_PORT:-80}:3000"
+    depends_on:
+      api:
+        # The client is an independent Next.js process: in development it must
+        # not wait for the API healthcheck, which stays pending while Next
+        # compiles its first route. It proxies /api/* once the API is up.
+        condition: service_started
+    healthcheck:
+      # Role-aware probe baked into the image (entrypoint.sh healthcheck): the
+      # client checks `/`, the API checks `/api/health`.
+      test: ["CMD", "/usr/local/bin/entrypoint.sh", "healthcheck"]
+      interval: 30s
+      # Development roles compile Next.js routes on first request, which can
+      # exceed 10s on a cold container and kept the client from ever starting.
+      timeout: 30s
+      retries: 10
+      start_period: 180s
     volumes:
-      # Host Docker Engine access (required: Notploy deploys and manages
-      # containers). Socket access, not Docker-in-Docker.
-      - /var/run/docker.sock:/var/run/docker.sock
-      # Persistent Notploy state: Traefik config, applications, compose files,
-      # SSH keys, certificates, logs.
-      - notploy-config:/etc/notploy
-      # Docker registry/credential state used by the deployment pipeline.
-      - notploy-docker:/root/.docker
-      # Templates gallery blueprints from the checkout, read-only: the app
-      # reads them through NOTPLOY_TEMPLATES_DIR (above) so template browsing
-      # and deployment fall back to local files when
-      # https://templates.notploy.com is unavailable.
-      - ./templates:/app/templates:ro
+      # Development hot reload — the same mechanism as web/docker-compose.yml: the
+      # sources are bind-mounted from the host, so `next dev` sees a saved edit
+      # immediately. `develop.watch` + `sync` copied files on its own schedule and
+      # only while `--watch` was running, which is why the preview lagged or stayed
+      # stale. A bind mount needs no extra process: a plain `up` is enough.
+      #
+      # These paths only exist in the `dev` build target; the production target
+      # runs from `/app` and never reads `/usr/src/app`, so the mounts are inert
+      # there.
+      - ./apps/zenthcloud:/usr/src/app/apps/zenthcloud
+      - ./packages:/usr/src/app/packages
+      # Dependencies and dev build state stay owned by the image: the host
+      # node_modules holds native modules built for another platform. Anonymous
+      # volumes are initialised from the image, so pnpm's symlinks keep
+      # resolving in it.
+      - /usr/src/app/apps/zenthcloud/node_modules
+      # Next 16 separates the outputs: `next dev` writes to `.next/dev` while
+      # `next build` keeps `.next`. Mount exactly the development subtree, so the
+      # dev server owns its compilation cache and never picks up a stale host
+      # `.next` (or another platform's production build) through the bind mount.
+      - /usr/src/app/apps/zenthcloud/.next/dev
+    develop:
+      # Code changes are live through the bind mount above; only a lockfile change
+      # needs a rebuild of the dev image.
+      watch:
+        - action: rebuild
+          path: pnpm-lock.yaml
     networks:
-      - notploy
+      - zenthcloud
 
   # -------------------------------------------------------------------------
-  # Notploy in development mode (hot reload). Opt-in via the `dev` profile and
-  # run explicitly so it never races the production service for the port:
-  #   docker compose --profile dev up --watch notploy-dev
+  # GROUP 4 — BACKEND
   #
-  # It publishes the very same URL as `notploy` (http://localhost:3000) so the
-  # dashboard behaves identically in dev and in production.
+  # Node server: tRPC and OpenAPI routes, better-auth, WebSockets, BullMQ workers
+  # and cron jobs. It owns both dependency connections and closes them on SIGTERM.
+  # Same image as `client` (`ZENTHCLOUD_IMAGE`), role `api`: `node
+  # dist/server.mjs` in production, `tsx watch server/server.ts` in development
+  # (reloads in place on source changes, `packages/server` included), chosen by
+  # ZENTHCLOUD_BUILD_TARGET.
+  #
+  # It is the only service with PostgreSQL and Redis credentials, and the only one
+  # that applies migrations: once at startup (ZENTHCLOUD_RUN_MIGRATIONS=1,
+  # the default) so a deployment never starts against a stale schema. Scaling the
+  # API horizontally means setting that to 0 and running `make migrate` once.
   # -------------------------------------------------------------------------
-  notploy-dev:
-    profiles:
-      - dev
+  api:
+    profiles: ["prod", "dev"]
     build:
       context: .
       dockerfile: Dockerfile
-      target: dev
-    image: notploy-dev:local
-    working_dir: /usr/src/app
-    # entrypoint.sh waits for PostgreSQL, applies migrations and starts the dev
-    # server (Next client + tRPC API).
+      target: ${ZENTHCLOUD_BUILD_TARGET:-platform}
+      args:
+        ZENTHCLOUD_VERSION: ${ZENTHCLOUD_VERSION:-latest}
+        ZENTHCLOUD_FLAVOR: ${ZENTHCLOUD_FLAVOR:-selfhosted}
+        ZENTHCLOUD_PRODUCT: ${ZENTHCLOUD_PRODUCT:-self}
+    image: ${ZENTHCLOUD_IMAGE:-ghcr.io/skygenesisenterprise/zenthcloud}:${ZENTHCLOUD_VERSION:-latest}
+    container_name: zenthcloud-api
+    restart: unless-stopped
     environment:
-      NODE_ENV: development
-      NOTPLOY_MODE: development
-      PORT: 3000
+      <<: *api-environment
+      # Selects the backend role in the shared entrypoint.
+      ZENTHCLOUD_ROLE: api
+      ZENTHCLOUD_MODE: ${ZENTHCLOUD_MODE:-production}
+      # Single API instance: it owns the migrations of this deployment.
+      ZENTHCLOUD_RUN_MIGRATIONS: ${ZENTHCLOUD_RUN_MIGRATIONS:-1}
+      PORT: 4000
       HOST: 0.0.0.0
-      POSTGRES_HOST: postgres
-      POSTGRES_PORT: 5432
-      DATABASE_URL: postgres://${POSTGRES_USER:-notploy}:${POSTGRES_PASSWORD:-notploy}@postgres:5432/${POSTGRES_DB:-notploy}
-      # Redis backs the control plane queues and cache (see the `redis` service).
-      REDIS_URL: ${REDIS_URL:-redis://redis:6379}
-      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-notploy-insecure-default-change-me}
-      # Explicit base URL so better-auth does not warn (and derive origins
-      # from the request) in the dev stack, which always runs on localhost.
-      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:3000}
-      # Keep the dev logs free of Next.js' telemetry opt-out reminder.
       NEXT_TELEMETRY_DISABLED: "1"
-      # Same flavor switch as production, so `NOTPLOY_FLAVOR=cloud make docker-dev`
-      # exercises the cloud code paths.
-      IS_CLOUD: ${IS_CLOUD:-false}
-      # --- Instance identity (PKI) ------------------------------------------
-      # The entrypoint bootstraps the local identity into the notploy-config
-      # volume before the app starts, using the same code as install.sh.
-      # Product defaults to self-hosted, or cloud when IS_CLOUD=true above;
-      # set NOTPLOY_PRODUCT=console to override. Cloud/console additionally
-      # require a signed entitlement (NOTPLOY_ENTITLEMENT / _FILE) verified
-      # against NOTPLOY_ENTITLEMENT_PUBLIC_KEY_FILE and fail closed without it.
-      # NOTPLOY_FLAVOR is the single mode switch: selfhosted (default), cloud or
-      # console. It also selects the Dockerfile build target above.
-      NOTPLOY_FLAVOR: ${NOTPLOY_FLAVOR:-selfhosted}
-      NOTPLOY_PRODUCT: ${NOTPLOY_PRODUCT:-}
-      NOTPLOY_SKIP_IDENTITY: ${NOTPLOY_SKIP_IDENTITY:-0}
-      NOTPLOY_ENTITLEMENT: ${NOTPLOY_ENTITLEMENT:-}
-      NOTPLOY_ENTITLEMENT_FILE: ${NOTPLOY_ENTITLEMENT_FILE:-}
-      NOTPLOY_ENTITLEMENT_PUBLIC_KEY_FILE: ${NOTPLOY_ENTITLEMENT_PUBLIC_KEY_FILE:-/etc/notploy/identity/entitlement-ca.pub}
-      # Development-only: lets this dev stack boot a protected product (cloud or
-      # console) without a Notploy-signed entitlement. Ignored when
-      # NODE_ENV=production, so it can never unlock the production service above.
-      # Set NOTPLOY_ALLOW_UNLICENSED_DEV=0 to exercise the real entitlement gate.
-      NOTPLOY_ALLOW_UNLICENSED_DEV: ${NOTPLOY_ALLOW_UNLICENSED_DEV:-1}
-      TZ: ${TZ:-UTC}
-      # Serve templates from the bind-mounted blueprints directory instead of
-      # https://templates.notploy.com, so dev never depends on that domain.
-      NOTPLOY_TEMPLATES_DIR: /usr/src/app/templates/blueprints
-      # Inotify works through bind mounts on Linux. On Docker Desktop
-      # (macOS/Windows) set DEV_POLLING=true to use polling instead.
       CHOKIDAR_USEPOLLING: ${DEV_POLLING:-false}
       WATCHPACK_POLLING: ${DEV_POLLING:-false}
-      # Internal DNS server (see the production service above).
-      NOTPLOY_DNS_SERVER: ${NOTPLOY_DNS_SERVER:-true}
-      NOTPLOY_DNS_PORT: 53
-      NOTPLOY_DNS_UPSTREAM: ${NOTPLOY_DNS_UPSTREAM:-1.1.1.1,8.8.8.8}
-      # Share the Traefik config with the Compose-managed `traefik` service.
-      NOTPLOY_CONFIG_PATH: /etc/notploy
     ports:
-      # Same host port as production: the app is always on
-      # http://localhost:${NOTPLOY_PORT:-3000}.
-      - "${NOTPLOY_PORT:-3000}:3000"
-      # DNS for LAN clients, but on 5300 in development instead of 53: port 53
-      # is taken on most developer machines (systemd-resolved, dnsmasq/libvirt,
-      # Pi-hole) and publishing it aborts the whole dev stack with "Error
-      # starting userland proxy: listen tcp4 0.0.0.0:53: bind: address already
-      # in use" before a single container starts. Test the dev DNS server with
-      # `dig @127.0.0.1 -p 5300`; production keeps 53 (see the service above).
-      - "${NOTPLOY_DNS_DEV_HOST_PORT:-5300}:53/udp"
-      - "${NOTPLOY_DNS_DEV_HOST_PORT:-5300}:53/tcp"
+      # Published so the browser can open the WebSocket connection (and for API clients).
+      - "${ZENTHCLOUD_API_PORT:-4000}:4000"
     depends_on:
       postgres:
         condition: service_healthy
       redis:
         condition: service_healthy
-      traefik:
-        condition: service_started
-    volumes:
-      # The sources are bind-mounted from the host so that editing a file
-      # hot-reloads the dev server. `develop.watch` is deliberately not used for
-      # the sources: its `action: sync` is a no-op on several Compose releases
-      # (it silently leaves the image's baked sources in place).
-      - ./apps/notploy:/usr/src/app/apps/notploy
-      - ./packages:/usr/src/app/packages
-      - ./templates:/usr/src/app/templates
-      # Those bind mounts shadow the node_modules installed in the dev image.
-      # Anonymous volumes restore them from the image every time the container
-      # is created — unlike named volumes, they are never stale after a
-      # `docker compose build`. `make docker-dev` passes --build so the image
-      # always matches pnpm-lock.yaml.
-      - /usr/src/app/node_modules
-      - /usr/src/app/apps/notploy/node_modules
-      # Next's build output stays inside the container: the dev server runs as
-      # root, so a bind-mounted .next would leave root-owned files in the
-      # repository and break `make clean`.
-      - /usr/src/app/apps/notploy/.next
-      - /usr/src/app/packages/cli/node_modules
-      - /usr/src/app/packages/github/node_modules
-      - /usr/src/app/packages/mcp/node_modules
-      - /usr/src/app/packages/sdk/node_modules
-      - /usr/src/app/packages/server/node_modules
-      - /var/run/docker.sock:/var/run/docker.sock
-      - notploy-config:/etc/notploy
-      - notploy-docker:/root/.docker
+    healthcheck:
+      # Role-aware probe baked into the image (entrypoint.sh healthcheck).
+      test: ["CMD", "/usr/local/bin/entrypoint.sh", "healthcheck"]
+      interval: 30s
+      # Development roles compile Next.js routes on first request, which can
+      # exceed 10s on a cold container and kept the client from ever starting.
+      timeout: 30s
+      retries: 10
+      start_period: 180s
     develop:
-      # Rebuilding on a lockfile change refreshes the node_modules anonymous
-      # volumes above as soon as a dependency is added or updated.
+      # Development only (see the client service above). The API runs under
+      # `tsx watch` in development (`pnpm dev:api`), so synchronised changes are
+      # reloaded in place — including `packages/server`, which is imported from
+      # source. Only a lockfile change requires a rebuild. Host artifacts are
+      # excluded here for the same reason as the client: the container owns its
+      # node_modules and its build output.
       watch:
+        - action: sync
+          path: ./apps/zenthcloud
+          target: /usr/src/app/apps/zenthcloud
+          ignore:
+            - .next/
+            - node_modules/
+            - dist/
+            - .turbo/
+            - electron/release/
+            - electron/out/
+        - action: sync
+          path: ./packages
+          target: /usr/src/app/packages
+          ignore:
+            - "**/node_modules/"
+            - "**/.next/"
+            - "**/.turbo/"
+            - "**/coverage/"
         - action: rebuild
           path: pnpm-lock.yaml
     networks:
-      notploy:
-        # The control-plane Traefik router targets `notploy:3000` (the production
-        # service name). In dev that service is `notploy-dev`, so alias it as
-        # `notploy` too and the same generated config routes in both modes.
-        aliases:
-          - notploy
-
-  # -------------------------------------------------------------------------
-  # Notploy Status — the standalone status page (Notploy Cloud, API, MCP
-  # Server, GitHub App, Website, Docs). Opt-in via the `status` profile so it
-  # never starts with the control plane, and independent from it: no
-  # PostgreSQL, no Redis, no Traefik, no Docker socket. The engine keeps its
-  # state in a SQLite file inside the `status-data` volume.
-  #
-  #   docker compose --profile status up -d status   -> http://localhost:4100
-  #   make docker-up status / make docker-dev status
-  # -------------------------------------------------------------------------
-  status:
-    profiles:
-      - status
-    build:
-      context: .
-      dockerfile: Dockerfile
-      target: status
-    image: ${STATUS_IMAGE:-ghcr.io/skygenesisenterprise/notploy-status}:${NOTPLOY_VERSION:-latest}
-    restart: unless-stopped
-    environment:
-      NODE_ENV: production
-      # Selects the status application in the shared entrypoint.
-      NOTPLOY_APP: status
-      PORT: 4100
-      HOSTNAME: 0.0.0.0
-      # SQLite database, snapshot and backups all live in the mounted volume.
-      STATUS_DATA_DIR: /data
-      # Canonical public origin, used for absolute links and the RSS feed.
-      STATUS_PUBLIC_URL: ${STATUS_PUBLIC_URL:-http://localhost:4100}
-      # Slug rendered at `/`; empty falls back to the first status page.
-      STATUS_DEFAULT_PAGE: ${STATUS_DEFAULT_PAGE:-}
-      STATUS_LOG_LEVEL: ${STATUS_LOG_LEVEL:-info}
-      # Empty disables webhook signing (the channel is then reported as
-      # disabled instead of pretending deliveries succeeded).
-      STATUS_SECRET_KEY: ${STATUS_SECRET_KEY:-}
-      TZ: ${TZ:-UTC}
-    ports:
-      - "${STATUS_PORT:-4100}:4100"
-    volumes:
-      - status-data:/data
-
-  # -------------------------------------------------------------------------
-  # Notploy Status in development mode (hot reload). Opt-in via the `status`
-  # and `dev` profiles, and run explicitly so it never races the production
-  # service for the port:
-  #   docker compose --profile status --profile dev up --watch status-dev
-  # -------------------------------------------------------------------------
-  status-dev:
-    profiles:
-      - status
-      - dev
-    build:
-      context: .
-      dockerfile: Dockerfile
-      target: status-dev
-    image: notploy-status-dev:local
-    working_dir: /usr/src/app
-    environment:
-      NODE_ENV: development
-      NOTPLOY_APP: status
-      PORT: 4100
-      STATUS_DATA_DIR: /data
-      STATUS_PUBLIC_URL: ${STATUS_PUBLIC_URL:-http://localhost:4100}
-      STATUS_DEFAULT_PAGE: ${STATUS_DEFAULT_PAGE:-}
-      STATUS_LOG_LEVEL: ${STATUS_LOG_LEVEL:-debug}
-      NEXT_TELEMETRY_DISABLED: "1"
-      # Inotify works through bind mounts on Linux. On Docker Desktop
-      # (macOS/Windows) set DEV_POLLING=true to use polling instead.
-      CHOKIDAR_USEPOLLING: ${DEV_POLLING:-false}
-      WATCHPACK_POLLING: ${DEV_POLLING:-false}
-      TZ: ${TZ:-UTC}
-    ports:
-      - "${STATUS_PORT:-4100}:4100"
-    volumes:
-      # The sources are bind-mounted from the host so that editing a file
-      # hot-reloads the dev server.
-      - ./apps/status:/usr/src/app/apps/status
-      - ./packages/status:/usr/src/app/packages/status
-      # Those bind mounts shadow the node_modules installed in the image;
-      # anonymous volumes restore them from the image every time the container
-      # is created. `make docker-dev status` passes --build so the image always
-      # matches pnpm-lock.yaml.
-      - /usr/src/app/node_modules
-      - /usr/src/app/apps/status/node_modules
-      - /usr/src/app/packages/status/node_modules
-      # Keep Next's output inside the container: the dev server runs as root,
-      # so a bind-mounted .next would leave root-owned files in the repository.
-      - /usr/src/app/apps/status/.next
-      - status-dev-data:/data
-    develop:
-      watch:
-        - action: rebuild
-          path: pnpm-lock.yaml
-
-# Shared deployment network. It is a long-lived, host-wide resource that
-# outlives this stack: deployed applications attach to it as
-# `external: notploy-network`, and Notploy creates it when missing (install.sh
-# and the server setup run `docker network create --driver overlay --attachable
-# notploy-network`). It is therefore declared `external` here so Compose never
-# tries to delete it — otherwise `docker compose down` fails with
-# "Network notploy-network Resource is still in use" as soon as a deployed app
-# is still attached. The Makefile's docker-up/docker-dev create it first when it
-# is absent. Its real name must stay `notploy-network`: the installer, the
-# Traefik config and the domain labels Notploy generates all hardcode it.
-networks:
-  notploy:
-    name: notploy-network
-    external: true
+      - zenthcloud
 
 volumes:
-  notploy-postgres-data:
-    name: notploy-postgres-data
-  notploy-redis-data:
-    name: notploy-redis-data
-  notploy-config:
-    name: notploy-config
-  notploy-docker:
-    name: notploy-docker
-  # Status engine state: SQLite database, last-known-public snapshot and
-  # backups. One volume, one file — the whole product is stateless otherwise.
-  status-data:
-    name: notploy-status-data
-  status-dev-data:
-    name: notploy-status-dev-data
+  # Application data. Deleting these volumes destroys the database and the queued
+  # jobs; `docker compose down` alone preserves them.
+  zenthcloud-postgres-data:
+    name: zenthcloud-postgres-data
+  zenthcloud-redis-data:
+    name: zenthcloud-redis-data
+
+networks:
+  # Single internal bridge network. PostgreSQL and Redis are reachable only through
+  # it; it is not `internal: true` because the API needs outbound access (git
+  # providers, OAuth, AI providers, notifications).
+  zenthcloud:
+    name: zenthcloud-internal
+    driver: bridge

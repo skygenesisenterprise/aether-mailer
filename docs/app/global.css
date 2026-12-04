@@ -1,0 +1,290 @@
+/*
+ * zenthcloud documentation styles.
+ *
+ * Aligned with the official zenthcloud design tokens — the same palette, radii,
+ * tracking, shadows and motion used by the product (`apps/zenthcloud/styles/globals.css`)
+ * and the website (`web/apps/website/styles/tailwind.css`).
+ *
+ * The product ships a light theme by default and an opt-in `.dark` theme, so both
+ * are declared here. Fumadocs' own component tokens (`--color-fd-*`, registered by
+ * the imported theme) are remapped onto these tokens so the documentation UI uses
+ * zenthcloud colours instead of the default theme.
+ */
+
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/solar.css';
+@import 'fumadocs-ui/css/preset.css';
+@import 'fumadocs-openapi/css/preset.css';
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ---------------------------------------------------------------------------
+ * Tailwind theme mapping
+ * ------------------------------------------------------------------------- */
+
+@theme inline {
+	/* Radii — derived from --radius like the product. */
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+	--radius-2xl: calc(var(--radius) + 8px);
+
+	/* Colours — exposed as `bg-*`, `text-*`, `border-*`, … */
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-overlay: var(--overlay);
+	--color-chart-1: var(--chart-1);
+	--color-chart-2: var(--chart-2);
+	--color-chart-3: var(--chart-3);
+	--color-chart-4: var(--chart-4);
+	--color-chart-5: var(--chart-5);
+	--color-sidebar: var(--sidebar);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar-primary: var(--sidebar-primary);
+	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-ring: var(--sidebar-ring);
+
+	/* Letter-spacing scale, anchored on --tracking-normal (0.01em). */
+	--tracking-tighter: calc(var(--tracking-normal) - 0.05em);
+	--tracking-tight: calc(var(--tracking-normal) - 0.025em);
+	--tracking-wide: calc(var(--tracking-normal) + 0.025em);
+	--tracking-wider: calc(var(--tracking-normal) + 0.05em);
+	--tracking-widest: calc(var(--tracking-normal) + 0.1em);
+}
+
+@theme {
+	/* Elevation — light theme. Overridden in `.dark` below. */
+	--shadow-2xs: 0px 4px 10px 0px hsl(0 0% 0% / 0.05);
+	--shadow-xs: 0px 4px 10px 0px hsl(0 0% 0% / 0.05);
+	--shadow-sm: 0px 4px 10px 0px hsl(0 0% 0% / 0.10), 0px 1px 2px -1px hsl(0 0% 0% / 0.10);
+	--shadow: 0px 4px 10px 0px hsl(0 0% 0% / 0.10), 0px 1px 2px -1px hsl(0 0% 0% / 0.10);
+	--shadow-md: 0px 4px 10px 0px hsl(0 0% 0% / 0.10), 0px 2px 4px -1px hsl(0 0% 0% / 0.10);
+	--shadow-lg: 0px 4px 10px 0px hsl(0 0% 0% / 0.10), 0px 4px 6px -1px hsl(0 0% 0% / 0.10);
+	--shadow-xl: 0px 4px 10px 0px hsl(0 0% 0% / 0.10), 0px 8px 10px -1px hsl(0 0% 0% / 0.10);
+	--shadow-2xl: 0px 4px 10px 0px hsl(0 0% 0% / 0.25);
+}
+
+/* ---------------------------------------------------------------------------
+ * Design tokens
+ * ------------------------------------------------------------------------- */
+
+:root {
+	/* zenthcloud light theme (apps/zenthcloud/styles/globals.css — `:root`). */
+	--terminal-paste: rgba(0, 0, 0, 0.2);
+
+	--background: oklch(0.9195 0.0169 88.003);
+	--foreground: oklch(0.235 0 0);
+	--card: oklch(0.953 0.0156 86.4257);
+	--card-foreground: oklch(0.235 0 0);
+	--popover: oklch(0.953 0.0156 86.4257);
+	--popover-foreground: oklch(0.235 0 0);
+	--primary: oklch(0.3012 0 0);
+	--primary-foreground: oklch(0.9169 0.0175 99.616);
+	--secondary: oklch(0.8647 0.0201 87.5232);
+	--secondary-foreground: oklch(0.3012 0 0);
+	--muted: oklch(0.834 0.0232 87.163);
+	--muted-foreground: oklch(0.4688 0.0136 84.5932);
+	--accent: oklch(0.9169 0.0175 99.616);
+	--accent-foreground: oklch(0.3012 0 0);
+	--destructive: oklch(0.5771 0.2152 27.325);
+	--destructive-foreground: oklch(1 0 0);
+	--border: oklch(0.8434 0.0231 87.1621);
+	--input: oklch(0.8434 0.0231 87.1621);
+	--ring: oklch(0.3012 0 0);
+	--chart-1: oklch(0.6863 0.1743 34.2614);
+	--chart-2: oklch(0.235 0 0);
+	--chart-3: oklch(0.4688 0.0136 84.5932);
+	--chart-4: oklch(0.7057 0.025 82.0932);
+	--chart-5: oklch(0.834 0.0232 87.163);
+	--sidebar: oklch(0.8985 0.0199 87.5195);
+	--sidebar-foreground: oklch(0.235 0 0);
+	--sidebar-primary: oklch(0.3012 0 0);
+	--sidebar-primary-foreground: oklch(0.9169 0.0175 99.616);
+	--sidebar-accent: oklch(0.9169 0.0175 99.616);
+	--sidebar-accent-foreground: oklch(0.3012 0 0);
+	--sidebar-border: oklch(0.8434 0.0231 87.1621);
+	--sidebar-ring: oklch(0.3012 0 0);
+
+	--radius: 0.5rem;
+	--tracking-normal: 0.01em;
+	--overlay: rgba(0, 0, 0, 0.2);
+
+	/* Motion tokens (apps/zenthcloud/styles/globals.css). */
+	--duration-quick: 150ms;
+	--duration-fast: 250ms;
+	--duration-medium: 350ms;
+	--duration-slow: 400ms;
+	--ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark {
+	/* zenthcloud dark theme (apps/zenthcloud/styles/globals.css — `.dark`). */
+	--terminal-paste: rgba(255, 255, 255, 0.2);
+
+	--background: oklch(0.1913 0 0);
+	--foreground: oklch(0.9173 0.0133 82.4015);
+	--card: oklch(0.2264 0 0);
+	--card-foreground: oklch(0.9173 0.0133 82.4015);
+	--popover: oklch(0.2264 0 0);
+	--popover-foreground: oklch(0.9173 0.0133 82.4015);
+	--primary: oklch(0.852 0.0205 100.6306);
+	--primary-foreground: oklch(0.3329 0 0);
+	--secondary: oklch(0.252 0 0);
+	--secondary-foreground: oklch(0.852 0.0205 100.6306);
+	--muted: oklch(0.285 0 0);
+	--muted-foreground: oklch(0.6348 0.0113 81.7875);
+	--accent: oklch(0.3329 0 0);
+	--accent-foreground: oklch(0.852 0.0205 100.6306);
+	--destructive: oklch(0.6368 0.2078 25.3313);
+	--destructive-foreground: oklch(1 0 0);
+	--border: oklch(0.2931 0 0);
+	--input: oklch(0.2931 0 0);
+	--ring: oklch(0.852 0.0205 100.6306);
+	--chart-1: oklch(0.6863 0.1743 34.2614);
+	--chart-2: oklch(0.859 0.0209 74.6369);
+	--chart-3: oklch(0.6348 0.0113 81.7875);
+	--chart-4: oklch(0.4681 0.0069 84.5829);
+	--chart-5: oklch(0.3523 0 0);
+	--sidebar: oklch(0.173 0 0);
+	--sidebar-foreground: oklch(0.9173 0.0133 82.4015);
+	--sidebar-primary: oklch(0.852 0.0205 100.6306);
+	--sidebar-primary-foreground: oklch(0.3329 0 0);
+	--sidebar-accent: oklch(0.3329 0 0);
+	--sidebar-accent-foreground: oklch(0.852 0.0205 100.6306);
+	--sidebar-border: oklch(0.2931 0 0);
+	--sidebar-ring: oklch(0.852 0.0205 100.6306);
+
+	--overlay: rgba(0, 0, 0, 0.5);
+
+	/* Elevation — dark theme. */
+	--shadow-2xs: 0px 6px 15px 0px hsl(0 0% 0% / 0.15);
+	--shadow-xs: 0px 6px 15px 0px hsl(0 0% 0% / 0.15);
+	--shadow-sm: 0px 6px 15px 0px hsl(0 0% 0% / 0.30), 0px 1px 2px -1px hsl(0 0% 0% / 0.30);
+	--shadow: 0px 6px 15px 0px hsl(0 0% 0% / 0.30), 0px 1px 2px -1px hsl(0 0% 0% / 0.30);
+	--shadow-md: 0px 6px 15px 0px hsl(0 0% 0% / 0.30), 0px 2px 4px -1px hsl(0 0% 0% / 0.30);
+	--shadow-lg: 0px 6px 15px 0px hsl(0 0% 0% / 0.30), 0px 4px 6px -1px hsl(0 0% 0% / 0.30);
+	--shadow-xl: 0px 6px 15px 0px hsl(0 0% 0% / 0.30), 0px 8px 10px -1px hsl(0 0% 0% / 0.30);
+	--shadow-2xl: 0px 6px 15px 0px hsl(0 0% 0% / 0.75);
+}
+
+/*
+ * Remap Fumadocs component tokens onto the zenthcloud tokens. A higher-specificity
+ * selector (`html:root` / `html.dark`) guarantees these win over the tokens
+ * registered by the imported Fumadocs theme, in every colour scheme.
+ */
+html:root,
+html.dark {
+	--color-fd-background: var(--background);
+	--color-fd-foreground: var(--foreground);
+	--color-fd-muted: var(--muted);
+	--color-fd-muted-foreground: var(--muted-foreground);
+	--color-fd-popover: var(--popover);
+	--color-fd-popover-foreground: var(--popover-foreground);
+	--color-fd-card: var(--card);
+	--color-fd-card-foreground: var(--card-foreground);
+	--color-fd-border: var(--border);
+	--color-fd-primary: var(--primary);
+	--color-fd-primary-foreground: var(--primary-foreground);
+	--color-fd-secondary: var(--secondary);
+	--color-fd-secondary-foreground: var(--secondary-foreground);
+	--color-fd-accent: var(--accent);
+	--color-fd-accent-foreground: var(--accent-foreground);
+	--color-fd-ring: var(--ring);
+	--color-fd-overlay: var(--overlay);
+	--color-fd-article: var(--card);
+}
+
+/* ---------------------------------------------------------------------------
+ * Base styles
+ * ------------------------------------------------------------------------- */
+
+@layer base {
+	html {
+		scrollbar-gutter: stable;
+		-webkit-text-size-adjust: 100%;
+	}
+
+	* {
+		@apply border-border outline-ring/50;
+	}
+
+	body {
+		@apply bg-background text-foreground antialiased;
+		letter-spacing: var(--tracking-normal);
+		text-rendering: optimizeLegibility;
+	}
+
+	::selection {
+		background-color: color-mix(in oklab, var(--primary) 30%, transparent);
+	}
+
+	:focus-visible {
+		@apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		@apply tracking-tight text-foreground;
+		text-wrap: balance;
+	}
+
+	/* Cursor pointer on buttons */
+	button:not([disabled]),
+	[role="button"]:not([disabled]) {
+		cursor: pointer;
+	}
+
+	/* Custom scrollbar styling */
+	::-webkit-scrollbar {
+		width: 0.3125rem;
+	}
+
+	::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	::-webkit-scrollbar-thumb {
+		background: var(--border);
+		border-radius: 0.3125rem;
+	}
+
+	* {
+		scrollbar-width: thin;
+		scrollbar-color: var(--border) transparent;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.001ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.001ms !important;
+		scroll-behavior: auto !important;
+	}
+}

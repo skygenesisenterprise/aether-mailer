@@ -1,8 +1,17 @@
-# Notploy — developer & operator interface.
+# Zenthcloud — developer & operator interface.
 #
 # A thin layer over the tools that already exist in the repository (pnpm,
 # docker, docker compose). No build or deployment logic is duplicated here:
 # every target just calls the corresponding tool or package script.
+#
+# Two families of products, addressed the same way — by name, on the command line:
+#
+#   editions  self | cloud | console   the platform stack (postgres, redis, client, api)
+#
+# So `make docker-up self` starts the self-hosted platform, `make docker-up main`
+# starts the Discord bot, and `make docker-dev player` runs the same product with
+# its development mode. The selected product is remembered in `.make-product`, so
+# `make docker-down` stops exactly what was started last.
 #
 #   make help
 
@@ -10,53 +19,79 @@ SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
 # --- Selectable configuration ---------------------------------------------
-# NOTPLOY_VERSION overrides the image tag, NOTPLOY_REGISTRY the registry.
-# NOTPLOY_PORT is left unset on purpose so docker-compose.yml keeps resolving
-# it from .env (or from the 3000 default); pass NOTPLOY_PORT=8080 to override.
+# ZENTHCLOUD_VERSION is the image tag that is *consumed* (what Compose runs):
+# `latest` by default, `v1.3.0` to pin a published release.
+# ZENTHCLOUD_REGISTRY is the registry images are pulled from/pushed to.
+# ZENTHCLOUD_PORT and ZENTHCLOUD_API_PORT are left unset on purpose so
+# docker-compose.yml keeps resolving them from .env (or from their defaults); pass
+# ZENTHCLOUD_PORT=8080 to override.
 #
-# The product (self | cloud | console) is deliberately NOT one of them: it can
-# only be chosen with a make goal, never by editing this file or .env — see
-# "Inline product flag" below. NOTPLOY_FLAVOR / NOTPLOY_PRODUCT / IS_CLOUD are
-# derived from it and must not be set by hand.
-NOTPLOY_VERSION ?= latest
-NOTPLOY_REGISTRY ?= ghcr.io/skygenesisenterprise
-# Image of the standalone status page (see the "status" product below).
-STATUS_IMAGE ?= $(NOTPLOY_REGISTRY)/notploy-status
-# Protected products (cloud/console) need a signed entitlement.
-NOTPLOY_ENTITLEMENT ?=
-NOTPLOY_ENTITLEMENT_FILE ?=
-NOTPLOY_ENTITLEMENT_PUBLIC_KEY_FILE ?=
+# The product (self | cloud | console | a bot) is deliberately NOT one of them: it
+# can only be chosen with a make goal, never by editing this file or .env — see
+# "Inline product flag" below. The flavor variables it implies are derived below
+# and must not be set by hand.
+ZENTHCLOUD_VERSION ?= latest
+ZENTHCLOUD_REGISTRY ?= ghcr.io/skygenesisenterprise
+# Image of the standalone status page (separate product, not part of the stack).
+STATUS_IMAGE ?= $(ZENTHCLOUD_REGISTRY)/zenthcloud-status
 
-# --- Inline product flag ---------------------------------------------------
+PNPM ?= pnpm
+COMPOSE ?= docker compose
+DOCKER ?= docker
+
+# Version the *local* build is tagged with: `v<major>.<minor>.<patch>`, the same
+# shape docker-publish.yml publishes. Override to reproduce a specific release.
+APP_VERSION := $(shell node -p "require('./apps/zenthcloud/package.json').version" 2>/dev/null || echo 0.0.0)
+IMAGE_VERSION ?= v$(APP_VERSION)
+GIT_SHA := $(shell git rev-parse --short HEAD 2>/dev/null || echo dev)
+
+# --- Products ---------------------------------------------------------------
+PLATFORM_EDITIONS := self cloud console
+BOTS := main protect logger automation player guild-center
+PRODUCTS := $(PLATFORM_EDITIONS) $(BOTS)
+
+# Bot directory and GHCR image, exactly as docker-publish.yml publishes them.
+# `guild-center` lives in bot/guild today (the workflow resolves the same fallback).
+BOT_DIR_main := bot/main
+BOT_DIR_protect := bot/protect
+BOT_DIR_logger := bot/logger
+BOT_DIR_automation := bot/automation
+BOT_DIR_player := bot/player
+BOT_DIR_guild-center := bot/guild
+
+BOT_IMAGE_main := astron
+BOT_IMAGE_protect := astron-protect
+BOT_IMAGE_logger := astron-logger
+BOT_IMAGE_automation := astron-automation
+BOT_IMAGE_player := astron-player
+BOT_IMAGE_guild-center := guild-center
+
+# --- Inline product flag ----------------------------------------------------
 # Select the product for one invocation, without editing .env or exporting
-# anything. Works with docker-build, docker-up and docker-dev:
+# anything. Works with docker-build, docker-up, docker-dev and the image targets:
 #
-#   make docker-up -- --cloud    # cloud (requires a signed entitlement)
-#   make docker-dev console      # console (requires a signed entitlement)
-#   make docker-up status        # the standalone status page (http://localhost:4100)
-#   make docker-dev status       # the status page with hot reload
+#   make docker-up self        # self-hosted platform (default)
+#   make docker-up cloud       # Zenthcloud Cloud
+#   make docker-up console     # Zenthcloud Console
+#   make docker-up main        # the main Discord bot
+#   make docker-dev player     # the player bot, in development mode
 #
 # GNU make itself rejects `make docker-dev --self` (`--self` is parsed as an
 # unknown make option before any recipe runs), hence the `--` separator or the
-# bare word. Each product maps to its Dockerfile target: self -> selfhosted,
-# cloud -> cloud, console -> console, status -> status (and status-dev in dev).
+# bare word. Editions build the root Dockerfile; bots build their own context.
 #
-# --- Remembered product ----------------------------------------------------
-# Each build records the product in PRODUCT_STATE, so a later command reuses
-# the product that was built last:
+# --- Remembered product -----------------------------------------------------
+# Each build records the product in PRODUCT_STATE, so a later command reuses the
+# product that was built last:
 #
-#   make docker-up self   # build a fresh image + start self-hosted
-#   make docker-up        # start the product built last, without rebuilding
-#   make docker-down      # stop the stack — the image is kept for the next start
+#   make docker-up self   # build a fresh image + start the platform
+#   make docker-up main   # build a fresh image + start the main bot
+#   make docker-down      # stop the product started last (volumes are kept)
 #
-# Precedence: inline product flag > the product recorded by the last build >
-# selfhosted. NOTPLOY_FLAVOR= / NOTPLOY_PRODUCT= passed by hand are rejected
-# (see the warnings below): the flavor only follows the product.
+# Precedence: inline product flag > the product recorded by the last build > self.
 PRODUCT_STATE := .make-product
 
-# Products: self (default), cloud, console and status. `status` is a separate
-# application (the status page), not a flavor of the control plane.
-GOAL_PRODUCT := $(firstword $(filter self cloud console status,$(patsubst --%,%,$(MAKECMDGOALS))))
+GOAL_PRODUCT := $(firstword $(filter $(PRODUCTS),$(patsubst --%,%,$(MAKECMDGOALS))))
 
 ifneq ($(GOAL_PRODUCT),)
 SELECTED_PRODUCT := $(GOAL_PRODUCT)
@@ -66,179 +101,143 @@ else
 SELECTED_PRODUCT := self
 endif
 
-# NOTPLOY_FLAVOR / NOTPLOY_PRODUCT are derived below: refuse a direct
-# assignment instead of silently running a product that was not selected.
-ifneq ($(filter $(origin NOTPLOY_FLAVOR),command line environment),)
-$(warning NOTPLOY_FLAVOR is derived from the product — use 'make <goal> self|cloud|console' instead; ignoring 'NOTPLOY_FLAVOR=$(NOTPLOY_FLAVOR)')
-endif
-ifneq ($(filter $(origin NOTPLOY_PRODUCT),command line environment),)
-$(warning NOTPLOY_PRODUCT is derived from the product — use 'make <goal> self|cloud|console' instead; ignoring 'NOTPLOY_PRODUCT=$(NOTPLOY_PRODUCT)')
-endif
+# Empty for an edition, `bot/<dir>` for a bot: this single variable routes every
+# compose/docker command below.
+BOT_DIR := $(BOT_DIR_$(SELECTED_PRODUCT))
 
-override NOTPLOY_PRODUCT := $(SELECTED_PRODUCT)
-# `override` so the selection cannot be bypassed by a command-line assignment:
-# the flavor always stays in sync with the chosen product.
-ifeq ($(SELECTED_PRODUCT),self)
-override NOTPLOY_FLAVOR := selfhosted
-else ifeq ($(SELECTED_PRODUCT),status)
-# The status page is its own application, not a control-plane flavor. It reuses
-# the self-hosted flavor so the shared variables stay defined; the compose
-# services it starts never read NOTPLOY_FLAVOR.
-override NOTPLOY_FLAVOR := selfhosted
-else ifeq ($(SELECTED_PRODUCT),console)
-override NOTPLOY_FLAVOR := console
-else
-override NOTPLOY_FLAVOR := cloud
+# ZENTHCLOUD_FLAVOR / IS_CLOUD are derived: refuse a direct assignment
+# instead of silently running an environment that was not selected.
+ifneq ($(filter $(origin ZENTHCLOUD_FLAVOR),command line environment),)
+$(warning ZENTHCLOUD_FLAVOR is derived from the product — use 'make <goal> <product>' instead; ignoring 'ZENTHCLOUD_FLAVOR=$(ZENTHCLOUD_FLAVOR)')
+endif
+ifneq ($(filter $(origin IS_CLOUD),command line environment),)
+$(warning IS_CLOUD is derived from the product — use 'make <goal> <product>' instead; ignoring 'IS_CLOUD=$(IS_CLOUD)')
 endif
 
-# Word form of the selected product, written to / read from PRODUCT_STATE.
-ifeq ($(SELECTED_PRODUCT),status)
-PRODUCT_WORD := status
-else ifeq ($(NOTPLOY_FLAVOR),cloud)
-PRODUCT_WORD := cloud
-else ifeq ($(NOTPLOY_FLAVOR),console)
-PRODUCT_WORD := console
-else
-PRODUCT_WORD := self
-endif
-
-# Four products: selfhosted (default, also spelled `self`), cloud, console and
-# status. Cloud and console are protected products: they publish a
-# cloud/console image and run with IS_CLOUD=true, and the PKI layer requires a
-# signed entitlement. `status` publishes the notploy-status image.
-ifeq ($(SELECTED_PRODUCT),status)
-override NOTPLOY_IMAGE := $(STATUS_IMAGE)
-override IS_CLOUD := false
-else ifeq ($(NOTPLOY_FLAVOR),cloud)
-NOTPLOY_IMAGE ?= $(NOTPLOY_REGISTRY)/notploy-cloud
-override IS_CLOUD := true
-else ifeq ($(NOTPLOY_FLAVOR),console)
-NOTPLOY_IMAGE ?= $(NOTPLOY_REGISTRY)/notploy-console
-override IS_CLOUD := false
-else
-NOTPLOY_IMAGE ?= $(NOTPLOY_REGISTRY)/notploy
-override IS_CLOUD := false
-endif
-
-PNPM ?= pnpm
-COMPOSE ?= docker compose
-
-# --- Host ports the stack publishes -----------------------------------------
-# The container always listens on 53; only the host side differs per mode:
-#   production (`notploy`)      -> NOTPLOY_DNS_HOST_PORT,     default 53
-#   development (`notploy-dev`) -> NOTPLOY_DNS_DEV_HOST_PORT, default 5300
-# Port 53 is taken on most developer machines (systemd-resolved, dnsmasq or
-# libvirt, Pi-hole) and publishing it aborts the whole stack before a single
-# container starts: "Error starting userland proxy: listen tcp4 0.0.0.0:53:
-# bind: address already in use". Hence 5300 for the dev stack.
+# `override` so the selection cannot be bypassed by a command-line assignment.
 #
-# Make does not read .env (compose does): it only resolves the ports here to be
-# able to warn *before* compose dies on a bind error. Precedence is the usual
-# one — command line / environment, then .env, then the mode's default.
-env-file-default = $(or $($(1)),$(shell sed -n 's/^[[:space:]]*$(1)[[:space:]]*=[[:space:]]*\([^#]*\).*/\1/p' .env 2>/dev/null | tail -n 1),$(2))
-
-# Host ports of the control plane (Traefik, app, LAN DNS) for `up` and for
-# `dev`. The status page is another application with its own single port.
-ifeq ($(SELECTED_PRODUCT),status)
-CHECK_PORTS_UP := $(call env-file-default,STATUS_PORT,4100)
-CHECK_PORTS_DEV := $(call env-file-default,STATUS_PORT,4100)
+# Console is the cloud-side fleet manager: a hosted deployment (IS_CLOUD) whose
+# product is stated explicitly, which is exactly what the entitlements resolver in
+# packages/server expects (`ZENTHCLOUD_PRODUCT` wins over every hint).
+ifeq ($(SELECTED_PRODUCT),console)
+override ZENTHCLOUD_FLAVOR := console
+override ZENTHCLOUD_PRODUCT := console
+override IS_CLOUD := true
+override ZENTHCLOUD_IMAGE := $(ZENTHCLOUD_REGISTRY)/zenthcloud-console
+else ifeq ($(SELECTED_PRODUCT),cloud)
+override ZENTHCLOUD_FLAVOR := cloud
+override ZENTHCLOUD_PRODUCT := cloud
+override IS_CLOUD := true
+override ZENTHCLOUD_IMAGE := $(ZENTHCLOUD_REGISTRY)/zenthcloud-cloud
+else ifeq ($(SELECTED_PRODUCT),self)
+override ZENTHCLOUD_FLAVOR := selfhosted
+override ZENTHCLOUD_PRODUCT := self
+override IS_CLOUD := false
+override ZENTHCLOUD_IMAGE := $(ZENTHCLOUD_REGISTRY)/zenthcloud
 else
-CHECK_PORTS_UP := $(call env-file-default,NOTPLOY_DNS_HOST_PORT,53) $(call env-file-default,NOTPLOY_PORT,3000) 80 443 8080
-CHECK_PORTS_DEV := $(call env-file-default,NOTPLOY_DNS_DEV_HOST_PORT,5300) $(call env-file-default,NOTPLOY_PORT,3000) 80 443 8080
+# A bot carries no platform flavor; these stay at their self-hosted defaults so
+# the exported environment is always complete.
+override ZENTHCLOUD_FLAVOR := selfhosted
+override ZENTHCLOUD_PRODUCT := self
+override IS_CLOUD := false
 endif
 
-# One recipe line: report every port about to be published that something else
-# already holds, with its owner — docker's own error does not say which port it
-# was. Ports already published by a running container are ours (a stack being
-# restarted) and stay silent. Every statement ends with `;` so the snippet stays
-# valid whether $(shell)/recipe expansion keeps or joins its lines.
-dns-ports-check = busy() { command -v ss >/dev/null 2>&1 && ss -lntu "sport = :$$1" 2>/dev/null | grep -Eq 'LISTEN|UNCONN'; }; for p in $(1); do if busy "$$p" && [ -z "$$(docker ps -q --filter publish=$$p 2>/dev/null)" ]; then echo "==> WARNING: host port $$p is already in use so the stack cannot start (owner: sudo ss -lntup | grep ':$$p')"; echo "    stop that service or override the port in .env — see the ports section of docker-compose.yml"; fi; done
-
-# Exported to every compose invocation so build target and image tag stay in
-# sync with the selected flavor.
-COMPOSE_ENV = NOTPLOY_FLAVOR=$(NOTPLOY_FLAVOR) NOTPLOY_IMAGE=$(NOTPLOY_IMAGE) NOTPLOY_VERSION=$(NOTPLOY_VERSION) IS_CLOUD=$(IS_CLOUD) \
-	STATUS_IMAGE=$(STATUS_IMAGE) \
-	NOTPLOY_PRODUCT=$(NOTPLOY_PRODUCT) NOTPLOY_ENTITLEMENT=$(NOTPLOY_ENTITLEMENT) \
-	NOTPLOY_ENTITLEMENT_FILE=$(NOTPLOY_ENTITLEMENT_FILE) NOTPLOY_ENTITLEMENT_PUBLIC_KEY_FILE=$(NOTPLOY_ENTITLEMENT_PUBLIC_KEY_FILE)
-
-# A legacy `notploy-traefik` created outside Compose (install.sh, or the app's
-# own traefik-setup) carries no `com.docker.compose.project` label, yet it
-# occupies the fixed `container_name: notploy-traefik` the Compose `traefik`
-# service needs — so `docker compose up` aborts with "Conflict. The container
-# name ... is already in use". Remove it, but only when no Compose label is
-# present, so a Compose-managed traefik is left untouched.
-CLEAN_EXTERNAL_TRAEFIK = [ -z "$$(docker ps -aq -f 'name=^notploy-traefik$$')" ] || docker inspect -f '{{ index .Config.Labels "com.docker.compose.project" }}' notploy-traefik 2>/dev/null | grep -q . || { echo "==> removing non-Compose notploy-traefik container"; docker rm -f notploy-traefik >/dev/null; }
-
-# `notploy-network` is `external` in docker-compose.yml (it must not be deleted
-# by `docker compose down` while deployed apps are attached to it), so Compose no
-# longer creates it. Create it here — exactly like install.sh / the server setup
-# — before starting the stack on a fresh host.
-ENSURE_NETWORK = docker network inspect notploy-network >/dev/null 2>&1 || { echo "==> creating notploy-network"; docker network create --driver overlay --attachable notploy-network >/dev/null; }
-
-# --- Compose selection per product ------------------------------------------
-# The status page has its own services and no support stack (no PostgreSQL,
-# Redis, Traefik or shared overlay network), so the compose invocations below
-# are parameterized instead of hardcoding `notploy` / `notploy-dev`.
-ifeq ($(SELECTED_PRODUCT),status)
-COMPOSE_BUILD_SERVICE := status
-# The service lives in the `status` profile, so the profile is enabled and the
-# service named: only `status` starts, never its dev sibling.
-COMPOSE_UP_PROFILES := --profile status
-COMPOSE_UP_SERVICES := --no-deps status
-COMPOSE_DEV_PROFILES := --profile status --profile dev
-COMPOSE_DEV_SERVICE := status-dev
-# Nothing to prepare: the status stack uses the project's default network and
-# does not need the host-wide overlay network or a Traefik cleanup.
-STACK_PREPARE = true
+# The single image of the selected product — one per edition, one per bot, never
+# one per service.
+ifneq ($(BOT_DIR),)
+IMAGE_NAME := $(ZENTHCLOUD_REGISTRY)/$(BOT_IMAGE_$(SELECTED_PRODUCT))
 else
-COMPOSE_BUILD_SERVICE := notploy
-COMPOSE_UP_PROFILES :=
-COMPOSE_UP_SERVICES :=
-COMPOSE_DEV_PROFILES := --profile dev
-COMPOSE_DEV_SERVICE := notploy-dev
-# Only `notploy` joins the external overlay network and competes for the
-# notploy-traefik container name.
-STACK_PREPARE = $(CLEAN_EXTERNAL_TRAEFIK) ; $(ENSURE_NETWORK)
+IMAGE_NAME := $(ZENTHCLOUD_IMAGE)
 endif
 
-.PHONY: help install dev build test typecheck lint \
-        docker-build docker-up docker-down docker-restart docker-logs docker-ps docker-config docker-dev \
-        self cloud console status --self --cloud --console --status \
-        status-seed \
-        clean
+PRODUCT_WORD := $(SELECTED_PRODUCT)
+
+# Exported to every compose invocation so image tags and runtime variables stay in
+# sync with the selected product.
+COMPOSE_ENV = ZENTHCLOUD_FLAVOR=$(ZENTHCLOUD_FLAVOR) ZENTHCLOUD_PRODUCT=$(ZENTHCLOUD_PRODUCT) IS_CLOUD=$(IS_CLOUD) ZENTHCLOUD_IMAGE=$(ZENTHCLOUD_IMAGE) ZENTHCLOUD_VERSION=$(ZENTHCLOUD_VERSION) STATUS_IMAGE=$(STATUS_IMAGE) ZENTHCLOUD_MODE=production NODE_ENV=production
+
+# Development environment: same four services and the same single image, built
+# from the `dev` target (sources + dependencies), with in-container dev servers.
+# A Compose file cannot switch a service's build target from a profile, so the
+# target is passed here rather than duplicated as `api-dev` / `client-dev`
+# services. The dev image gets its own tag so it never overwrites a production one.
+COMPOSE_ENV_DEV = ZENTHCLOUD_FLAVOR=$(ZENTHCLOUD_FLAVOR) ZENTHCLOUD_PRODUCT=$(ZENTHCLOUD_PRODUCT) IS_CLOUD=$(IS_CLOUD) ZENTHCLOUD_IMAGE=$(ZENTHCLOUD_IMAGE)-dev ZENTHCLOUD_VERSION=$(ZENTHCLOUD_VERSION) STATUS_IMAGE=$(STATUS_IMAGE) ZENTHCLOUD_BUILD_TARGET=dev ZENTHCLOUD_MODE=development ZENTHCLOUD_RUN_MIGRATIONS=1 NODE_ENV=development
+
+# Bots keep their own Compose file, their own Redis and their own volumes. The
+# image reference is the published GHCR one; `build:` in those files still works
+# for a local build (`make docker-dev main`).
+COMPOSE_ENV_BOT = ASTRON_BOT_IMAGE=$(IMAGE_NAME) ASTRON_BOT_VERSION=$(IMAGE_VERSION) ZENTHCLOUD_VERSION=$(ZENTHCLOUD_VERSION) NODE_ENV=production
+COMPOSE_ENV_BOT_DEV = ASTRON_BOT_IMAGE=$(IMAGE_NAME)-dev ASTRON_BOT_VERSION=$(IMAGE_VERSION) ZENTHCLOUD_VERSION=$(ZENTHCLOUD_VERSION) NODE_ENV=development
+
+# Both profiles are named on `down`/`ps`/`logs` so the mode that is not active is
+# still inspected and never left behind.
+COMPOSE_ALL_PROFILES = --profile prod --profile dev
+
+# --- Command routing --------------------------------------------------------
+# An edition drives the root Compose stack; a bot drives its own Compose file.
+ifeq ($(BOT_DIR),)
+COMPOSE_UP = $(COMPOSE_ENV) $(COMPOSE) --profile prod up -d --build
+COMPOSE_DEV = $(COMPOSE_ENV_DEV) $(COMPOSE) --profile dev up --build --watch
+COMPOSE_BUILD = $(COMPOSE_ENV) $(COMPOSE) --profile prod build client api
+COMPOSE_DOWN = $(COMPOSE) $(COMPOSE_ALL_PROFILES) down --remove-orphans --timeout 15
+COMPOSE_PS = $(COMPOSE) $(COMPOSE_ALL_PROFILES) ps -a
+COMPOSE_LOGS = $(COMPOSE) $(COMPOSE_ALL_PROFILES) logs -f
+COMPOSE_RESTART = $(COMPOSE_ENV) $(COMPOSE) --profile prod restart
+COMPOSE_CONFIG = $(COMPOSE_ENV) $(COMPOSE) $(COMPOSE_ALL_PROFILES) config
+else
+COMPOSE_UP = $(COMPOSE_ENV_BOT) $(COMPOSE) -f $(BOT_DIR)/docker-compose.yml up -d --build
+COMPOSE_DEV = $(COMPOSE_ENV_BOT_DEV) $(COMPOSE) -f $(BOT_DIR)/docker-compose.yml up --build
+COMPOSE_BUILD = $(COMPOSE_ENV_BOT) $(COMPOSE) -f $(BOT_DIR)/docker-compose.yml build
+COMPOSE_DOWN = $(COMPOSE) -f $(BOT_DIR)/docker-compose.yml down --remove-orphans --timeout 15
+COMPOSE_PS = $(COMPOSE) -f $(BOT_DIR)/docker-compose.yml ps -a
+COMPOSE_LOGS = $(COMPOSE) -f $(BOT_DIR)/docker-compose.yml logs -f
+COMPOSE_RESTART = $(COMPOSE_ENV_BOT) $(COMPOSE) -f $(BOT_DIR)/docker-compose.yml restart
+COMPOSE_CONFIG = $(COMPOSE_ENV_BOT) $(COMPOSE) -f $(BOT_DIR)/docker-compose.yml config
+endif
+
+# Local image tags: the same three docker-publish.yml produces (version, latest,
+# sha-<commit>), so `make image-build self` then `make image-push self` reproduces
+# a release. The version tag is immutable when published, which is why `latest`
+# and the sha tag exist next to it.
+IMAGE_TAGS = -t $(IMAGE_NAME):$(IMAGE_VERSION) -t $(IMAGE_NAME):latest -t $(IMAGE_NAME):sha-$(GIT_SHA)
+IMAGE_PLATFORM_FLAG = $(if $(ZENTHCLOUD_PLATFORMS),--platform $(ZENTHCLOUD_PLATFORMS),)
+
+.PHONY: help install deps dev build test test-bots check-bots typecheck lint \
+        docker-build docker-up docker-down docker-restart docker-logs docker-ps docker-config docker-dev docker-env \
+        image-build image-pull image-push image-inspect image-tags \
+        migrate backup restore doctor update clean \
+        $(PRODUCTS) $(addprefix --,$(PRODUCTS))
 
 # No-op goals that only carry the product flag (see GOAL_PRODUCT above). They
-# exist so `make docker-build cloud` / `make docker-dev -- --self` have a rule
-# to satisfy while the real target reads the product from MAKECMDGOALS.
-self cloud console --self --cloud --console:
+# exist so `make docker-build cloud` / `make docker-up main` / `make docker-dev --
+# --self` have a rule to satisfy while the real target reads the product from
+# MAKECMDGOALS.
+$(PRODUCTS) $(addprefix --,$(PRODUCTS)):
 	@:
 
 # ---------------------------------------------------------------------------
 # Help
 # ---------------------------------------------------------------------------
 help: ## Show this help
-	@echo "Notploy — available commands:"
+	@echo "Zenthcloud — available commands:"
 	@echo ""
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
 		| awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
 	@echo ""
-	@echo "Variables: NOTPLOY_FLAVOR=$(NOTPLOY_FLAVOR) NOTPLOY_VERSION=$(NOTPLOY_VERSION) NOTPLOY_IMAGE=$(NOTPLOY_IMAGE)"
-	@echo "           IS_CLOUD=$(IS_CLOUD) NOTPLOY_PRODUCT=$(PRODUCT_WORD) NOTPLOY_PORT=$${NOTPLOY_PORT:-3000}"
-	@echo "           STATUS_PORT=$${STATUS_PORT:-4100} STATUS_IMAGE=$(STATUS_IMAGE)"
-	@echo "Product:   $(PRODUCT_WORD)$$(test -f $(PRODUCT_STATE) && echo ' (saved by the last build)')"
-	@echo "Identity:  the container bootstraps the instance identity into the"
-	@echo "           notploy-config volume at startup (self-hosted needs no network)."
-	@echo "Examples:  make docker-up self              # build a fresh image + start self-hosted"
-	@echo "           make docker-up                   # restart the image built last, no rebuild"
-	@echo "           make docker-up cloud             # build a fresh cloud image + start"
-	@echo "           make docker-up -- --console      # build a fresh console image + start"
-	@echo "           make docker-build self           # rebuild only, without starting"
-	@echo "           make docker-dev                   # dev, product of the last build"
-	@echo "           make docker-dev self              # dev, self-hosted (default)"
-	@echo "           make docker-dev console           # dev, console (needs entitlement)"
-	@echo "           make docker-up status             # build + start the status page (localhost:4100)"
-	@echo "           make docker-dev status            # status page with hot reload (localhost:4100)"
-	@echo "           make status-seed                  # create the Notploy status page + components"
+	@echo "Products:  editions: $(PLATFORM_EDITIONS)"
+	@echo "           bots:     $(BOTS)"
+	@echo "Selected:  $(PRODUCT_WORD)$$(test -f $(PRODUCT_STATE) && echo ' (saved by the last build)')"
+	@echo "Image:     $(IMAGE_NAME):$(IMAGE_VERSION) (also :latest, :sha-$(GIT_SHA))"
+	@echo "Consumed:  $(IMAGE_NAME):$(ZENTHCLOUD_VERSION)"
+	@echo ""
+	@echo "Examples:  make docker-up self              # build + start the self-hosted platform"
+	@echo "           make docker-up cloud             # Zenthcloud Cloud"
+	@echo "           make docker-up console           # Zenthcloud Console"
+	@echo "           make docker-up main              # the main Discord bot"
+	@echo "           make docker-dev player           # the player bot, hot-reloading sources"
+	@echo "           make docker-up                   # restart what was built last, no rebuild"
+	@echo "           make image-build console         # tag the local edition image v<version>/latest/sha"
+	@echo "           make image-pull self             # pull the published edition image"
 
 # ---------------------------------------------------------------------------
 # Local development (host toolchain)
@@ -255,6 +254,12 @@ build: ## Build the workspace (pnpm build)
 test: ## Run the test suites (pnpm test)
 	$(PNPM) test
 
+test-bots: ## Run the Discord framework test suite
+	node --test packages/discord-framework/test/*.test.js
+
+check-bots: ## Check that each bot owns its catalogue and uses the framework
+	node scripts/check-bots.mjs
+
 typecheck: ## Type-check the workspace (pnpm typecheck)
 	$(PNPM) typecheck
 
@@ -262,160 +267,167 @@ lint: ## Lint/format check (pnpm lint)
 	$(PNPM) lint
 
 # ---------------------------------------------------------------------------
-# Docker (root Dockerfile + docker-compose.yml)
+# Docker — editions (postgres, redis, client, api) and bots (bot, redis)
 #
-# `notploy` (production) and `notploy-dev` (development) both publish the
-# dashboard on NOTPLOY_PORT (3000 by default): http://localhost:3000 in both
-# modes. They share the port, so only one of them runs at a time — stop the
-# other first with `make docker-down`.
+#   prod profile: postgres, redis, api (node dist/server.mjs), client (next start)
+#   dev profile:  the same four services, built from the `dev` target: api runs
+#                 `tsx server/server.ts`, client runs `next dev`, both with watch.
+#
+# `client` and `api` share one image and differ only by ZENTHCLOUD_ROLE.
+# They publish ZENTHCLOUD_PORT (3000) and ZENTHCLOUD_API_PORT (4000)
+# in both profiles, so the two modes are mutually exclusive — `make docker-down`
+# stops either. PostgreSQL and Redis are never published.
+#
+# A bot runs from bot/<dir>/docker-compose.yml with its own Redis, volumes and
+# network: bots are independent products, exactly as they are published.
 # ---------------------------------------------------------------------------
-# Both targets accept the inline product flag (self | cloud | console), the
-# same way docker-dev does:
-#
-#   make docker-up self          # build a fresh image + start self-hosted
-#   make docker-up -- --console  # build a fresh image + start console
-#
-# Semantics: an inline product flag means "build a new image", so `docker-up
-# <product>` always triggers docker-build (prefixed, full rebuild) before
-# starting. A plain `make docker-up` never rebuilds: it restarts the stack
-# with the image built previously (PRODUCT_STATE). `make docker-down` only
-# removes the containers, the image stays, so the next plain `make docker-up`
-# relaunches instantly. Use `make docker-build <product>` to rebuild ignoring
-# PRODUCT_STATE.
-docker-build: ## Build one image only (add: self | cloud | console | status, NOTPLOY_VERSION=<tag>)
-	@echo "==> building product=$(PRODUCT_WORD) flavor=$(NOTPLOY_FLAVOR) image=$(NOTPLOY_IMAGE):$(NOTPLOY_VERSION)"
-	$(COMPOSE_ENV) $(COMPOSE) build $(COMPOSE_BUILD_SERVICE)
+install: ## Create .env from the template (if missing) and start the selected product
+	@test -f .env || { cp .env.example .env; echo "==> .env created from .env.example — set POSTGRES_PASSWORD, REDIS_PASSWORD and BETTER_AUTH_SECRET, then re-run"; exit 1; }
+	@$(MAKE) docker-up
+
+# Compose interpolates the whole file before starting a service, so an empty
+# POSTGRES_PASSWORD, REDIS_PASSWORD or BETTER_AUTH_SECRET stops `docker-dev` on
+# a fresh clone. Generate them once into the untracked `.env` instead of asking
+# for three manual edits; the template itself keeps its empty values.
+docker-env:
+	@if [ ! -f .env ]; then \
+		node -e 'const fs=require("node:fs"),crypto=require("node:crypto");const keys=["POSTGRES_PASSWORD","REDIS_PASSWORD","BETTER_AUTH_SECRET"];let text=fs.readFileSync(".env.example","utf8");for(const key of keys){text=text.replace(new RegExp("^"+key+"=.*$$","m"),key+"="+crypto.randomBytes(32).toString("hex"))}fs.writeFileSync(".env",text)'; \
+		echo "==> .env created from .env.example with generated secrets"; \
+	fi
+
+docker-build: ## Build the image of the selected product (add: self | cloud | console | a bot)
+	@echo "==> building product=$(PRODUCT_WORD) image=$(IMAGE_NAME)"
+	$(COMPOSE_BUILD)
 	@printf '%s\n' '$(PRODUCT_WORD)' > $(PRODUCT_STATE)
 
-docker-up: ## Start the stack (add: self | cloud | console | status to build a fresh image first)
-	@echo "==> starting product=$(PRODUCT_WORD) flavor=$(NOTPLOY_FLAVOR) image=$(NOTPLOY_IMAGE):$(NOTPLOY_VERSION)"
-	@$(STACK_PREPARE)
-	@$(call dns-ports-check,$(CHECK_PORTS_UP))
-	$(COMPOSE_ENV) $(COMPOSE) $(COMPOSE_UP_PROFILES) up -d $(COMPOSE_UP_SERVICES)
+docker-up: ## Start the selected product in the prod profile (add: self | cloud | console | a bot)
+	@echo "==> starting product=$(PRODUCT_WORD) image=$(IMAGE_NAME):$(ZENTHCLOUD_VERSION)"
+	$(COMPOSE_UP)
 
 ifneq ($(GOAL_PRODUCT),)
 docker-up: docker-build
 endif
 
-# Stops whatever is actually running. Compose only removes the containers of the
-# enabled profiles, so the dev profile has to be added as soon as a notploy-dev
-# container exists — otherwise `docker compose down` leaves it running and fails
-# to release the shared network ("Resource is still in use").
-docker-down: ## Stop the running stack, dev containers included (volumes are preserved)
-	@if [ -n "$$($(COMPOSE) --profile dev --profile status ps -aq notploy-dev status-dev 2>/dev/null)" ]; then \
-		echo "==> dev container found, stopping the whole stack"; \
-		$(COMPOSE) --profile dev --profile status down --remove-orphans --timeout 15; \
+docker-down: ## Stop the selected product (volumes are preserved)
+	@echo "==> stopping $(PRODUCT_WORD) (data volumes preserved)"
+	$(COMPOSE_DOWN)
+
+docker-restart: ## Restart the selected product without rebuilding
+	$(COMPOSE_RESTART)
+
+docker-logs: ## Follow the logs (optionally: make docker-logs SERVICE=api)
+	@if [ -n "$(SERVICE)" ]; then \
+		$(COMPOSE_LOGS) $(SERVICE); \
 	else \
-		echo "==> no dev container, stopping the production stack"; \
-		$(COMPOSE) --profile status down --remove-orphans --timeout 15; \
+		$(COMPOSE_LOGS); \
 	fi
 
-docker-restart: ## Restart the stack
-	$(COMPOSE_ENV) $(COMPOSE) restart
+docker-ps: ## Show the status of the selected product
+	$(COMPOSE_PS)
 
-docker-logs: ## Follow the stack logs
-	$(COMPOSE) --profile dev --profile status logs -f
+docker-config: docker-env ## Validate and print the resolved Compose configuration
+	$(COMPOSE_CONFIG)
 
-docker-ps: ## Show stack status
-	$(COMPOSE) --profile dev --profile status ps -a
+docker-dev: docker-env ## Run the selected product with hot reload (add: self | cloud | console | a bot)
+	@echo "==> starting product=$(PRODUCT_WORD) image=$(IMAGE_NAME) (development mode)"
+	$(COMPOSE_DEV)
+	@printf '%s\n' '$(PRODUCT_WORD)' > $(PRODUCT_STATE)
 
-docker-config: ## Validate and print the resolved Compose configuration
-	$(COMPOSE_ENV) $(COMPOSE) config
+migrate: ## Apply the database migrations once (one-off run of the `api` service)
+	$(COMPOSE_ENV) $(COMPOSE) --profile prod run --rm api migrate
 
 # ---------------------------------------------------------------------------
-# Status page (Notploy Cloud, API, MCP Server, GitHub App, Website, Docs)
+# Images — the same lifecycle as .github/workflows/docker-publish.yml, locally
 #
-# The seed is idempotent: existing components are left untouched, so it is safe
-# to re-run. It writes to STATUS_DATA_DIR (default ./data), the same override
-# the status services use, e.g.:
-#   STATUS_DATA_DIR=/var/lib/notploy-status make status-seed
+#   editions: zenthcloud, zenthcloud-cloud, zenthcloud-console
+#   bots:     astron, astron-protect, astron-logger, astron-automation,
+#             astron-player, guild-center
+#
+# `image-build` produces the three tags a release carries and loads them locally,
+# so `make docker-up <product>` runs exactly what a release would ship. Nothing
+# leaves the machine unless `image-push` is asked for.
 # ---------------------------------------------------------------------------
-ifeq ($(CONTAINER),1)
-status-seed: ## Seed the catalog inside the running status container (add CONTAINER=1)
-	@echo "==> seeding the catalog inside the running status container"
-	$(COMPOSE) --profile status exec status node engine-dist/seed.js $(SEED_ARGS)
+image-tags: ## Print the local image tags of the selected product
+	@echo $(IMAGE_NAME):$(IMAGE_VERSION)
+	@echo $(IMAGE_NAME):latest
+	@echo $(IMAGE_NAME):sha-$(GIT_SHA)
+
+image-build: ## Build the selected product's image locally (tags: v<version>, latest, sha-<sha>)
+ifeq ($(BOT_DIR),)
+	@echo "==> building $(IMAGE_NAME) — edition=$(PRODUCT_WORD) version=$(IMAGE_VERSION) sha=$(GIT_SHA)"
+	$(DOCKER) buildx build \
+		--file Dockerfile \
+		--target platform \
+		--build-arg ZENTHCLOUD_VERSION=$(IMAGE_VERSION) \
+		--build-arg ZENTHCLOUD_FLAVOR=$(ZENTHCLOUD_FLAVOR) \
+		--build-arg ZENTHCLOUD_PRODUCT=$(ZENTHCLOUD_PRODUCT) \
+		$(IMAGE_PLATFORM_FLAG) $(IMAGE_TAGS) --load .
 else
-status-seed: ## Create the Notploy status page and its six components (idempotent)
-	@echo "==> seeding the catalog into STATUS_DATA_DIR=$${STATUS_DATA_DIR:-./data}"
-	$(PNPM) --filter @notploy/status run seed -- $(SEED_ARGS)
+	@test -f $(BOT_DIR)/Dockerfile || { echo "==> $(BOT_DIR)/Dockerfile does not exist yet; nothing to build for '$(PRODUCT_WORD)'"; exit 1; }
+	@echo "==> building $(IMAGE_NAME) — bot=$(PRODUCT_WORD) version=$(IMAGE_VERSION) sha=$(GIT_SHA)"
+	# Context is the repository root: every bot image embeds the shared
+	# packages/discord-framework next to its own catalogue.
+	$(DOCKER) buildx build \
+		--file $(BOT_DIR)/Dockerfile \
+		$(IMAGE_PLATFORM_FLAG) $(IMAGE_TAGS) --load .
 endif
 
-docker-dev: ## Run the containerized dev server with hot reload (add: status for the status page)
-	@# Recreate the dev container every run: reusing one whose network endpoint is
-	@# stale makes the daemon fail with "Could not attach to network ... not found".
-	@$(COMPOSE) $(COMPOSE_DEV_PROFILES) rm -sf $(COMPOSE_DEV_SERVICE) >/dev/null 2>&1 || true
-	@$(STACK_PREPARE)
-	@$(call dns-ports-check,$(CHECK_PORTS_DEV))
-	$(COMPOSE_ENV) $(COMPOSE) $(COMPOSE_DEV_PROFILES) up --build --watch $(COMPOSE_DEV_SERVICE)
+image-pull: ## Pull the published image of the selected product
+	$(DOCKER) pull $(IMAGE_NAME):$(ZENTHCLOUD_VERSION)
+
+image-push: ## Push the local image tags of the selected product (docker login first)
+	@for tag in $(IMAGE_NAME):$(IMAGE_VERSION) $(IMAGE_NAME):latest $(IMAGE_NAME):sha-$(GIT_SHA); do \
+		echo "==> pushing $$tag"; \
+		$(DOCKER) push "$$tag" || exit 1; \
+	done
+
+image-inspect: ## Show the local image, its tags and OCI labels
+	$(DOCKER) image inspect \
+		--format 'id={{.Id}}{{"\n"}}tags={{.RepoTags}}{{"\n"}}labels={{json .Config.Labels}}' \
+		$(IMAGE_NAME):$(IMAGE_VERSION)
 
 # ---------------------------------------------------------------------------
-# Cleanup
+# Operations
 # ---------------------------------------------------------------------------
-clean: ## Remove local build artifacts (.next, dist, tsbuildinfo, saved product)
-	rm -rf apps/*/.next apps/*/dist packages/*/dist web/*/.next web/*/dist
-	find . -name '*.tsbuildinfo' -not -path './node_modules/*' -delete
-	rm -f $(PRODUCT_STATE)
+backup: ## Dump the database into ./backups (SQL file, timestamped)
+	@mkdir -p backups
+	@$(COMPOSE) --profile prod exec -T postgres sh -c 'pg_dump -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"' \
+		> backups/zenthcloud-$(shell date +%Y%m%d_%H%M%S).sql
+	@echo "==> backup written to backups/"
 
-# ---------------------------------------------------------------------------
-# Production/self-hosted installation targets
-# ---------------------------------------------------------------------------
-.PHONY: install-production install-server status logs restart start stop update doctor backup uninstall
-
-install-production: ## Install Notploy using Docker Swarm (production-ready, multi-node support)
-	@chmod +x scripts/install-production.sh
-	@./scripts/install-production.sh
-
-install: ## Install Notploy locally for development/self-hosted (docker compose)
-	@chmod +x scripts/make-install-helper.sh
-	@./scripts/make-install-helper.sh
-
-# Server management targets for the compose setup
-start: ## Start the stack
-	@$(COMPOSE_ENV) $(COMPOSE) up -d
-
-stop: ## Stop the stack
-	@$(COMPOSE_ENV) $(COMPOSE) down --remove-orphans
-
-restart: ## Restart the stack
-	@$(COMPOSE_ENV) $(COMPOSE) restart
-
-status: ## Show stack status
-	@$(COMPOSE_ENV) $(COMPOSE) ps
-
-logs: ## Follow logs (optionally: make logs SERVICE=notploy)
-	@if [ -n "$(SERVICE)" ]; then \
-		$(COMPOSE_ENV) $(COMPOSE) logs -f $(SERVICE); \
-	else \
-		$(COMPOSE_ENV) $(COMPOSE) logs -f; \
-	fi
-
-update: ## Update to latest version (pull and rebuild/restart)
-	@git pull
-	@$(COMPOSE_ENV) $(COMPOSE) pull
-	@$(COMPOSE_ENV) $(COMPOSE) up -d --build
+restore: ## Restore a dump: make restore FILE=backups/zenthcloud-<date>.sql
+	@test -n "$(FILE)" || { echo "usage: make restore FILE=backups/zenthcloud-<date>.sql"; exit 1; }
+	@test -f "$(FILE)" || { echo "==> $(FILE) not found"; exit 1; }
+	@$(COMPOSE) --profile prod exec -T postgres sh -c 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"' < $(FILE)
+	@echo "==> restored $(FILE)"
 
 doctor: ## Check installation health
-	@echo "Notploy Doctor"
+	@echo "Zenthcloud Doctor"
 	@echo "==============="
 	@echo ""
 	@echo "System:"
 	@command -v docker >/dev/null 2>&1 && echo "✓ Docker" || echo "✗ Docker missing"
 	@docker compose version >/dev/null 2>&1 && echo "✓ Docker Compose" || echo "✗ Docker Compose missing"
+	@docker buildx version >/dev/null 2>&1 && echo "✓ Docker Buildx" || echo "✗ Docker Buildx missing"
 	@echo ""
 	@echo "Configuration:"
 	@test -f .env && echo "✓ .env exists" || echo "✗ .env missing"
+	@grep -qE '^BETTER_AUTH_SECRET=.{32,}' .env 2>/dev/null && echo "✓ BETTER_AUTH_SECRET looks strong" || echo "✗ BETTER_AUTH_SECRET missing or too short"
+	@echo ""
+	@echo "Product:"
+	@echo "  $(PRODUCT_WORD) — $(IMAGE_NAME):$(ZENTHCLOUD_VERSION)"
 	@echo ""
 	@echo "Runtime:"
-	@docker compose ps 2>&1 | tail -5
+	@$(COMPOSE_PS) 2>&1 | tail -5
 	@echo ""
 	@echo "Storage:"
-	@docker volume ls | grep notploy && echo "✓ Notploy volumes present" || echo "✗ No volumes found"
+	@docker volume ls | grep zenthcloud && echo "✓ Zenthcloud volumes present" || echo "✗ No volumes found"
 
-backup: ## Create backup of data volumes (not implemented yet)
-	@echo "Backup functionality - requires tar/rsync"
-	@echo "To backup manually:"
-	@echo "  docker run --rm -v notploy-postgres-data:/data -v \$PWD:/backup alpine tar czf /backup/postgres-$(shell date +%Y%m%d_%H%M%S).tar.gz -C /data ."
+update: ## Pull the latest revision and rebuild the selected product
+	@git pull
+	@$(MAKE) docker-up
 
-uninstall: ## Remove Notploy (data preserved)
-	@chmod +x scripts/cleanup.sh
-	@./scripts/cleanup.sh
+clean: ## Remove local build artifacts (.next, dist, tsbuildinfo, saved product)
+	rm -rf apps/*/.next apps/*/dist packages/*/dist web/*/.next web/*/dist
+	find . -name '*.tsbuildinfo' -not -path './node_modules/*' -delete
+	rm -f $(PRODUCT_STATE)

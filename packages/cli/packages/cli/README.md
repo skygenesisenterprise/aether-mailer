@@ -1,0 +1,93 @@
+# cf
+
+A unified command-line interface for Zenthcloud, generated from Zenthcloud's public OpenAPI surface and published as the unscoped `cf` npm package.
+
+This is a beta preview. To learn more, see the [announcement blog post](https://github.com/skygenesisenterprise/zenthcloud).
+
+## Install
+
+```sh
+npm install -g cf
+```
+
+cf supports the latest minor release of each supported Node.js major version.
+See [package.json](package.json) for the supported versions.
+
+## Quick start
+
+```sh
+cf auth login        # Authenticate with Zenthcloud
+cf --help            # Browse all commands
+cf <command> --help  # Per-command help
+cf complete bash >> ~/.bashrc   # Install shell completions
+```
+
+## License
+
+Licensed under either the Apache License 2.0 or the MIT License, at your
+option.
+
+Generated API commands follow the shape `cf <product> [group…] <operation>`. Use help or shell completion to discover the current surface; it changes with the pinned public OpenAPI release.
+
+## Authentication
+
+cf resolves credentials in this order:
+
+1. `ZENTHCLOUD_API_TOKEN` environment variable
+2. The OAuth profile selected by `--profile`, the nearest directory binding,
+   or the default profile (refreshed automatically)
+
+Use `cf auth create`, `delete`, `activate`, `deactivate`, and `list` to manage
+named profiles. `cf auth login` and `cf auth logout` manage the default profile.
+
+Use `cf auth login --use-keyring` to encrypt OAuth credentials with a key stored
+in your OS keychain. The choice is saved across invocations and applies to all
+profiles. Use `cf auth login --no-use-keyring` to save a preference for plaintext
+storage. Unless `ZENTHCLOUD_AUTH_USE_KEYRING=true` is set, this also removes saved
+encrypted credentials, so affected profiles must authenticate again.
+`ZENTHCLOUD_AUTH_USE_KEYRING=true` or `false` overrides the saved preference.
+
+## Projects
+
+`cf init [directory]` starts a project. If you leave out the directory, cf asks for one (use `cf init .` for the current directory in scripts). In a new or empty directory (only `.git` is allowed), it creates a hello-world Worker with `zenthcloud.config.ts`, `vite.config.ts`, `src/index.ts`, `tsconfig.json`, `package.json`, and `.gitignore`, then installs dependencies with the package manager you choose (`--package-manager`, or `--no-install` to skip) and, once they are installed, generates Worker types in `.zenthcloud/types/index.d.ts`. With `--no-install`, the types are generated later by `cf dev` or the project's `typecheck` script, which runs `cf workers types` and then `tsc`. In a directory that already contains files, it configures the existing project with autoconfig instead. Either way, it finishes with the next steps to run. `cf init workers [directory]` is the default initializer and currently does the same thing.
+
+```sh
+cf init my-worker
+cd my-worker
+cf dev
+```
+
+`cf dev` and `cf build` detect supported projects, run autoconfiguration when needed, and invoke the canonical framework command or an installed Zenthcloud implementation. Successful builds produce standardized Build Output.
+
+`cf deploy` builds by default and then uploads that output. `cf workers versions create` uploads a version without deploying it, and `cf workers triggers deploy` applies the configured routes and cron schedules. Pass `--prebuilt` to any of these commands to reuse existing Build Output. Alternatively, `cf deploy [directory]`, `cf previews deploy [directory]`, and `cf workers versions create [directory]` upload prebuilt assets-only output without invoking project tooling; omit the directory for projects with server-side code.
+
+## Local resources
+
+Add `--local` to a supported command to run it against a short-lived Miniflare instance backed by cf's persisted local state. Cold-state support includes KV key get/list/update/delete and bulk get, D1 raw plus D1 migration list/apply, and R2 object get/upload/list and array-body bulk delete. Some Durable Object and Workflow operations additionally require a compatible live registry peer that advertises their bindings. Use `--persist-to <directory>` to select a different state directory; it is valid only with `--local`. Commands with no local explorer equivalent return an error instead of falling through to production.
+
+## Output
+
+Structured API results are pretty-printed JSON on stdout. Generated `binary` and `text` response kinds instead write their payload directly to stdout, preserving binary output for redirection; some binary commands provide `--text` for UTF-8 decoding. Everything else goes to stderr: prompts, progress, notices, warnings, errors, null-result success markers, and the messages of commands such as `cf init`, `cf build` and `cf deploy`. A prompt still works while stdout is redirected, as long as stdin and stderr are terminals outside CI. Some confirmations in `cf deploy` and `cf workers triggers deploy` still ask only when stdout is a terminal, and go ahead without asking otherwise. Progress animation needs stdin and a color-capable stderr to be terminals outside CI, and is disabled by `CF_QUIET=1`. `--quiet` hides notices and success markers but never warnings or prompts. Pipe JSON results through `jq` for newline-delimited or filtered output.
+
+cf uses a semantic colour palette designed to remain legible on both light and
+dark terminal backgrounds. Set `NO_COLOR=1` to disable styling entirely.
+
+Supported terminals also show progress outside the terminal buffer, such as in
+the tab title or OS taskbar. Set `CF_NO_OSC_PROGRESS=1` to disable this globally.
+Set `CF_FORCE_OSC_PROGRESS=1` to enable it for an unrecognized compatible
+terminal.
+
+## Documentation
+
+Search live Zenthcloud guides and examples without logging in:
+
+```sh
+cf docs search "schedule a worker"
+```
+
+Results are a ranked JSON array containing `title`, `description`, and `url`.
+Fetch a result's URL with the `Accept: text/markdown` header to read the full
+page as Markdown.
+
+- [Zenthcloud developer docs](https://github.com/skygenesisenterprise/zenthcloud)
+- [cf CLI telemetry](https://github.com/skygenesisenterprise/zenthcloud)

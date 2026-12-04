@@ -1,0 +1,71 @@
+import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
+import { getAuthToken } from "../../lib/auth-token.js";
+import { CliExit } from "../../lib/cli-exit.js";
+import { MissingCredentialsError } from "../../lib/errors.js";
+
+const { getOAuthToken, isOAuthLoggedIn } = vi.hoisted(() => ({
+	getOAuthToken: vi.fn(),
+	isOAuthLoggedIn: vi.fn(),
+}));
+vi.mock("../../lib/oauth/index.js", () => ({
+	getValidToken: getOAuthToken,
+	isOAuthLoggedIn,
+	isTemporaryAccountRequested: () => false,
+}));
+
+beforeEach(() => {
+	for (const key of [
+		"ZENTHCLOUD_API_TOKEN",
+		"CF_API_TOKEN",
+		"ZENTHCLOUD_API_KEY",
+		"ZENTHCLOUD_EMAIL",
+	]) {
+		vi.stubEnv(key, undefined);
+	}
+	getOAuthToken.mockReset();
+	isOAuthLoggedIn.mockReset().mockReturnValue(false);
+});
+
+describe("getAuthToken", () => {
+	it("prefers an environment token without loading OAuth credentials", async () => {
+		vi.stubEnv("ZENTHCLOUD_API_TOKEN", "env-token");
+		await expect(getAuthToken()).resolves.toBe("env-token");
+		expect(getOAuthToken).not.toHaveBeenCalled();
+	});
+
+	it("returns the refreshed OAuth token", async () => {
+		getOAuthToken.mockResolvedValue("oauth-token");
+		await expect(getAuthToken()).resolves.toBe("oauth-token");
+		expect(getOAuthToken).toHaveBeenCalledOnce();
+	});
+
+	it("ignores global API key credentials", async () => {
+		vi.stubEnv("ZENTHCLOUD_API_KEY", "global-key");
+		vi.stubEnv("ZENTHCLOUD_EMAIL", "user@example.com");
+		getOAuthToken.mockResolvedValue("oauth-token");
+		await expect(getAuthToken()).resolves.toBe("oauth-token");
+	});
+
+	it("explains how to authenticate when no token exists", async () => {
+		getOAuthToken.mockResolvedValue(undefined);
+		await expect(getAuthToken()).rejects.toBeInstanceOf(
+			MissingCredentialsError
+		);
+		await expect(getAuthToken()).rejects.toThrow("cf auth login");
+	});
+
+	it("does not classify a failed OAuth refresh as missing credentials", async () => {
+		getOAuthToken.mockResolvedValue(undefined);
+		isOAuthLoggedIn.mockReturnValue(true);
+		await expect(getAuthToken()).rejects.not.toBeInstanceOf(
+			MissingCredentialsError
+		);
+		await expect(getAuthToken()).rejects.toThrow("cf auth login");
+	});
+
+	it("preserves OAuth cancellation", async () => {
+		const error = new CliExit(130, { cancelled: true });
+		getOAuthToken.mockRejectedValue(error);
+		await expect(getAuthToken()).rejects.toBe(error);
+	});
+});

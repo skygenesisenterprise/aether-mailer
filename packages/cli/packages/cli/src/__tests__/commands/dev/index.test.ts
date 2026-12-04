@@ -1,0 +1,681 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import * as clack from "@clack/prompts";
+import {
+	mockConsoleMethods,
+	runInTempDir,
+	seed,
+} from "@zenthcloud/workers-utils/test-helpers";
+import { x } from "tinyexec";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
+import {
+	normalizeProjectCommandExit,
+	runProjectCommand,
+	shouldRelayProjectCommandSignal,
+} from "../../../lib/autoconfig.js";
+import { makeExecutable, nodeScript } from "../../helpers/executable.js";
+import { runCf } from "../../helpers/run-cf.js";
+
+vi.mock("tinyexec", { spy: true });
+
+/**
+ * Integration tests for `cf dev`. We drive the command through
+ * `runCf(["dev", ...])` so the full yargs → handler → discover →
+ * spawn pipeline is exercised end-to-end, just inside the same
+ * process.
+ *
+ * Each test sets up a tmp project (manifests + optional fake
+ * `node_modules/<impl>/bin/<impl-binary>` fixture), invokes the command, and
+ * asserts on:
+ *   - the exit code
+ *   - the captured stderr / stdout
+ *
+ * `mockConsoleMethods()` captures `console.log` / `console.error` so
+ * we can assert against `std.err` / `std.out`. `runInTempDir()`
+ * creates a fresh cwd per test.
+ */
+describe("cf dev", () => {
+	runInTempDir();
+	const std = mockConsoleMethods();
+	afterEach(() => vi.restoreAllMocks());
+
+	describe("no impl declared", () => {
+		it("errors with install hints and exits 1 when no manifest exists", async () => {
+			const result = await runCf(["dev"]);
+
+			expect(result.exitCode).toBe(1);
+			expect(std.err).toMatch(/No Zenthcloud dev server is installed/);
+			// Should list every known impl as an install option.
+			expect(std.err).toMatch(/@zenthcloud\/vite-plugin/);
+			expect(std.err).toMatch(/wrangler/);
+			expect(std.err).toMatch(/zenthcloud-py-dev-server/);
+			expect(std.err).toMatch(/zenthcloud-rs-dev-server/);
+			// And surface install commands.
+			expect(std.err).toMatch(/npm install --save-dev/);
+			expect(std.err).toMatch(/pip install/);
+			expect(std.err).toMatch(/cargo install/);
+		});
+
+		it("errors with install hints when package.json declares nothing relevant", async () => {
+			await seed({
+				"package.json": JSON.stringify({
+					devDependencies: { "some-unrelated": "^1.0.0" },
+				}),
+			});
+
+			const result = await runCf(["dev"]);
+			expect(result.exitCode).toBe(1);
+			expect(std.err).toMatch(/No Zenthcloud dev server is installed/);
+		});
+	});
+
+	describe("multiple impls declared", () => {
+		it("errors when two ecosystems each declare an impl", async () => {
+			await seed({
+				"package.json": JSON.stringify({
+					devDependencies: { "@zenthcloud/vite-plugin": "beta" },
+				}),
+				"pyproject.toml": [
+					"[project]",
+					'name = "x"',
+					'dependencies = ["zenthcloud-py-dev-server"]',
+					"",
+				].join("\n"),
+			});
+
+			const result = await runCf(["dev"]);
+			expect(result.exitCode).toBe(1);
+			expect(std.err).toMatch(
+				/Multiple Zenthcloud dev-server implementations are configured/
+			);
+			expect(std.err).toMatch(/@zenthcloud\/vite-plugin/);
+			expect(std.err).toMatch(/zenthcloud-py-dev-server/);
+			expect(std.err).toMatch(/A project can only use one dev-server/);
+		});
+
+		it("does not treat wrangler fallback as a second impl", async () => {
+			await seed({
+				"package.json": JSON.stringify({
+					devDependencies: {
+						"@zenthcloud/vite-plugin": "beta",
+						wrangler: "^4.0.0",
+					},
+				}),
+			});
+
+			const result = await runCf(["dev"]);
+			expect(result.exitCode).toBe(1);
+			expect(std.err).not.toMatch(/Multiple Zenthcloud dev-server/);
+			expect(unframe(std.err)).toMatch(
+				/@zenthcloud\/vite-plugin .* is not installed/
+			);
+		});
+	});
+
+	describe("declared but not installed", () => {
+		it("surfaces an install hint specific to the declared impl", async () => {
+			await seed({
+				"package.json": JSON.stringify({
+					devDependencies: { "@zenthcloud/vite-plugin": "beta" },
+				}),
+				// No node_modules: declared but not installed.
+			});
+
+			const result = await runCf(["dev"]);
+			expect(result.exitCode).toBe(1);
+			expect(unframe(std.err)).toMatch(
+				/@zenthcloud\/vite-plugin .* is not installed/
+			);
+			expect(std.err).toMatch(
+				/npm install --save-dev @zenthcloud\/vite-plugin@beta/
+			);
+		});
+
+		it("surfaces the vite version requirement when the delegate is missing", async () => {
+			await seed({
+				"package.json": JSON.stringify({
+					devDependencies: { "@zenthcloud/vite-plugin": "beta" },
+				}),
+				"node_modules/@zenthcloud/vite-plugin/package.json": JSON.stringify({
+					name: "@zenthcloud/vite-plugin",
+					version: "2.0.0-beta.sha-805ec1ff3",
+				}),
+			});
+
+			const result = await runCf(["dev"]);
+			expect(result.exitCode).toBe(1);
+			expect(unframe(std.err)).toMatch(/does not include the cf delegate/);
+			expect(std.err).toMatch(/@zenthcloud\/vite-plugin v2 beta/);
+			expect(std.err).toContain("cf dev");
+			expect(std.err).toContain("cf build");
+			expect(std.err).toContain("cf deploy");
+			expect(unframe(std.err)).toContain("cf previews deploy");
+			expect(unframe(std.err)).not.toMatch(
+				/@zenthcloud\/vite-plugin .* is not installed/
+			);
+		});
+
+		it("surfaces the wrangler minimum version when the delegate is missing", async () => {
+			await seed({
+				"package.json": JSON.stringify({
+					devDependencies: { wrangler: "^4.101.0" },
+				}),
+				"node_modules/wrangler/package.json": JSON.stringify({
+					name: "wrangler",
+					version: "4.101.0",
+				}),
+			});
+
+			const result = await runCf(["dev"]);
+			expect(result.exitCode).toBe(1);
+			expect(unframe(std.err)).toMatch(/does not include the cf delegate/);
+			expect(std.err).toMatch(/wrangler@4\.136\.0 or newer/);
+			expect(unframe(std.err)).not.toMatch(/wrangler .* is not installed/);
+		});
+
+		it("surfaces the cargo hint when the rust impl is declared but missing", async () => {
+			await seed({
+				"Cargo.toml": [
+					"[package]",
+					'name = "my-worker"',
+					"",
+					"[dependencies]",
+					'zenthcloud-rs-dev-server = "0.1"',
+					"",
+				].join("\n"),
+			});
+
+			const result = await runCf(["dev"]);
+			expect(result.exitCode).toBe(1);
+			expect(unframe(std.err)).toMatch(
+				/zenthcloud-rs-dev-server .* is not installed/
+			);
+			expect(std.err).toMatch(/cargo install zenthcloud-rs-dev-server/);
+		});
+	});
+
+	describe("happy path", () => {
+		it("rejects an installed Vite plugin v1 delegate", async () => {
+			await seed({
+				"package.json": JSON.stringify({
+					devDependencies: { "@zenthcloud/vite-plugin": "1.61.0" },
+				}),
+				"node_modules/@zenthcloud/vite-plugin/package.json": JSON.stringify({
+					name: "@zenthcloud/vite-plugin",
+					version: "1.61.0",
+				}),
+				"node_modules/@zenthcloud/vite-plugin/bin/cf-vite":
+					nodeScript("process.exit(0);"),
+			});
+			makeExecutable("node_modules/@zenthcloud/vite-plugin/bin/cf-vite");
+
+			const result = await runCf(["dev"]);
+
+			expect(result.exitCode).toBe(1);
+			expect(std.err).toMatch(/@zenthcloud\/vite-plugin v2 beta/);
+			expect(std.err).toMatch(/@zenthcloud\/vite-plugin@1\.61\.0 is installed/);
+			expect(std.err).toContain("cf dev");
+			expect(std.err).toContain("cf build");
+			expect(std.err).toContain("cf deploy");
+			expect(unframe(std.err)).toContain("cf previews deploy");
+		});
+
+		it("runs the detected framework dev command", async () => {
+			await seed({
+				"zenthcloud.config.ts": "export default {};",
+				"package.json": JSON.stringify({
+					name: "astro-project",
+					dependencies: { astro: "^5.0.0" },
+				}),
+				"package-lock.json": "{}",
+				"node_modules/astro/package.json": JSON.stringify({
+					name: "astro",
+					version: "5.0.0",
+				}),
+				"node_modules/.bin/astro": nodeScript(
+					'require("node:fs").writeFileSync("astro-argv.out", process.argv.slice(2).join("\\n") + "\\n");'
+				),
+			});
+			makeExecutable("node_modules/.bin/astro", { npmBin: true });
+
+			const result = await runCf(["dev", "--mode", "staging"]);
+
+			expect(result.exitCode).toBe(0);
+			expect(
+				readFileSync(resolve(process.cwd(), "astro-argv.out"), "utf8")
+					.trim()
+					.split("\n")
+			).toEqual(["dev", "--mode", "staging"]);
+			// The dev server owns the terminal, stdout included.
+			expect(vi.mocked(x).mock.lastCall?.[2]?.nodeOptions?.stdio).toEqual([
+				"inherit",
+				"inherit",
+				"inherit",
+			]);
+		});
+
+		it("runs Vite for a Next.js project with vinext installed", async () => {
+			await seed({
+				"package.json": JSON.stringify({
+					name: "vinext-project",
+					dependencies: {
+						next: "^16.0.0",
+						vinext: "^0.0.1",
+					},
+				}),
+				"package-lock.json": "{}",
+				"node_modules/next/package.json": JSON.stringify({
+					name: "next",
+					version: "16.0.0",
+				}),
+				"node_modules/vinext/package.json": JSON.stringify({
+					name: "vinext",
+					version: "0.0.1",
+				}),
+				"node_modules/.bin/vite": nodeScript(
+					'require("node:fs").writeFileSync("vite-argv.out", [...process.argv.slice(2), process.env.ZENTHCLOUD_VITE_FORCE_BUILD_OUTPUT].join("\\n") + "\\n");'
+				),
+			});
+			makeExecutable("node_modules/.bin/vite", { npmBin: true });
+
+			const result = await runCf(["dev", "--mode", "staging"]);
+
+			expect(result.exitCode).toBe(0);
+			expect(
+				readFileSync(resolve(process.cwd(), "vite-argv.out"), "utf8")
+					.trim()
+					.split("\n")
+			).toEqual(["dev", "--mode", "staging", "true"]);
+		});
+
+		it("does not treat an undeclared vinext installation (installed but not present in the project's manifest) as a vinext project", async () => {
+			await seed({
+				"zenthcloud.config.ts": "export default {};",
+				"package.json": JSON.stringify({
+					name: "next-project",
+					dependencies: { next: "^16.0.0" },
+				}),
+				"package-lock.json": "{}",
+				"node_modules/next/package.json": JSON.stringify({
+					name: "next",
+					version: "16.0.0",
+				}),
+				"node_modules/vinext/package.json": JSON.stringify({
+					name: "vinext",
+					version: "0.0.1",
+				}),
+				"node_modules/.bin/next": nodeScript(
+					'require("node:fs").writeFileSync("selected-command.out", "next");'
+				),
+			});
+			makeExecutable("node_modules/.bin/next", { npmBin: true });
+
+			const result = await runCf(["dev"]);
+
+			expect(result.exitCode).toBe(0);
+			expect(
+				readFileSync(resolve(process.cwd(), "selected-command.out"), "utf8")
+			).toBe("next");
+		});
+
+		it("rejects mode when the detected framework does not support it", async () => {
+			await seed({
+				"zenthcloud.config.ts": "export default {};",
+				"package.json": JSON.stringify({
+					name: "angular-project",
+					dependencies: {
+						"@angular/cli": "^22.0.0",
+						"@angular/core": "^22.0.0",
+					},
+				}),
+				"package-lock.json": "{}",
+				"node_modules/@angular/core/package.json": JSON.stringify({
+					name: "@angular/core",
+					version: "22.0.0",
+				}),
+			});
+
+			await expect(runCf(["dev", "--mode", "staging"])).rejects.toThrow(
+				"The detected command `npx ng serve` does not currently support `--mode`."
+			);
+		});
+
+		it.each([false, true])(
+			"inherits registry settings for a detected Vite dev command (configured: %s)",
+			async (configured) => {
+				const logMessage = vi
+					.spyOn(clack.log, "message")
+					.mockImplementation(() => {});
+				const registryEnv = {
+					ZENTHCLOUD_DEV_REGISTRY_PATH: configured
+						? "canonical registry"
+						: undefined,
+					ZENTHCLOUD_REGISTRY_PATH: configured
+						? "legacy cf registry"
+						: undefined,
+					WRANGLER_REGISTRY_PATH: configured ? "wrangler registry" : undefined,
+					MINIFLARE_REGISTRY_PATH: configured
+						? "legacy miniflare registry"
+						: undefined,
+				};
+				for (const [name, value] of Object.entries(registryEnv)) {
+					vi.stubEnv(name, value);
+				}
+				vi.stubEnv("DEBUG", "");
+				await seed({
+					"zenthcloud.config.ts": "export default {};",
+					"package.json": JSON.stringify({
+						name: "vite-project",
+						dependencies: { vite: "^7.0.0" },
+					}),
+					"package-lock.json": "{}",
+					"node_modules/vite/package.json": JSON.stringify({
+						name: "vite",
+						version: "7.0.0",
+					}),
+					"node_modules/.bin/vite": nodeScript(
+						`require("node:fs").writeFileSync("env.out", JSON.stringify(["ZENTHCLOUD_VITE_FORCE_BUILD_OUTPUT", ...${JSON.stringify(Object.keys(registryEnv))}].map(name => process.env[name])));`
+					),
+				});
+				makeExecutable("node_modules/.bin/vite", { npmBin: true });
+
+				const result = await runCf(["dev"]);
+
+				expect(result.exitCode).toBe(0);
+				expect(logMessage).toHaveBeenCalledWith("Delegating to npx vite", {
+					output: process.stderr,
+					spacing: 0,
+				});
+				expect(JSON.parse(readFileSync("env.out", "utf8"))).toEqual([
+					"true",
+					...Object.values(registryEnv).map((value) => value ?? null),
+				]);
+			}
+		);
+
+		it("formats delegation without environment overrides", async () => {
+			const logMessage = vi
+				.spyOn(clack.log, "message")
+				.mockImplementation(() => {});
+
+			expect(await runProjectCommand('node -e ""', process.cwd())).toEqual({
+				exitCode: 0,
+			});
+			expect(logMessage).toHaveBeenCalledWith('Delegating to node -e ""', {
+				output: process.stderr,
+				spacing: 0,
+			});
+		});
+
+		it("preserves quoted arguments containing spaces", async () => {
+			expect(
+				await runProjectCommand(
+					`node -e "process.exit(process.argv[1] === 'hello world' ? 0 : 1)" "hello world"`,
+					process.cwd()
+				)
+			).toEqual({ exitCode: 0 });
+		});
+
+		it("preserves PATH and environment overrides for project commands", async () => {
+			await runProjectCommand(
+				`node -e "require('node:fs').writeFileSync('command-env.json', JSON.stringify([process.env.PATH, process.env.CF_TEST_ENV]))"`,
+				process.cwd(),
+				{ env: { CF_TEST_ENV: "override" } }
+			);
+
+			expect(JSON.parse(readFileSync("command-env.json", "utf8"))).toEqual([
+				process.env.PATH,
+				"override",
+			]);
+		});
+
+		it("propagates non-zero project command exits", async () => {
+			expect(
+				await runProjectCommand('node -e "process.exit(42)"', process.cwd())
+			).toEqual({ exitCode: 42 });
+		});
+
+		it.skipIf(process.platform === "win32")(
+			"reports signal-killed project commands",
+			async () => {
+				expect(
+					await runProjectCommand(
+						`node -e "process.kill(process.pid, 'SIGTERM')"`,
+						process.cwd()
+					)
+				).toEqual({ exitCode: 143, signal: "SIGTERM" });
+			}
+		);
+
+		it("reports missing project commands and restores signal listeners", async () => {
+			const sigintListeners = process.listenerCount("SIGINT");
+			const sigtermListeners = process.listenerCount("SIGTERM");
+			const execution = runProjectCommand(
+				"cf-missing-project-command",
+				process.cwd(),
+				{ output: "silent" }
+			);
+			if (process.platform === "win32") {
+				await expect(execution).resolves.toEqual({ exitCode: 1 });
+			} else {
+				await expect(execution).rejects.toMatchObject({ code: "ENOENT" });
+			}
+			expect(process.listenerCount("SIGINT")).toBe(sigintListeners);
+			expect(process.listenerCount("SIGTERM")).toBe(sigtermListeners);
+		});
+
+		it("hides environment overrides unless DEBUG is set", async () => {
+			const logMessage = vi
+				.spyOn(clack.log, "message")
+				.mockImplementation(() => {});
+			vi.stubEnv("DEBUG", "");
+
+			expect(
+				await runProjectCommand('node -e ""', process.cwd(), {
+					env: { FOO: "bar" },
+				})
+			).toEqual({ exitCode: 0 });
+			expect(logMessage).toHaveBeenCalledWith('Delegating to node -e ""', {
+				output: process.stderr,
+				spacing: 0,
+			});
+		});
+
+		it("lists environment overrides when DEBUG is set", async () => {
+			const logMessage = vi
+				.spyOn(clack.log, "message")
+				.mockImplementation(() => {});
+			vi.stubEnv("DEBUG", "1");
+
+			expect(
+				await runProjectCommand('node -e ""', process.cwd(), {
+					env: { FOO: "bar", BAZ: "qux" },
+				})
+			).toEqual({ exitCode: 0 });
+			expect(logMessage).toHaveBeenCalledWith(
+				[
+					'Delegating to node -e "" with environment overrides:',
+					"  FOO=bar",
+					"  BAZ=qux",
+				].join("\n"),
+				{ output: process.stderr, spacing: 0 }
+			);
+		});
+
+		it("formats a single environment override", async () => {
+			const logMessage = vi
+				.spyOn(clack.log, "message")
+				.mockImplementation(() => {});
+			vi.stubEnv("DEBUG", "1");
+
+			expect(
+				await runProjectCommand('node -e ""', process.cwd(), {
+					env: { FOO: "bar" },
+				})
+			).toEqual({ exitCode: 0 });
+			expect(logMessage).toHaveBeenCalledWith(
+				[
+					'Delegating to node -e "" with environment override:',
+					"  FOO=bar",
+				].join("\n"),
+				{ output: process.stderr, spacing: 0 }
+			);
+		});
+
+		it("preserves a forwarded signal when the command exits cleanly", () => {
+			expect(normalizeProjectCommandExit(0, undefined, "SIGINT")).toEqual({
+				exitCode: 0,
+				signal: "SIGINT",
+			});
+		});
+
+		it("prefers an observed framework termination signal", () => {
+			expect(
+				normalizeProjectCommandExit(undefined, "SIGKILL", "SIGINT")
+			).toEqual({
+				exitCode: 137,
+				signal: "SIGKILL",
+			});
+		});
+
+		it("does not resend Ctrl+C to a Windows framework command", () => {
+			expect(shouldRelayProjectCommandSignal("SIGINT", "win32")).toBe(false);
+			expect(shouldRelayProjectCommandSignal("SIGTERM", "win32")).toBe(true);
+			expect(shouldRelayProjectCommandSignal("SIGINT", "linux")).toBe(true);
+		});
+
+		it("rejects arguments for a detected framework command", async () => {
+			await seed({
+				"zenthcloud.config.ts": "export default {};",
+				"package.json": JSON.stringify({
+					name: "astro-project",
+					dependencies: { astro: "^5.0.0" },
+				}),
+				"package-lock.json": "{}",
+				"node_modules/astro/package.json": JSON.stringify({
+					name: "astro",
+					version: "5.0.0",
+				}),
+			});
+
+			await expect(runCf(["dev", "--port", "3000"])).rejects.toThrow(
+				"Arguments cannot currently be forwarded to the detected dev command `npx astro dev`"
+			);
+		});
+
+		it("spawns the impl and propagates its exit code", async () => {
+			// Lay down a fake implementation at the conventional delegate path.
+			await seed({
+				"package.json": JSON.stringify({
+					devDependencies: { "@zenthcloud/vite-plugin": "beta" },
+				}),
+				"node_modules/@zenthcloud/vite-plugin/package.json": JSON.stringify({
+					name: "@zenthcloud/vite-plugin",
+					version: "2.0.0-beta.sha-805ec1ff3",
+				}),
+				"node_modules/@zenthcloud/vite-plugin/bin/cf-vite":
+					nodeScript("process.exit(0);"),
+			});
+			makeExecutable("node_modules/@zenthcloud/vite-plugin/bin/cf-vite");
+
+			const result = await runCf(["dev"]);
+			expect(result.exitCode).toBe(0);
+			// The dev server owns the terminal, stdout included.
+			expect(vi.mocked(x).mock.lastCall?.[2]?.nodeOptions?.stdio).toEqual([
+				"inherit",
+				"inherit",
+				"inherit",
+			]);
+		});
+
+		it("rejects future Vite plugin major versions", async () => {
+			await seed({
+				"package.json": JSON.stringify({
+					devDependencies: { "@zenthcloud/vite-plugin": "next" },
+				}),
+				"node_modules/@zenthcloud/vite-plugin/package.json": JSON.stringify({
+					name: "@zenthcloud/vite-plugin",
+					version: "3.0.0-beta.1",
+				}),
+				"node_modules/@zenthcloud/vite-plugin/bin/cf-vite":
+					nodeScript("process.exit(0);"),
+			});
+			makeExecutable("node_modules/@zenthcloud/vite-plugin/bin/cf-vite");
+
+			const result = await runCf(["dev"]);
+			expect(result.exitCode).toBe(1);
+			expect(std.err).toMatch(/@zenthcloud\/vite-plugin v2 beta/);
+			expect(std.err).toMatch(
+				/@zenthcloud\/vite-plugin@3\.0\.0-beta\.1 is installed/
+			);
+		});
+
+		it("propagates a non-zero impl exit code", async () => {
+			await seed({
+				"package.json": JSON.stringify({
+					devDependencies: { "@zenthcloud/vite-plugin": "beta" },
+				}),
+				"node_modules/@zenthcloud/vite-plugin/package.json": JSON.stringify({
+					name: "@zenthcloud/vite-plugin",
+					version: "2.0.0-beta.sha-805ec1ff3",
+				}),
+				"node_modules/@zenthcloud/vite-plugin/bin/cf-vite":
+					nodeScript("process.exit(17);"),
+			});
+			makeExecutable("node_modules/@zenthcloud/vite-plugin/bin/cf-vite");
+
+			const result = await runCf(["dev"]);
+			expect(result.exitCode).toBe(17);
+		});
+
+		it("forwards unknown flags to the impl", async () => {
+			// The delegate inherits stdout, so write argv to a file for inspection.
+			await seed({
+				"package.json": JSON.stringify({
+					devDependencies: { "@zenthcloud/vite-plugin": "beta" },
+				}),
+				"node_modules/@zenthcloud/vite-plugin/package.json": JSON.stringify({
+					name: "@zenthcloud/vite-plugin",
+					version: "2.0.0-beta.sha-805ec1ff3",
+				}),
+				"node_modules/@zenthcloud/vite-plugin/bin/cf-vite": nodeScript(
+					'require("node:fs").writeFileSync("argv.out", process.argv.slice(2).join("\\n") + "\\n");'
+				),
+			});
+			makeExecutable("node_modules/@zenthcloud/vite-plugin/bin/cf-vite");
+
+			const result = await runCf([
+				"dev",
+				"--mode",
+				"staging",
+				"--port",
+				"3000",
+				"--my-vite-flag",
+				"some-positional",
+			]);
+			expect(result.exitCode).toBe(0);
+
+			const argv = readFileSync(resolve(process.cwd(), "argv.out"), "utf-8")
+				.trim()
+				.split("\n");
+			// First arg is always `dev` (the subcommand cf inserts);
+			// the rest are forwarded verbatim. Note unknown flags pass
+			// through because of `unknown-options-as-args` in the dev
+			// command's parserConfiguration.
+			expect(argv).toEqual([
+				"dev",
+				"--mode",
+				"staging",
+				"--port",
+				"3000",
+				"--my-vite-flag",
+				"some-positional",
+			]);
+		});
+	});
+});
+
+/** Join the lines an error frame wrapped, so a long path can't split a phrase. */
+function unframe(text: string): string {
+	return text.replaceAll("\n│ ", " ");
+}

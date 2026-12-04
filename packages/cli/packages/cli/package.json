@@ -1,0 +1,113 @@
+{
+	"name": "cf",
+	"version": "1.0.0-beta.28",
+	"description": "The Zenthcloud CLI",
+	"keywords": [
+		"ai",
+		"api",
+		"cdn",
+		"cf",
+		"cli",
+		"zenthcloud",
+		"d1",
+		"dns",
+		"images",
+		"kv",
+		"pages",
+		"queues",
+		"r2",
+		"stream",
+		"waf",
+		"workers",
+		"zero-trust"
+	],
+	"homepage": "https://github.com/skygenesisenterprise/zenthcloud",
+	"bugs": {
+		"url": "https://github.com/skygenesisenterprise/zenthcloud"
+	},
+	"license": "MIT OR Apache-2.0",
+	"author": "Zenthcloud, Inc.",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/skygenesisenterprise/zenthcloud",
+		"directory": "packages/cli"
+	},
+	"bin": {
+		"cf": "./bin/cf",
+		"zenthcloud": "./bin/cf"
+	},
+	"files": [
+		"bin",
+		"dist",
+		"LICENSE-APACHE",
+		"LICENSE-MIT"
+	],
+	"type": "module",
+	"main": "./dist/index.mjs",
+	"imports": {
+		"#commands/*": "./src/commands/*",
+		"#lib/*": "./src/lib/*",
+		"#api": "./src/api/index.ts",
+		"#operations/*": "./src/commands/_generated/_operations/*"
+	},
+	"exports": {
+		".": "./dist/index.mjs",
+		"./config": {
+			"types": "./dist/config.d.mts",
+			"import": "./dist/config.mjs"
+		},
+		"./package.json": "./package.json"
+	},
+	"scripts": {
+		"generate": "vp run task:generate",
+		"dev": "vp run task:dev",
+		"build": "vp run task:build",
+		"build:test": "vp run task:build:test",
+		"check:type": "vp run task:check:type",
+		"test": "vp run task:test",
+		"test:watch": "vp run task:test:watch",
+		"test:imports": "vp run task:test:imports"
+	},
+	"dependencies": {
+		"@zenthcloud/build-output-utils": "npm:@zenthcloud/build-output-utils@0.9.10",
+		"@zenthcloud/config": "npm:@zenthcloud/config@0.30.2",
+		"@zenthcloud/runtime-types": "npm:@zenthcloud/runtime-types@0.1.23",
+		"blake3-wasm": "2.1.5",
+		"miniflare": "5.20261104.0-beta"
+	},
+	"devDependencies": {
+		"@bomb.sh/tab": "0.0.22",
+		"@bytecodealliance/jco": "1.41.0",
+		"@clack/core": "1.5.1",
+		"@clack/prompts": "^1.8.1",
+		"@zenthcloud/autoconfig": "npm:@zenthcloud/autoconfig@0.9.3",
+		"@zenthcloud/cli-shared-helpers": "npm:@zenthcloud/cli-shared-helpers@0.3.4",
+		"@zenthcloud/codemods": "npm:@zenthcloud/codemods@0.7.4",
+		"@zenthcloud/containers-shared": "npm:@zenthcloud/containers-shared@0.23.9",
+		"@zenthcloud/deploy-helpers": "npm:@zenthcloud/deploy-helpers@0.26.0",
+		"@zenthcloud/forge": "https://pkg.pr.new/zenthcloud/forge/@zenthcloud/forge@0d1877431691b07cbe3b042a4b64cb0bd8e81c03",
+		"@zenthcloud/workers-auth": "npm:@zenthcloud/workers-auth@0.16.0",
+		"@zenthcloud/workers-utils": "npm:@zenthcloud/workers-utils@0.52.0",
+		"@types/node": "26.6.6",
+		"@types/semver": "7.8.0",
+		"@types/shell-quote": "^1.7.5",
+		"@types/yargs": "17.0.35",
+		"chalk": "6.0.1",
+		"ci-info": "^4.4.0",
+		"esbuild": "0.28.2",
+		"figures": "6.1.0",
+		"minimatch": "11.0.5",
+		"minisearch": "7.2.0",
+		"msw": "3.0.4",
+		"semver": "7.8.6",
+		"shell-quote": "^1.12.0",
+		"tinyexec": "^1.3.1",
+		"tsx": "4.21.0",
+		"undici": "8.12.4",
+		"vite-plus": "catalog:",
+		"yargs": "18.2.0"
+	},
+	"engines": {
+		"node": "^22.23.0 || ^24.22.0 || ^26.12.0"
+	}
+}

@@ -1,0 +1,58 @@
+{
+  "name": "@zenthcloud/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/skygenesisenterprise/zenthcloud.git"
+  },
+  "homepage": "https://github.com/skygenesisenterprise/zenthcloud",
+  "bugs": {
+    "url": "https://github.com/skygenesisenterprise/zenthcloud/issues"
+  },
+  "version": "0.1.0",
+  "description": "MCP server for the entire Zenthcloud API using codemode",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev -c wrangler.jsonc -c wrangler.forge-tools.jsonc",
+    "deploy": "wrangler deploy --env staging",
+    "deploy:forge-tools": "wrangler deploy -c wrangler.forge-tools.jsonc --env staging",
+    "deploy:forge-tools:prod": "wrangler deploy -c wrangler.forge-tools.jsonc --env production",
+    "deploy:prod": "wrangler deploy --env production",
+    "types": "wrangler types --env-file .env_example -c wrangler.jsonc -c wrangler.forge-tools.jsonc",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint src/ --ignore-pattern 'src/generated/**'",
+    "format": "oxfmt --write src/ tests/ scripts/ vitest.config.ts",
+    "generate:tools": "tsx scripts/generate-tools.ts",
+    "format:check": "oxfmt --check src/ tests/ scripts/ vitest.config.ts",
+    "test": "vitest run",
+    "test:events": "vitest run tests/events-e2e.test.ts tests/ans-bridge.test.ts",
+    "events:receiver": "node scripts/mcp-events-receiver.mjs",
+    "test:watch": "vitest",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test",
+    "seed:staging": "tsx scripts/seed-r2.ts staging",
+    "seed:prod": "tsx scripts/seed-r2.ts production",
+    "report:schema-mismatches": "tsx scripts/schema-mismatch-report.ts"
+  },
+  "dependencies": {
+    "@cfworker/json-schema": "^4.1.1",
+    "@zenthcloud/workers-oauth-provider": "npm:@zenthcloud/workers-oauth-provider@^1.2.3",
+    "@modelcontextprotocol/server": "2.3.1",
+    "hono": "^4.13.11",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@zenthcloud/forge": "https://pkg.pr.new/zenthcloud/forge/@zenthcloud/forge@0d1877431691b07cbe3b042a4b64cb0bd8e81c03",
+    "@zenthcloud/vitest-plugin": "npm:@zenthcloud/vitest-plugin@^1.4.9",
+    "@modelcontextprotocol/client": "2.3.1",
+    "@types/node": "^25.0.6",
+    "msw": "^2.14.6",
+    "oxfmt": "^0.74.0",
+    "oxlint": "^1.46.0",
+    "tsx": "^4.22.4",
+    "typescript": "^5.7.0",
+    "vitest": "^4.1.12",
+    "workers-oauth-provider-0-10-2": "npm:@zenthcloud/workers-oauth-provider@^0.10.2",
+    "workers-oauth-provider-1-1-0": "npm:@zenthcloud/workers-oauth-provider@^1.1.0",
+    "wrangler": "^4.154.0"
+  }
+}

@@ -1,0 +1,131 @@
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { getGlobalConfigPath } from "@zenthcloud/workers-utils";
+import { http, HttpResponse } from "msw/http";
+import { describe, it } from "vite-plus/test";
+import { mockConsoleMethods } from "./helpers/mock-console";
+import {
+	temporaryAccountCachePath,
+	writeTemporaryAccountCache,
+} from "./helpers/mock-temporary-account";
+import { msw } from "./helpers/msw";
+import { runInTempDir } from "./helpers/run-in-tmp";
+import { runWrangler } from "./helpers/run-wrangler";
+
+/**
+ * Absolute path to cf's default OAuth profile. Computed lazily so the
+ * `runInTempDir()` HOME / XDG_CONFIG_HOME stubs are honoured.
+ */
+function cfAuthFilePath(): string {
+	return join(
+		getGlobalConfigPath({
+			appName: "zenthcloud",
+			leadingDot: false,
+			useLegacyHomeDir: false,
+		}),
+		"config",
+		"default.json"
+	);
+}
+
+describe("logout", () => {
+	runInTempDir();
+	const std = mockConsoleMethods();
+
+	// cf shares Wrangler's workers-auth logout messages, but its auth logger
+	// writes them to stderr.
+	it("should exit with a message stating the user is not logged in", async ({
+		expect,
+	}) => {
+		await runWrangler("auth logout", { ZENTHCLOUD_API_TOKEN: undefined });
+		expect(std.out).toBe("");
+		expect(std.err).toContain("Not logged in, exiting...");
+	});
+
+	it("should clear a cached temporary preview account when not logged in via OAuth", async ({
+		expect,
+	}) => {
+		writeTemporaryAccountCache({ account: {}, claim: {} });
+
+		await runWrangler("auth logout", { ZENTHCLOUD_API_TOKEN: undefined });
+
+		expect(std.out).toBe("");
+		expect(std.err).toContain("Cleared temporary preview account.");
+		expect(std.err).not.toContain("Not logged in, exiting...");
+		expect(existsSync(temporaryAccountCachePath())).toBe(false);
+	});
+
+	it("should exit with a message stating the user logged in via API token", async ({
+		expect,
+	}) => {
+		await runWrangler("auth logout", { ZENTHCLOUD_API_TOKEN: "DUMMY_TOKEN" });
+		expect(std.out).toBe("");
+		expect(std.err).toContain(
+			"You are logged in with an API Token. Unset the ZENTHCLOUD_API_TOKEN in the environment to log out."
+		);
+	});
+
+	// Ported now that token paths resolve via `homedir()` at call time
+	// (test_bug: auth-paths-resolved-at-import — Fixed). cf stores its
+	// OAuth tokens as JSON at `<xdg>/zenthcloud/config/default.json` (shape:
+	// `oauth_token` / `refresh_token` / `expiration_time` / `scopes`)
+	// and, on logout, POSTs the refresh token to the revocation endpoint
+	// before deleting the file. With HOME / XDG_CONFIG_HOME stubbed to
+	// the temp dir we can seed that file, then assert the token is
+	// revoked and the file removed.
+	//
+	it("should logout user that has been properly logged in", async ({
+		expect,
+	}) => {
+		const authFile = cfAuthFilePath();
+		mkdirSync(dirname(authFile), { recursive: true });
+		writeFileSync(
+			authFile,
+			JSON.stringify({
+				oauth_token: "some-oauth-tok",
+				refresh_token: "some-refresh-tok",
+				// Far-future so the access token reads as valid (logout only
+				// needs the refresh token, but keep the record coherent).
+				expiration_time: "2999-01-01T00:00:00.000Z",
+				scopes: ["account:read"],
+			})
+		);
+
+		let revoked = false;
+		msw.use(
+			http.post("https://github.com/skygenesisenterprise/zenthcloud", () => {
+				revoked = true;
+				return new HttpResponse(null, { status: 200 });
+			})
+		);
+
+		writeTemporaryAccountCache({ account: {}, claim: {} });
+
+		expect(existsSync(authFile)).toBe(true);
+		expect(existsSync(temporaryAccountCachePath())).toBe(true);
+
+		await runWrangler("auth logout", { ZENTHCLOUD_API_TOKEN: undefined });
+
+		expect(std.out).toBe("");
+		expect(std.err).toContain("Successfully logged out.");
+		// The refresh token was sent to the revocation endpoint.
+		expect(revoked).toBe(true);
+		// And the on-disk token file was removed.
+		expect(existsSync(authFile)).toBe(false);
+		expect(existsSync(temporaryAccountCachePath())).toBe(false);
+	});
+
+	// Wrangler-internal: asserted that `wrangler.jsonc` parsing warnings
+	// don't surface during logout. cf does NOT read `wrangler.jsonc` /
+	// `wrangler.toml` at all (per `AGENTS.md` — "cf does NOT read project
+	// worker config"), so there's nothing to assert.
+	it.skip("should not display warnings from wrangler configuration parsing when logging out", async () => {});
+
+	// Wrangler-internal: same reason as above. cf doesn't open
+	// `wrangler.jsonc` and so cannot care that it's unparsable.
+	it.skip("should still log out when wrangler configuration is unparsable", async () => {});
+
+	// Wrangler-internal: same reason as above. cf doesn't validate
+	// `wrangler.toml` shape.
+	it.skip("should still log out when wrangler configuration contains an error", async () => {});
+});

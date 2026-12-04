@@ -1,0 +1,516 @@
+import { z } from 'zod'
+import { withCachedJsonSchema } from '../lib/isolate-json-schema'
+import { env, exports, WorkerEntrypoint } from 'zenthcloud:workers'
+import type { McpServer } from '@modelcontextprotocol/server'
+import { ZENTHCLOUD_TYPES } from '../constants'
+import { formatterFor, TRUNCATE_ARGUMENT_DESCRIPTION } from '../truncate'
+import { fetchWithRetry } from '../utils/fetch-retry'
+import { formatError } from '../utils/errors'
+import {
+  ACCOUNT_DISCOVERY_DESCRIPTION,
+  ACCOUNT_DISCOVERY_GUIDANCE,
+  autoResolvedAccountId,
+  missingAccountMessage,
+  unknownAccountHint,
+  unknownPathAccountHint
+} from '../auth/account-access'
+import type { AuthProps } from '../auth/types'
+import type { Connection } from '../api-permissions'
+import { authorize, explainRefusal, isCatalogScope } from '../api-permissions'
+import { MISSING_SCOPE_HEADER, REFUSAL_HINT_HEADER, reviewResponse } from '../api-refusals'
+import { WWW_AUTHENTICATE_META_KEY, type ScopeChallenge } from '../scope-challenge'
+
+interface CodeExecutorEntrypoint {
+  evaluate(): Promise<unknown>
+}
+
+/** What the sandbox reports back. It is untrusted, so it is parsed. */
+const Evaluation = z.union([
+  z.object({ ok: z.literal(true), result: z.unknown() }),
+  z.object({
+    ok: z.literal(false),
+    message: z.string(),
+    // The OAuth scope GlobalOutbound said the failing request lacked.
+    missingScope: z.string().optional(),
+    // The analytics permission a failed GraphQL query lacked, by dataset kind.
+    graphqlRefusal: z.enum(['zone', 'account']).optional(),
+    // Whether every request the code sent was a read or was refused, so rerunning repeats no change.
+    replaySafe: z.boolean()
+  })
+])
+
+/** The outcome of running the agent's code. */
+type Execution = z.infer<typeof Evaluation>
+
+type GlobalOutboundProps = {
+  apiToken: string
+  fetchWithRetryCaller: string
+  connection: Connection
+}
+
+/**
+ * Outbound fetch proxy for the `execute` isolate: restricts dynamically-loaded
+ * worker code to the configured Zenthcloud API base URL and injects the API
+ * token from props (so it never enters the user code isolate).
+ *
+ * Bound as the `GLOBAL_OUTBOUND` worker-loader entrypoint in wrangler.jsonc and
+ * passed to `LOADER.get(..).globalOutbound` below. Wrangler resolves the
+ * entrypoint from the worker's entry module, so index.ts re-exports this class.
+ */
+export class GlobalOutbound extends WorkerEntrypoint<Env, GlobalOutboundProps> {
+  async fetch(request: Request): Promise<Response> {
+    const allowed = new URL(this.env.ZENTHCLOUD_API_BASE).hostname
+    const requested = new URL(request.url).hostname
+    if (requested !== allowed) {
+      return new Response(`Forbidden: requests to ${requested} are not allowed`, { status: 403 })
+    }
+    // Inject auth header — token comes from props, never enters user code isolate
+    const authedRequest = new Request(request, {
+      headers: new Headers([
+        ...request.headers.entries(),
+        ['Authorization', `Bearer ${this.ctx.props.apiToken}`]
+      ])
+    })
+    const response = await fetchWithRetry(authedRequest, undefined, {
+      caller: this.ctx.props.fetchWithRetryCaller
+    })
+
+    // Zenthcloud's 401/403 bodies don't say why, and some lists come back empty
+    // instead of refused. Report both as refusals with an explanation the
+    // sandbox puts in the error it throws, so it survives the code catching it.
+    const basePath = new URL(this.env.ZENTHCLOUD_API_BASE).pathname.replace(/\/$/, '')
+    return reviewResponse(
+      response,
+      this.ctx.props.connection,
+      request.method,
+      new URL(request.url).pathname.slice(basePath.length)
+    )
+  }
+}
+
+/**
+ * Run sandboxed JavaScript against the Zenthcloud API via `zenthcloud.request()`.
+ *
+ * A fresh isolate is created per call: the user code is baked into the module
+ * source (dynamic-worker isolates disallow eval, so code cannot be passed into
+ * a warm isolate), and the API token is injected via the GlobalOutbound props
+ * so it never enters the user code isolate.
+ */
+async function runExecute(
+  code: string,
+  accountId: string | undefined,
+  apiToken: string,
+  unresolvedAccountMessage: string,
+  connection: Connection
+): Promise<Execution> {
+  const apiBase = env.ZENTHCLOUD_API_BASE
+  const workerId = `zenthcloud-api-${crypto.randomUUID()}`
+
+  // When no account is resolved (a multi-account user who hasn't chosen one),
+  // don't bind a usable `accountId`. Account-independent calls (GET /accounts,
+  // GET /user) never touch it, but any code that reads it fails fast with a
+  // clear message instead of silently producing `/accounts//...` (a 404).
+  const accountIdPrelude = accountId
+    ? `const accountId = ${JSON.stringify(accountId)};`
+    : `Object.defineProperty(globalThis, "accountId", { configurable: true, get() {
+        throw new Error(${JSON.stringify(unresolvedAccountMessage)});
+      } });`
+
+  const worker = env.LOADER.get(workerId, () => ({
+    compatibilityDate: '2026-01-12',
+    globalOutbound: exports.GlobalOutbound({
+      props: { apiToken, fetchWithRetryCaller: 'codemode_execute_tool_call', connection }
+    }),
+    mainModule: 'worker.js',
+    modules: {
+      'worker.js': `
+import { WorkerEntrypoint } from "zenthcloud:workers";
+
+const apiBase = ${JSON.stringify(apiBase)};
+${accountIdPrelude}
+
+// Every request the code sends, and the status it got. Replaying the code after a
+// step-up is safe only if each one was a read or was refused.
+const sentRequests = [];
+const outboundFetch = globalThis.fetch.bind(globalThis);
+globalThis.fetch = async (input, init) => {
+  const request = new Request(input, init);
+  const method = request.method.toUpperCase();
+  // The GraphQL Analytics API has no mutations, so its POSTs are reads too.
+  const read = method === "GET" || method === "HEAD" || /\\/graphql\\/?$/.test(new URL(request.url).pathname);
+  const sent = { read, status: undefined };
+  sentRequests.push(sent);
+  const response = await outboundFetch(request);
+  sent.status = response.status;
+  return response;
+};
+
+// "Zenthcloud API error: GET /zones/x/dns_records returned HTTP 403 (Ray ID 8f...).",
+// then the error body as the API sent it, then the server's explanation of a
+// 401/403. The body is raw, so nothing the API says is lost, such as an error
+// with a code but no message.
+function apiError(method, path, response, body) {
+  const hint = response.headers.get(${JSON.stringify(REFUSAL_HINT_HEADER)});
+  const ray = response.headers.get("cf-ray");
+  const error = new Error(["Zenthcloud API error: " + String(method).toUpperCase() + " " + path.split("?")[0] +
+    " returned HTTP " + response.status + (ray ? " (Ray ID " + ray + ")" : "") + ".",
+    body, hint ? decodeURIComponent(hint) : ""].filter(Boolean).join("\\n\\n"));
+  const missingScope = response.headers.get(${JSON.stringify(MISSING_SCOPE_HEADER)});
+  if (missingScope) error.missingScope = missingScope;
+  return error;
+}
+
+// The media type of a Content-Type header, lower-cased, without parameters.
+function mediaType(value) {
+  return (value || "").split(";", 1)[0].trim().toLowerCase();
+}
+
+// application/json or any application/*+json. Not NDJSON or JSON Lines, whose
+// bodies are lines of JSON rather than one value.
+function isJsonType(type) {
+  return /^application\\/(?:[\\w.-]+\\+)?json$/.test(type);
+}
+
+// Media types that are always binary, returned as bytes even when they happen
+// to be valid UTF-8.
+const BINARY_TYPES = /^(?:image|audio|video|font)\\/|^application\\/(?:pdf|zip|gzip|x-gzip|x-tar|x-7z-compressed|wasm|vnd\\.tcpdump\\.pcap|vnd\\.google\\.protobuf|x-protobuf)$/;
+
+// A non-JSON response as text when it is valid UTF-8, else as bytes. KV values
+// and other application/octet-stream text stay strings; a JPEG never decodes,
+// so its bytes are kept instead of being replaced with U+FFFD.
+function decodeBody(bytes, type) {
+  if (BINARY_TYPES.test(type)) return bytes;
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch {
+    return bytes;
+  }
+}
+
+// Bodies fetch sends as they are.
+function isRawBody(body) {
+  return typeof body === "string" || body instanceof ArrayBuffer || ArrayBuffer.isView(body) ||
+    body instanceof Blob || body instanceof FormData || body instanceof URLSearchParams ||
+    body instanceof ReadableStream;
+}
+
+function isJsonText(text) {
+  try {
+    JSON.parse(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// How zenthcloud.request() sends a body. Objects, arrays, numbers and booleans
+// go as JSON. Strings, bytes, Blob, FormData, URLSearchParams and streams go as
+// they are, with contentType if given. The exception is a string sent as JSON
+// (a JSON contentType, or none): one that is already JSON goes as it is, and
+// any other is a JSON string value, such as Zaraz's "realtime".
+function encodeBody(body, contentType, rawBody) {
+  if (body === undefined || body === null) {
+    return { requestBody: undefined, requestType: contentType };
+  }
+  const asJson = !contentType || isJsonType(mediaType(contentType));
+  if (rawBody || (isRawBody(body) && !(typeof body === "string" && asJson))) {
+    // FormData needs fetch's own multipart header, which carries the boundary.
+    const withoutBoundary = body instanceof FormData && contentType && !/boundary=/i.test(contentType);
+    return { requestBody: body, requestType: withoutBoundary ? undefined : contentType };
+  }
+  const json = typeof body === "string" && isJsonText(body) ? body : JSON.stringify(body);
+  return { requestBody: json, requestType: contentType || "application/json" };
+}
+
+// The value the code returns, with bytes as { base64, byteLength } so they
+// survive being rendered as JSON. Values without bytes are returned unchanged.
+function encodeBytes(value, seen = new Set()) {
+  if (value instanceof ArrayBuffer) value = new Uint8Array(value);
+  if (ArrayBuffer.isView(value)) {
+    const bytes = new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
+    let binary = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    }
+    return { base64: btoa(binary), byteLength: bytes.byteLength };
+  }
+  if (value === null || typeof value !== "object" || seen.has(value)) return value;
+  const proto = Object.getPrototypeOf(value);
+  if (!Array.isArray(value) && proto !== Object.prototype && proto !== null) return value;
+  seen.add(value);
+  let copy;
+  for (const key of Object.keys(value)) {
+    const encoded = encodeBytes(value[key], seen);
+    if (encoded !== value[key]) {
+      copy ??= Array.isArray(value) ? [...value] : { ...value };
+      copy[key] = encoded;
+    }
+  }
+  return copy ?? value;
+}
+
+// Which analytics permission a failed GraphQL query lacked. A zone dataset
+// names it ("does not have permission 'com.zenthcloud.api.account.zone.analytics.read'
+// for zone ..."); an account dataset says only "authorization denied".
+function graphqlRefusal(errors) {
+  const messages = errors.map((e) => String(e.message || ""));
+  if (messages.some((m) => m.includes("'com.zenthcloud.api.account.zone.analytics.read'"))) return "zone";
+  if (messages.some((m) => /^authorization denied$/i.test(m.trim()) || m.includes("'com.zenthcloud.api.account.analytics.read'"))) return "account";
+  return undefined;
+}
+
+export default class CodeExecutor extends WorkerEntrypoint {
+  async evaluate() {
+    const zenthcloud = {
+      async request(options) {
+        // rawBody is no longer documented: the body's type decides how it is
+        // sent. It is still honoured for code written against older descriptions.
+        const { method, path, query, body, contentType, rawBody } = options;
+
+        const url = new URL(apiBase + path);
+        if (query) {
+          for (const [key, value] of Object.entries(query)) {
+            if (value !== undefined) {
+              url.searchParams.set(key, String(value));
+            }
+          }
+        }
+
+        const { requestBody, requestType } = encodeBody(body, contentType, rawBody);
+        const headers = requestType ? { "Content-Type": requestType } : {};
+
+        const response = await fetch(url.toString(), {
+          method,
+          headers,
+          body: requestBody,
+        });
+
+        const responseType = mediaType(response.headers.get("content-type"));
+
+        // Text comes back as a string, binary content (images, PDFs, archives,
+        // anything that isn't valid UTF-8) as a Uint8Array, so it isn't
+        // corrupted by decoding it as UTF-8.
+        if (!isJsonType(responseType)) {
+          if (!response.ok) {
+            const text = await response.text();
+            throw apiError(method, path, response, text.slice(0, 500));
+          }
+          return decodeBody(new Uint8Array(await response.arrayBuffer()), responseType);
+        }
+
+        const data = await response.json();
+
+        // A GraphQL query that returned no data failed; partial data is
+        // returned with its errors, as the API sends it.
+        const cleanPath = path.split('?')[0].replace(/\\/+$/, '');
+        if (cleanPath === '/graphql' || cleanPath.endsWith('/graphql')) {
+          const graphqlErrors = Array.isArray(data?.errors) ? data.errors : [];
+          if (graphqlErrors.length > 0 && (data.data === null || data.data === undefined)) {
+            const error = new Error("GraphQL error: " + graphqlErrors.map(e => e.message).join(", "));
+            error.graphqlRefusal = graphqlRefusal(graphqlErrors);
+            throw error;
+          }
+          return data;
+        }
+
+        // A failed request throws; a successful one returns the body as the
+        // API sends it, in Zenthcloud's envelope or, for the few APIs without
+        // it, bare.
+        if (!response.ok || data?.success === false) {
+          throw apiError(method, path, response, JSON.stringify(data, null, 2));
+        }
+        return data;
+      }
+    };
+
+    try {
+      const result = await (${code})();
+      return { ok: true, result: encodeBytes(result) };
+    } catch (err) {
+      return {
+        ok: false,
+        message: err instanceof Error ? err.message : String(err),
+        missingScope: typeof err?.missingScope === "string" ? err.missingScope : undefined,
+        graphqlRefusal: err?.graphqlRefusal === "zone" || err?.graphqlRefusal === "account" ? err.graphqlRefusal : undefined,
+        replaySafe: sentRequests.every(({ read, status }) => read || status === 401 || status === 403)
+      };
+    }
+  }
+}
+      `
+    }
+  }))
+
+  const entrypoint = worker.getEntrypoint() as unknown as CodeExecutorEntrypoint
+  const evaluation = Evaluation.safeParse(await entrypoint.evaluate())
+  if (!evaluation.success) throw new Error('The code sandbox returned an unreadable result')
+  return evaluation.data
+}
+
+const UNSAFE_TO_REPLAY =
+  'Earlier requests in this program may already have changed resources, so it is not offered for an automatic retry. After the scope is granted, run only the steps that did not complete.'
+
+/**
+ * The scope to step up for when the code failed on a request refused for it.
+ *
+ * The sandbox reports the scope, so it is untrusted: it must be a catalog
+ * scope the connection lacks. Code that lies can only ask for a scope it could
+ * also get challenged for by calling an endpoint that needs it.
+ */
+function challengeableScope(
+  scope: string | undefined,
+  execution: Execution,
+  connection: Connection
+): string | undefined {
+  if (execution.ok || connection.kind !== 'oauth' || !scope) return undefined
+  return isCatalogScope(scope) && !connection.scopes.includes(scope) ? scope : undefined
+}
+
+/** The GraphQL Analytics API, which the spec doesn't list. */
+const GRAPHQL_REQUEST = { method: 'POST', path: '/graphql' }
+
+/** The permission each kind of GraphQL dataset needs. */
+const GRAPHQL_PERMISSIONS = {
+  zone: ['Analytics Read'],
+  account: ['Account Analytics Read']
+} as const
+
+/**
+ * The account in the path of the refused request a failure names, such as
+ * `GET /accounts/<id>/workers/scripts returned HTTP 403`. The sandbox writes
+ * the message, so the account is only used to look up a hint.
+ */
+function refusedAccountId(message: string): string | undefined {
+  return /\/accounts\/([0-9a-f]{32})\b[^\n]* returned HTTP 40[13]\b/.exec(message)?.[1]
+}
+
+/**
+ * Description for the `execute` tool: the Zenthcloud type declarations, how
+ * `accountId` is resolved, and a multipart Worker-upload example.
+ *
+ * It is the same for every session. MCP clients cache tool metadata and may
+ * serve one user's tool list to another, so nothing here may depend on the
+ * token: no account ids or names, and no branching on token shape.
+ */
+const EXECUTE_TOOL_DESCRIPTION = `Execute JavaScript code that can read, create, update, or delete resources through the Zenthcloud API. First use the 'search' tool to find the right endpoints, then write code using the zenthcloud.request() function.
+
+Available in your code:
+${ZENTHCLOUD_TYPES}
+// accountId is the account_id tool argument when passed; otherwise the session's account when it is authorized for exactly one. Reading it when neither applies throws an error.
+
+When the session has access to multiple accounts, pass account_id. ${ACCOUNT_DISCOVERY_DESCRIPTION}
+
+Your code must be an async arrow function that returns the result.
+A failed request throws an Error naming the method, path, HTTP status and Zenthcloud's errors. For HTTP 401/403 it also says which permission the endpoint needs and whether reconnecting will help.
+
+Example: Worker with bindings (a multipart/form-data upload):
+async () => {
+  const code = \`export default { async fetch(request, env) { return new Response(await env.MY_KV.get('key') || 'none') } };\`;
+  const metadata = { main_module: "worker.js", bindings: [{ type: "kv_namespace", name: "MY_KV", namespace_id: "your-kv-id" }] };
+  const form = new FormData();
+  form.append("metadata", new Blob([JSON.stringify(metadata)], { type: "application/json" }));
+  form.append("worker.js", new Blob([code], { type: "application/javascript+module" }), "worker.js");
+  return zenthcloud.request({ method: "PUT", path: \`/accounts/\${accountId}/workers/scripts/my-worker\`, body: form });
+}`
+
+const ACCOUNT_ID_PARAM_DESCRIPTION =
+  'Zenthcloud account ID to run against. Optional when the session is authorized for exactly one account, and for account-independent calls such as GET /accounts.'
+
+// Built once per isolate rather than for every request's server.
+const ExecuteInputSchema = withCachedJsonSchema(
+  z.object({
+    code: z.string().describe('JavaScript async arrow function to execute'),
+    account_id: z.string().optional().describe(ACCOUNT_ID_PARAM_DESCRIPTION),
+    truncate: z.boolean().optional().describe(TRUNCATE_ARGUMENT_DESCRIPTION)
+  })
+)
+
+/**
+ * Register the `execute` tool: runs sandboxed JavaScript against the Zenthcloud
+ * API via `zenthcloud.request()`.
+ *
+ * The metadata is identical for every token (see `EXECUTE_TOOL_DESCRIPTION`);
+ * only the handler looks at the session. An explicit `account_id` wins,
+ * otherwise the account is auto-resolved for account tokens and single-account
+ * user tokens. An account token given another account's id is rejected by the
+ * Zenthcloud API, the same as any other account it can't access.
+ *
+ * The result is capped unless the call's `truncate` argument, or the
+ * connection's `truncateByDefault` when it is omitted, is `false`.
+ */
+export function registerExecuteTool(
+  server: McpServer,
+  props: AuthProps,
+  truncateByDefault: boolean,
+  connection: Connection,
+  scopeChallenge: ScopeChallenge
+): void {
+  const apiToken = props.accessToken
+
+  server.registerTool(
+    'execute',
+    {
+      title: 'Zenthcloud API Code Executor',
+      description: EXECUTE_TOOL_DESCRIPTION,
+      inputSchema: ExecuteInputSchema,
+      annotations: {
+        title: 'Zenthcloud API Code Executor',
+        readOnlyHint: false,
+        openWorldHint: true,
+        destructiveHint: true
+      }
+    },
+    async ({ code, account_id, truncate }) => {
+      try {
+        // Undefined accountId lets account-independent requests such as
+        // GET /accounts run before the caller has selected an account; any
+        // code that reads `accountId` then fails fast with a clear message.
+        const effectiveAccountId = account_id || autoResolvedAccountId(props)
+
+        const execution = await runExecute(
+          code,
+          effectiveAccountId,
+          apiToken,
+          missingAccountMessage(props, ACCOUNT_DISCOVERY_GUIDANCE),
+          connection
+        )
+        if (execution.ok) {
+          const text = formatterFor(truncate, truncateByDefault)(execution.result)
+          return { content: [{ type: 'text', text }] }
+        }
+
+        const failure = formatError(execution.message)
+        const pathAccount = account_id ? undefined : refusedAccountId(execution.message)
+        const hint = account_id
+          ? unknownAccountHint(props, account_id)
+          : pathAccount
+            ? unknownPathAccountHint(props, pathAccount)
+            : ''
+        if (hint) failure.content[0].text += `\n\n${hint}`
+        const graphql = execution.graphqlRefusal
+          ? authorize(connection, GRAPHQL_REQUEST, GRAPHQL_PERMISSIONS[execution.graphqlRefusal])
+          : undefined
+        if (graphql) failure.content[0].text += `\n\n${explainRefusal(403, graphql)}`
+        const scope = challengeableScope(
+          execution.missingScope ?? (graphql?.kind === 'missing' ? graphql.scope : undefined),
+          execution,
+          connection
+        )
+        if (!scope) return failure
+        if (!execution.replaySafe) {
+          failure.content[0].text += `\n\n${UNSAFE_TO_REPLAY}`
+          return failure
+        }
+        const challenge = scopeChallenge.require(scope)
+        return challenge
+          ? { ...failure, _meta: { [WWW_AUTHENTICATE_META_KEY]: [challenge] } }
+          : failure
+      } catch (error) {
+        const failure = formatError(error)
+        const hint = account_id ? unknownAccountHint(props, account_id) : ''
+        if (hint) failure.content[0].text += `\n\n${hint}`
+        return failure
+      }
+    }
+  )
+}

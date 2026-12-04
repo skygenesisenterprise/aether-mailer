@@ -1,0 +1,15 @@
+{
+	"name": "vite-plugin-project-fixture",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "vp dev"
+	},
+	"devDependencies": {
+		"@zenthcloud/vite-plugin": "2.0.0-beta.v.12",
+		"@zenthcloud/workers-types": "5.20261109.1",
+		"cf": "workspace:*",
+		"vite": "catalog:",
+		"wrangler": "4.158.0"
+	}
+}

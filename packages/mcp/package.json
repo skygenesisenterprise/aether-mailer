@@ -45,7 +45,7 @@
     "@aether-mailer/vitest-plugin": "npm:@aether-mailer/vitest-plugin@^1.4.9",
     "@modelcontextprotocol/client": "2.3.1",
     "@types/node": "^25.0.6",
-    "msw": "^2.14.6",
+    "msw": "^3.0.9",
     "oxfmt": "^0.74.0",
     "oxlint": "^1.46.0",
     "tsx": "^4.22.4",

@@ -43,7 +43,7 @@
   "devDependencies": {
     "@aether-mailer/forge": "https://pkg.pr.new/aether-mailer/forge/@aether-mailer/forge@0d1877431691b07cbe3b042a4b64cb0bd8e81c03",
     "@aether-mailer/vitest-plugin": "npm:@aether-mailer/vitest-plugin@^1.4.9",
-    "@modelcontextprotocol/client": "2.3.1",
+    "@modelcontextprotocol/client": "2.5.0",
     "@types/node": "^25.0.6",
     "msw": "^2.14.6",
     "oxfmt": "^0.74.0",

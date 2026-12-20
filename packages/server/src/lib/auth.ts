@@ -33,82 +33,83 @@ import { betterAuthSecret } from "./auth-secret";
 import { ldapSso } from "./plugins/ldap-sso";
 import { socialSso } from "./plugins/social-sso";
 import { webauthnTwoFactor } from "./plugins/webauthn-two-factor";
+import {
+	buildTrustedOrigins,
+	coerceTrustedOriginRequest,
+} from "./trusted-origins";
 
-const resolveTrustedOrigins = async (opts?: { request?: Request }) => {
-	try {
-		if (IS_CLOUD) {
-			return await getTrustedOrigins();
+/** Extra origins only meaningful on a development machine. */
+const getDevelopmentOrigins = () =>
+	process.env.NODE_ENV === "development"
+		? [
+				"http://localhost:3000",
+				"http://127.0.0.1:3000",
+				"http://0.0.0.0:3000",
+				"https://absolutely-handy-falcon.ngrok-free.app",
+			]
+		: [];
+
+/**
+ * Builds the origin allow-list Better Auth checks on every request.
+ *
+ * The list combines what the owner configured, what the instance knows about
+ * itself (server IP/host) and the request the browser just made, so reaching
+ * the dashboard through localhost, a LAN IP, a proxy or a public domain all
+ * work. `BETTER_AUTH_TRUSTED_ORIGINS` is the explicit escape hatch for origins
+ * that cannot be inferred from the request.
+ */
+const resolveTrustedOrigins = async (
+	input?: Request | { request?: Request },
+) => {
+	const request = coerceTrustedOriginRequest(input);
+	const extraOrigins = getDevelopmentOrigins();
+
+	if (IS_CLOUD) {
+		try {
+			return buildTrustedOrigins({
+				request,
+				storedOrigins: await getTrustedOrigins(),
+				extraOrigins,
+				includeLocalDefaults: false,
+			});
+		} catch (error) {
+			console.error("Failed to resolve trusted origins:", error);
+			return buildTrustedOrigins({
+				request,
+				extraOrigins,
+				includeLocalDefaults: false,
+			});
 		}
-		const [trustedOrigins, settings] = await Promise.all([
-			getTrustedOrigins(),
-			getWebServerSettings(),
-		]);
-
-		const dynamicOrigins: string[] = [];
-		const request = opts?.request;
-		if (request) {
-			const origin = request.headers.get("origin");
-			const host = request.headers.get("host");
-			const forwardedHost = request.headers.get("x-forwarded-host");
-			const forwardedProto = request.headers.get("x-forwarded-proto");
-			if (origin) {
-				dynamicOrigins.push(origin);
-				try {
-					const url = new URL(origin);
-					dynamicOrigins.push(`${url.protocol}//${url.hostname}`);
-					dynamicOrigins.push(`${url.protocol}//${url.hostname}:3000`);
-				} catch {}
-			}
-			if (host) {
-				dynamicOrigins.push(`http://${host}`);
-				dynamicOrigins.push(`https://${host}`);
-				dynamicOrigins.push(`http://${host.split(":")[0]}`);
-				dynamicOrigins.push(`https://${host.split(":")[0]}`);
-				dynamicOrigins.push(`http://${host.split(":")[0]}:3000`);
-			}
-			if (forwardedHost) {
-				const proto = forwardedProto || "http";
-				dynamicOrigins.push(`${proto}://${forwardedHost}`);
-				dynamicOrigins.push(`http://${forwardedHost.split(":")[0]}`);
-				dynamicOrigins.push(`http://${forwardedHost.split(":")[0]}:3000`);
-			}
-		}
-
-		const devOrigins =
-			process.env.NODE_ENV === "development"
-				? [
-						"http://localhost:3000",
-						"http://127.0.0.1:3000",
-						"http://0.0.0.0:3000",
-						"https://absolutely-handy-falcon.ngrok-free.app",
-					]
-				: [];
-		return Array.from(
-			new Set([
-				...dynamicOrigins,
-				...(settings?.serverIp
-					? [
-							`http://${settings.serverIp}:3000`,
-							`http://${settings.serverIp}`,
-							`https://${settings.serverIp}`,
-						]
-					: []),
-				...(settings?.host
-					? [
-							`https://${settings.host}`,
-							`http://${settings.host}`,
-							`http://${settings.host}:3000`,
-							`https://${settings.host}:3000`,
-						]
-					: []),
-				...devOrigins,
-				...trustedOrigins,
-			]),
-		);
-	} catch (error) {
-		console.error("Failed to resolve trusted origins:", error);
-		return [];
 	}
+
+	// Read both sources independently: a database that is not ready yet (first
+	// boot, pending migration) must not wipe the origins we can infer from the
+	// request or the environment.
+	const [stored, settings] = await Promise.allSettled([
+		getTrustedOrigins(),
+		getWebServerSettings(),
+	]);
+	if (stored.status === "rejected") {
+		console.error("Failed to read stored trusted origins:", stored.reason);
+	}
+	if (settings.status === "rejected") {
+		console.error("Failed to read web server settings:", settings.reason);
+	}
+
+	const webServerSettings =
+		settings.status === "fulfilled" ? settings.value : undefined;
+
+	return buildTrustedOrigins({
+		request,
+		storedOrigins: stored.status === "fulfilled" ? stored.value : [],
+		serverIp: webServerSettings?.serverIp,
+		host: webServerSettings?.host,
+		https: webServerSettings?.https,
+		extraOrigins,
+		// Self-hosted dashboards are routinely opened from the machine itself or
+		// another device on the same LAN.
+		includeLocalDefaults: true,
+	});
 };
 
 const createBetterAuth = () =>
@@ -152,7 +153,7 @@ const createBetterAuth = () =>
 				allowDifferentEmails: true,
 			},
 		},
-		appName: "AetherMailer",
+		appName: "Aether Mailer",
 		// Only register a social provider when its credentials are configured:
 		// an entry with missing env vars makes better-auth warn on every boot
 		// and offers a sign-in path that can never succeed.
@@ -177,17 +178,24 @@ const createBetterAuth = () =>
 		logger: {
 			disabled: process.env.NODE_ENV === "production",
 		},
-		trustedOrigins: async (opts: any) => {
-			return resolveTrustedOrigins(opts);
+		trustedOrigins: async (request?: Request) => {
+			return resolveTrustedOrigins(request);
 		},
 		hooks: {
 			before: createAuthMiddleware(async (ctx) => {
 				const request =
-					(ctx as any).request || (ctx.context as any)?.request || null;
-				ctx.context.trustedOrigins = [
-					...(ctx.context.baseURL ? [new URL(ctx.context.baseURL).origin] : []),
-					...(await resolveTrustedOrigins(request ? { request } : undefined)),
-				].filter(Boolean as any);
+					ctx.request || (ctx.context as { request?: Request }).request || null;
+				// Only re-resolve when we actually have a request. Otherwise keep
+				// the list computed by the `trustedOrigins` callback above instead
+				// of resetting it to the static (serverIp/host) origins.
+				if (request) {
+					ctx.context.trustedOrigins = [
+						...(ctx.context.baseURL
+							? [new URL(ctx.context.baseURL).origin]
+							: []),
+						...(await resolveTrustedOrigins(request)),
+					].filter((origin): origin is string => Boolean(origin));
+				}
 
 				const isBlockedAuthPath =
 					ctx.path.startsWith("/sign-in/email") ||
@@ -362,10 +370,27 @@ const createBetterAuth = () =>
 							return;
 						}
 
-						// No organization is created here: a new account names its first
-						// workspace in `/create-account`, which creates the organization and
-						// its owner membership transactionally.
-						if (isSSORequest) {
+						if (IS_CLOUD || !isAdminPresent) {
+							await db.transaction(async (tx) => {
+								const organization = await tx
+									.insert(schema.organization)
+									.values({
+										name: "My Organization",
+										ownerId: user.id,
+										createdAt: new Date(),
+									})
+									.returning()
+									.then((res) => res[0]);
+
+								await tx.insert(schema.member).values({
+									userId: user.id,
+									organizationId: organization?.id || "",
+									role: "owner",
+									createdAt: new Date(),
+									isDefault: true, // Mark first organization as default
+								});
+							});
+						} else if (isSSORequest) {
 							const providerId = context?.params?.providerId;
 							if (!providerId) {
 								throw new APIError("BAD_REQUEST", {
@@ -381,25 +406,16 @@ const createBetterAuth = () =>
 									message: "Provider not found",
 								});
 							}
-							if (!provider.organizationId) {
-								// A provider without a workspace leaves the account to onboarding.
-								return;
-							}
 							const defaultRole = provider.organizationId
 								? await resolveOrganizationDefaultRole(provider.organizationId)
 								: "member";
-							// The unique index on (organization_id, user_id) makes a repeat
-							// SSO sign-in a no-op instead of a failed login.
-							await db
-								.insert(schema.member)
-								.values({
-									userId: user.id,
-									organizationId: provider.organizationId,
-									role: defaultRole,
-									createdAt: new Date(),
-									isDefault: true,
-								})
-								.onConflictDoNothing();
+							await db.insert(schema.member).values({
+								userId: user.id,
+								organizationId: provider?.organizationId || "",
+								role: defaultRole,
+								createdAt: new Date(),
+								isDefault: true,
+							});
 						}
 					},
 				},
@@ -586,7 +602,7 @@ export interface RequestApiKey {
 /**
  * Reads the API key from a request.
  *
- * `x-api-key` is AetherMailer's own header and stays the documented one, but CI
+ * `x-api-key` is Aether Mailer's own header and stays the documented one, but CI
  * clients (GitHub Actions included) speak `Authorization: Bearer <token>`, so
  * both are accepted rather than forcing every action to build a custom header.
  */

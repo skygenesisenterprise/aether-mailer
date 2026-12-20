@@ -956,7 +956,7 @@
           "type": "jsonb",
           "primaryKey": false,
           "notNull": true,
-          "default": "'{\"server\":{\"type\":\"Notploy\",\"refreshRate\":60,\"port\":4500,\"token\":\"\",\"retentionDays\":2,\"cronJob\":\"\",\"urlCallback\":\"\",\"thresholds\":{\"cpu\":0,\"memory\":0}},\"containers\":{\"refreshRate\":60,\"services\":{\"include\":[],\"exclude\":[]}}}'::jsonb"
+          "default": "'{\"server\":{\"type\":\"Aether Mailer\",\"refreshRate\":60,\"port\":4500,\"token\":\"\",\"retentionDays\":2,\"cronJob\":\"\",\"urlCallback\":\"\",\"thresholds\":{\"cpu\":0,\"memory\":0}},\"containers\":{\"refreshRate\":60,\"services\":{\"include\":[],\"exclude\":[]}}}'::jsonb"
         },
         "cleanupCacheApplications": {
           "name": "cleanupCacheApplications",
@@ -3484,8 +3484,8 @@
           "notNull": true,
           "default": false
         },
-        "notployRestart": {
-          "name": "notployRestart",
+        "aether-mailerRestart": {
+          "name": "aether-mailerRestart",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,

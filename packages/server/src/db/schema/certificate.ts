@@ -60,6 +60,8 @@ export const apiCreateCertificate = createInsertSchema(certificates, {
 	autoRenew: z.boolean().optional(),
 	serverId: z.string().optional(),
 }).omit({
+	certificateId: true,
+	certificatePath: true,
 	notBefore: true,
 	notAfter: true,
 	issuer: true,

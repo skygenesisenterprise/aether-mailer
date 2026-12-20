@@ -1,5 +1,6 @@
 import { relations } from "drizzle-orm";
-import { boolean, pgTable, text } from "drizzle-orm/pg-core";
+import { boolean, jsonb,pgTable, text } from "drizzle-orm/pg-core";
+import type { TlsPlan } from "../../utils/tls/strategy";
 import { nanoid } from "nanoid";
 import { z } from "zod";
 import { server } from "./server";
@@ -12,6 +13,7 @@ export const forwardAuthSettings = pgTable("forward_auth_settings", {
 		.primaryKey()
 		.$defaultFn(() => nanoid()),
 	authDomain: text("authDomain").notNull(),
+	tlsPlan:jsonb("tlsPlan").$type<TlsPlan>(),
 	baseDomain: text("baseDomain").notNull(),
 	https: boolean("https").notNull().default(true),
 	certificateType: certificateType("certificateType")

@@ -42,7 +42,7 @@ export const updateRedirectMiddleware = async (
 	if (serverId) {
 		await writeTraefikConfigRemote(config, "middlewares", serverId);
 	} else {
-		writeMiddleware(config);
+		await writeMiddleware(config);
 	}
 };
 export const createRedirectMiddleware = async (
@@ -90,7 +90,7 @@ export const createRedirectMiddleware = async (
 	if (serverId) {
 		await writeTraefikConfigRemote(config, "middlewares", serverId);
 	} else {
-		writeMiddleware(config);
+		await writeMiddleware(config);
 	}
 	await writeAppTraefikConfig(appConfig, appName, serverId);
 };
@@ -124,7 +124,7 @@ export const removeRedirectMiddleware = async (
 	if (serverId) {
 		await writeTraefikConfigRemote(config, "middlewares", serverId);
 	} else {
-		writeMiddleware(config);
+		await writeMiddleware(config);
 	}
 	await writeAppTraefikConfig(appConfig, appName, serverId);
 };

@@ -1,14 +1,6 @@
 {
 	"name": "aether-mailer",
 	"private": true,
-	"repository": {
-		"type": "git",
-		"url": "git+https://github.com/skygenesisenterprise/aether-mailer.git"
-	},
-	"homepage": "https://github.com/skygenesisenterprise/aether-mailer",
-	"bugs": {
-		"url": "https://github.com/skygenesisenterprise/aether-mailer/issues"
-	},
 	"scripts": {
 		"dev": "pnpm --filter=@aether-mailer/app run dev",
 		"start": "pnpm --filter=@aether-mailer/app run start",
@@ -16,11 +8,6 @@
 		"build": "pnpm -r run build",
 		"build:app": "pnpm --filter=@aether-mailer/app run build",
 		"test": "pnpm --filter=@aether-mailer/app run test",
-		"test:bots": "node --test packages/aether-mailer-bot/test/*.test.js",
-		"check:bots": "node scripts/check-bots.mjs",
-		"start:main": "pnpm --filter=@aether-mailer/main run start",
-		"dev:main": "pnpm --filter=@aether-mailer/main run dev",
-		"deploy:main": "pnpm --filter=@aether-mailer/main run deploy:commands",
 		"typecheck": "pnpm -r run typecheck",
 		"server:script": "pnpm --filter=@aether-mailer/server run switch:dev",
 		"server:dev": "pnpm --filter=@aether-mailer/server run dev",
@@ -35,6 +22,16 @@
 		"docs:generate": "node scripts/docs/cli.mjs generate",
 		"docs:test": "node --test scripts/docs/tests/*.test.mjs",
 		"docs:build": "node scripts/docs/cli.mjs check --only spec,regions,links && pnpm --filter=@aether-mailer/docs run build:docs && pnpm --filter=@aether-mailer/docs run build && pnpm --filter=@aether-mailer/docs run build:static-redirects",
+		"templates:dev": "pnpm --filter=@aether-mailer/templates-app run dev",
+		"templates:build": "pnpm --filter=@aether-mailer/templates-app run build",
+		"templates:typecheck": "pnpm --filter=@aether-mailer/templates-app run typecheck",
+		"templates:test": "pnpm --filter=@aether-mailer/templates-app run test",
+		"desktop:dev": "pnpm --filter=@aether-mailer/app run desktop:dev",
+		"desktop:build": "pnpm --filter=@aether-mailer/app run desktop:build",
+		"desktop:start": "pnpm --filter=@aether-mailer/app run desktop:start",
+		"desktop:package": "pnpm --filter=@aether-mailer/app run desktop:package",
+		"desktop:typecheck": "pnpm --filter=@aether-mailer/app run desktop:typecheck",
+		"desktop:test": "pnpm --filter=@aether-mailer/app run desktop:test",
 		"docker:build:canary": "./apps/aether-mailer/docker/build.sh canary",
 		"lint": "pnpm -r run lint",
 		"format-and-lint": "pnpm -r run lint",
@@ -62,7 +59,7 @@
 		"tsx": "4.22.4",
 		"yaml": "2.9.1"
 	},
-	"packageManager": "pnpm@12.18.0",
+	"packageManager": "pnpm@12.23.0",
 	"engines": {
 		"node": "^24.4.0",
 		"pnpm": ">=10.22.0"
@@ -77,7 +74,6 @@
 		"@types/react-dom": "18.3.0"
 	},
 	"dependencies": {
-		"@skygenesisenterprise/react-sds": "^1.0.0",
 		"ldapts": "^9.2.0",
 		"node-forge": "^1.4.0"
 	}

@@ -1,7 +1,5 @@
-import dns from "node:dns";
 import { isIP } from "node:net";
 import os from "node:os";
-import { promisify } from "node:util";
 import { db } from "@aether-mailer/server/db";
 import { getWebServerSettings } from "@aether-mailer/server/services/web-server-settings";
 import { generateRandomDomain } from "@aether-mailer/server/templates";
@@ -12,19 +10,28 @@ import { TRPCError } from "@trpc/server";
 import { and, eq } from "drizzle-orm";
 import type { z } from "zod";
 import { type apiCreateDomain, domains } from "../db/schema";
+import {
+	type DomainNetworkContext,
+	networkContext,
+} from "../utils/dns/resolution";
 import { type DomainScope, getDomainRequirements } from "../utils/domain-scope";
 import { findApplicationById } from "./application";
 import { detectCDNProvider } from "./cdn";
 import { findServerById } from "./server";
+import { domainTarget, planDomain } from "./tls-plan";
 
-export type Domain = typeof domains.$inferSelect;
+type StoredDomain = typeof domains.$inferSelect;
+export type Domain = Omit<StoredDomain, "tlsPlan"> &
+	Partial<Pick<StoredDomain, "tlsPlan">>;
 
 export const createDomain = async (input: z.infer<typeof apiCreateDomain>) => {
+	const tlsPlan = await planDomain(input);
 	const result = await db.transaction(async (tx) => {
 		const domain = await tx
 			.insert(domains)
 			.values({
 				...input,
+				tlsPlan,
 				host: input.host?.trim(),
 			} as typeof domains.$inferInsert)
 			.returning()
@@ -131,15 +138,95 @@ export const findDomainsByComposeId = async (composeId: string) => {
 	return domainsArray;
 };
 
+const normalizeHost = (host?: string | null) =>
+	host?.trim().toLowerCase().replace(/\.$/, "") || "";
+const hasOwn = <T extends object>(obj: T, key: keyof any) =>
+	Object.hasOwn(obj, key);
+
+export const tlsRelevantChanged = (current: Domain, next: Partial<Domain>) => {
+	const candidateHost = hasOwn(next, "host")
+		? normalizeHost(next.host)
+		: normalizeHost(current.host);
+	const currentHost = normalizeHost(current.host);
+	if (candidateHost !== currentHost) return true;
+	if (
+		hasOwn(next, "https") &&
+		(next.https ?? false) !== (current.https ?? false)
+	)
+		return true;
+	if (
+		hasOwn(next, "certificateType") &&
+		(next.certificateType ?? "none") !== (current.certificateType ?? "none")
+	)
+		return true;
+	if (
+		hasOwn(next, "customCertResolver") &&
+		(next.customCertResolver ?? null) !== (current.customCertResolver ?? null)
+	)
+		return true;
+	if (
+		hasOwn(next, "customEntrypoint") &&
+		(next.customEntrypoint ?? null) !== (current.customEntrypoint ?? null)
+	)
+		return true;
+	// Target ownership changes can invalidate a persisted TLS plan.
+	for (const key of [
+		"applicationId",
+		"composeId",
+		"previewDeploymentId",
+	] as const) {
+		if (hasOwn(next, key) && (next[key] ?? null) !== (current[key] ?? null))
+			return true;
+	}
+	// Legacy enabled domains may lack a persisted plan; only plan when HTTPS/cert requires it.
+	if (
+		next.enabled === true &&
+		!current.tlsPlan &&
+		(next.https ?? current.https)
+	)
+		return true;
+	// If HTTPS is enabled but no plan exists (stale/missing), replan.
+	if (
+		(next.https ?? current.https) &&
+		(next.certificateType ?? current.certificateType) === "letsencrypt" &&
+		!current.tlsPlan
+	)
+		return true;
+	return false;
+};
+
 export const updateDomainById = async (
 	domainId: string,
 	domainData: Partial<Domain>,
 ) => {
+	const current = await findDomainById(domainId);
+	// Never trust externally supplied TLS plan/ownership state.
+	const { tlsPlan: _ignoredTlsPlan, ...safeDomainData } =
+		domainData as Partial<Domain> & { tlsPlan?: unknown };
+	const next = {
+		...current,
+		...safeDomainData,
+		host: safeDomainData.host?.trim() ?? current.host,
+	} as Domain & typeof safeDomainData;
+	let tlsPlan = current.tlsPlan ?? null;
+	if (tlsRelevantChanged(current, safeDomainData)) {
+		tlsPlan = await planDomain({ ...next, tlsPlan: null });
+	} else if (tlsPlan && next.https) {
+		const target = await domainTarget(next);
+		if (
+			tlsPlan.hostname !== normalizeHost(next.host) ||
+			tlsPlan.organizationId !== target.organizationId ||
+			tlsPlan.serverId !== target.serverId
+		) {
+			tlsPlan = await planDomain({ ...next, tlsPlan: null });
+		}
+	}
 	const domain = await db
 		.update(domains)
 		.set({
-			...domainData,
-			...(domainData.host && { host: domainData.host.trim() }),
+			...safeDomainData,
+			tlsPlan,
+			...(safeDomainData.host && { host: safeDomainData.host.trim() }),
 		})
 		.where(eq(domains.domainId, domainId))
 		.returning();
@@ -159,28 +246,6 @@ export const removeDomainById = async (domainId: string) => {
 
 export const getDomainHost = (domain: Domain) => {
 	return `${domain.https ? "https" : "http"}://${domain.host}`;
-};
-
-const resolveDns4 = promisify(dns.resolve4);
-const resolveDns6 = promisify(dns.resolve6);
-
-const resolveDns = async (domain: string): Promise<string[]> => {
-	const results = await Promise.allSettled([
-		resolveDns4(domain),
-		resolveDns6(domain),
-	]);
-	const ips = results.flatMap((result) =>
-		result.status === "fulfilled" ? result.value : [],
-	);
-
-	if (ips.length > 0) {
-		return ips;
-	}
-
-	const failure = results.find((result) => result.status === "rejected");
-	throw failure?.reason instanceof Error
-		? failure.reason
-		: new Error("Failed to resolve domain");
 };
 
 /**
@@ -203,13 +268,15 @@ const internalSkipReason = (scope: DomainScope) => {
 export const validateDomain = async (
 	domain: string,
 	expectedIps?: string[],
+	serverId?: string | null,
 ): Promise<{
 	isValid: boolean;
+	network?: DomainNetworkContext;
 	skipped?: boolean;
 	reason?: string;
 	resolvedIp?: string;
 	error?: string;
-	isAetherMailer?: boolean;
+	isCloudflare?: boolean;
 	cdnProvider?: string;
 }> => {
 	const cleanDomain = domain.replace(/^https?:\/\//, "").split("/")[0] || "";
@@ -225,7 +292,19 @@ export const validateDomain = async (
 	try {
 		// Remove protocol and path if present
 		// Resolve the domain to get its IP
-		const ips = await resolveDns(cleanDomain);
+		const network = await networkContext(cleanDomain, serverId);
+		const ips = [
+			...new Set([
+				...network.privateDns.addresses,
+				...network.publicDns.addresses,
+			]),
+		];
+		if (!ips.length)
+			return {
+				network,
+				isValid: false,
+				error: `DNS: public ${network.publicDns.status}, private ${network.privateDns.status}`,
+			};
 
 		const resolvedIps = ips.map((ip) => ip.toString());
 
@@ -238,6 +317,7 @@ export const validateDomain = async (
 		if (cdnProvider) {
 			return {
 				isValid: true,
+				network,
 				resolvedIp: resolvedIps.join(", "),
 				cdnProvider: cdnProvider.displayName,
 				error: cdnProvider.warningMessage,
@@ -248,6 +328,7 @@ export const validateDomain = async (
 			const isValid = resolvedIps.some((ip) => expectedIps.includes(ip));
 			return {
 				isValid,
+				network,
 				resolvedIp: resolvedIps.join(", "),
 				error: !isValid
 					? `Domain resolves to ${resolvedIps.join(", ")} but should point to ${expectedIps.join(" or ")}`
@@ -258,6 +339,7 @@ export const validateDomain = async (
 		// If no expected IP, just return the resolved IP
 		return {
 			isValid: true,
+			network,
 			resolvedIp: resolvedIps.join(", "),
 		};
 	} catch (error) {

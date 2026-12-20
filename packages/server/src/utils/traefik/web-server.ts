@@ -1,21 +1,30 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { randomUUID } from "node:crypto";
+import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { paths } from "@aether-mailer/server/constants";
 import type { webServerSettings } from "@aether-mailer/server/db/schema/web-server-settings";
-import { parse, stringify } from "yaml";
-import {
-	loadOrCreateConfig,
-	removeTraefikConfig,
-	writeTraefikConfig,
-} from "./application";
-import type { FileConfig, HttpRouter } from "./file-types";
-import type { MainTraefikConfig } from "./types";
 
-export const updateServerTraefik = (
+import { hostRule, routerTls } from "../tls/strategy";
+import { applyTraefikConfig, loadOrCreateConfig } from "./application";
+import type { FileConfig } from "./file-types";
+import { withTraefikLock } from "./lock";
+
+export const updateServerTraefik = async (
 	settings: typeof webServerSettings.$inferSelect | null,
 	newHost: string | null,
 ) => {
-	const { https, certificateType, customCertResolver } = settings || {};
+	await withTraefikLock({ resource: "file:aether-mailer" }, async () => {
+		if (!newHost) return;
+		const config = dashboardConfig(settings, newHost);
+		await applyTraefikConfig(config, "aether-mailer", { requireRuntime: true });
+	});
+};
+
+export const dashboardConfig = (
+	settings: typeof webServerSettings.$inferSelect | null,
+	newHost: string,
+) => {
+	const { https } = settings || {};
 	const appName = "aether-mailer";
 	const config: FileConfig = loadOrCreateConfig(appName);
 
@@ -23,87 +32,53 @@ export const updateServerTraefik = (
 	config.http.routers = config.http.routers || {};
 	config.http.services = config.http.services || {};
 
-	// Get or create router config, but always update the rule with newHost
-	const currentRouterConfig = config.http.routers[`${appName}-router-app`] || {
-		service: `${appName}-service-app`,
+	const routers = config.http.routers;
+	const service = "aether-mailer-service-app";
+	const rule = hostRule(newHost);
+	const http = routers["aether-mailer-router-app"];
+	const redirect = (name: string) => /^redirect-to-https(@file)?$/.test(name);
+	const middlewares = (http?.middlewares ?? []).filter(
+		(name, index, list) =>
+			!redirect(name) || (https && index === list.findIndex(redirect)),
+	);
+	if (https && !middlewares.some(redirect))
+		middlewares.push("redirect-to-https");
+	routers["aether-mailer-router-app"] = {
+		...http,
+		service,
+		rule,
+		middlewares,
 		entryPoints: ["web"],
-		rule: `Host(\`${newHost}\`)`,
 	};
-
-	// Always update the rule with the new host
-	if (newHost) {
-		currentRouterConfig.rule = `Host(\`${newHost}\`)`;
-	}
-
-	config.http.routers[`${appName}-router-app`] = currentRouterConfig;
-
-	config.http.services = {
-		...config.http.services,
-		[`${appName}-service-app`]: {
-			loadBalancer: {
-				servers: [
-					{
-						url: `http://aether-mailer:${process.env.PORT || 3000}`,
-					},
-				],
-				passHostHeader: true,
-			},
+	delete routers["aether-mailer-router-app"].tls;
+	// Compose aliases the client as aether-mailer; Swarm uses the service name.
+	config.http.services[service] ??= {
+		loadBalancer: {
+			servers: [{ url: "http://aether-mailer:3000" }],
+			passHostHeader: true,
 		},
 	};
 
 	if (https) {
-		currentRouterConfig.middlewares = ["redirect-to-https"];
-
-		const secureRouter: HttpRouter = {
-			rule: `Host(\`${newHost}\`)`,
-			service: `${appName}-service-app`,
+		const secure = routers["aether-mailer-router-app-secure"];
+		const tls = { ...secure?.tls };
+		delete tls.certResolver;
+		routers["aether-mailer-router-app-secure"] = {
+			...secure,
+			rule,
+			service,
 			entryPoints: ["websecure"],
+			tls: { ...tls, ...routerTls({ ...settings, host: newHost }) },
 		};
-
-		// `custom` needs a resolver name; without one Traefik silently falls back
-		// to its default certificate, so surface it instead of pretending HTTPS.
-		if (certificateType === "custom") {
-			if (customCertResolver) {
-				secureRouter.tls = { certResolver: customCertResolver };
-			} else {
-				secureRouter.tls = {};
-			}
-		} else if (certificateType === "letsencrypt") {
-			secureRouter.tls = { certResolver: "letsencrypt" };
-		} else {
-			secureRouter.tls = {};
-		}
-
-		config.http.routers[`${appName}-router-app-secure`] = secureRouter;
 	} else {
-		delete config.http.routers[`${appName}-router-app-secure`];
-		currentRouterConfig.middlewares = [];
+		delete routers["aether-mailer-router-app-secure"];
 	}
-
-	if (newHost) {
-		writeTraefikConfig(config, appName);
-	} else {
-		removeTraefikConfig(appName);
-	}
+	return config;
 };
 
-export const updateLetsEncryptEmail = (newEmail: string | null) => {
-	try {
-		if (!newEmail) return;
-		const { MAIN_TRAEFIK_PATH } = paths();
-		const configPath = join(MAIN_TRAEFIK_PATH, "traefik.yml");
-		const configContent = readFileSync(configPath, "utf8");
-		const config = parse(configContent) as MainTraefikConfig;
-		if (config?.certificatesResolvers?.letsencrypt?.acme) {
-			config.certificatesResolvers.letsencrypt.acme.email = newEmail;
-		} else {
-			throw new Error("Invalid Let's Encrypt configuration structure.");
-		}
-		const newYamlContent = stringify(config);
-		writeFileSync(configPath, newYamlContent, "utf8");
-	} catch (error) {
-		throw error;
-	}
+export const updateLetsEncryptEmail = async (newEmail: string | null) => {
+	const { reconcileAcmeEmail } = await import("../../services/acme-reconcile");
+	await reconcileAcmeEmail(newEmail);
 };
 
 export const readMainConfig = () => {
@@ -117,11 +92,20 @@ export const readMainConfig = () => {
 };
 
 export const writeMainConfig = (traefikConfig: string) => {
+	const { MAIN_TRAEFIK_PATH } = paths();
+	const configPath = join(MAIN_TRAEFIK_PATH, "traefik.yml");
+	const tmp = `${configPath}.${randomUUID()}.tmp`;
 	try {
-		const { MAIN_TRAEFIK_PATH } = paths();
-		const configPath = join(MAIN_TRAEFIK_PATH, "traefik.yml");
-		writeFileSync(configPath, traefikConfig, "utf8");
+		writeFileSync(tmp, traefikConfig, {
+			encoding: "utf8",
+			mode: 0o600,
+			flag: "wx",
+		});
+		renameSync(tmp, configPath);
 	} catch (e) {
-		console.error("Error saving the YAML config file:", e);
+		try {
+			if (existsSync(tmp)) require("node:fs").rmSync(tmp, { force: true });
+		} catch {}
+		throw e;
 	}
 };

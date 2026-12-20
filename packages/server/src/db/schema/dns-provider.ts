@@ -1,6 +1,8 @@
+import { encryptValue, decryptValue } from "../../lib/encryption";
 import { relations } from "drizzle-orm";
 import {
 	index,
+	customType,
 	integer,
 	jsonb,
 	pgEnum,
@@ -14,13 +16,13 @@ import { z } from "zod";
 import { organization } from "./account";
 
 /**
- * Every provider AetherMailer can talk to. AetherMailer never assumes DNS means one SaaS
+ * Every provider Aether Mailer can talk to. Aether Mailer never assumes DNS means one SaaS
  * vendor: managed providers, infrastructure the user operates themselves, and
- * AetherMailer's own internal DNS all sit behind the same adapter contract.
+ * Aether Mailer's own internal DNS all sit behind the same adapter contract.
  */
 export const dnsProviderTypes = [
 	// Managed DNS services
-	"aether-mailer",
+	"cloudflare",
 	"route53",
 	"porkbun",
 	"infomaniak",
@@ -65,8 +67,8 @@ const httpUrlSchema = (label: string) =>
 // Managed providers
 // ---------------------------------------------------------------------------
 
-export const aether-mailerDnsConfigSchema = z.object({
-	providerType: z.literal("aether-mailer"),
+export const cloudflareDnsConfigSchema = z.object({
+	providerType: z.literal("cloudflare"),
 	apiToken: z.string().trim().min(1),
 });
 
@@ -191,7 +193,7 @@ export const bindTsigAlgorithms = [
 
 export const bindDnsConfigSchema = z.object({
 	providerType: z.literal("bind"),
-	// AetherMailer server used to reach the nameserver over SSH and run nsupdate.
+	// Aether Mailer server used to reach the nameserver over SSH and run nsupdate.
 	serverId: z.string().trim().min(1),
 	serverAddress: z.string().trim().min(1),
 	port: z.number().int().positive().max(65535).default(53),
@@ -238,7 +240,7 @@ export const unboundDnsConfigSchema = z.object({
 // ---------------------------------------------------------------------------
 
 /**
- * Adapter for organizations with their own DNS platform. AetherMailer speaks a small
+ * Adapter for organizations with their own DNS platform. Aether Mailer speaks a small
  * documented HTTP contract instead of natively knowing the product.
  */
 export const customDnsConfigSchema = z.object({
@@ -253,13 +255,13 @@ export const customDnsConfigSchema = z.object({
 // First-party provider
 // ---------------------------------------------------------------------------
 
-export const aether-mailerInternalDnsConfigSchema = z.object({
+export const aetherMailerInternalDnsConfigSchema = z.object({
 	providerType: z.literal("aether-mailer-internal"),
 	defaultTtl: z.number().int().positive().default(300),
 });
 
 export const dnsProviderConfigSchema = z.discriminatedUnion("providerType", [
-	aether-mailerDnsConfigSchema,
+	cloudflareDnsConfigSchema,
 	route53DnsConfigSchema,
 	porkbunDnsConfigSchema,
 	infomaniakDnsConfigSchema,
@@ -281,10 +283,20 @@ export const dnsProviderConfigSchema = z.discriminatedUnion("providerType", [
 	corednsDnsConfigSchema,
 	unboundDnsConfigSchema,
 	customDnsConfigSchema,
-	aether-mailerInternalDnsConfigSchema,
+	aetherMailerInternalDnsConfigSchema,
 ]);
 
 export type DnsProviderConfig = z.infer<typeof dnsProviderConfigSchema>;
+
+// Read legacy JSON objects, but only persist authenticated ciphertext on writes.
+const providerConfig = customType<{data:DnsProviderConfig; driverData:string}>({
+ dataType: () => "jsonb",
+ toDriver: config => JSON.stringify({ encrypted: encryptValue(JSON.stringify(config)) }),
+ fromDriver(raw) {
+  const value = typeof raw === "string" ? JSON.parse(raw) : raw;
+  return value.encrypted ? dnsProviderConfigSchema.parse(JSON.parse(decryptValue(value.encrypted))) : value;
+ },
+});
 
 export const dnsProvider = pgTable(
 	"dns_provider",
@@ -295,7 +307,7 @@ export const dnsProvider = pgTable(
 			.$defaultFn(() => nanoid()),
 		name: text("name").notNull(),
 		providerType: dnsProviderType("providerType").notNull(),
-		config: jsonb("config").$type<DnsProviderConfig>().notNull(),
+		config: providerConfig("config").notNull(),
 		organizationId: text("organizationId")
 			.notNull()
 			.references(() => organization.id, { onDelete: "cascade" }),
@@ -324,7 +336,7 @@ export const dnsRecordTypeEnum = pgEnum("dnsRecordType", [
 ]);
 
 /**
- * Zones and records owned by the first-party AetherMailer Internal DNS provider.
+ * Zones and records owned by the first-party Aether Mailer Internal DNS provider.
  * They are the source of truth for the internal adapter, which is why they are
  * persisted instead of being resolved inside the web application.
  */
@@ -372,13 +384,13 @@ export const dnsRecord = pgTable(
 		name: text("name").notNull(),
 		content: text("content").notNull(),
 		ttl: integer("ttl").notNull().default(300),
-		// Free-form note and labels, mirroring AetherMailer's record metadata. Only
+		// Free-form note and labels, mirroring Cloudflare's record metadata. Only
 		// providers whose API exposes them (and the internal provider) persist
 		// values here; they stay empty for the rest.
 		comment: text("comment"),
 		tags: jsonb("tags").$type<string[]>().notNull().default([]),
-		// managed = created by AetherMailer, imported = adopted from the provider,
-		// external = observed but not owned by AetherMailer.
+		// managed = created by Aether Mailer, imported = adopted from the provider,
+		// external = observed but not owned by Aether Mailer.
 		ownership: text("ownership").notNull().default("managed"),
 		createdAt: text("createdAt")
 			.notNull()

@@ -13,6 +13,7 @@ import { applications } from "./application";
 import { backups } from "./backups";
 import { cicdDeployments } from "./cicd";
 import { compose } from "./compose";
+import { gameServers } from "./game-server";
 import { previewDeployments } from "./preview-deployments";
 import { rollbacks } from "./rollbacks";
 import { schedules } from "./schedule";
@@ -42,6 +43,12 @@ export const deployments = pgTable("deployment", {
 	composeId: text("composeId").references(() => compose.composeId, {
 		onDelete: "cascade",
 	}),
+	gameServerId: text("gameServerId").references(
+		() => gameServers.gameServerId,
+		{
+			onDelete: "cascade",
+		},
+	),
 	serverId: text("serverId").references(() => server.serverId, {
 		onDelete: "cascade",
 	}),
@@ -84,6 +91,10 @@ export const deploymentsRelations = relations(deployments, ({ one }) => ({
 	compose: one(compose, {
 		fields: [deployments.composeId],
 		references: [compose.composeId],
+	}),
+	gameServer: one(gameServers, {
+		fields: [deployments.gameServerId],
+		references: [gameServers.gameServerId],
 	}),
 	server: one(server, {
 		fields: [deployments.serverId],
@@ -168,6 +179,18 @@ export const apiCreateDeploymentCompose = schema
 		composeId: z.string().min(1),
 	});
 
+export const apiCreateDeploymentGameServer = schema
+	.pick({
+		title: true,
+		status: true,
+		logPath: true,
+		gameServerId: true,
+		description: true,
+	})
+	.extend({
+		gameServerId: z.string().min(1),
+	});
+
 export const apiCreateDeploymentBackup = schema
 	.pick({
 		title: true,
@@ -222,6 +245,10 @@ export const apiFindAllByCompose = z.object({
 	composeId: z.string().min(1),
 });
 
+export const apiFindAllByGameServer = z.object({
+	gameServerId: z.string().min(1),
+});
+
 export const apiFindAllByServer = z.object({
 	serverId: z.string().min(1),
 });
@@ -236,5 +263,6 @@ export const apiFindAllByType = z.object({
 		"previewDeployment",
 		"backup",
 		"volumeBackup",
+		"gameServer",
 	]),
 });

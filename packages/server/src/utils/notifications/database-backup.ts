@@ -51,7 +51,7 @@ export const sendDatabaseBackupNotifications = async ({
 		),
 		with: {
 			email: true,
-			aether-mailer: true,
+			discord: true,
 			telegram: true,
 			slack: true,
 			resend: true,
@@ -69,7 +69,7 @@ export const sendDatabaseBackupNotifications = async ({
 		const {
 			email,
 			resend,
-			aether-mailer,
+			discord,
 			telegram,
 			slack,
 			gotify,
@@ -110,11 +110,11 @@ export const sendDatabaseBackupNotifications = async ({
 				}
 			}
 
-			if (aether-mailer) {
+			if (discord) {
 				const decorate = (decoration: string, text: string) =>
-					`${aether-mailer.decoration ? decoration : ""} ${text}`.trim();
+					`${discord.decoration ? decoration : ""} ${text}`.trim();
 
-				await sendDiscordNotification(aether-mailer, {
+				await sendDiscordNotification(discord, {
 					title:
 						type === "success"
 							? decorate(">", "`✅` Database Backup Successful")
@@ -169,7 +169,7 @@ export const sendDatabaseBackupNotifications = async ({
 					],
 					timestamp: date.toISOString(),
 					footer: {
-						text: "AetherMailer Database Backup Notification",
+						text: "Aether Mailer Database Backup Notification",
 					},
 				});
 			}
@@ -292,7 +292,7 @@ export const sendDatabaseBackupNotifications = async ({
 				await sendMattermostNotification(mattermost, {
 					text: `**${statusEmoji} Database Backup ${typeStatus}**\n\n**Project:** ${projectName}\n**Application:** ${applicationName}\n**Type:** ${databaseType}\n**Database Name:** ${databaseName}\n**Date:** ${format(date, "PP")}\n**Time:** ${format(date, "pp")}${errorMsg}`,
 					channel: mattermost.channel,
-					username: mattermost.username || "AetherMailer",
+					username: mattermost.username || "Aether Mailer",
 				});
 			}
 

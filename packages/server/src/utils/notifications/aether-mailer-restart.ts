@@ -24,10 +24,10 @@ export const sendAetherMailerRestartNotifications = async () => {
 		const date = new Date();
 		const unixDate = ~~(Number(date) / 1000);
 		const notificationList = await db.query.notifications.findMany({
-			where: eq(notifications.aether-mailerRestart, true),
+			where: eq(notifications.aetherMailerRestart, true),
 			with: {
 				email: true,
-				aether-mailer: true,
+				discord: true,
 				telegram: true,
 				slack: true,
 				resend: true,
@@ -45,7 +45,7 @@ export const sendAetherMailerRestartNotifications = async () => {
 			const {
 				email,
 				resend,
-				aether-mailer,
+				discord,
 				telegram,
 				slack,
 				gotify,
@@ -66,7 +66,7 @@ export const sendAetherMailerRestartNotifications = async () => {
 					if (email) {
 						await sendEmailNotification(
 							email,
-							"AetherMailer Server Restarted",
+							"Aether Mailer Server Restarted",
 							template,
 						);
 					}
@@ -74,18 +74,18 @@ export const sendAetherMailerRestartNotifications = async () => {
 					if (resend) {
 						await sendResendNotification(
 							resend,
-							"AetherMailer Server Restarted",
+							"Aether Mailer Server Restarted",
 							template,
 						);
 					}
 				}
 
-				if (aether-mailer) {
+				if (discord) {
 					const decorate = (decoration: string, text: string) =>
-						`${aether-mailer.decoration ? decoration : ""} ${text}`.trim();
+						`${discord.decoration ? decoration : ""} ${text}`.trim();
 
-					await sendDiscordNotification(aether-mailer, {
-						title: decorate(">", "`✅` AetherMailer Server Restarted"),
+					await sendDiscordNotification(discord, {
+						title: decorate(">", "`✅` Aether Mailer Server Restarted"),
 						color: 0x57f287,
 						fields: [
 							{
@@ -106,7 +106,7 @@ export const sendAetherMailerRestartNotifications = async () => {
 						],
 						timestamp: date.toISOString(),
 						footer: {
-							text: "AetherMailer Restart Notification",
+							text: "Aether Mailer Restart Notification",
 						},
 					});
 				}
@@ -116,7 +116,7 @@ export const sendAetherMailerRestartNotifications = async () => {
 						`${gotify.decoration ? decoration : ""} ${text}\n`;
 					await sendGotifyNotification(
 						gotify,
-						decorate("✅", "AetherMailer Server Restarted"),
+						decorate("✅", "Aether Mailer Server Restarted"),
 						`${decorate("🕒", `Date: ${date.toLocaleString()}`)}`,
 					);
 				}
@@ -124,7 +124,7 @@ export const sendAetherMailerRestartNotifications = async () => {
 				if (ntfy) {
 					await sendNtfyNotification(
 						ntfy,
-						"AetherMailer Server Restarted",
+						"Aether Mailer Server Restarted",
 						"white_check_mark",
 						"",
 						`🕒Date: ${date.toLocaleString()}`,
@@ -134,7 +134,7 @@ export const sendAetherMailerRestartNotifications = async () => {
 				if (telegram) {
 					await sendTelegramNotification(
 						telegram,
-						`<b>✅ AetherMailer Server Restarted</b>\n\n<b>Date:</b> ${format(
+						`<b>✅ Aether Mailer Server Restarted</b>\n\n<b>Date:</b> ${format(
 							date,
 							"PP",
 						)}\n<b>Time:</b> ${format(date, "pp")}`,
@@ -148,7 +148,7 @@ export const sendAetherMailerRestartNotifications = async () => {
 						attachments: [
 							{
 								color: "#00FF00",
-								pretext: ":white_check_mark: *AetherMailer Server Restarted*",
+								pretext: ":white_check_mark: *Aether Mailer Server Restarted*",
 								fields: [
 									{
 										title: "Time",
@@ -163,17 +163,17 @@ export const sendAetherMailerRestartNotifications = async () => {
 
 				if (mattermost) {
 					await sendMattermostNotification(mattermost, {
-						text: `**✅ AetherMailer Server Restarted**\n\n**Date:** ${format(date, "PP")}\n**Time:** ${format(date, "pp")}`,
+						text: `**✅ Aether Mailer Server Restarted**\n\n**Date:** ${format(date, "PP")}\n**Time:** ${format(date, "pp")}`,
 						channel: mattermost.channel,
-						username: mattermost.username || "AetherMailer",
+						username: mattermost.username || "Aether Mailer",
 					});
 				}
 
 				if (custom) {
 					try {
 						await sendCustomNotification(custom, {
-							title: "AetherMailer Server Restarted",
-							message: "AetherMailer server has been restarted successfully",
+							title: "Aether Mailer Server Restarted",
+							message: "Aether Mailer server has been restarted successfully",
 							timestamp: date.toISOString(),
 							date: date.toLocaleString(),
 							status: "success",
@@ -204,7 +204,7 @@ export const sendAetherMailerRestartNotifications = async () => {
 							header: {
 								title: {
 									tag: "plain_text",
-									content: "✅ AetherMailer Server Restarted",
+									content: "✅ Aether Mailer Server Restarted",
 								},
 								subtitle: {
 									tag: "plain_text",
@@ -262,14 +262,14 @@ export const sendAetherMailerRestartNotifications = async () => {
 				if (pushover) {
 					await sendPushoverNotification(
 						pushover,
-						"AetherMailer Server Restarted",
+						"Aether Mailer Server Restarted",
 						`Date: ${date.toLocaleString()}`,
 					);
 				}
 
 				if (teams) {
 					await sendTeamsNotification(teams, {
-						title: "✅ AetherMailer Server Restarted",
+						title: "✅ Aether Mailer Server Restarted",
 						facts: [
 							{ name: "Status", value: "Successful" },
 							{ name: "Restart Time", value: format(date, "PP pp") },
@@ -281,6 +281,6 @@ export const sendAetherMailerRestartNotifications = async () => {
 			}
 		}
 	} catch (error) {
-		console.error("[AetherMailer] Restart notifications failed:", error);
+		console.error("[Aether Mailer] Restart notifications failed:", error);
 	}
 };

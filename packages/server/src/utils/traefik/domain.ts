@@ -1,13 +1,11 @@
+import { hostRule,routerTls } from "../tls/strategy";
 import type { Domain } from "@aether-mailer/server/services/domain";
 import type { ApplicationNested } from "../builders";
 import {
 	createServiceConfig,
 	loadOrCreateConfig,
 	loadOrCreateConfigRemote,
-	removeTraefikConfig,
-	removeTraefikConfigRemote,
-	writeTraefikConfig,
-	writeTraefikConfigRemote,
+	writeAppTraefikConfig,
 } from "./application";
 import type { FileConfig, HttpRouter } from "./file-types";
 import {
@@ -17,9 +15,17 @@ import {
 } from "./forward-auth";
 import { GATEWAY_ERRORS_MIDDLEWARE_NAME } from "./gateway-errors";
 import { createPathMiddlewares, removePathMiddlewares } from "./middleware";
-import { getDomainRequirements } from "../domain-scope";
+import { withTraefikLock } from "./lock";
+
 
 export const manageDomain = async (app: ApplicationNested, domain: Domain) => {
+	const { appName } = app;
+	await withTraefikLock({ serverId: app.serverId, resource: `file:${appName}` }, async () => {
+	await manageDomainUnlocked(app, domain);
+	});
+};
+
+const manageDomainUnlocked = async (app: ApplicationNested, domain: Domain) => {
 	const { appName } = app;
 
 	// A disabled domain keeps its configuration in the database but must never
@@ -69,14 +75,21 @@ export const manageDomain = async (app: ApplicationNested, domain: Domain) => {
 	// the domain links a provider and the org has an auth domain configured.
 	await createForwardAuthMiddleware(app, domain);
 
-	if (app.serverId) {
-		await writeTraefikConfigRemote(config, appName, app.serverId);
-	} else {
-		writeTraefikConfig(config, appName);
-	}
+	// Generate → validate → atomic apply → read back → rollback on rejection.
+	await writeAppTraefikConfig(config, appName, app.serverId);
 };
 
 export const removeDomain = async (
+	application: ApplicationNested,
+	uniqueKey: number,
+) => {
+	const { appName, serverId } = application;
+	await withTraefikLock({ serverId, resource: `file:${appName}` }, async () => {
+	await removeDomainUnlocked(application, uniqueKey);
+	});
+};
+
+const removeDomainUnlocked = async (
 	application: ApplicationNested,
 	uniqueKey: number,
 ) => {
@@ -106,23 +119,9 @@ export const removeDomain = async (
 	await removePathMiddlewares(application, uniqueKey);
 	await removeForwardAuthMiddleware(application, uniqueKey);
 
-	// verify if is the last router if so we delete the router
-	if (
-		config?.http?.routers &&
-		Object.keys(config?.http?.routers).length === 0
-	) {
-		if (serverId) {
-			await removeTraefikConfigRemote(appName, serverId);
-		} else {
-			await removeTraefikConfig(appName);
-		}
-	} else {
-		if (serverId) {
-			await writeTraefikConfigRemote(config, appName, serverId);
-		} else {
-			writeTraefikConfig(config, appName);
-		}
-	}
+	// The writer removes the file when the last router is gone; empty
+	// routers/services are never written to the file provider.
+	await writeAppTraefikConfig(config, appName, serverId);
 };
 
 /**
@@ -145,7 +144,7 @@ export const createRouterConfig = async (
 	entryPoint: string,
 ) => {
 	const { appName, redirects, security } = app;
-	const { certificateType } = domain;
+
 
 	const {
 		host,
@@ -158,7 +157,7 @@ export const createRouterConfig = async (
 	} = domain;
 	const punycodeHost = toPunycode(host);
 	const routerConfig: HttpRouter = {
-		rule: `Host(\`${punycodeHost}\`)${path !== null && path !== "/" ? ` && PathPrefix(\`${path}\`)` : ""}`,
+		rule: `${hostRule(punycodeHost)}${path !== null && path !== "/" ? ` && PathPrefix(\`${path}\`)` : ""}`,
 		service: `${appName}-service-${uniqueConfigKey}`,
 		middlewares: [],
 		entryPoints: [entryPoint],
@@ -225,17 +224,8 @@ export const createRouterConfig = async (
 		}
 	}
 
-	if (entryPoint === "websecure" || (customEntrypoint && https)) {
-		const allowsPublicAcme = getDomainRequirements(host).allowsPublicAcme;
-		if (!allowsPublicAcme && https) {
-			routerConfig.tls = {};
-		} else if (certificateType === "letsencrypt") {
-			routerConfig.tls = { certResolver: "letsencrypt" };
-		} else if (certificateType === "custom" && domain.customCertResolver) {
-			routerConfig.tls = { certResolver: domain.customCertResolver };
-		} else if (certificateType === "none") {
-			routerConfig.tls = undefined;
-		}
+	if (https && (entryPoint === "websecure" || customEntrypoint)) {
+		routerConfig.tls = routerTls(domain);
 	}
 
 	return routerConfig;

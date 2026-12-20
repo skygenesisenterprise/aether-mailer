@@ -16,12 +16,12 @@ import { Card, Cards } from 'fumadocs-ui/components/card';
 
 ## Templates gallery
 
-The [Notploy Templates gallery](https://templates.notploy.com) is a catalogue of more than 500 one-click open-source blueprints. Each blueprint ships a Docker Compose definition plus a small configuration that tells Notploy which secrets to generate, which domains to route and which files to mount, so you can stand up a service without authoring the compose file yourself.
+The [Aether Mailer Templates gallery](https://templates.aether-mailer.com) is a catalogue of more than 500 one-click open-source blueprints. Each blueprint ships a Docker Compose definition plus a small configuration that tells Aether Mailer which secrets to generate, which domains to route and which files to mount, so you can stand up a service without authoring the compose file yourself.
 
 Deploy one straight from a project environment:
 
 1. **Create Service → Template** — search the catalogue.
-2. **Create** — Notploy builds a Compose service from the blueprint.
+2. **Create** — Aether Mailer builds a Compose service from the blueprint.
 3. **Deploy** — open the generated domain.
 
 → Full walkthrough in [Templates gallery](/docs/templates/gallery)
@@ -33,11 +33,11 @@ any other Compose stack — you can edit the compose file, set variables and add
 
 ## Anatomy of a blueprint
 
-Every blueprint is a self-contained folder under `templates/blueprints/` in the Notploy repository. Four pieces make it work:
+Every blueprint is a self-contained folder under `templates/blueprints/` in the Aether Mailer repository. Four pieces make it work:
 
 | Piece | Role |
 | --- | --- |
-| `docker-compose.yml` | The stack Notploy deploys. |
+| `docker-compose.yml` | The stack Aether Mailer deploys. |
 | `template.toml` | Variables, environment, domains and file mounts resolved when the service is created. |
 | `meta.json` + logo | Catalogue metadata: name, version, description, links and tags. |
 | `instructions.md` | Optional setup guide shown in the gallery. |
@@ -50,7 +50,7 @@ Every blueprint is a self-contained folder under `templates/blueprints/` in the 
 
 ## Framework examples
 
-Examples show how to deploy common frameworks on Notploy, including the recommended **build type** and any framework-specific settings (for example the port to expose, or a build command). They are reference pages, not files you deploy directly.
+Examples show how to deploy common frameworks on Aether Mailer, including the recommended **build type** and any framework-specific settings (for example the port to expose, or a build command). They are reference pages, not files you deploy directly.
 
 <Cards>
   <Card href="/docs/templates/examples/nextjs" title="Next.js" />

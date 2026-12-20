@@ -292,7 +292,7 @@ export const testBitbucketConnection = async (
  *
  * Bitbucket has no application-install model, so the connection is a static
  * Atlassian API token (or an app password) plus the workspace to act in. That
- * has two consequences the rest of AetherMailer has to know about: the identity is
+ * has two consequences the rest of Aether Mailer has to know about: the identity is
  * the Atlassian account, and repositories are always scoped to a workspace —
  * which is why `organizations` and `webhooks` are reported as unsupported.
  */
@@ -310,6 +310,7 @@ export const bitbucketGitProviderAdapter: GitProviderAdapter<Bitbucket> = {
 		repositories: true,
 		repositorySearch: true,
 		branches: true,
+		tags: true,
 		commits: true,
 		repositoryPermissions: true,
 		privateRepositories: true,
@@ -380,6 +381,22 @@ export const bitbucketGitProviderAdapter: GitProviderAdapter<Bitbucket> = {
 			// Bitbucket exposes protection through its own rules API, which needs
 			// per-repository calls; reporting `false` is honest about not knowing.
 			protected: false,
+		}));
+	},
+
+	getTags: async (bitbucketProvider, repository) => {
+		const { workspace, repoSlug } = resolveBitbucketRepository(repository);
+		const tags = await bitbucketPaginate<{
+			name: string;
+			target?: { hash?: string };
+		}>(
+			bitbucketProvider,
+			`/2.0/repositories/${workspace}/${repoSlug}/refs/tags?pagelen=100`,
+		);
+
+		return tags.map((tag) => ({
+			name: tag.name,
+			commitSha: tag.target?.hash ?? null,
 		}));
 	},
 

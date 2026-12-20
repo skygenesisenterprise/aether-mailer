@@ -112,9 +112,9 @@ export const ServerStep = ({ onNext, plainTitle }: Props) => {
 		api.server.create.useMutation();
 	const checkIsReady = (validation?: {
 		docker?: { enabled?: boolean };
-		isaether-mailerNetworkInstalled?: boolean;
+		isAetherMailerNetworkInstalled?: boolean;
 	}) =>
-		!!validation?.docker?.enabled && !!validation?.isaether-mailerNetworkInstalled;
+		!!validation?.docker?.enabled && !!validation?.isAetherMailerNetworkInstalled;
 
 	const {
 		data: validation,
@@ -319,8 +319,8 @@ export const ServerStep = ({ onNext, plainTitle }: Props) => {
 								/>
 								<StatusRow
 									label="aether-mailer network created"
-									ok={validation?.isaether-mailerNetworkInstalled}
-									pending={!validation?.isaether-mailerNetworkInstalled && !isReady}
+									ok={validation?.isAetherMailerNetworkInstalled}
+									pending={!validation?.isAetherMailerNetworkInstalled && !isReady}
 								/>
 							</>
 						)}

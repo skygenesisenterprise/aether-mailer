@@ -327,7 +327,7 @@ const buildConfig = (data: NetworkForm, serverId?: string) => {
 };
 
 interface HandleNetworkProps {
-	/** Target server; undefined creates on the local Notploy server */
+	/** Target server; undefined creates on the local Aether Mailer server */
 	serverId?: string;
 	/** When set, edits an existing network provider instead of creating one */
 	providerId?: string;
@@ -934,7 +934,7 @@ export const HandleNetwork = ({
 				return (
 					<>
 						<AlertBlock type="info">
-							Tailscale manages peers through your tailnet, so Notploy only
+							Tailscale manages peers through your tailnet, so Aether Mailer only
 							stores the network definition and an auth key reference.
 						</AlertBlock>
 						{textField("tailnet", "Tailnet (optional)", {
@@ -1014,7 +1014,7 @@ export const HandleNetwork = ({
 						{textField("baseUrl", "Base URL", {
 							placeholder: "https://network.example.com/api",
 							description:
-								"Endpoint implementing Notploy's documented network adapter contract.",
+								"Endpoint implementing Aether Mailer's documented network adapter contract.",
 						})}
 						{textField("apiTokenSecretRef", "API token secret ref (optional)", {
 							placeholder: "prod-custom-network-token",
@@ -1082,7 +1082,7 @@ export const HandleNetwork = ({
 							? "Update the provider configuration and its peers. Networks keep referencing this provider by its stable id."
 							: providerType === "docker"
 								? "Create a new Docker network for your organization. Networks are immutable: to change one, delete it and create it again."
-								: "Declare a VPN network and the peers that join it. Notploy stores references to secrets, never the keys themselves."}
+								: "Declare a VPN network and the peers that join it. Aether Mailer stores references to secrets, never the keys themselves."}
 					</DialogDescription>
 				</DialogHeader>
 

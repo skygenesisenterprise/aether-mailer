@@ -1,6 +1,6 @@
 ---
 title: "Example"
-description: "Learn how to use Docker Compose with Notploy"
+description: "Learn how to use Docker Compose with Aether Mailer"
 
 ---
 
@@ -10,10 +10,10 @@ In this tutorial, we will create a simple application using Docker Compose and r
 
 <Callout type="info">
   **Note**: There are two ways to configure domains for Docker Compose applications:
-  1. **Using Notploy Domains** (Recommended): Configure domains directly in the Notploy UI through the **Domains** tab. See the [Domains guide](/docs/core/domains) for details.
+  1. **Using Aether Mailer Domains** (Recommended): Configure domains directly in the Aether Mailer UI through the **Domains** tab. See the [Domains guide](/docs/core/domains) for details.
   2. **Manual Configuration**: Configure domains using Traefik labels in your Docker Compose file (shown in this tutorial).
 
-  This tutorial demonstrates the manual method. For most users, we recommend using the Notploy Domains feature as it's simpler and doesn't require editing your Docker Compose file.
+  This tutorial demonstrates the manual method. For most users, we recommend using the Aether Mailer Domains feature as it's simpler and doesn't require editing your Docker Compose file.
 </Callout>
 
 
@@ -23,7 +23,7 @@ In this tutorial, we will create a simple application using Docker Compose and r
 2. Create a new service `Compose` and select the Compose Type `Docker Compose`.
 3. Fork this repository: [Repo](https://github.com/skygenesisenterprise/docker-compose-test).
 4. Select Provider type: GitHub or Git.
-5. Select the repository: `Notploy/docker-compose-test`.
+5. Select the repository: `Aether Mailer/docker-compose-test`.
 6. Select the branch: `main`.
 7. Set the Compose Path to `./docker-compose.yml` and save.
 ![Docker compose configuration](/assets/images/compose/setup.png)
@@ -33,12 +33,12 @@ In this tutorial, we will create a simple application using Docker Compose and r
 
 Add the following to your existing `docker-compose.yml` file:
 
-1. Add the network `notploy-network` to each service.
+1. Add the network `aether-mailer-network` to each service.
 2. Add labels for Traefik to make the service accessible through the domain.
 
 Example:
 
-Let's modify the following compose file to make it work with Notploy:
+Let's modify the following compose file to make it work with Aether Mailer:
 
 ```yaml
 version: "3"
@@ -62,7 +62,7 @@ networks:
 ```
 
 
-Updated version with notploy-network and Traefik labels:
+Updated version with aether-mailer-network and Traefik labels:
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
@@ -89,7 +89,7 @@ services:
     ports:
       - 3000
     networks:
-      - notploy-network
+      - aether-mailer-network
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.<unique-name>.rule=Host(`your-domain.com`)"
@@ -97,7 +97,7 @@ services:
       - "traefik.http.routers.<unique-name>.tls.certResolver=letsencrypt"
       - "traefik.http.services.<unique-name>.loadbalancer.server.port=3000"
 networks:
-  notploy-network:
+  aether-mailer-network:
     external: true
 ```
 
@@ -113,7 +113,7 @@ Deploy the application by clicking on "deploy" and wait for the deployment to co
 
 1. Set unique names for each router: `traefik.http.routers.<unique-name>` 
 2. Set unique names for each service: `traefik.http.services.<unique-name>`
-3. Ensure the network is linked to the `notploy-network`
+3. Ensure the network is linked to the `aether-mailer-network`
 4. Set the entry point to websecure and the certificate resolver to letsencrypt to generate certificates.
 5. **For Docker Stack**: If you're using Docker Stack (Docker Swarm mode), place the labels under `deploy.labels` instead of directly under `labels`. See the [Domains guide](/docs/core/docker-compose/domains) for the Docker Stack configuration example.
 

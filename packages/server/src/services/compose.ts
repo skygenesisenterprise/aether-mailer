@@ -35,6 +35,7 @@ import { redactSecrets } from "@aether-mailer/server/utils/security/redact";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import { quote } from "shell-quote";
+import { parse } from "yaml";
 import type { z } from "zod";
 import { encodeBase64 } from "../utils/docker/utils";
 import { getAetherMailerUrl } from "./admin";
@@ -173,7 +174,16 @@ export const loadServices = async (
 ) => {
 	const compose = await findComposeById(composeId);
 
-	if (type === "fetch") {
+	// A raw compose keeps its YAML in the database. The file is only copied to
+	// the deployment target on the first deploy, so reading it from disk (or
+	// over SSH) makes the domain/schedule/volume forms report "Services not
+	// found" for every raw compose that has not been deployed yet. The database
+	// is authoritative here and is also what domain labels are written back
+	// into, so parse it directly and skip the unnecessary clone.
+	const isRawCompose = compose.sourceType === "raw";
+	const hasInlineCompose = !!compose.composeFile?.trim();
+
+	if (type === "fetch" && !(isRawCompose && hasInlineCompose)) {
 		const command = await cloneCompose(compose);
 		if (compose.serverId) {
 			await execAsyncRemote(compose.serverId, command);
@@ -184,7 +194,11 @@ export const loadServices = async (
 
 	let composeData: ComposeSpecification | null;
 
-	if (compose.serverId) {
+	if (isRawCompose && hasInlineCompose) {
+		composeData = parse(compose.composeFile, {
+			maxAliasCount: 10000,
+		}) as ComposeSpecification;
+	} else if (compose.serverId) {
 		composeData = await loadDockerComposeRemote(compose);
 	} else {
 		composeData = await loadDockerCompose(compose);
@@ -201,7 +215,10 @@ export const loadServices = async (
 	if (!composeData?.services) {
 		throw new TRPCError({
 			code: "NOT_FOUND",
-			message: "Services not found",
+			message:
+				compose.sourceType === "raw"
+					? "No services were found in this compose file. Check its YAML in the Compose tab."
+					: "Services not found. The compose file could not be read from the deployment server yet. Deploy this compose once, or use Fetch to clone it from the repository.",
 		});
 	}
 
@@ -346,7 +363,7 @@ export const deployCompose = async ({
 			projectName: compose.environment.project.name,
 			applicationName: compose.name,
 			applicationType: "compose",
-			// @ts-ignore
+			// @ts-expect-error
 			errorMessage: error?.message || "Error building",
 			buildLink,
 			organizationId: compose.environment.project.organizationId,
@@ -517,7 +534,7 @@ export const startCompose = async (composeId: string) => {
 			if (compose.serverId) {
 				await execAsyncRemote(
 					compose.serverId,
-					`cd ${projectPath} && ${baseCommand}`,
+					`cd ${quote([projectPath])} && ${baseCommand}`,
 				);
 			} else {
 				await execAsync(baseCommand, {
@@ -543,21 +560,21 @@ export const stopCompose = async (composeId: string) => {
 	const compose = await findComposeById(composeId);
 	try {
 		const { COMPOSE_PATH } = paths(!!compose.serverId);
+		const projectPath = join(COMPOSE_PATH, compose.appName, "code");
+		const path =
+			compose.sourceType === "raw" ? "docker-compose.yml" : compose.composePath;
 		if (compose.composeType === "docker-compose") {
+			// A checkout may have disappeared while its containers are still running.
+			const project = `env -i PATH="$PATH" docker compose -p ${quote([compose.appName])}`;
+			const baseCommand = `if [ -d ${quote([projectPath])} ] && [ -f ${quote([join(projectPath, path)])} ]; then
+  cd ${quote([projectPath])} && ${project} -f ${quote([path])} stop
+else
+  cd / && ${project} stop
+fi`;
 			if (compose.serverId) {
-				await execAsyncRemote(
-					compose.serverId,
-					`cd ${join(COMPOSE_PATH, compose.appName)} && env -i PATH="$PATH" docker compose -p ${
-						compose.appName
-					} stop`,
-				);
+				await execAsyncRemote(compose.serverId, baseCommand);
 			} else {
-				await execAsync(
-					`env -i PATH="$PATH" docker compose -p ${compose.appName} stop`,
-					{
-						cwd: join(COMPOSE_PATH, compose.appName),
-					},
-				);
+				await execAsync(baseCommand);
 			}
 		}
 

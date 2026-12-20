@@ -8,7 +8,8 @@ export type OverviewServiceType =
 	| "mongo"
 	| "redis"
 	| "compose"
-	| "libsql";
+	| "libsql"
+	| "game-server";
 
 export interface OverviewService {
 	id: string;
@@ -82,14 +83,14 @@ export const getServiceOverviewIcon = (service: {
 }):
 	| { kind: "db"; engine: string }
 	| { kind: "custom"; url: string }
-	| { kind: "generic"; type: "application" | "compose" } => {
+	| { kind: "generic"; type: "application" | "compose" | "game-server" } => {
 	if (DB_ENGINE_ICON_TYPES.has(service.type)) {
 		return { kind: "db", engine: service.type };
 	}
 	if (service.icon) {
 		return { kind: "custom", url: service.icon };
 	}
-	return { kind: "generic", type: service.type as "application" | "compose" };
+	return { kind: "generic", type: service.type as "application" | "compose" | "game-server" };
 };
 
 export type OverviewBackupKind = "backup" | "volumeBackup";
@@ -168,7 +169,7 @@ export const getBackupOverviewIcon = (
 	>,
 ):
 	| { kind: "db"; engine: string }
-	| { kind: "generic"; type: "application" | "compose" }
+	| { kind: "generic"; type: "application" | "compose" | "game-server" }
 	| { kind: "webServer" } => {
 	const engine = row.databaseType ?? row.serviceType;
 	if (engine === "web-server") {

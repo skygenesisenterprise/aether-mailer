@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/utils/api";
-import { Showaether-mailerActions } from "./servers/actions/show-aether-mailer-actions";
+import { ShowAetherMailerActions } from "./servers/actions/show-aether-mailer-actions";
 import { ShowStorageActions } from "./servers/actions/show-storage-actions";
 import { ShowTraefikActions } from "./servers/actions/show-traefik-actions";
 import { ToggleDockerCleanup } from "./servers/actions/toggle-docker-cleanup";
@@ -62,7 +62,7 @@ export const WebServer = () => {
 					<>
 						<WebDomain />
 						<div className="grid gap-4 md:grid-cols-2">
-							<Showaether-mailerActions />
+							<ShowAetherMailerActions />
 							<ShowTraefikActions />
 							<ShowStorageActions />
 							<UpdateServer />

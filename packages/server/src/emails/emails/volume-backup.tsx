@@ -24,7 +24,8 @@ export type TemplateProps = {
 		| "mariadb"
 		| "redis"
 		| "compose"
-		| "libsql";
+		| "libsql"
+		| "game-server";
 	type: "error" | "success";
 	errorMessage?: string;
 	backupSize?: string;
@@ -57,7 +58,7 @@ export const VolumeBackupEmail = ({
 								}
 								width="100"
 								height="50"
-								alt="AetherMailer"
+								alt="Aether Mailer"
 								className="my-0 mx-auto"
 							/>
 						</Section>

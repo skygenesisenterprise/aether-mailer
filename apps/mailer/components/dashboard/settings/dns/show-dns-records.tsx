@@ -404,7 +404,7 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 								<Tooltip>
 									<DialogAction
 										title="Delete Record"
-										description={`Delete the ${record.type} record "${record.name}"? This removes it from the DNS provider, not just from Notploy.`}
+										description={`Delete the ${record.type} record "${record.name}"? This removes it from the DNS provider, not just from Aether Mailer.`}
 										type="destructive"
 										onClick={() => handleDelete(record)}
 									>

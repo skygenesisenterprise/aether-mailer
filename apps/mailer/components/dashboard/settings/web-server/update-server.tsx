@@ -60,7 +60,7 @@ export const UpdateServer = ({
 	const [isChecking, setIsChecking] = useState(false);
 	const { refetch: refetchUpdateStatus } =
 		api.settings.getUpdateStatus.useQuery(undefined, { enabled: false });
-	const { data: aether-mailerVersion } = api.settings.getaether-mailerVersion.useQuery();
+	const { data: aetherMailerVersion } = api.settings.getAetherMailerVersion.useQuery();
 	const { data: releaseTag } = api.settings.getReleaseTag.useQuery();
 	const [isOpenInternal, setIsOpenInternal] = useState(false);
 
@@ -145,11 +145,11 @@ export const UpdateServer = ({
 					<DialogTitle className="text-2xl font-semibold mr-auto">
 						Web Server Update
 					</DialogTitle>
-					{aether-mailerVersion && (
+					{aetherMailerVersion && (
 						<div className="flex items-center gap-1.5 rounded-full px-3 py-1 bg-muted">
 							<Server className="h-4 w-4 text-muted-foreground" />
 							<span className="text-sm text-muted-foreground">
-								{aether-mailerVersion}{" "}
+								{aetherMailerVersion}{" "}
 								{(releaseTag === "canary" || releaseTag === "feature") &&
 									`(${releaseTag})`}
 							</span>

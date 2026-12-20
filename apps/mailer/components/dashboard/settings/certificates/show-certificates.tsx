@@ -215,7 +215,7 @@ export const ShowCertificates = () => {
 			},
 			{
 				id: "server",
-				accessorFn: (row) => row.server?.name ?? "Notploy (Local)",
+				accessorFn: (row) => row.server?.name ?? "Aether Mailer (Local)",
 				header: ({ column }) => (
 					<SortableHeader column={column} title="Server" />
 				),
@@ -225,7 +225,7 @@ export const ShowCertificates = () => {
 						<span>
 							{row.original.server
 								? `${row.original.server.name} (${row.original.server.ipAddress})`
-								: "Notploy (Local)"}
+								: "Aether Mailer (Local)"}
 						</span>
 					</div>
 				),
@@ -564,7 +564,7 @@ export const CertificateSummary = ({
 					<ConsoleDetailValue label="Server">
 						{certificate.server
 							? `${certificate.server.name} (${certificate.server.ipAddress})`
-							: "Notploy (Local)"}
+							: "Aether Mailer (Local)"}
 					</ConsoleDetailValue>
 					<ConsoleDetailValue label="Created">
 						{new Date(certificate.createdAt).toLocaleString()}

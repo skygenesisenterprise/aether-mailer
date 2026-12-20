@@ -99,7 +99,7 @@ export function parseRawConfig(
 			.compact()
 			.value();
 
-		// Filter out AetherMailer dashboard requests
+		// Filter out Aether Mailer dashboard requests
 		parsedLogs = parsedLogs.filter(
 			(log) => log.ServiceName !== "aether-mailer-service-app@file",
 		);

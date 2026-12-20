@@ -1,39 +1,39 @@
 ---
 title: Uninstall
-description: "Learn how to uninstall Notploy on your server"
+description: "Learn how to uninstall Aether Mailer on your server"
 ---
 
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 
-Follow these steps to completely remove Notploy and its components from your server.
+Follow these steps to completely remove Aether Mailer and its components from your server.
 
 <Steps>
 <Step>
-Remove the docker swarm services created by Notploy:
+Remove the docker swarm services created by Aether Mailer:
 
    ```bash
-   docker service remove notploy notploy-traefik notploy-postgres notploy-redis
-   docker container remove -f notploy-traefik
+   docker service remove aether-mailer aether-mailer-traefik aether-mailer-postgres aether-mailer-redis
+   docker container remove -f aether-mailer-traefik
    ```
  
 </Step>
  
 <Step>
  
-Remove the docker volumes created by Notploy:
+Remove the docker volumes created by Aether Mailer:
 
    ```bash
-   docker volume remove -f notploy notploy-postgres notploy-redis
+   docker volume remove -f aether-mailer aether-mailer-postgres aether-mailer-redis
    ```
  
 </Step>
 
 <Step>
  
-Remove the docker network created by Notploy:
+Remove the docker network created by Aether Mailer:
 
    ```bash
-   docker network remove -f notploy-network
+   docker network remove -f aether-mailer-network
    docker network remove -f ingress
    ```
  
@@ -52,7 +52,7 @@ If you were running a Cluster, then for each worker node, remove all it's servic
 
 <Step>
 
-Make the manager node (where Notploy is installed) leave the swarm (run it on all manager nodes if you had more than one):
+Make the manager node (where Aether Mailer is installed) leave the swarm (run it on all manager nodes if you had more than one):
 
    ```bash
    docker swarm leave --force
@@ -75,10 +75,10 @@ Docker cleanup to remove leftovers:
  
 <Step>
 
-Remove the notploy files and directories from your server:
+Remove the aether-mailer files and directories from your server:
 
    ```bash
-   sudo rm -rf /etc/notploy
+   sudo rm -rf /etc/aether-mailer
    ```
  
 </Step>

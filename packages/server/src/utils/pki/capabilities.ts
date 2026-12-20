@@ -35,16 +35,16 @@ export const capabilityLabels: Record<AetherMailerCapability, string> = {
 };
 
 export const capabilityDescriptions: Record<AetherMailerCapability, string> = {
-	"self.hosted": "Run the full AetherMailer control plane on your own host.",
+	"self.hosted": "Run the full Aether Mailer control plane on your own host.",
 	"self.local-registry":
 		"Host and serve container images from a registry on the instance.",
 	"self.offline":
-		"Operate without any permanent connectivity to AetherMailer services.",
-	"cloud.control-plane": "Run the managed AetherMailer Cloud control plane.",
+		"Operate without any permanent connectivity to Aether Mailer services.",
+	"cloud.control-plane": "Run the managed Aether Mailer Cloud control plane.",
 	"cloud.managed-services":
-		"Offer AetherMailer-operated managed services to tenants.",
-	"cloud.fleet": "Manage a fleet of AetherMailer instances from the cloud.",
-	"console.instance-management": "Manage individual AetherMailer instances.",
+		"Offer Aether Mailer-operated managed services to tenants.",
+	"cloud.fleet": "Manage a fleet of Aether Mailer instances from the cloud.",
+	"console.instance-management": "Manage individual Aether Mailer instances.",
 	"console.fleet": "Manage groups of instances from the Console.",
 	"console.remote-management":
 		"Perform privileged remote operations on managed instances.",

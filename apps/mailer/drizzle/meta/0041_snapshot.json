@@ -3217,8 +3217,8 @@
           "notNull": true,
           "default": false
         },
-        "notployRestart": {
-          "name": "notployRestart",
+        "aether-mailerRestart": {
+          "name": "aether-mailerRestart",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,

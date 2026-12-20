@@ -133,19 +133,14 @@ export const ldapSso = (): BetterAuthPlugin => ({
 						const role = await resolveOrganizationDefaultRole(
 							provider.organizationId,
 						);
-						// A concurrent sign-in may have provisioned the same membership:
-						// the unique index turns that race into a no-op.
-						await db
-							.insert(member)
-							.values({
-								id: nanoid(),
-								organizationId: provider.organizationId,
-								userId: user.id,
-								role,
-								createdAt: new Date(),
-								isDefault: true,
-							})
-							.onConflictDoNothing();
+						await db.insert(member).values({
+							id: nanoid(),
+							organizationId: provider.organizationId,
+							userId: user.id,
+							role,
+							createdAt: new Date(),
+							isDefault: true,
+						});
 					}
 				}
 

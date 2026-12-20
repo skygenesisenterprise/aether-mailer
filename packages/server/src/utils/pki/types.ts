@@ -1,14 +1,14 @@
 /**
- * AetherMailer Instance Identity & Certificate Authority — domain model.
+ * Aether Mailer Instance Identity & Certificate Authority — domain model.
  *
  * This module is intentionally separate from:
  *  - `utils/tls/certificate` (application TLS certificates served by Traefik), and
  *  - `utils/identity` (human/IdP identity providers: OIDC, SAML, LDAP).
  *
  * It answers the two distinct questions of issue #75:
- *  - **Identity** — *who is this AetherMailer instance?* → a locally generated key
+ *  - **Identity** — *who is this Aether Mailer instance?* → a locally generated key
  *    pair and its X.509 certificate.
- *  - **Entitlement** — *what is it authorized to use?* → a AetherMailer-signed token
+ *  - **Entitlement** — *what is it authorized to use?* → a Aether Mailer-signed token
  *    that grants a product and its capabilities.
  *
  * Identity is not licensing: a valid certificate never by itself grants a
@@ -16,19 +16,19 @@
  */
 
 /**
- * AetherMailer distribution/flavor running on the host.
+ * Aether Mailer distribution/flavor running on the host.
  *
  * `self` is free and autonomous: it bootstraps a local trust anchor and needs no
- * contact with AetherMailer services. `cloud` and `console` are protected products
- * that require a AetherMailer-signed entitlement.
+ * contact with Aether Mailer services. `cloud` and `console` are protected products
+ * that require a Aether Mailer-signed entitlement.
  */
-export const aether-mailerProducts = ["self", "cloud", "console"] as const;
-export type AetherMailerProduct = (typeof aether-mailerProducts)[number];
+export const aetherMailerProducts = ["self", "cloud", "console"] as const;
+export type AetherMailerProduct = (typeof aetherMailerProducts)[number];
 
-export const aether-mailerProductLabels: Record<AetherMailerProduct, string> = {
+export const aetherMailerProductLabels: Record<AetherMailerProduct, string> = {
 	self: "Self-hosted",
-	cloud: "AetherMailer Cloud",
-	console: "AetherMailer Console",
+	cloud: "Aether Mailer Cloud",
+	console: "Aether Mailer Console",
 };
 
 /**
@@ -39,7 +39,7 @@ export const aether-mailerProductLabels: Record<AetherMailerProduct, string> = {
  * naturally. The set is closed and validated: an unknown capability is never
  * trusted because it arrived in a token.
  */
-export const aether-mailerCapabilities = [
+export const aetherMailerCapabilities = [
 	"self.hosted",
 	"self.local-registry",
 	"self.offline",
@@ -50,7 +50,7 @@ export const aether-mailerCapabilities = [
 	"console.fleet",
 	"console.remote-management",
 ] as const;
-export type AetherMailerCapability = (typeof aether-mailerCapabilities)[number];
+export type AetherMailerCapability = (typeof aetherMailerCapabilities)[number];
 
 /** Capabilities granted by default to each product. */
 export const productCapabilities: Record<
@@ -67,7 +67,7 @@ export const productCapabilities: Record<
 };
 
 /**
- * Products that must present a AetherMailer-signed entitlement. `self` is deliberately
+ * Products that must present a Aether Mailer-signed entitlement. `self` is deliberately
  * absent: self-hosted must keep working with no online dependency.
  */
 export const protectedProducts: readonly AetherMailerProduct[] = [
@@ -76,16 +76,16 @@ export const protectedProducts: readonly AetherMailerProduct[] = [
 ];
 
 export const isAetherMailerProduct = (value: string): value is AetherMailerProduct =>
-	(aether-mailerProducts as readonly string[]).includes(value);
+	(aetherMailerProducts as readonly string[]).includes(value);
 
 export const isAetherMailerCapability = (
 	value: string,
 ): value is AetherMailerCapability =>
-	(aether-mailerCapabilities as readonly string[]).includes(value);
+	(aetherMailerCapabilities as readonly string[]).includes(value);
 
 /**
  * Private-extension OID carrying the instance identity document in the X.509
- * certificate. The pen is a placeholder until AetherMailer's IANA PEN is assigned;
+ * certificate. The pen is a placeholder until Aether Mailer's IANA PEN is assigned;
  * it only has to stay stable for the lifetime of issued certificates.
  */
 export const AETHER_MAILER_IDENTITY_EXTENSION_OID = "1.3.6.1.4.1.99999.1.1";
@@ -96,14 +96,14 @@ export const INSTANCE_IDENTITY_EXTENSION_VERSION = 1;
 /**
  * Trust anchor a certificate chains to.
  *  - `local` — the instance's own self-signed CA (self-hosted).
- *  - `aether-mailer` — a AetherMailer-issued CA (cloud/console, managed servers).
+ *  - `aether-mailer` — a Aether Mailer-issued CA (cloud/console, managed servers).
  */
 export type TrustAnchorKind = "local" | "aether-mailer";
 
 /**
  * Payload embedded in the instance certificate extension. It is *self-asserted
  * identity metadata* (signed by the local CA), not an authorization: the
- * authoritative entitlement travels in a separate AetherMailer-signed token.
+ * authoritative entitlement travels in a separate Aether Mailer-signed token.
  */
 export interface InstanceIdentityDocument {
 	version: number;
@@ -195,7 +195,7 @@ export interface InstanceIdentity {
 
 /**
  * A signed authorization that answers "what are you authorized to use?".
- * Produced by AetherMailer's entitlement issuing authority and verified locally with
+ * Produced by Aether Mailer's entitlement issuing authority and verified locally with
  * its public key. It is bound to the instance public key so it cannot be copied
  * to another instance.
  */
@@ -219,7 +219,7 @@ export type EntitlementVerification =
 
 export const TRUST_ANCHOR_LABELS: Record<TrustAnchorKind, string> = {
 	local: "Local instance CA",
-	"aether-mailer": "AetherMailer issuing CA",
+	"aether-mailer": "Aether Mailer issuing CA",
 };
 
 export const INSTANCE_IDENTITY_STATUS_LABELS: Record<

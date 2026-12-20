@@ -28,6 +28,7 @@ const getProjectName = (
 		volumeBackup.mongo,
 		volumeBackup.redis,
 		volumeBackup.libsql,
+		volumeBackup.gameServer,
 	];
 
 	for (const service of services) {
@@ -51,6 +52,7 @@ const getOrganizationId = (
 		volumeBackup.mongo,
 		volumeBackup.redis,
 		volumeBackup.libsql,
+		volumeBackup.gameServer,
 	];
 
 	for (const service of services) {
@@ -105,7 +107,9 @@ const cleanupOldVolumeBackups = async (
 export const runVolumeBackup = async (volumeBackupId: string) => {
 	const volumeBackup = await findVolumeBackupById(volumeBackupId);
 	const serverId =
-		volumeBackup.application?.serverId || volumeBackup.compose?.serverId;
+		volumeBackup.application?.serverId ||
+		volumeBackup.compose?.serverId ||
+		volumeBackup.gameServer?.serverId;
 	const deployment = await createDeploymentVolumeBackup({
 		volumeBackupId: volumeBackup.volumeBackupId,
 		title: "Volume Backup",

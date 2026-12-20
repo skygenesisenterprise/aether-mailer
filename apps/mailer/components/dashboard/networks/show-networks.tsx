@@ -57,7 +57,7 @@ import { api } from "@/utils/api";
 type NetworkRow = inferRouterOutputs<AppRouter>["network"]["all"][number];
 
 interface Props {
-	/** Selected server; undefined shows the local Notploy server */
+	/** Selected server; undefined shows the local Aether Mailer server */
 	serverId?: string;
 }
 
@@ -294,7 +294,7 @@ export const ShowNetworks = ({ serverId }: Props) => {
 						/>
 						<DialogAction
 							title="Delete network"
-							description={`The network "${row.original.name}" will be removed from Docker and Notploy. This action cannot be undone.`}
+							description={`The network "${row.original.name}" will be removed from Docker and Aether Mailer. This action cannot be undone.`}
 							onClick={async () => {
 								try {
 									await removeNetwork({

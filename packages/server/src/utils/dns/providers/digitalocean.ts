@@ -97,6 +97,13 @@ const toPayload = (record: DnsRecordInput, zone: string) => {
 };
 
 export const digitaloceanClient: DnsClient<DigitalOceanConfig> = {
+	async appendTxt(config, zoneId, name, value) {
+		const response = await client(config).post<{domain_record:DoRecord}>(
+			`/v2/domains/${encodeURIComponent(zoneId)}/records`,
+			{type:"TXT",name:toSubdomain(name,zoneId),data:value,ttl:60},
+		);
+		return String(response.domain_record.id);
+	},
 	async listZones(config) {
 		const result = await client(config).get<{ domains: DoDomain[] }>(
 			"/v2/domains?per_page=200",
@@ -108,10 +115,14 @@ export const digitaloceanClient: DnsClient<DigitalOceanConfig> = {
 	},
 
 	async listRecords(config, zoneId) {
-		const result = await client(config).get<{ domain_records: DoRecord[] }>(
-			`/v2/domains/${encodeURIComponent(zoneId)}/records?per_page=200`,
-		);
-		return (result.domain_records ?? []).map((record) => ({
+		const records:DoRecord[]=[];
+		for(let page=1;;page++){
+			const result=await client(config).get<{domain_records:DoRecord[]}>(`/v2/domains/${encodeURIComponent(zoneId)}/records?per_page=200&page=${page}`);
+			records.push(...result.domain_records);
+			if(result.domain_records.length<200) break;
+			if(page>=100) throw new Error("DNS zone exceeds discovery limit");
+		}
+		return records.map((record) => ({
 			id: String(record.id),
 			type: record.type,
 			name: `${toFqdnName(record.name, zoneId)}`,

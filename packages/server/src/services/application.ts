@@ -194,7 +194,7 @@ export const updateApplicationStatus = async (
 };
 
 /**
- * AetherMailer Cloud: assign and provision the generated *.aether-mailer.app hostname
+ * Aether Mailer Cloud: assign and provision the generated *.aether-mailer.app hostname
  * once a deployment is live. Imported lazily because `cloud-domain` imports
  * this module; the cycle stays safe, and domain provisioning must never turn a
  * successful deployment into a failure (the ledger records the error instead).
@@ -477,7 +477,7 @@ export const deployPreviewApplication = async ({
 		);
 		await updateIssueComment({
 			...issueParams,
-			body: `### AetherMailer Preview Deployment\n\n${buildingComment}`,
+			body: `### Aether Mailer Preview Deployment\n\n${buildingComment}`,
 		});
 		application.appName = previewDeployment.appName;
 		application.env = `${application.previewEnv}\nAETHER_MAILER_DEPLOY_URL=${previewDeployment?.domain?.host}`;
@@ -512,7 +512,7 @@ export const deployPreviewApplication = async ({
 		);
 		await updateIssueComment({
 			...issueParams,
-			body: `### AetherMailer Preview Deployment\n\n${successComment}`,
+			body: `### Aether Mailer Preview Deployment\n\n${successComment}`,
 		});
 		await updateDeploymentStatus(deployment.deploymentId, "done");
 		await updatePreviewDeployment(previewDeploymentId, {
@@ -522,7 +522,7 @@ export const deployPreviewApplication = async ({
 		const comment = getIssueComment(application.name, "error", previewDomain);
 		await updateIssueComment({
 			...issueParams,
-			body: `### AetherMailer Preview Deployment\n\n${comment}`,
+			body: `### Aether Mailer Preview Deployment\n\n${comment}`,
 		});
 		await updateDeploymentStatus(deployment.deploymentId, "error");
 		await updatePreviewDeployment(previewDeploymentId, {
@@ -594,7 +594,7 @@ export const rebuildPreviewApplication = async ({
 		);
 		await updateIssueComment({
 			...issueParams,
-			body: `### AetherMailer Preview Deployment\n\n${buildingComment}`,
+			body: `### Aether Mailer Preview Deployment\n\n${buildingComment}`,
 		});
 
 		// Set application properties for preview deployment
@@ -626,7 +626,7 @@ export const rebuildPreviewApplication = async ({
 		);
 		await updateIssueComment({
 			...issueParams,
-			body: `### AetherMailer Preview Deployment\n\n${successComment}`,
+			body: `### Aether Mailer Preview Deployment\n\n${successComment}`,
 		});
 		await updateDeploymentStatus(deployment.deploymentId, "done");
 		await updatePreviewDeployment(previewDeploymentId, {
@@ -653,7 +653,7 @@ export const rebuildPreviewApplication = async ({
 		const comment = getIssueComment(application.name, "error", previewDomain);
 		await updateIssueComment({
 			...issueParams,
-			body: `### AetherMailer Preview Deployment\n\n${comment}`,
+			body: `### Aether Mailer Preview Deployment\n\n${comment}`,
 		});
 		await updateDeploymentStatus(deployment.deploymentId, "error");
 		await updatePreviewDeployment(previewDeploymentId, {

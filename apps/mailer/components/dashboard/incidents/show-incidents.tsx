@@ -65,7 +65,7 @@ const EmptyPanel = ({
 );
 
 /**
- * Console view of the Notploy Status platform.
+ * Console view of the Aether Mailer Status platform.
  *
  * Every entry shown here — an incident declared from this page, one created
  * on the status administration, or an alert promoted by the monitoring
@@ -137,7 +137,7 @@ export const ShowIncidents = ({ overview }: { overview: StatusOverview }) => {
 			</CardTitle>
 			<CardDescription>
 				Platform incidents and maintenance windows, mirrored from the
-				Notploy Status pages — whatever their origin: this console, the
+				Aether Mailer Status pages — whatever their origin: this console, the
 				status page itself or the monitoring pipeline.
 			</CardDescription>
 			{selected ? (
@@ -156,7 +156,7 @@ export const ShowIncidents = ({ overview }: { overview: StatusOverview }) => {
 			<EmptyPanel
 				icon={ServerCogIcon}
 				title="No status instance connected"
-				description="Point the console at a Notploy Status instance to declare incidents and maintenance windows from here. Set STATUS_URL (the status app origin) and STATUS_TOKEN (an administration token with the read, write and publish scopes) on the console server, then reload."
+				description="Point the console at a Aether Mailer Status instance to declare incidents and maintenance windows from here. Set STATUS_URL (the status app origin) and STATUS_TOKEN (an administration token with the read, write and publish scopes) on the console server, then reload."
 			/>
 		);
 	} else if (overview.error) {

@@ -354,7 +354,7 @@ export const ShowGitProviders = () => {
 									Git Providers
 								</CardTitle>
 								<CardDescription>
-									Connect the Git forges Notploy deploys from, so it can list
+									Connect the Git forges Aether Mailer deploys from, so it can list
 									repositories, resolve commits and report each connection's
 									health and capabilities.
 								</CardDescription>

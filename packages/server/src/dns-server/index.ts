@@ -1,4 +1,7 @@
+/// <reference path="./dns-packet.d.ts" />
 import dgram from "node:dgram";
+import { getServers } from "node:dns";
+import { decode } from "dns-packet";
 import net from "node:net";
 import { db } from "@aether-mailer/server/db";
 import { dnsRecord } from "@aether-mailer/server/db/schema";
@@ -6,7 +9,7 @@ import { and, eq } from "drizzle-orm";
 
 /**
  * Minimal authoritative-forwarding DNS server. Names that fall inside a
- * AetherMailer Internal DNS zone (`dns_zone` rows owned by a `aether-mailer-internal`
+ * Aether Mailer Internal DNS zone (`dns_zone` rows owned by a `aether-mailer-internal`
  * provider) are answered from `dns_record`; every other name is forwarded to
  * the configured upstream resolvers. That is what makes `gitlab.aether-mailer.lan`
  * resolve for LAN clients while the rest of DNS keeps working.
@@ -170,7 +173,7 @@ const buildAnswer = (record: {
 const parseQuestion = (message: Buffer) => {
 	if (message.length < 12) return null;
 	const qdcount = message.readUInt16BE(4);
-	if (qdcount < 1) return null;
+	if (qdcount !== 1 || message.readUInt16BE(2)&0x8000) return null;
 	let offset = 12;
 	const labels: string[] = [];
 	while (offset < message.length) {
@@ -224,7 +227,7 @@ const getInternalZones = async (): Promise<InternalZone[]> => {
 const resolveInternal = async (
 	name: string,
 	qtype: number,
-): Promise<Buffer[] | null> => {
+): Promise<Buffer[] | "NXDOMAIN" | null> => {
 	const zones = await getInternalZones();
 	const zone = zones
 		.filter((candidate) => name === candidate.name || name.endsWith(`.${candidate.name}`))
@@ -239,7 +242,7 @@ const resolveInternal = async (
 	});
 	if (records.length === 0) {
 		// No record for this exact name: if it is the apex, answer NODATA.
-		return name === zone.name ? [] : null;
+		return name === zone.name ? [] : "NXDOMAIN";
 	}
 
 	const matching = records.filter(
@@ -262,14 +265,24 @@ const resolveInternal = async (
 };
 
 const parseUpstreams = () =>
-	(process.env.AETHER_MAILER_DNS_UPSTREAM ?? "1.1.1.1,8.8.8.8")
+	(process.env.AETHER_MAILER_DNS_UPSTREAM ?? getServers().join(","))
 		.split(",")
 		.map((server) => server.trim())
-		.filter(Boolean);
+		.filter(server=>net.isIP(server) && !["127.0.0.1","::1"].includes(server)).slice(0,4);
+
+export function matchesReply(query:Buffer,response:Buffer) {
+	try {
+		const request=decode(query);
+		const reply=decode(response);
+		const q=request.questions[0],r=reply.questions[0];
+		return !!(reply.type==="response" && request.id===reply.id && reply.questions.length===1 && q && r &&
+			q.name.toLowerCase()===r.name.toLowerCase() && q.type===r.type && q.class===r.class);
+	} catch { return false; }
+}
 
 const forwardUdp = (query: Buffer, upstream: string) =>
 	new Promise<Buffer | null>((resolve) => {
-		const socket = dgram.createSocket("udp4");
+		const socket = dgram.createSocket(net.isIPv6(upstream)?"udp6":"udp4");
 		let settled = false;
 		const finish = (value: Buffer | null) => {
 			if (settled) return;
@@ -281,30 +294,53 @@ const forwardUdp = (query: Buffer, upstream: string) =>
 			}
 			resolve(value);
 		};
-		socket.on("message", (message) => finish(message));
-		socket.on("error", () => finish(null));
-		socket.send(query, 53, upstream, (error) => {
-			if (error) finish(null);
+		socket.on("message", (message) => {
+			if(matchesReply(query,message)) finish(message);
 		});
+		socket.on("error", () => finish(null));
+		socket.connect(53,upstream,()=>socket.send(query, (error) => {
+			if (error) finish(null);
+		}));
 		setTimeout(() => finish(null), 4_000);
 	});
 
-const handleQuery = async (query: Buffer): Promise<Buffer | null> => {
+const forwardTcp=(query:Buffer,host:string)=>new Promise<Buffer|null>(resolve=>{
+	const socket=net.createConnection({host,port:53});
+	const timer=setTimeout(()=>socket.destroy(),4000);
+	let data=Buffer.alloc(0);
+	socket.once("connect",()=>{
+		const length=Buffer.alloc(2);
+		length.writeUInt16BE(query.length);
+		socket.write(Buffer.concat([length,query]));
+	});
+	socket.on("data",chunk=>{
+		data=Buffer.concat([data,chunk]);
+		if(data.length<2 || data.length<2+data.readUInt16BE()) return;
+		const response=data.subarray(2,2+data.readUInt16BE());
+		if(matchesReply(query,response)) resolve(response);
+		socket.destroy();
+	});
+	socket.on("error",()=>socket.destroy());
+	socket.once("close",()=>{clearTimeout(timer);resolve(null);});
+});
+
+const handleQuery = async (query: Buffer,tcp=false): Promise<Buffer | null> => {
 	const question = parseQuestion(query);
 	if (!question) return null;
 	try {
 		const internal = await resolveInternal(question.name, question.qtype);
+		if(internal==="NXDOMAIN") return buildResponse(query,question.questionEnd,[],3);
 		if (internal) {
 			return buildResponse(query, question.questionEnd, internal);
 		}
 	} catch (error) {
-		console.error("[dns] internal lookup failed", error);
+		return buildResponse(query,question.questionEnd,[],2);
 	}
 	for (const upstream of parseUpstreams()) {
-		const forwarded = await forwardUdp(query, upstream);
+		const forwarded = await (tcp?forwardTcp:forwardUdp)(query, upstream);
 		if (forwarded) return forwarded;
 	}
-	return buildResponse(query, question.questionEnd, [], 3); // NXDOMAIN
+	return buildResponse(query, question.questionEnd, [], 2); // SERVFAIL, not a negative answer
 };
 
 export interface InternalDnsServerOptions {
@@ -316,7 +352,7 @@ export interface InternalDnsServerOptions {
 /**
  * Starts the UDP and TCP listeners. Binding is best-effort: an unavailable
  * port (for example 53 in a container without the capability) is logged and
- * never crashes the main AetherMailer server.
+ * never crashes the main Aether Mailer server.
  */
 export const startInternalDnsServer = (options: InternalDnsServerOptions = {}) => {
 	const enabled =
@@ -327,7 +363,7 @@ export const startInternalDnsServer = (options: InternalDnsServerOptions = {}) =
 	const host = options.host ?? process.env.AETHER_MAILER_DNS_HOST ?? "0.0.0.0";
 	const port = options.port ?? Number.parseInt(process.env.AETHER_MAILER_DNS_PORT ?? "53", 10);
 
-	const udp = dgram.createSocket("udp4");
+	const udp = dgram.createSocket(net.isIPv6(host)?"udp6":"udp4");
 	udp.on("message", (message, remote) => {
 		void handleQuery(Buffer.from(message)).then((response) => {
 			if (response) {
@@ -351,7 +387,7 @@ export const startInternalDnsServer = (options: InternalDnsServerOptions = {}) =
 			if (buffer.length < 2 + length) return;
 			const query = buffer.subarray(2, 2 + length);
 			buffer = buffer.subarray(2 + length);
-			void handleQuery(query).then((response) => {
+			void handleQuery(query,true).then((response) => {
 				if (!response) return;
 				const prefix = Buffer.alloc(2);
 				prefix.writeUInt16BE(response.length, 0);

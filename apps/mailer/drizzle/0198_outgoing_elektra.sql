@@ -9,7 +9,7 @@ DO $$
 DECLARE
 	v_label text;
 BEGIN
-	FOREACH v_label IN ARRAY ARRAY['hetzner', 'digitalocean', 'gandi', 'vultr', 'linode', 'desec', 'bunny', 'ns1', 'godaddy', 'namecheap', 'cloudns', 'powerdns', 'bind', 'technitium', 'coredns', 'unbound', 'custom', 'notploy-internal'] LOOP
+	FOREACH v_label IN ARRAY ARRAY['hetzner', 'digitalocean', 'gandi', 'vultr', 'linode', 'desec', 'bunny', 'ns1', 'godaddy', 'namecheap', 'cloudns', 'powerdns', 'bind', 'technitium', 'coredns', 'unbound', 'custom', 'aether-mailer-internal'] LOOP
 		IF NOT EXISTS (
 			SELECT 1
 			FROM pg_enum e

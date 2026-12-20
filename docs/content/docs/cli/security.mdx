@@ -1,27 +1,27 @@
 ---
 title: "Security"
-description: "Per-application HTTP basic auth and response security headers. Generated from the `notploy` command surface."
+description: "Per-application HTTP basic auth and response security headers. Generated from the `aether-mailer` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Per-application HTTP basic auth and response security headers.
 
-`notploy security` exposes **4 commands**. They map one-to-one onto the `security.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-mailer security` exposes **4 commands**. They map one-to-one onto the `security.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `notploy security --help` to list these commands in your terminal, or
-	`notploy security <command> --help` for a single command.
+	Run `aether-mailer security --help` to list these commands in your terminal, or
+	`aether-mailer security <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `notploy security create`
+### `aether-mailer security create`
 
 Calls `POST /api/trpc/security.create`.
 
 ```bash
-notploy security create --applicationId <value> --username <value> --password <value> [options]
+aether-mailer security create --applicationId <value> --username <value> --password <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -31,12 +31,12 @@ notploy security create --applicationId <value> --username <value> --password <v
 | `--password <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy security delete`
+### `aether-mailer security delete`
 
 Calls `POST /api/trpc/security.delete`.
 
 ```bash
-notploy security delete --securityId <value> [options]
+aether-mailer security delete --securityId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -44,12 +44,12 @@ notploy security delete --securityId <value> [options]
 | `--securityId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy security one`
+### `aether-mailer security one`
 
 Calls `GET /api/trpc/security.one`.
 
 ```bash
-notploy security one --securityId <value> [options]
+aether-mailer security one --securityId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -57,12 +57,12 @@ notploy security one --securityId <value> [options]
 | `--securityId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy security update`
+### `aether-mailer security update`
 
 Calls `POST /api/trpc/security.update`.
 
 ```bash
-notploy security update --securityId <value> --username <value> --password <value> [options]
+aether-mailer security update --securityId <value> --username <value> --password <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

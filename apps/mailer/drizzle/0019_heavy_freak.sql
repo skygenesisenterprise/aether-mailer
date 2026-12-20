@@ -26,7 +26,7 @@ CREATE TABLE IF NOT EXISTS "notification" (
 	"userJoin" boolean DEFAULT false NOT NULL,
 	"appBuildError" boolean DEFAULT false NOT NULL,
 	"databaseBackup" boolean DEFAULT false NOT NULL,
-	"notployRestart" boolean DEFAULT false NOT NULL,
+	"aether-mailerRestart" boolean DEFAULT false NOT NULL,
 	"notificationType" "notificationType" NOT NULL,
 	"createdAt" text NOT NULL,
 	"slackId" text,

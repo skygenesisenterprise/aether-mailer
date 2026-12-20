@@ -1,3 +1,4 @@
+import { hostRule,routerTls } from "../tls/strategy";
 import fs, { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { paths } from "@aether-mailer/server/constants";
@@ -24,7 +25,7 @@ import type {
 	PropertiesNetworks,
 } from "./types";
 import { encodeBase64 } from "./utils";
-import { getDomainRequirements } from "../domain-scope";
+
 import { GATEWAY_ERRORS_MIDDLEWARE_NAME } from "../traefik/gateway-errors";
 
 export const cloneCompose = async (compose: Compose) => {
@@ -88,7 +89,7 @@ export const loadDockerComposeRemote = async (
 		}
 		const { stdout, stderr } = await execAsyncRemote(
 			compose.serverId,
-			`cat ${path}`,
+			`cat ${quote([path])}`,
 		);
 
 		if (stderr) {
@@ -123,7 +124,7 @@ export const writeDomainsToCompose = async (
 
 		if (!composeConverted) {
 			return `
-echo "❌ Error: Compose file not found";
+echo "❌ Error: Compose file not found on the deployment server. Deploy the source first, or run 'Setup Server' on this target.";
 exit 1;
 			`;
 		}
@@ -512,9 +513,7 @@ export const createDomainLabels = (
 		customEntrypoint,
 		https,
 		uniqueConfigKey,
-		certificateType,
 		path,
-		customCertResolver,
 		stripPath,
 		internalPath,
 	} = domain;
@@ -579,28 +578,9 @@ export const createDomainLabels = (
 	}
 
 	// Add TLS configuration for websecure
-	if (entrypoint === "websecure" || (customEntrypoint && https)) {
-		const allowsPublicAcme = getDomainRequirements(host).allowsPublicAcme;
-		if (certificateType === "letsencrypt" && allowsPublicAcme) {
-			labels.push(
-				`traefik.http.routers.${routerName}.tls.certresolver=letsencrypt`,
-			);
-		} else if (
-			certificateType === "custom" &&
-			customCertResolver &&
-			allowsPublicAcme
-		) {
-			labels.push(
-				`traefik.http.routers.${routerName}.tls.certresolver=${customCertResolver}`,
-			);
-		} else if (
-			(certificateType === "none" || !allowsPublicAcme) &&
-			https
-		) {
-			// No cert resolver, but HTTPS is enabled (default/custom certificate):
-			// explicitly enable TLS so Traefik serves the router over HTTPS.
-			labels.push(`traefik.http.routers.${routerName}.tls=true`);
-		}
+	if (https && (entrypoint === "websecure" || customEntrypoint)) {
+		const {certResolver} = routerTls(domain);
+  labels.push(`traefik.http.routers.${routerName}.tls${certResolver ? `.certresolver=${certResolver}` : "=true"}`);
 	}
 
 	return labels;

@@ -1,3 +1,19 @@
+import { parse } from "tldts";
+import { VALID_HOSTNAME_REGEX } from "./hostname-validation";
+
+export function analyzeHostname(input: string) {
+	const hostname = input.trim().toLowerCase().replace(/\.$/, "");
+	const base = hostname.replace(/^\*\./, "");
+	const parsed = parse(base, { extractHostname: false });
+	const valid = hostname.length <= 253 && VALID_HOSTNAME_REGEX.test(hostname) && !parsed.isIp;
+	return {
+		hostname, valid,
+		registrableDomain: valid ? parsed.domain : null,
+		publicCertificateEligible: !!(valid && parsed.isIcann && parsed.domain &&
+			!/(^|\.)(arpa|onion|localhost|invalid|test|example|internal|local|lan)$/.test(base)),
+	};
+}
+
 export type DomainScope = "public" | "localhost" | "lan" | "local" | "custom";
 
 export interface DomainRequirements {
@@ -58,7 +74,7 @@ export const getDomainRequirements = (host: string): DomainRequirements => {
 
 	if (
 		INTERNAL_SUFFIXES.some((suffix) => hasSuffix(hostname, suffix)) ||
-		hostname.split(".").includes("internal")
+		!analyzeHostname(hostname).publicCertificateEligible
 	) {
 		return internalRequirements("custom");
 	}

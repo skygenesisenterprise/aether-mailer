@@ -1,27 +1,27 @@
 ---
 title: "Object storage"
-description: "S3-compatible providers and buckets used as backup destinations, including usage and health. Generated from the `notploy` command surface."
+description: "S3-compatible providers and buckets used as backup destinations, including usage and health. Generated from the `aether-mailer` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 S3-compatible providers and buckets used as backup destinations, including usage and health.
 
-`notploy object-storage` exposes **15 commands**. They map one-to-one onto the `object-storage.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-mailer object-storage` exposes **15 commands**. They map one-to-one onto the `object-storage.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `notploy object-storage --help` to list these commands in your terminal, or
-	`notploy object-storage <command> --help` for a single command.
+	Run `aether-mailer object-storage --help` to list these commands in your terminal, or
+	`aether-mailer object-storage <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `notploy object-storage bucket`
+### `aether-mailer object-storage bucket`
 
 Calls `GET /api/trpc/objectStorage.bucket`.
 
 ```bash
-notploy object-storage bucket --objectStorageBucketId <value> [options]
+aether-mailer object-storage bucket --objectStorageBucketId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -29,24 +29,24 @@ notploy object-storage bucket --objectStorageBucketId <value> [options]
 | `--objectStorageBucketId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy object-storage buckets`
+### `aether-mailer object-storage buckets`
 
 Calls `GET /api/trpc/objectStorage.buckets`.
 
 ```bash
-notploy object-storage buckets [options]
+aether-mailer object-storage buckets [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy object-storage buckets-by-provider`
+### `aether-mailer object-storage buckets-by-provider`
 
 Calls `GET /api/trpc/objectStorage.bucketsByProvider`.
 
 ```bash
-notploy object-storage buckets-by-provider --objectStorageProviderId <value> [options]
+aether-mailer object-storage buckets-by-provider --objectStorageProviderId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -54,12 +54,12 @@ notploy object-storage buckets-by-provider --objectStorageProviderId <value> [op
 | `--objectStorageProviderId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy object-storage create-bucket`
+### `aether-mailer object-storage create-bucket`
 
 Calls `POST /api/trpc/objectStorage.createBucket`.
 
 ```bash
-notploy object-storage create-bucket --name <value> --objectStorageProviderId <value> --bucket <value> [options]
+aether-mailer object-storage create-bucket --name <value> --objectStorageProviderId <value> --bucket <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -74,41 +74,41 @@ notploy object-storage create-bucket --name <value> --objectStorageProviderId <v
 | `--lifecycle <json>` | array | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy object-storage create-provider`
+### `aether-mailer object-storage create-provider`
 
 Calls `POST /api/trpc/objectStorage.createProvider`.
 
 ```bash
-notploy object-storage create-provider --name <value> --providerType <value> --category <value> --config <json> [options]
+aether-mailer object-storage create-provider --name <value> --providerType <value> --category <value> --config <json> [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--name <value>` | string | Yes | — |
-| `--providerType <value>` | string | Yes | `aws`, `aether-mailer-r2`, `scaleway`, `wasabi`, `digitalocean`, `backblaze`, `ovh`, `linode`, `storj`, `idrive`, `minio`, `rustfs`, `ceph`, `seaweedfs`, `garage`, `s3-compatible`, `notploy-internal` |
+| `--providerType <value>` | string | Yes | `aws`, `aether-mailer-r2`, `scaleway`, `wasabi`, `digitalocean`, `backblaze`, `ovh`, `linode`, `storj`, `idrive`, `minio`, `rustfs`, `ceph`, `seaweedfs`, `garage`, `s3-compatible`, `aether-mailer-internal` |
 | `--category <value>` | string | Yes | `external`, `self-hosted`, `internal` |
 | `--config <json>` | object | Yes | — |
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy object-storage descriptors`
+### `aether-mailer object-storage descriptors`
 
 Calls `GET /api/trpc/objectStorage.descriptors`.
 
 ```bash
-notploy object-storage descriptors [options]
+aether-mailer object-storage descriptors [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy object-storage provider`
+### `aether-mailer object-storage provider`
 
 Calls `GET /api/trpc/objectStorage.provider`.
 
 ```bash
-notploy object-storage provider --objectStorageProviderId <value> [options]
+aether-mailer object-storage provider --objectStorageProviderId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -116,12 +116,12 @@ notploy object-storage provider --objectStorageProviderId <value> [options]
 | `--objectStorageProviderId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy object-storage provider-health`
+### `aether-mailer object-storage provider-health`
 
 Calls `GET /api/trpc/objectStorage.providerHealth`.
 
 ```bash
-notploy object-storage provider-health --objectStorageProviderId <value> [options]
+aether-mailer object-storage provider-health --objectStorageProviderId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -129,24 +129,24 @@ notploy object-storage provider-health --objectStorageProviderId <value> [option
 | `--objectStorageProviderId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy object-storage providers`
+### `aether-mailer object-storage providers`
 
 Calls `GET /api/trpc/objectStorage.providers`.
 
 ```bash
-notploy object-storage providers [options]
+aether-mailer object-storage providers [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy object-storage remove-bucket`
+### `aether-mailer object-storage remove-bucket`
 
 Calls `POST /api/trpc/objectStorage.removeBucket`.
 
 ```bash
-notploy object-storage remove-bucket --objectStorageBucketId <value> [options]
+aether-mailer object-storage remove-bucket --objectStorageBucketId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -154,12 +154,12 @@ notploy object-storage remove-bucket --objectStorageBucketId <value> [options]
 | `--objectStorageBucketId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy object-storage remove-provider`
+### `aether-mailer object-storage remove-provider`
 
 Calls `POST /api/trpc/objectStorage.removeProvider`.
 
 ```bash
-notploy object-storage remove-provider --objectStorageProviderId <value> [options]
+aether-mailer object-storage remove-provider --objectStorageProviderId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -167,12 +167,12 @@ notploy object-storage remove-provider --objectStorageProviderId <value> [option
 | `--objectStorageProviderId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy object-storage test-bucket`
+### `aether-mailer object-storage test-bucket`
 
 Calls `POST /api/trpc/objectStorage.testBucket`.
 
 ```bash
-notploy object-storage test-bucket --objectStorageBucketId <value> [options]
+aether-mailer object-storage test-bucket --objectStorageBucketId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -181,30 +181,30 @@ notploy object-storage test-bucket --objectStorageBucketId <value> [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy object-storage test-connection`
+### `aether-mailer object-storage test-connection`
 
 Calls `POST /api/trpc/objectStorage.testConnection`.
 
 ```bash
-notploy object-storage test-connection [options]
+aether-mailer object-storage test-connection [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--objectStorageProviderId <value>` | string | No | — |
-| `--providerType <value>` | string | No | `aws`, `aether-mailer-r2`, `scaleway`, `wasabi`, `digitalocean`, `backblaze`, `ovh`, `linode`, `storj`, `idrive`, `minio`, `rustfs`, `ceph`, `seaweedfs`, `garage`, `s3-compatible`, `notploy-internal` |
+| `--providerType <value>` | string | No | `aws`, `aether-mailer-r2`, `scaleway`, `wasabi`, `digitalocean`, `backblaze`, `ovh`, `linode`, `storj`, `idrive`, `minio`, `rustfs`, `ceph`, `seaweedfs`, `garage`, `s3-compatible`, `aether-mailer-internal` |
 | `--category <value>` | string | No | `external`, `self-hosted`, `internal` |
 | `--config <json>` | object | No | — |
 | `--bucket <value>` | string | No | — |
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy object-storage update-bucket`
+### `aether-mailer object-storage update-bucket`
 
 Calls `POST /api/trpc/objectStorage.updateBucket`.
 
 ```bash
-notploy object-storage update-bucket --name <value> --objectStorageProviderId <value> --bucket <value> --objectStorageBucketId <value> [options]
+aether-mailer object-storage update-bucket --name <value> --objectStorageProviderId <value> --bucket <value> --objectStorageBucketId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -220,18 +220,18 @@ notploy object-storage update-bucket --name <value> --objectStorageProviderId <v
 | `--objectStorageBucketId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy object-storage update-provider`
+### `aether-mailer object-storage update-provider`
 
 Calls `POST /api/trpc/objectStorage.updateProvider`.
 
 ```bash
-notploy object-storage update-provider --name <value> --providerType <value> --category <value> --config <json> --objectStorageProviderId <value> [options]
+aether-mailer object-storage update-provider --name <value> --providerType <value> --category <value> --config <json> --objectStorageProviderId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--name <value>` | string | Yes | — |
-| `--providerType <value>` | string | Yes | `aws`, `aether-mailer-r2`, `scaleway`, `wasabi`, `digitalocean`, `backblaze`, `ovh`, `linode`, `storj`, `idrive`, `minio`, `rustfs`, `ceph`, `seaweedfs`, `garage`, `s3-compatible`, `notploy-internal` |
+| `--providerType <value>` | string | Yes | `aws`, `aether-mailer-r2`, `scaleway`, `wasabi`, `digitalocean`, `backblaze`, `ovh`, `linode`, `storj`, `idrive`, `minio`, `rustfs`, `ceph`, `seaweedfs`, `garage`, `s3-compatible`, `aether-mailer-internal` |
 | `--category <value>` | string | Yes | `external`, `self-hosted`, `internal` |
 | `--config <json>` | object | Yes | — |
 | `--serverId <value>` | string | No | — |

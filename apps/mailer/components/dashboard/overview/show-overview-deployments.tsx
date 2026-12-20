@@ -39,7 +39,7 @@ export const ShowOverviewDeployments = () => {
 				<header className="space-y-1">
 					<h1 className="text-3xl font-semibold tracking-tight">Deployments</h1>
 					<p className="text-sm text-muted-foreground">
-						Track, inspect and manage workload deployments across your Notploy
+						Track, inspect and manage workload deployments across your Aether Mailer
 						infrastructure.
 					</p>
 				</header>

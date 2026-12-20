@@ -1,0 +1,11 @@
+export declare const validateDocker: () => string;
+export declare const validateRClone: () => string;
+export declare const validateSwarm: () => string;
+export declare const validateNixpacks: () => string;
+export declare const validateRailpack: () => string;
+export declare const validateBuildpacks: () => string;
+export declare const validateMainDirectory: () => string;
+export declare const validateAetherMailerNetwork: () => string;
+export declare const validateSudoAccess: () => string;
+export declare const validateDockerGroup: () => string;
+export declare const serverValidate: (serverId: string) => Promise<string>;

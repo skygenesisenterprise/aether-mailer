@@ -1,4 +1,7 @@
-import { createHash } from "node:crypto";
+import "reflect-metadata";
+import { X509Certificate as Certificate, SubjectAlternativeNameExtension } from "@peculiar/x509";
+import { rootCertificates } from "node:tls";
+import { createPrivateKey, X509Certificate, createHash } from "node:crypto";
 import forge from "node-forge";
 
 export interface CertificateSubjectAltNames {
@@ -41,9 +44,6 @@ export interface CertificateValidationResult {
 
 const PEM_CERTIFICATE = /-----BEGIN CERTIFICATE-----[\s\S]*?-----END CERTIFICATE-----/g;
 
-/** node-forge types SAN entries loosely, so the shape AetherMailer relies on is declared here. */
-type AltNameEntry = forge.pki.CertificateField & { type?: number };
-
 const firstCertificatePem = (pem: string): string => {
 	const block = pem.match(PEM_CERTIFICATE);
 	if (!block) {
@@ -56,63 +56,6 @@ const PEM_PRIVATE_KEY =
 
 const normalizeHostname = (hostname: string) =>
 	hostname.trim().toLowerCase().replace(/\.$/, "");
-
-const toIpv4 = (bytes: string) => {
-	const parts = bytes
-		.split(".")
-		.map((part) => parseInt(part, 16).toString(10))
-		.filter((part) => !Number.isNaN(part));
-	return parts.length === 4 ? parts.join(".") : null;
-};
-
-const toIpv6 = (bytes: string) => {
-	if (bytes.length !== 32) return null;
-	const groups: string[] = [];
-	for (let i = 0; i < 32; i += 4) {
-		const word = bytes.slice(i, i + 4).split("").reverse().join("");
-		groups.push(parseInt(word, 16).toString(16));
-	}
-	// Compress the longest run of zero groups, per RFC 5952.
-	let bestStart = -1;
-	let bestLength = 0;
-	let currentStart = -1;
-	let currentLength = 0;
-	for (let i = 0; i < groups.length; i++) {
-		if (groups[i] === "0") {
-			if (currentStart === -1) currentStart = i;
-			currentLength++;
-			if (currentLength > bestLength) {
-				bestLength = currentLength;
-				bestStart = currentStart;
-			}
-		} else {
-			currentStart = -1;
-			currentLength = 0;
-		}
-	}
-	if (bestLength < 2) return groups.join(":");
-	const head = groups.slice(0, bestStart).join(":");
-	const tail = groups.slice(bestStart + bestLength).join(":");
-	return `${head}::${tail}`;
-};
-
-/** forge stores IP SANs as raw bytes; recover the textual form. */
-const formatIpAddress = (value: forge.pki.CertificateField) => {
-	const bytes = value.value as unknown as string;
-	if (typeof bytes !== "string" || !bytes.length) return null;
-	if (bytes.includes(".")) return toIpv4(bytes);
-	if (bytes.length === 32) return toIpv6(bytes);
-	return null;
-};
-
-const getCommonName = (attrs: forge.pki.CertificateField[]) => {
-	for (const attr of attrs) {
-		if (attr.name === "commonName" && typeof attr.value === "string") {
-			return attr.value;
-		}
-	}
-	return null;
-};
 
 /**
  * CN fallback for certificates issued before SANs were mandatory (and for the
@@ -144,63 +87,33 @@ export const hostnameMatchesCertificate = (
 	return prefix.length > 0 && !prefix.includes(".");
 };
 
-const rsaParams = (key: unknown) => {
-	const candidate = key as { n?: forge.jsbn.BigInteger; e?: forge.jsbn.BigInteger };
-	if (!candidate?.n || !candidate?.e) return null;
-	return {
-		n: candidate.n.toString(16),
-		e: candidate.e.toString(16),
-	};
-};
-
-const fingerprint = (key: unknown) => {
-	const params = rsaParams(key);
-	const source = params ? `${params.e}:${params.n}` : "";
-	return createHash("sha256").update(source).digest("hex").slice(0, 16);
-};
-
-/**
- * Parses a PEM certificate into the metadata AetherMailer exposes. Throws when the
- * input is not a parsable certificate.
- */
 export const parseCertificate = (pem: string): ParsedCertificate => {
-	const certificate = forge.pki.certificateFromPem(firstCertificatePem(pem));
-	// node-forge types the extension as an opaque object, so the SAN entries are
-	// narrowed here instead of trusting the declaration.
-	const sanExtension = certificate.getExtension(
-		"subjectAltName",
-	) as { altNames?: AltNameEntry[] } | undefined;
-
-	const dnsNames: string[] = [];
-	const ipAddresses: string[] = [];
-
-	for (const altName of sanExtension?.altNames ?? []) {
-		if (altName.type === 2 && typeof altName.value === "string") {
-			dnsNames.push(normalizeHostname(altName.value));
-		} else if (altName.type === 7) {
-			const ip = formatIpAddress(altName);
-			if (ip) ipAddresses.push(ip);
-		}
-	}
-
-	const commonName = getCommonName(certificate.subject.attributes ?? []);
-	const cnHostname = commonNameAsHostname(commonName);
-	const hostnames = Array.from(
-		new Set([...dnsNames, ...(cnHostname ? [cnHostname] : [])]),
-	);
-
-	return {
-		subject: certificate.subject.getField("CN")?.value ?? "",
-		commonName,
-		issuer: certificate.issuer.getField("CN")?.value ?? "",
-		serialNumber: certificate.serialNumber,
-		notBefore: certificate.validity.notBefore,
-		notAfter: certificate.validity.notAfter,
-		publicKeyFingerprint: fingerprint(certificate.publicKey),
-		san: { dnsNames, ipAddresses },
-		hostnames,
-	};
+ const block = firstCertificatePem(pem);
+ const cert = new Certificate(block);
+ const leaf = new X509Certificate(block);
+ const names = cert.getExtension(SubjectAlternativeNameExtension)?.names.items ?? [];
+ const dnsNames = names.filter(n=>n.type === "dns").map(n=>normalizeHostname(n.value));
+ const ipAddresses = names.filter(n=>n.type === "ip").map(n=>n.value);
+ const commonName = cert.subjectName.getField("CN")[0] ?? null;
+ const fallback = commonNameAsHostname(commonName);
+ return { subject:commonName ?? "",commonName,issuer:cert.issuerName.getField("CN")[0] ?? cert.issuer,
+  serialNumber:cert.serialNumber, notBefore:cert.notBefore,notAfter:cert.notAfter,
+  publicKeyFingerprint:createHash("sha256").update(leaf.publicKey.export({format:"der",type:"spki"})).digest("hex"),
+  san:{dnsNames,ipAddresses},hostnames:names.length || !fallback ? [...new Set(dnsNames)] : [fallback] };
 };
+
+export function verifyChain(pem:string, requireTrust=false, roots:readonly string[]=rootCertificates) {
+ const chain=(pem.match(PEM_CERTIFICATE)??[]).map(block=>new X509Certificate(block));
+ const last=chain.at(-1);
+ if (!last || pem.replace(PEM_CERTIFICATE,"").trim()) return false;
+ const issuedBy = (child:X509Certificate,parent:X509Certificate)=> parent.ca && child.checkIssued(parent) && child.verify(parent.publicKey);
+ for (const [i,cert] of chain.entries()) {
+  const parent=chain[i+1];
+  if (parent && !issuedBy(cert,parent)) return false;
+  if ((requireTrust || i>0) && (Date.parse(cert.validFrom)>Date.now() || Date.parse(cert.validTo)<=Date.now())) return false;
+ }
+ return !requireTrust || roots.some(root=>issuedBy(last,new X509Certificate(root)));
+}
 
 /**
  * Parses a private key and derives its public key so it can be compared with the
@@ -224,32 +137,8 @@ export const parsePrivateKey = (
 	}
 };
 
-/**
- * True when the certificate's public key belongs to the private key. Compared on
- * the RSA modulus and exponent because those are the stable, algorithm
- * independent parts of the key pair.
- */
-export const privateKeyMatchesCertificate = (
-	certificatePem: string,
-	privateKeyPem: string,
-): boolean => {
-	// Parsing also validates that the material is a real certificate before the
-	// key comparison runs.
-	parseCertificate(certificatePem);
-	const certificate = forge.pki.certificateFromPem(
-		firstCertificatePem(certificatePem),
-	);
-	const privateKey = parsePrivateKey(privateKeyPem) as forge.pki.rsa.PrivateKey;
-
-	const certificateParams = rsaParams(certificate.publicKey);
-	const privateParams = rsaParams(privateKey);
-	if (!certificateParams || !privateParams) return false;
-
-	return (
-		certificateParams.n === privateParams.n &&
-		certificateParams.e === privateParams.e
-	);
-};
+export const privateKeyMatchesCertificate = (certificatePem:string,privateKeyPem:string) =>
+ new X509Certificate(firstCertificatePem(certificatePem)).checkPrivateKey(createPrivateKey(privateKeyPem));
 
 /**
  * Validates an imported certificate chain and key. Never throws: every problem
@@ -327,17 +216,9 @@ export const validateCertificate = (
 		);
 	}
 
-	// Validate appended intermediates so a broken bundle is caught on import
-	// rather than at handshake time.
-	const chainBlocks = certificateData.match(PEM_CERTIFICATE)?.slice(1) ?? [];
-	for (const chainBlock of chainBlocks) {
-		try {
-			parseCertificate(chainBlock);
-		} catch {
-			errors.push("The certificate chain contains an unparsable certificate");
-			break;
-		}
-	}
+ try {
+  if (!verifyChain(certificateData)) errors.push("Invalid certificate chain");
+ } catch { errors.push("Invalid certificate chain"); }
 
 	if (!certificate.hostnames.length) {
 		warnings.push(

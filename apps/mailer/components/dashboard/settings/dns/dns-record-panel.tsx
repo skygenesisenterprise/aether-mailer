@@ -162,7 +162,7 @@ export const DnsRecordForm = ({
 
 	const panelIp = panelPublicIp || panelStoredIp;
 	const ipSuggestions = [
-		...(panelIp ? [{ ip: panelIp, label: "This Notploy server" }] : []),
+		...(panelIp ? [{ ip: panelIp, label: "This Aether Mailer server" }] : []),
 		...(servers ?? []).map((server) => ({
 			ip: server.ipAddress,
 			label: server.name,

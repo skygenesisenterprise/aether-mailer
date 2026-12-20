@@ -19,13 +19,13 @@
  * Sessions: a session ends after 30 minutes without activity.
  * Visitors: the visitor identifier is reset after 180 days.
  * Opt-out: `navigator.doNotTrack === "1"`, `window.globalPrivacyControl`, or
- * `localStorage.aether-mailertraffic_optout = "1"` disables everything.
+ * `localStorage.aetherMailerTraffic_optout = "1"` disables everything.
  *
- * Public API: `window.aether-mailerTraffic.track("event_name")` and
- * `window.aether-mailerTraffic.pageview()`.
+ * Public API: `window.aetherMailerTraffic.track("event_name")` and
+ * `window.aetherMailerTraffic.pageview()`.
  */
 (() => {
-	if (window.aether-mailerTraffic?.version) {
+	if (window.aetherMailerTraffic?.version) {
 		return;
 	}
 
@@ -67,7 +67,7 @@
 
 	let optedOut = false;
 	try {
-		optedOut = window.localStorage.getItem("aether-mailertraffic_optout") === "1";
+		optedOut = window.localStorage.getItem("aetherMailerTraffic_optout") === "1";
 	} catch {
 		// Storage denied (private mode, cookie policy): stay quiet rather than
 		// degrade into a stateless ping for every page view.
@@ -126,27 +126,27 @@
 
 	const sessionId = () => {
 		const now = Date.now();
-		const stored = readJson("aether-mailertraffic_session", window.sessionStorage);
+		const stored = readJson("aetherMailerTraffic_session", window.sessionStorage);
 		if (
 			stored &&
 			typeof stored.id === "string" &&
 			typeof stored.at === "number" &&
 			now - stored.at < SESSION_TIMEOUT_MS
 		) {
-			writeJson("aether-mailertraffic_session", window.sessionStorage, {
+			writeJson("aetherMailerTraffic_session", window.sessionStorage, {
 				id: stored.id,
 				at: now,
 			});
 			return stored.id;
 		}
 		const created = { id: randomId(24), at: now };
-		writeJson("aether-mailertraffic_session", window.sessionStorage, created);
+		writeJson("aetherMailerTraffic_session", window.sessionStorage, created);
 		return created.id;
 	};
 
 	const visitorId = () => {
 		const now = Date.now();
-		const stored = readJson("aether-mailertraffic_visitor", window.localStorage);
+		const stored = readJson("aetherMailerTraffic_visitor", window.localStorage);
 		if (
 			stored &&
 			typeof stored.id === "string" &&
@@ -156,7 +156,7 @@
 			return stored.id;
 		}
 		const created = { id: randomId(24), at: now };
-		writeJson("aether-mailertraffic_visitor", window.localStorage, created);
+		writeJson("aetherMailerTraffic_visitor", window.localStorage, created);
 		return created.id;
 	};
 
@@ -256,7 +256,7 @@
 	const patchHistory = () => {
 		for (const method of ["pushState", "replaceState"]) {
 			const original = window.history[method];
-			if (typeof original !== "function" || original.__aether-mailerPatched) {
+			if (typeof original !== "function" || original.__aetherMailerPatched) {
 				continue;
 			}
 			const patched = (...args) => {
@@ -264,13 +264,13 @@
 				pageview();
 				return result;
 			};
-			patched.__aether-mailerPatched = true;
+			patched.__aetherMailerPatched = true;
 			window.history[method] = patched;
 		}
 		window.addEventListener("popstate", pageview);
 	};
 
-	window.aether-mailerTraffic = {
+	window.aetherMailerTraffic = {
 		version: "1.0.0",
 		track,
 		pageview,

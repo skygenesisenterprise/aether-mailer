@@ -1,63 +1,63 @@
 ---
 title: "Projects"
-description: "Create, update, search and remove projects, and read the onboarding state of an instance. Generated from the `notploy` command surface."
+description: "Create, update, search and remove projects, and read the onboarding state of an instance. Generated from the `aether-mailer` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Create, update, search and remove projects, and read the onboarding state of an instance.
 
-`notploy project` exposes **11 commands**. They map one-to-one onto the `project.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-mailer project` exposes **11 commands**. They map one-to-one onto the `project.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `notploy project --help` to list these commands in your terminal, or
-	`notploy project <command> --help` for a single command.
+	Run `aether-mailer project --help` to list these commands in your terminal, or
+	`aether-mailer project <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `notploy project all`
+### `aether-mailer project all`
 
 Calls `GET /api/trpc/project.all`.
 
 ```bash
-notploy project all [options]
+aether-mailer project all [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy project all-for-permissions`
+### `aether-mailer project all-for-permissions`
 
 Calls `GET /api/trpc/project.allForPermissions`.
 
 ```bash
-notploy project all-for-permissions [options]
+aether-mailer project all-for-permissions [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy project complete-onboarding`
+### `aether-mailer project complete-onboarding`
 
 Calls `POST /api/trpc/project.completeOnboarding`.
 
 ```bash
-notploy project complete-onboarding [options]
+aether-mailer project complete-onboarding [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy project create`
+### `aether-mailer project create`
 
 Calls `POST /api/trpc/project.create`.
 
 ```bash
-notploy project create --name <value> [options]
+aether-mailer project create --name <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -67,12 +67,12 @@ notploy project create --name <value> [options]
 | `--env <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy project duplicate`
+### `aether-mailer project duplicate`
 
 Calls `POST /api/trpc/project.duplicate`.
 
 ```bash
-notploy project duplicate --sourceEnvironmentId <value> --name <value> [options]
+aether-mailer project duplicate --sourceEnvironmentId <value> --name <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -87,36 +87,36 @@ notploy project duplicate --sourceEnvironmentId <value> --name <value> [options]
 | `--no-duplicateInSameProject` | boolean | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy project home-stats`
+### `aether-mailer project home-stats`
 
 Calls `GET /api/trpc/project.homeStats`.
 
 ```bash
-notploy project home-stats [options]
+aether-mailer project home-stats [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy project onboarding-status`
+### `aether-mailer project onboarding-status`
 
 Calls `GET /api/trpc/project.onboardingStatus`.
 
 ```bash
-notploy project onboarding-status [options]
+aether-mailer project onboarding-status [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy project one`
+### `aether-mailer project one`
 
 Calls `GET /api/trpc/project.one`.
 
 ```bash
-notploy project one --projectId <value> [options]
+aether-mailer project one --projectId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -124,12 +124,12 @@ notploy project one --projectId <value> [options]
 | `--projectId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy project remove`
+### `aether-mailer project remove`
 
 Calls `POST /api/trpc/project.remove`.
 
 ```bash
-notploy project remove --projectId <value> [options]
+aether-mailer project remove --projectId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -137,12 +137,12 @@ notploy project remove --projectId <value> [options]
 | `--projectId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy project search`
+### `aether-mailer project search`
 
 Calls `GET /api/trpc/project.search`.
 
 ```bash
-notploy project search [options]
+aether-mailer project search [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -154,12 +154,12 @@ notploy project search [options]
 | `--offset <value>` | number | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy project update`
+### `aether-mailer project update`
 
 Calls `POST /api/trpc/project.update`.
 
 ```bash
-notploy project update --projectId <value> [options]
+aether-mailer project update --projectId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

@@ -1,33 +1,35 @@
 #!/usr/bin/env bash
 #
-# AetherMailer container entrypoint — the single place that decides how a
-# container starts. Every target of the root Dockerfile calls this script, and the
-# role is selected by AETHER_MAILER_ROLE (or by the first argument, which is how
-# the one-shot `migrate` job asks for the migrations):
+# Aether Mailer container entrypoint — the single place that decides how a container
+# starts. Every target of the root Dockerfile calls this script, and the role is
+# selected by AETHER_MAILER_ROLE (or by the first argument, which is how the one-shot
+# `migrate` job asks for the migrations):
 #
-#   api       backend: wait for PostgreSQL, optionally migrate, exec dist/server.mjs
+#   api       backend: identity, wait for PostgreSQL, optionally migrate,
+#             exec dist/server.mjs (tRPC/OpenAPI, auth, WebSockets, workers, DNS)
 #   migrate   one-shot job: wait for PostgreSQL, apply the migrations, exit
 #   client    frontend: exec `next start` (or `next dev` in development)
-#   status    standalone status page (apps/status), independent from the stack
+#   status    compatibility role for externally supplied status applications
 #   healthcheck  probe the container role and exit (used by Docker HEALTHCHECK)
 #
 # Flow of the backend roles:
 #   1. resolve mode (development | production)
 #   2. locate the app directory (production runs in /app, dev runs in the
 #      monorepo workspace)
-#   3. wait for PostgreSQL to accept connections
-#   4. apply database migrations (always for `migrate`, opt-in for `api`)
-#   5. exec the server
+#   3. bootstrap the instance identity (PKI), shared with install.sh
+#   4. wait for PostgreSQL to accept connections
+#   5. apply database migrations (always for `migrate`, opt-in for `api`)
+#   6. exec the server
 #
 # Escape hatches:
 #   AETHER_MAILER_ROLE=api|client|migrate|status  select the role explicitly
-#   AETHER_MAILER_ROLE=healthcheck                the Docker health probe
 #   AETHER_MAILER_MODE=development                force dev mode
+#   AETHER_MAILER_SKIP_IDENTITY=1                 skip the identity bootstrap
 #   AETHER_MAILER_SKIP_DB_WAIT=1                  skip the wait-for-postgres step
 #   AETHER_MAILER_SKIP_MIGRATIONS=1               skip migrations
 #   AETHER_MAILER_RUN_MIGRATIONS=1                migrate before starting the API
 #   AETHER_MAILER_COMMAND="<cmd>"                 run an arbitrary command instead
-#   <entrypoint> shell                                drop into a bash shell
+#   <entrypoint> shell                      drop into a bash shell
 set -euo pipefail
 
 ROLE="${1:-${AETHER_MAILER_ROLE:-api}}"
@@ -57,24 +59,23 @@ if [ "$ROLE" = "healthcheck" ]; then
 	probe_role="${AETHER_MAILER_ROLE:-api}"
 	case "$probe_role" in
 	client)
-		# Probe the login page directly: `/` is a deliberate 307 to `/login`, so
-		# probing it produced a `/ 307` + `/login 200` pair in the logs on every
-		# healthcheck interval.
-		probe="http://127.0.0.1:${PORT:-3000}/login"
-		exec node -e "fetch(process.argv[1]).then((r) => process.exit(r.status < 500 ? 0 : 1)).catch(() => process.exit(1))" "$probe"
+		# Aether Mailer has no /login route: `/` is the login/onboarding page (and may
+		# redirect to /dashboard/home or /register), so accept any non-5xx reply.
+		probe="http://127.0.0.1:${PORT:-3000}/"
+		exec node -e 'fetch(process.argv[1]).then((r) => process.exit(r.status < 500 ? 0 : 1)).catch(() => process.exit(1))' "$probe"
 		;;
 	status)
-		probe="http://127.0.0.1:${PORT:-4200}/api/v1/pages"
+		probe="http://127.0.0.1:${PORT:-4100}/api/v1/pages"
 		;;
 	*)
 		probe="http://127.0.0.1:${PORT:-4000}/api/health"
 		;;
 	esac
-	exec node -e "fetch(process.argv[1]).then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))" "$probe"
+	exec node -e 'fetch(process.argv[1]).then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))' "$probe"
 fi
 
 # --- Escape hatches --------------------------------------------------------
-if [ "${2:-}" = "shell" ] || [ "${1:-}" = "shell" ]; then
+if [ "${1:-}" = "shell" ] || [ "${2:-}" = "shell" ]; then
 	exec bash
 fi
 if [ -n "${AETHER_MAILER_COMMAND:-}" ]; then
@@ -82,38 +83,48 @@ if [ -n "${AETHER_MAILER_COMMAND:-}" ]; then
 	exec bash -lc "${AETHER_MAILER_COMMAND}"
 fi
 
+# The api role needs root (/etc/aether-mailer, Docker socket). The client role does
+# not: drop to the unprivileged user created in the platform image when present.
+run_unprivileged() {
+	if [ "$(id -u)" = "0" ] && id -u aether-mailer >/dev/null 2>&1 && command -v gosu >/dev/null 2>&1; then
+		exec gosu aether-mailer "$@"
+	fi
+	exec "$@"
+}
+
 # --- Status page application -----------------------------------------------
-# `AETHER_MAILER_ROLE=status` runs the standalone status page (apps/status)
-# instead of the platform: no PostgreSQL, no Redis, no migrations. The engine keeps
-# its state in a SQLite file under STATUS_DATA_DIR.
+# No PostgreSQL, no Redis, no migrations. The engine keeps its state in a
+# SQLite file under STATUS_DATA_DIR.
 if [ "$ROLE" = "status" ]; then
-	STATUS_CONTAINER_PORT="${PORT:-4200}"
+	STATUS_CONTAINER_PORT="${PORT:-4100}"
 	if [ "$MODE" = "development" ]; then
 		log "role: status (development, port ${STATUS_CONTAINER_PORT})"
-		[ -d ./apps/status ] && cd apps/status
-		exec pnpm exec next dev -p "${STATUS_CONTAINER_PORT}"
+		cd "${AETHER_MAILER_STATUS_APP_DIR:-./apps/status}" || exit 1
+		exec pnpm exec next dev -p "${STATUS_CONTAINER_PORT}" -H "${HOST:-${HOSTNAME:-0.0.0.0}}"
 	fi
 	log "role: status (production, port ${STATUS_CONTAINER_PORT}, dir: $(pwd))"
-	exec ./node_modules/.bin/next start -p "${STATUS_CONTAINER_PORT}" -H "${HOSTNAME:-0.0.0.0}"
+	exec ./node_modules/.bin/next start -p "${STATUS_CONTAINER_PORT}" -H "${HOST:-${HOSTNAME:-0.0.0.0}}"
 fi
 
 # --- Frontend ---------------------------------------------------------------
-# The client serves the Next.js UI and proxies `/api/*` to the API through its
-# rewrites (API_INTERNAL_URL). It never waits for PostgreSQL, never migrates and
-# never starts a worker: it holds no database or Redis credentials at all.
+# The client serves the Next.js UI and proxies `/api/*` to the API service
+# through the rewrites in next.config.mjs (API_INTERNAL_URL). It never waits for
+# PostgreSQL, never migrates and never starts a worker.
 if [ "$ROLE" = "client" ]; then
 	CLIENT_CONTAINER_PORT="${PORT:-3000}"
 	CLIENT_BIND_HOST="${HOST:-${HOSTNAME:-0.0.0.0}}"
 	if [ "$MODE" = "development" ]; then
 		log "role: client (development, port ${CLIENT_CONTAINER_PORT})"
-		[ -d ./apps/aether-mailer ] && cd apps/aether-mailer
-		# Turbopack is the dev bundler (Next 16 default): a route compiles in about a
-		# second instead of the ~7s webpack needs for the same page. The webpack
-		# configuration is only exported for `next build --webpack`.
-		exec pnpm exec next dev -p "${CLIENT_CONTAINER_PORT}" -H "${CLIENT_BIND_HOST}"
+		if [ -d ./apps/aether-mailer ]; then
+			cd apps/aether-mailer
+		fi
+		# Webpack, not Turbopack: the console imports server-only modules
+		# (@aether-mailer/server, @aether-mailer/status) from getServerSideProps pages, which
+		# Turbopack 16 tries to bundle into the client graph (node:fs panic).
+		run_unprivileged pnpm exec next dev --webpack -p "${CLIENT_CONTAINER_PORT}" -H "${CLIENT_BIND_HOST}"
 	fi
 	log "role: client (production, port ${CLIENT_CONTAINER_PORT}, dir: $(pwd))"
-	exec ./node_modules/.bin/next start -p "${CLIENT_CONTAINER_PORT}" -H "${CLIENT_BIND_HOST}"
+	run_unprivileged ./node_modules/.bin/next start -p "${CLIENT_CONTAINER_PORT}" -H "${CLIENT_BIND_HOST}"
 fi
 
 # --- Locate the backend application ----------------------------------------
@@ -130,8 +141,7 @@ if [ "$MODE" = "development" ]; then
 	SCRIPT_DIR="."
 	SCRIPT_EXT="ts"
 	# `tsx watch` reloads the API in place when a source file changes, including
-	# `packages/server`, which is imported from source in development. The Compose
-	# `sync` action therefore does not need to restart the container.
+	# packages/server, which is imported from source in development.
 	SERVER_CMD=(pnpm dev:api)
 else
 	log "role: ${ROLE} (production, app dir: $(pwd))"
@@ -139,6 +149,22 @@ else
 	SCRIPT_DIR="dist"
 	SCRIPT_EXT="mjs"
 	SERVER_CMD=(node -r dotenv/config dist/server.mjs)
+fi
+
+# --- Instance identity (PKI) -----------------------------------------------
+# Self-hosted generates it locally, cloud verifies a signed entitlement.
+# install.sh doubles as a library here, so the container and the host installer
+# share one implementation and can never drift.
+if [ "${AETHER_MAILER_SKIP_IDENTITY:-0}" != "1" ]; then
+	if [ -f /usr/local/bin/aether-mailer-install.sh ]; then
+		log "bootstrapping the instance identity (product: ${AETHER_MAILER_PRODUCT:-self})..."
+		export AETHER_MAILER_SOURCE_ONLY=1
+		# shellcheck source=/dev/null
+		source /usr/local/bin/aether-mailer-install.sh
+		bootstrap_identity
+	else
+		log "identity bootstrap library not found, skipping"
+	fi
 fi
 
 # --- Wait for PostgreSQL ---------------------------------------------------
@@ -177,5 +203,5 @@ if [ "$ROLE" = "migrate" ]; then
 fi
 
 # --- Start -----------------------------------------------------------------
-log "starting AetherMailer (${ROLE})..."
+log "starting Aether Mailer (${ROLE})..."
 exec "${SERVER_CMD[@]}"

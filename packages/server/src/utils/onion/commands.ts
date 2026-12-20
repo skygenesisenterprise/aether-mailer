@@ -31,7 +31,7 @@ export const assertDockerNetworkName = (network: string): string => {
 
 /**
  * Sources to bind into the Tor container. They are the paths of the daemon's
- * filesystem, not the ones AetherMailer sees: the two only match when the
+ * filesystem, not the ones Aether Mailer sees: the two only match when the
  * configuration tree is mounted at the same path (see `toDockerHostPath`).
  */
 export interface OnionServiceBindSources {

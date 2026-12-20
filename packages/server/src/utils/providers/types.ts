@@ -2,7 +2,7 @@
  * Normalized Git provider contract.
  *
  * GitHub, GitLab, Bitbucket and Gitea each speak a different dialect, but the
- * rest of AetherMailer must not: an Application only needs to know that a source
+ * rest of Aether Mailer must not: an Application only needs to know that a source
  * repository can be listed, searched, cloned and pinned to a ref. This module is
  * the single place where that translation is described, mirroring the DNS
  * provider adapters in `utils/dns`, so provider differences stay contained in
@@ -16,11 +16,30 @@
  * Declared here and borrowed by the `gitProviderType` database enum, so the
  * column and the adapter registry always agree on what exists.
  */
+/**
+ * Forges connected through the shared `git_forge_connection` table (#165).
+ *
+ * They share one credential shape because none of them has a vendor app flow:
+ * an operator-managed endpoint, a namespace and one or two secrets.
+ */
+export const gitForgeProviderTypes = [
+	"forgejo",
+	"codeberg",
+	"azuredevops",
+	"bitbucketdatacenter",
+	"gerrit",
+	"codecommit",
+	"securesourcemanager",
+] as const;
+
+export type GitForgeProviderType = (typeof gitForgeProviderTypes)[number];
+
 export const gitProviderTypes = [
 	"github",
 	"gitlab",
 	"bitbucket",
 	"gitea",
+	...gitForgeProviderTypes,
 ] as const;
 
 export type GitProviderType = (typeof gitProviderTypes)[number];
@@ -39,6 +58,8 @@ export const gitProviderCapabilities = [
 	"repositorySearch",
 	/** List the branches of a repository. */
 	"branches",
+	/** List the tags of a repository, so a release ref can be deployed. */
+	"tags",
 	/** Resolve a ref (branch, tag, sha) to a commit. */
 	"commits",
 	/** Report whether the connection may push to a repository. */
@@ -53,6 +74,13 @@ export const gitProviderCapabilities = [
 	"webhooks",
 	/** Application or installation based authorization (GitHub Apps, OAuth). */
 	"appAuthorization",
+	/**
+	 * The connection can build a clone URL with embedded credentials.
+	 *
+	 * Without it the provider can still be browsed, but a deployment cannot
+	 * clone: the source selector must not offer it for a service.
+	 */
+	"cloneCredentials",
 ] as const;
 
 export type GitProviderCapability = (typeof gitProviderCapabilities)[number];
@@ -66,6 +94,7 @@ export const gitProviderCapabilityLabels: Record<
 	repositories: "Repositories",
 	repositorySearch: "Repository search",
 	branches: "Branches",
+	tags: "Tags",
 	commits: "Commits",
 	repositoryPermissions: "Repository permissions",
 	organizations: "Organizations",
@@ -73,6 +102,7 @@ export const gitProviderCapabilityLabels: Record<
 	privateRepositories: "Private repositories",
 	webhooks: "Webhooks",
 	appAuthorization: "App authorization",
+	cloneCredentials: "Clone credentials",
 };
 
 const allCapabilities = (value: boolean): GitProviderCapabilityMatrix =>
@@ -83,7 +113,13 @@ const allCapabilities = (value: boolean): GitProviderCapabilityMatrix =>
 /** Every capability disabled — the safe default for an unknown adapter. */
 export const noGitCapabilities = allCapabilities(false);
 
-/** Every capability enabled. */
+/**
+ * Every capability enabled.
+ *
+ * Kept for completeness, but adapters must declare their own matrix: a new
+ * capability added here would otherwise be claimed by every provider that
+ * spreads this object, which is exactly the failure this contract prevents.
+ */
 export const fullGitCapabilities = allCapabilities(true);
 
 /**
@@ -182,6 +218,18 @@ export interface GitProviderBranch {
 	protected: boolean;
 }
 
+/**
+ * A tag, normalized across providers.
+ *
+ * A tag is immutable in practice, so it is the ref a release deployment should
+ * pin: the commit is resolved once and stored, instead of cloning the tip of a
+ * branch that may move between the click and the build.
+ */
+export interface GitProviderTag {
+	name: string;
+	commitSha: string | null;
+}
+
 export interface GitProviderCommit {
 	sha: string;
 	shortSha: string;
@@ -189,6 +237,28 @@ export interface GitProviderCommit {
 	author: string | null;
 	committedAt: string | null;
 	webUrl: string | null;
+}
+
+/**
+ * Credentials of a forge stored in `git_forge_connection`.
+ *
+ * One shape for Forgejo, Codeberg, Azure DevOps, Bitbucket Data Center, Gerrit,
+ * AWS CodeCommit and Google Cloud Secure Source Manager: each adapter reads the
+ * fields its vendor needs and leaves the others unused.
+ */
+export interface GitForgeConnectionConfig {
+	baseUrl: string | null;
+	internalUrl: string | null;
+	namespace: string | null;
+	region: string | null;
+	project: string | null;
+	location: string | null;
+	authMode: string;
+	username: string | null;
+	email: string | null;
+	accessToken: string | null;
+	refreshToken: string | null;
+	clientSecret: string | null;
 }
 
 export interface GitProviderListOptions {
@@ -229,11 +299,31 @@ export interface GitProviderAdapter<C = unknown> {
 		config: C,
 		repository: GitProviderRepositoryRef,
 	): Promise<GitProviderBranch[]>;
+	/**
+	 * Tags of a repository. Optional like the other extensions: an adapter that
+	 * does not implement it must report `tags: false` and callers list branches
+	 * only, instead of offering a ref that cannot be cloned.
+	 */
+	getTags?(
+		config: C,
+		repository: GitProviderRepositoryRef,
+	): Promise<GitProviderTag[]>;
 	getCommit?(
 		config: C,
 		repository: GitProviderRepositoryRef,
 		ref: string,
 	): Promise<GitProviderCommit | null>;
+	/**
+	 * Clone URL with the connection's credentials embedded, for the deployment
+	 * host to clone without an interactive credential helper.
+	 *
+	 * Returns `null` when the forge needs a credential helper (AWS CodeCommit),
+	 * so callers fail before running `git clone` rather than after.
+	 */
+	getCloneUrl?(
+		config: C,
+		repository: GitProviderRepositoryRef,
+	): Promise<string | null>;
 	getRepositoryPermissions?(
 		config: C,
 		repository: GitProviderRepositoryRef,
@@ -290,9 +380,16 @@ export const gitProviderAuthorizationMessages: Record<
 	string
 > = {
 	github: "Install the GitHub App on the account or organization whose repositories should be deployable.",
-	gitlab: "Authorize AetherMailer again to grant access to your GitLab projects.",
+	gitlab: "Authorize Aether Mailer again to grant access to your GitLab projects.",
 	bitbucket: "Add an Atlassian API token (and account email) to reach the workspace repositories.",
-	gitea: "Authorize AetherMailer again to grant access to your Gitea instance.",
+	gitea: "Authorize Aether Mailer again to grant access to your Gitea instance.",
+	forgejo: "Add a Forgejo access token whose scopes cover the repositories to deploy.",
+	codeberg: "Add a Codeberg access token whose scopes cover the repositories to deploy.",
+	azuredevops: "Add an Azure DevOps personal access token with Code (read) scope.",
+	bitbucketdatacenter: "Add the Bitbucket Data Center URL and a token or HTTP credentials.",
+	gerrit: "Add the Gerrit URL, your username and your HTTP password.",
+	codecommit: "Add an AWS access key with CodeCommit read access and the repository region.",
+	securesourcemanager: "Add a Google Cloud access token and the instance host of Secure Source Manager.",
 };
 
 /** Provider timeout for a health probe, so the page never hangs. */

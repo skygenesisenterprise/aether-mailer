@@ -54,9 +54,9 @@ const notificationBaseSchema = z.object({
 	appDeploy: z.boolean().default(false),
 	appBuildError: z.boolean().default(false),
 	databaseBackup: z.boolean().default(false),
-	aether-mailerBackup: z.boolean().default(false),
+	aetherMailerBackup: z.boolean().default(false),
 	volumeBackup: z.boolean().default(false),
-	aether-mailerRestart: z.boolean().default(false),
+	aetherMailerRestart: z.boolean().default(false),
 	dockerCleanup: z.boolean().default(false),
 	serverThreshold: z.boolean().default(false),
 });
@@ -354,9 +354,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 				form.reset({
 					appBuildError: notification.appBuildError,
 					appDeploy: notification.appDeploy,
-					aether-mailerRestart: notification.aether-mailerRestart,
+					aetherMailerRestart: notification.aetherMailerRestart,
 					databaseBackup: notification.databaseBackup,
-					aether-mailerBackup: notification.aether-mailerBackup,
+					aetherMailerBackup: notification.aetherMailerBackup,
 					volumeBackup: notification.volumeBackup,
 					dockerCleanup: notification.dockerCleanup,
 					webhookUrl: notification.slack?.webhookUrl,
@@ -369,9 +369,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 				form.reset({
 					appBuildError: notification.appBuildError,
 					appDeploy: notification.appDeploy,
-					aether-mailerRestart: notification.aether-mailerRestart,
+					aetherMailerRestart: notification.aetherMailerRestart,
 					databaseBackup: notification.databaseBackup,
-					aether-mailerBackup: notification.aether-mailerBackup,
+					aetherMailerBackup: notification.aetherMailerBackup,
 					volumeBackup: notification.volumeBackup,
 					botToken: notification.telegram?.botToken,
 					messageThreadId: notification.telegram?.messageThreadId || "",
@@ -385,9 +385,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 				form.reset({
 					appBuildError: notification.appBuildError,
 					appDeploy: notification.appDeploy,
-					aether-mailerRestart: notification.aether-mailerRestart,
+					aetherMailerRestart: notification.aetherMailerRestart,
 					databaseBackup: notification.databaseBackup,
-					aether-mailerBackup: notification.aether-mailerBackup,
+					aetherMailerBackup: notification.aetherMailerBackup,
 					volumeBackup: notification.volumeBackup,
 					type: notification.notificationType,
 					webhookUrl: notification.aether-mailer?.webhookUrl,
@@ -400,9 +400,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 				form.reset({
 					appBuildError: notification.appBuildError,
 					appDeploy: notification.appDeploy,
-					aether-mailerRestart: notification.aether-mailerRestart,
+					aetherMailerRestart: notification.aetherMailerRestart,
 					databaseBackup: notification.databaseBackup,
-					aether-mailerBackup: notification.aether-mailerBackup,
+					aetherMailerBackup: notification.aetherMailerBackup,
 					volumeBackup: notification.volumeBackup,
 					type: notification.notificationType,
 					smtpServer: notification.email?.smtpServer,
@@ -419,9 +419,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 				form.reset({
 					appBuildError: notification.appBuildError,
 					appDeploy: notification.appDeploy,
-					aether-mailerRestart: notification.aether-mailerRestart,
+					aetherMailerRestart: notification.aetherMailerRestart,
 					databaseBackup: notification.databaseBackup,
-					aether-mailerBackup: notification.aether-mailerBackup,
+					aetherMailerBackup: notification.aetherMailerBackup,
 					volumeBackup: notification.volumeBackup,
 					type: notification.notificationType,
 					apiKey: notification.resend?.apiKey,
@@ -435,9 +435,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 				form.reset({
 					appBuildError: notification.appBuildError,
 					appDeploy: notification.appDeploy,
-					aether-mailerRestart: notification.aether-mailerRestart,
+					aetherMailerRestart: notification.aetherMailerRestart,
 					databaseBackup: notification.databaseBackup,
-					aether-mailerBackup: notification.aether-mailerBackup,
+					aetherMailerBackup: notification.aetherMailerBackup,
 					volumeBackup: notification.volumeBackup,
 					type: notification.notificationType,
 					appToken: notification.gotify?.appToken,
@@ -452,9 +452,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 				form.reset({
 					appBuildError: notification.appBuildError,
 					appDeploy: notification.appDeploy,
-					aether-mailerRestart: notification.aether-mailerRestart,
+					aetherMailerRestart: notification.aetherMailerRestart,
 					databaseBackup: notification.databaseBackup,
-					aether-mailerBackup: notification.aether-mailerBackup,
+					aetherMailerBackup: notification.aetherMailerBackup,
 					volumeBackup: notification.volumeBackup,
 					type: notification.notificationType,
 					accessToken: notification.ntfy?.accessToken || "",
@@ -469,9 +469,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 				form.reset({
 					appBuildError: notification.appBuildError,
 					appDeploy: notification.appDeploy,
-					aether-mailerRestart: notification.aether-mailerRestart,
+					aetherMailerRestart: notification.aetherMailerRestart,
 					databaseBackup: notification.databaseBackup,
-					aether-mailerBackup: notification.aether-mailerBackup,
+					aetherMailerBackup: notification.aetherMailerBackup,
 					volumeBackup: notification.volumeBackup,
 					type: notification.notificationType,
 					webhookUrl: notification.mattermost?.webhookUrl,
@@ -485,9 +485,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 				form.reset({
 					appBuildError: notification.appBuildError,
 					appDeploy: notification.appDeploy,
-					aether-mailerRestart: notification.aether-mailerRestart,
+					aetherMailerRestart: notification.aetherMailerRestart,
 					databaseBackup: notification.databaseBackup,
-					aether-mailerBackup: notification.aether-mailerBackup,
+					aetherMailerBackup: notification.aetherMailerBackup,
 					type: notification.notificationType,
 					webhookUrl: notification.lark?.webhookUrl,
 					name: notification.name,
@@ -499,9 +499,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 				form.reset({
 					appBuildError: notification.appBuildError,
 					appDeploy: notification.appDeploy,
-					aether-mailerRestart: notification.aether-mailerRestart,
+					aetherMailerRestart: notification.aetherMailerRestart,
 					databaseBackup: notification.databaseBackup,
-					aether-mailerBackup: notification.aether-mailerBackup,
+					aetherMailerBackup: notification.aetherMailerBackup,
 					volumeBackup: notification.volumeBackup,
 					type: notification.notificationType,
 					webhookUrl: notification.teams?.webhookUrl,
@@ -513,9 +513,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 				form.reset({
 					appBuildError: notification.appBuildError,
 					appDeploy: notification.appDeploy,
-					aether-mailerRestart: notification.aether-mailerRestart,
+					aetherMailerRestart: notification.aetherMailerRestart,
 					databaseBackup: notification.databaseBackup,
-					aether-mailerBackup: notification.aether-mailerBackup,
+					aetherMailerBackup: notification.aetherMailerBackup,
 					type: notification.notificationType,
 					endpoint: notification.custom?.endpoint || "",
 					headers: notification.custom?.headers
@@ -535,9 +535,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 				form.reset({
 					appBuildError: notification.appBuildError,
 					appDeploy: notification.appDeploy,
-					aether-mailerRestart: notification.aether-mailerRestart,
+					aetherMailerRestart: notification.aetherMailerRestart,
 					databaseBackup: notification.databaseBackup,
-					aether-mailerBackup: notification.aether-mailerBackup,
+					aetherMailerBackup: notification.aetherMailerBackup,
 					volumeBackup: notification.volumeBackup,
 					type: notification.notificationType,
 					userKey: notification.pushover?.userKey,
@@ -574,9 +574,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 		const {
 			appBuildError,
 			appDeploy,
-			aether-mailerRestart,
+			aetherMailerRestart,
 			databaseBackup,
-			aether-mailerBackup,
+			aetherMailerBackup,
 			volumeBackup,
 			dockerCleanup,
 			serverThreshold,
@@ -586,9 +586,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 			promise = slackMutation.mutateAsync({
 				appBuildError: appBuildError,
 				appDeploy: appDeploy,
-				aether-mailerRestart: aether-mailerRestart,
+				aetherMailerRestart: aetherMailerRestart,
 				databaseBackup: databaseBackup,
-				aether-mailerBackup: aether-mailerBackup,
+				aetherMailerBackup: aetherMailerBackup,
 				volumeBackup: volumeBackup,
 				webhookUrl: data.webhookUrl,
 				channel: data.channel,
@@ -602,9 +602,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 			promise = telegramMutation.mutateAsync({
 				appBuildError: appBuildError,
 				appDeploy: appDeploy,
-				aether-mailerRestart: aether-mailerRestart,
+				aetherMailerRestart: aetherMailerRestart,
 				databaseBackup: databaseBackup,
-				aether-mailerBackup: aether-mailerBackup,
+				aetherMailerBackup: aetherMailerBackup,
 				volumeBackup: volumeBackup,
 				botToken: data.botToken,
 				messageThreadId: data.messageThreadId || "",
@@ -619,25 +619,25 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 			promise = discordMutation.mutateAsync({
 				appBuildError: appBuildError,
 				appDeploy: appDeploy,
-				aether-mailerRestart: aether-mailerRestart,
+				aetherMailerRestart: aetherMailerRestart,
 				databaseBackup: databaseBackup,
-				aether-mailerBackup: aether-mailerBackup,
+				aetherMailerBackup: aetherMailerBackup,
 				volumeBackup: volumeBackup,
 				webhookUrl: data.webhookUrl,
 				decoration: data.decoration,
 				name: data.name,
 				dockerCleanup: dockerCleanup,
 				notificationId: notificationId || "",
-				aether-mailerId: notification?.aether-mailerId || "",
+				aetherMailerId: notification?.aetherMailerId || "",
 				serverThreshold: serverThreshold,
 			});
 		} else if (data.type === "email") {
 			promise = emailMutation.mutateAsync({
 				appBuildError: appBuildError,
 				appDeploy: appDeploy,
-				aether-mailerRestart: aether-mailerRestart,
+				aetherMailerRestart: aetherMailerRestart,
 				databaseBackup: databaseBackup,
-				aether-mailerBackup: aether-mailerBackup,
+				aetherMailerBackup: aetherMailerBackup,
 				volumeBackup: volumeBackup,
 				smtpServer: data.smtpServer,
 				smtpPort: data.smtpPort,
@@ -655,9 +655,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 			promise = resendMutation.mutateAsync({
 				appBuildError: appBuildError,
 				appDeploy: appDeploy,
-				aether-mailerRestart: aether-mailerRestart,
+				aetherMailerRestart: aetherMailerRestart,
 				databaseBackup: databaseBackup,
-				aether-mailerBackup: aether-mailerBackup,
+				aetherMailerBackup: aetherMailerBackup,
 				volumeBackup: volumeBackup,
 				apiKey: data.apiKey,
 				fromAddress: data.fromAddress,
@@ -672,9 +672,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 			promise = gotifyMutation.mutateAsync({
 				appBuildError: appBuildError,
 				appDeploy: appDeploy,
-				aether-mailerRestart: aether-mailerRestart,
+				aetherMailerRestart: aetherMailerRestart,
 				databaseBackup: databaseBackup,
-				aether-mailerBackup: aether-mailerBackup,
+				aetherMailerBackup: aetherMailerBackup,
 				volumeBackup: volumeBackup,
 				serverUrl: data.serverUrl,
 				appToken: data.appToken,
@@ -690,9 +690,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 			promise = ntfyMutation.mutateAsync({
 				appBuildError: appBuildError,
 				appDeploy: appDeploy,
-				aether-mailerRestart: aether-mailerRestart,
+				aetherMailerRestart: aetherMailerRestart,
 				databaseBackup: databaseBackup,
-				aether-mailerBackup: aether-mailerBackup,
+				aetherMailerBackup: aetherMailerBackup,
 				volumeBackup: volumeBackup,
 				serverUrl: data.serverUrl,
 				accessToken: data.accessToken || "",
@@ -708,9 +708,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 			promise = mattermostMutation.mutateAsync({
 				appBuildError: appBuildError,
 				appDeploy: appDeploy,
-				aether-mailerRestart: aether-mailerRestart,
+				aetherMailerRestart: aetherMailerRestart,
 				databaseBackup: databaseBackup,
-				aether-mailerBackup: aether-mailerBackup,
+				aetherMailerBackup: aetherMailerBackup,
 				volumeBackup: volumeBackup,
 				webhookUrl: data.webhookUrl,
 				channel: data.channel || undefined,
@@ -725,9 +725,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 			promise = larkMutation.mutateAsync({
 				appBuildError: appBuildError,
 				appDeploy: appDeploy,
-				aether-mailerRestart: aether-mailerRestart,
+				aetherMailerRestart: aetherMailerRestart,
 				databaseBackup: databaseBackup,
-				aether-mailerBackup: aether-mailerBackup,
+				aetherMailerBackup: aetherMailerBackup,
 				volumeBackup: volumeBackup,
 				webhookUrl: data.webhookUrl,
 				name: data.name,
@@ -740,9 +740,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 			promise = teamsMutation.mutateAsync({
 				appBuildError: appBuildError,
 				appDeploy: appDeploy,
-				aether-mailerRestart: aether-mailerRestart,
+				aetherMailerRestart: aetherMailerRestart,
 				databaseBackup: databaseBackup,
-				aether-mailerBackup: aether-mailerBackup,
+				aetherMailerBackup: aetherMailerBackup,
 				volumeBackup: volumeBackup,
 				webhookUrl: data.webhookUrl,
 				name: data.name,
@@ -767,9 +767,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 			promise = customMutation.mutateAsync({
 				appBuildError: appBuildError,
 				appDeploy: appDeploy,
-				aether-mailerRestart: aether-mailerRestart,
+				aetherMailerRestart: aetherMailerRestart,
 				databaseBackup: databaseBackup,
-				aether-mailerBackup: aether-mailerBackup,
+				aetherMailerBackup: aetherMailerBackup,
 				volumeBackup: volumeBackup,
 				endpoint: data.endpoint,
 				headers: headersRecord,
@@ -787,9 +787,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 			promise = pushoverMutation.mutateAsync({
 				appBuildError: appBuildError,
 				appDeploy: appDeploy,
-				aether-mailerRestart: aether-mailerRestart,
+				aetherMailerRestart: aetherMailerRestart,
 				databaseBackup: databaseBackup,
-				aether-mailerBackup: aether-mailerBackup,
+				aetherMailerBackup: aetherMailerBackup,
 				volumeBackup: volumeBackup,
 				userKey: data.userKey,
 				apiToken: data.apiToken,
@@ -1883,7 +1883,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 
 								<FormField
 									control={form.control}
-									name="aether-mailerBackup"
+									name="aetherMailerBackup"
 									render={({ field }) => (
 										<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs gap-2">
 											<div className="space-y-0.5">
@@ -1947,7 +1947,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 								{!isCloud && (
 									<FormField
 										control={form.control}
-										name="aether-mailerRestart"
+										name="aetherMailerRestart"
 										render={({ field }) => (
 											<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs gap-2">
 												<div className="space-y-0.5">

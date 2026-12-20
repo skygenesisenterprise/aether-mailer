@@ -1,0 +1,296 @@
+import { z } from "zod";
+export declare const networkDriver: import("drizzle-orm/pg-core").PgEnum<["bridge", "overlay"]>;
+export declare const network: import("drizzle-orm/pg-core").PgTableWithColumns<{
+    name: "network";
+    schema: undefined;
+    columns: {
+        networkId: import("drizzle-orm/pg-core").PgColumn<{
+            name: "networkId";
+            tableName: "network";
+            dataType: "string";
+            columnType: "PgText";
+            data: string;
+            driverParam: string;
+            notNull: true;
+            hasDefault: true;
+            isPrimaryKey: true;
+            isAutoincrement: false;
+            hasRuntimeDefault: true;
+            enumValues: [string, ...string[]];
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+        name: import("drizzle-orm/pg-core").PgColumn<{
+            name: "name";
+            tableName: "network";
+            dataType: "string";
+            columnType: "PgText";
+            data: string;
+            driverParam: string;
+            notNull: true;
+            hasDefault: false;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: [string, ...string[]];
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+        dockerId: import("drizzle-orm/pg-core").PgColumn<{
+            name: "dockerId";
+            tableName: "network";
+            dataType: "string";
+            columnType: "PgText";
+            data: string;
+            driverParam: string;
+            notNull: false;
+            hasDefault: false;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: [string, ...string[]];
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+        driver: import("drizzle-orm/pg-core").PgColumn<{
+            name: "driver";
+            tableName: "network";
+            dataType: "string";
+            columnType: "PgEnumColumn";
+            data: "bridge" | "overlay";
+            driverParam: string;
+            notNull: true;
+            hasDefault: true;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: ["bridge", "overlay"];
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+        internal: import("drizzle-orm/pg-core").PgColumn<{
+            name: "internal";
+            tableName: "network";
+            dataType: "boolean";
+            columnType: "PgBoolean";
+            data: boolean;
+            driverParam: boolean;
+            notNull: true;
+            hasDefault: true;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: undefined;
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+        attachable: import("drizzle-orm/pg-core").PgColumn<{
+            name: "attachable";
+            tableName: "network";
+            dataType: "boolean";
+            columnType: "PgBoolean";
+            data: boolean;
+            driverParam: boolean;
+            notNull: true;
+            hasDefault: true;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: undefined;
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+        enableIPv4: import("drizzle-orm/pg-core").PgColumn<{
+            name: "enableIPv4";
+            tableName: "network";
+            dataType: "boolean";
+            columnType: "PgBoolean";
+            data: boolean;
+            driverParam: boolean;
+            notNull: true;
+            hasDefault: true;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: undefined;
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+        enableIPv6: import("drizzle-orm/pg-core").PgColumn<{
+            name: "enableIPv6";
+            tableName: "network";
+            dataType: "boolean";
+            columnType: "PgBoolean";
+            data: boolean;
+            driverParam: boolean;
+            notNull: true;
+            hasDefault: true;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: undefined;
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+        mtu: import("drizzle-orm/pg-core").PgColumn<{
+            name: "mtu";
+            tableName: "network";
+            dataType: "number";
+            columnType: "PgInteger";
+            data: number;
+            driverParam: string | number;
+            notNull: false;
+            hasDefault: false;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: undefined;
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+        ipam: import("drizzle-orm/pg-core").PgColumn<{
+            name: "ipam";
+            tableName: "network";
+            dataType: "json";
+            columnType: "PgJsonb";
+            data: {
+                driver?: string;
+                config?: Array<{
+                    subnet?: string;
+                    gateway?: string;
+                    ipRange?: string;
+                }>;
+            };
+            driverParam: unknown;
+            notNull: false;
+            hasDefault: true;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: undefined;
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {
+            $type: {
+                driver?: string;
+                config?: Array<{
+                    subnet?: string;
+                    gateway?: string;
+                    ipRange?: string;
+                }>;
+            };
+        }>;
+        createdAt: import("drizzle-orm/pg-core").PgColumn<{
+            name: "createdAt";
+            tableName: "network";
+            dataType: "string";
+            columnType: "PgText";
+            data: string;
+            driverParam: string;
+            notNull: true;
+            hasDefault: true;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: true;
+            enumValues: [string, ...string[]];
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+        organizationId: import("drizzle-orm/pg-core").PgColumn<{
+            name: "organizationId";
+            tableName: "network";
+            dataType: "string";
+            columnType: "PgText";
+            data: string;
+            driverParam: string;
+            notNull: true;
+            hasDefault: false;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: [string, ...string[]];
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+        serverId: import("drizzle-orm/pg-core").PgColumn<{
+            name: "serverId";
+            tableName: "network";
+            dataType: "string";
+            columnType: "PgText";
+            data: string;
+            driverParam: string;
+            notNull: false;
+            hasDefault: false;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: [string, ...string[]];
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+        networkProviderId: import("drizzle-orm/pg-core").PgColumn<{
+            name: "networkProviderId";
+            tableName: "network";
+            dataType: "string";
+            columnType: "PgText";
+            data: string;
+            driverParam: string;
+            notNull: false;
+            hasDefault: false;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: [string, ...string[]];
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+    };
+    dialect: 'pg';
+}>;
+export declare const networkRelations: import("drizzle-orm").Relations<"network", {
+    organization: import("drizzle-orm").One<"organization", true>;
+    server: import("drizzle-orm").One<"server", false>;
+    provider: import("drizzle-orm").One<"network_provider", false>;
+}>;
+export declare const apiCreateNetwork: z.ZodObject<{
+    attachable: z.ZodOptional<z.ZodOptional<z.ZodOptional<z.ZodBoolean>>>;
+    driver: z.ZodOptional<z.ZodOptional<z.ZodOptional<z.ZodEnum<{
+        bridge: "bridge";
+        overlay: "overlay";
+    }>>>>;
+    enableIPv4: z.ZodOptional<z.ZodOptional<z.ZodOptional<z.ZodBoolean>>>;
+    enableIPv6: z.ZodOptional<z.ZodOptional<z.ZodOptional<z.ZodBoolean>>>;
+    internal: z.ZodOptional<z.ZodOptional<z.ZodOptional<z.ZodBoolean>>>;
+    ipam: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodOptional<z.ZodObject<{
+        driver: z.ZodOptional<z.ZodString>;
+        config: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            subnet: z.ZodOptional<z.ZodString>;
+            gateway: z.ZodOptional<z.ZodString>;
+            ipRange: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>>>;
+    }, z.core.$strip>>>>>;
+    mtu: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodNullable<z.ZodOptional<z.ZodNumber>>>>>;
+    name: z.ZodNonOptional<z.ZodOptional<z.ZodString>>;
+    networkProviderId: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodNullable<z.ZodOptional<z.ZodString>>>>>;
+    serverId: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodNullable<z.ZodOptional<z.ZodString>>>>>;
+}, z.core.$strip>;
+export declare const apiFindOneNetwork: z.ZodObject<{
+    networkId: z.ZodString;
+}, z.core.$strip>;
+export declare const apiRemoveNetwork: z.ZodObject<{
+    networkId: z.ZodString;
+}, z.core.$strip>;

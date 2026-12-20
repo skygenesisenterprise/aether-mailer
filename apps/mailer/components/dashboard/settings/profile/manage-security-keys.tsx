@@ -265,7 +265,7 @@ export const ManageSecurityKeys = ({
 									Security key is your second factor
 								</span>
 								<p className="mt-1 text-muted-foreground">
-									After your password, Notploy asks for one of your keys.
+									After your password, Aether Mailer asks for one of your keys.
 									Authenticator codes no longer complete the sign-in.
 								</p>
 							</div>
@@ -279,7 +279,7 @@ export const ManageSecurityKeys = ({
 								<p className="text-muted-foreground">
 									{summary.method === "totp"
 										? "Your keys are registered but not required. Make a key the required factor to sign in with it instead of codes."
-										: "Make a key the required factor and Notploy asks for it after your password."}
+										: "Make a key the required factor and Aether Mailer asks for it after your password."}
 								</p>
 								<Button
 									variant="outline"

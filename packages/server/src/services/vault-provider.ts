@@ -392,7 +392,7 @@ export const findVaultSecretById = async (vaultSecretId: string) => {
 };
 
 /**
- * Secrets AetherMailer manages itself, encrypted at rest. They resolve through the
+ * Secrets Aether Mailer manages itself, encrypted at rest. They resolve through the
  * same `${{vault.<provider>.<name>}}` syntax as the provider's own secrets.
  */
 export const listVaultSecretsForProvider = async (vaultProviderId: string) =>

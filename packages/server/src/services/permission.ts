@@ -52,6 +52,11 @@ const findProjectIdForService = async (
 		where s."composeId" = ${serviceId}
 		union all
 		select e."projectId" as "projectId"
+		from "game_server" s
+		join "environment" e on e."environmentId" = s."environmentId"
+		where s."gameServerId" = ${serviceId}
+		union all
+		select e."projectId" as "projectId"
 		from "postgres" s
 		join "environment" e on e."environmentId" = s."environmentId"
 		where s."postgresId" = ${serviceId}

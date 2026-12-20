@@ -1,11 +1,11 @@
 ---
 title: Configuration & environment variables
-description: "Environment variables that configure a Notploy installation."
+description: "Environment variables that configure a Aether Mailer installation."
 ---
 
-**Purpose** — Reference the environment variables that configure the Notploy stack itself (the control plane), as opposed to the variables you give your own services. For your services' variables, see [Environment variables](/docs/core/variables).
+**Purpose** — Reference the environment variables that configure the Aether Mailer stack itself (the control plane), as opposed to the variables you give your own services. For your services' variables, see [Environment variables](/docs/core/variables).
 
-These variables are read from the `.env` file used by the Docker Compose stack. Copy [`.env.example`](https://github.com/skygenesisenterprise/notploy/blob/master/.env.example) to `.env` and set every placeholder **before** exposing the instance.
+These variables are read from the `.env` file used by the Docker Compose stack. Copy [`.env.example`](https://github.com/skygenesisenterprise/aether-mailer/blob/master/.env.example) to `.env` and set every placeholder **before** exposing the instance.
 
 <Callout type="warn" title="Defaults are not safe for production">
 The defaults exist only so `docker compose config` works out of the box. Generate unique values
@@ -16,38 +16,38 @@ for every secret, for example with `openssl rand -hex 32`.
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `NOTPLOY_FLAVOR` | `selfhosted` | Selects the mode and Dockerfile target: `selfhosted`, `cloud` or `console`. |
-| `NOTPLOY_IMAGE` | `ghcr.io/skygenesisenterprise/notploy` | Image reference; override for a mirror. |
-| `NOTPLOY_VERSION` | `latest` | Image tag to run. |
+| `AETHER_MAILER_FLAVOR` | `selfhosted` | Selects the mode and Dockerfile target: `selfhosted`, `cloud` or `console`. |
+| `AETHER_MAILER_IMAGE` | `ghcr.io/skygenesisenterprise/aether-mailer` | Image reference; override for a mirror. |
+| `AETHER_MAILER_VERSION` | `latest` | Image tag to run. |
 | `IS_CLOUD` | `false` | Switches the app to cloud behaviour (managed queue, billing). Set automatically for `cloud` and `console`. |
-| `NOTPLOY_PRODUCT` | _(derived)_ | Explicit product override (`self`, `cloud`, `console`). Cloud and console require a **signed entitlement**. |
+| `AETHER_MAILER_PRODUCT` | _(derived)_ | Explicit product override (`self`, `cloud`, `console`). Cloud and console require a **signed entitlement**. |
 
 ## Networking
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `NOTPLOY_PORT` | `3000` | Host port for the dashboard. |
-| `NOTPLOY_DNS_HOST_PORT` | `53` | Host port for the Notploy DNS server (the container listens on `53`). Must be free — `systemd-resolved`, `dnsmasq` or Pi-hole commonly occupy `53`. |
+| `AETHER_MAILER_PORT` | `3000` | Host port for the dashboard. |
+| `AETHER_MAILER_DNS_HOST_PORT` | `53` | Host port for the Aether Mailer DNS server (the container listens on `53`). Must be free — `systemd-resolved`, `dnsmasq` or Pi-hole commonly occupy `53`. |
 
-## Notploy Cloud generated domains
+## Aether Mailer Cloud generated domains
 
-Managed Cloud assigns a public `<application>.notploy.app` hostname after a successful deployment. See [Cloud generated domains](/docs/core/cloud-domains) for the lifecycle and routing model. Self-hosted and console instances never allocate these hostnames.
+Managed Cloud assigns a public `<application>.aether-mailer.app` hostname after a successful deployment. See [Cloud generated domains](/docs/core/cloud-domains) for the lifecycle and routing model. Self-hosted and console instances never allocate these hostnames.
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `NOTPLOY_CLOUD_DOMAIN` | `notploy.app` on managed Cloud | Wildcard zone used for generated hostnames. Set it to an empty value to disable allocation. |
+| `AETHER_MAILER_CLOUD_DOMAIN` | `aether-mailer.app` on managed Cloud | Wildcard zone used for generated hostnames. Set it to an empty value to disable allocation. |
 | `AETHER_MAILER_API_TOKEN` | _(unset)_ | Scoped token (`Zone:Read` + `DNS:Edit` on the wildcard zone) used to create the `*.<zone>` record. Without it, DNS provisioning is skipped and the wildcard is assumed to be managed elsewhere. |
-| `NOTPLOY_CLOUD_INGRESS_TARGET` | _(unset)_ | IP (A/AAAA) or hostname (CNAME) the wildcard record points at. Required, with the token, to enable AetherMailer provisioning. |
-| `NOTPLOY_CLOUD_DNS_ZONE_ID` | _(auto)_ | Pins the AetherMailer zone id instead of resolving it from the zone list. Useful when the token can see several zones. |
-| `NOTPLOY_CLOUD_DNS_PROXIED` | `true` | Proxied through AetherMailer, which terminates TLS at the edge for the wildcard. Set to `false` for a DNS-only setup where Traefik issues a certificate per hostname. |
-| `NOTPLOY_CLOUD_CERT_RESOLVER` | _(unset)_ | Traefik certificate resolver to use when a wildcard certificate is pre-provisioned. Defaults to per-host Let's Encrypt certificates. |
+| `AETHER_MAILER_CLOUD_INGRESS_TARGET` | _(unset)_ | IP (A/AAAA) or hostname (CNAME) the wildcard record points at. Required, with the token, to enable AetherMailer provisioning. |
+| `AETHER_MAILER_CLOUD_DNS_ZONE_ID` | _(auto)_ | Pins the AetherMailer zone id instead of resolving it from the zone list. Useful when the token can see several zones. |
+| `AETHER_MAILER_CLOUD_DNS_PROXIED` | `true` | Proxied through AetherMailer, which terminates TLS at the edge for the wildcard. Set to `false` for a DNS-only setup where Traefik issues a certificate per hostname. |
+| `AETHER_MAILER_CLOUD_CERT_RESOLVER` | _(unset)_ | Traefik certificate resolver to use when a wildcard certificate is pre-provisioned. Defaults to per-host Let's Encrypt certificates. |
 
 ## Database
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `POSTGRES_USER` | `notploy` | Database user. |
-| `POSTGRES_DB` | `notploy` | Database name. |
+| `POSTGRES_USER` | `aether-mailer` | Database user. |
+| `POSTGRES_DB` | `aether-mailer` | Database name. |
 | `POSTGRES_PASSWORD` | `change-me…` | **Change this.** Generate with `openssl rand -base64 32`. |
 
 ## Authentication
@@ -71,7 +71,7 @@ When running the application directly rather than the container stack:
 | `DATABASE_URL` | PostgreSQL connection string. |
 | `PORT` | Port the application listens on (default `3000`). |
 | `NODE_ENV` | `development` or `production`. |
-| `NOTPLOY_TEMPLATES_DIR` | Optional absolute path to template blueprints. Auto-detected in a repository checkout. |
+| `AETHER_MAILER_TEMPLATES_DIR` | Optional absolute path to template blueprints. Auto-detected in a repository checkout. |
 
 ## Related
 

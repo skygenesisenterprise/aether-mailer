@@ -14,7 +14,7 @@ import {
 	type GitProviderAdapter,
 	type GitProviderRepositoryRef,
 	GIT_PROVIDER_REQUEST_TIMEOUT_MS,
-	fullGitCapabilities,
+	noGitCapabilities,
 } from "./types";
 
 export const refreshGitlabToken = async (gitlabProviderId: string) => {
@@ -29,7 +29,7 @@ export const refreshGitlabToken = async (gitlabProviderId: string) => {
 		return;
 	}
 
-	// Use internal URL for token refresh when GitLab is on same instance as AetherMailer
+	// Use internal URL for token refresh when GitLab is on same instance as Aether Mailer
 	const baseUrl = gitlabProvider.gitlabInternalUrl || gitlabProvider.gitlabUrl;
 	const response = await fetch(`${baseUrl}/oauth/token`, {
 		method: "POST",
@@ -352,7 +352,7 @@ export const validateGitlabProvider = async (gitlabProvider: Gitlab) => {
  * Shared request helper for the GitLab adapter.
  *
  * The internal URL is preferred when present: for a self-hosted GitLab running
- * next to AetherMailer it avoids a round trip through the public hostname, and it is
+ * next to Aether Mailer it avoids a round trip through the public hostname, and it is
  * what token refresh already uses.
  */
 const gitlabApiBase = (gitlabProvider: Gitlab) =>
@@ -471,7 +471,19 @@ export const gitlabGitProviderAdapter: GitProviderAdapter<Gitlab> = {
 	hasRequirements: haveGitlabRequirements,
 
 	getCapabilities: () => ({
-		...fullGitCapabilities,
+		// Explicit matrix: see the note in `githubGitProviderAdapter`.
+		...noGitCapabilities,
+		repositories: true,
+		repositorySearch: true,
+		branches: true,
+		tags: true,
+		commits: true,
+		repositoryPermissions: true,
+		organizations: true,
+		organizationRepositories: true,
+		privateRepositories: true,
+		webhooks: true,
+		appAuthorization: true,
 	}),
 
 	getUrl: (gitlabProvider) => gitlabProvider.gitlabUrl ?? null,
@@ -552,6 +564,22 @@ export const gitlabGitProviderAdapter: GitProviderAdapter<Gitlab> = {
 				protected: !!branch.protected,
 			})),
 		);
+	},
+
+	getTags: async (gitlabProvider, repository) => {
+		const projectId = await resolveGitlabProjectId(gitlabProvider, repository);
+
+		const tags = await gitlabFetch<
+			{ name: string; commit?: { id?: string } }[]
+		>(
+			gitlabProvider,
+			`/api/v4/projects/${projectId}/repository/tags?per_page=100`,
+		);
+
+		return tags.map((tag) => ({
+			name: tag.name,
+			commitSha: tag.commit?.id ?? null,
+		}));
 	},
 
 	getCommit: async (gitlabProvider, repository, ref) => {

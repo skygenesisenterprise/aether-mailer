@@ -4,6 +4,7 @@ import { nanoid } from "nanoid";
 import { z } from "zod";
 import { applications } from "./application";
 import { compose } from "./compose";
+import { gameServers } from "./game-server";
 import { libsql } from "./libsql";
 import { mariadb } from "./mariadb";
 import { mongo } from "./mongo";
@@ -39,6 +40,7 @@ export const environmentRelations = relations(
 		}),
 		applications: many(applications),
 		compose: many(compose),
+		gameServers: many(gameServers),
 		libsql: many(libsql),
 		mariadb: many(mariadb),
 		mongo: many(mongo),

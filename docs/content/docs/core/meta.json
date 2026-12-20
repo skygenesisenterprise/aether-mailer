@@ -1,6 +1,6 @@
 {
 	"title": "Core",
-	"description": "Everything about deploying and operating Notploy.",
+	"description": "Everything about deploying and operating Aether Mailer.",
 	"icon": "Package",
 	"root": true,
 	"pages": [

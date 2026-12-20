@@ -1,27 +1,27 @@
 ---
 title: "Deployments"
-description: "Inspect deployment history and queues, read deployment logs and kill a running build. Generated from the `notploy` command surface."
+description: "Inspect deployment history and queues, read deployment logs and kill a running build. Generated from the `aether-mailer` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Inspect deployment history and queues, read deployment logs and kill a running build.
 
-`notploy deployment` exposes **11 commands**. They map one-to-one onto the `deployment.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-mailer deployment` exposes **11 commands**. They map one-to-one onto the `deployment.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `notploy deployment --help` to list these commands in your terminal, or
-	`notploy deployment <command> --help` for a single command.
+	Run `aether-mailer deployment --help` to list these commands in your terminal, or
+	`aether-mailer deployment <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `notploy deployment all`
+### `aether-mailer deployment all`
 
 Calls `GET /api/trpc/deployment.all`.
 
 ```bash
-notploy deployment all --applicationId <value> [options]
+aether-mailer deployment all --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -29,12 +29,12 @@ notploy deployment all --applicationId <value> [options]
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy deployment all-by-compose`
+### `aether-mailer deployment all-by-compose`
 
 Calls `GET /api/trpc/deployment.allByCompose`.
 
 ```bash
-notploy deployment all-by-compose --composeId <value> [options]
+aether-mailer deployment all-by-compose --composeId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -42,12 +42,12 @@ notploy deployment all-by-compose --composeId <value> [options]
 | `--composeId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy deployment all-by-server`
+### `aether-mailer deployment all-by-server`
 
 Calls `GET /api/trpc/deployment.allByServer`.
 
 ```bash
-notploy deployment all-by-server --serverId <value> [options]
+aether-mailer deployment all-by-server --serverId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -55,12 +55,12 @@ notploy deployment all-by-server --serverId <value> [options]
 | `--serverId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy deployment all-by-type`
+### `aether-mailer deployment all-by-type`
 
 Calls `GET /api/trpc/deployment.allByType`.
 
 ```bash
-notploy deployment all-by-type --id <value> --type <value> [options]
+aether-mailer deployment all-by-type --id <value> --type <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -69,24 +69,24 @@ notploy deployment all-by-type --id <value> --type <value> [options]
 | `--type <value>` | string | Yes | `application`, `compose`, `server`, `schedule`, `previewDeployment`, `backup`, `volumeBackup` |
 | `--profile <name>` | string | No | — |
 
-### `notploy deployment all-centralized`
+### `aether-mailer deployment all-centralized`
 
 Calls `GET /api/trpc/deployment.allCentralized`.
 
 ```bash
-notploy deployment all-centralized [options]
+aether-mailer deployment all-centralized [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy deployment centralized-page`
+### `aether-mailer deployment centralized-page`
 
 Calls `GET /api/trpc/deployment.centralizedPage`.
 
 ```bash
-notploy deployment centralized-page [options]
+aether-mailer deployment centralized-page [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -99,24 +99,24 @@ notploy deployment centralized-page [options]
 | `--sortOrder <value>` | string | No | `newest`, `oldest` |
 | `--profile <name>` | string | No | — |
 
-### `notploy deployment home-activity`
+### `aether-mailer deployment home-activity`
 
 Calls `GET /api/trpc/deployment.homeActivity`.
 
 ```bash
-notploy deployment home-activity [options]
+aether-mailer deployment home-activity [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy deployment kill-process`
+### `aether-mailer deployment kill-process`
 
 Calls `POST /api/trpc/deployment.killProcess`.
 
 ```bash
-notploy deployment kill-process --deploymentId <value> [options]
+aether-mailer deployment kill-process --deploymentId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -124,24 +124,24 @@ notploy deployment kill-process --deploymentId <value> [options]
 | `--deploymentId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy deployment queue-list`
+### `aether-mailer deployment queue-list`
 
 Calls `GET /api/trpc/deployment.queueList`.
 
 ```bash
-notploy deployment queue-list [options]
+aether-mailer deployment queue-list [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy deployment read-logs`
+### `aether-mailer deployment read-logs`
 
 Calls `GET /api/trpc/deployment.readLogs`.
 
 ```bash
-notploy deployment read-logs --deploymentId <value> [options]
+aether-mailer deployment read-logs --deploymentId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -150,12 +150,12 @@ notploy deployment read-logs --deploymentId <value> [options]
 | `--tail <value>` | number | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy deployment remove-deployment`
+### `aether-mailer deployment remove-deployment`
 
 Calls `POST /api/trpc/deployment.removeDeployment`.
 
 ```bash
-notploy deployment remove-deployment --deploymentId <value> [options]
+aether-mailer deployment remove-deployment --deploymentId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

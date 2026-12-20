@@ -4,7 +4,7 @@ import type { FileConfig } from "./file-types";
 export const GATEWAY_ERRORS_CONFIG_NAME = "gateway-errors";
 export const GATEWAY_ERRORS_MIDDLEWARE_NAME = "aether-mailer-gateway-errors";
 export const GATEWAY_ERRORS_SERVICE_NAME = "aether-mailer-gateway-errors";
-export const GATEWAY_ERRORS_ERROR_PATH = "/__aether-mailererror";
+export const GATEWAY_ERRORS_ERROR_PATH = "/__aether-mailer_error";
 
 const GATEWAY_ERRORS_PORT = 8080;
 
@@ -60,5 +60,5 @@ export const writeGatewayErrorsConfig = async (
 		);
 		return;
 	}
-	writeTraefikConfig(config, GATEWAY_ERRORS_CONFIG_NAME);
+	await writeTraefikConfig(config, GATEWAY_ERRORS_CONFIG_NAME);
 };

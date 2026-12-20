@@ -1,0 +1,45 @@
+import { render } from "@react-email/components";
+import InvitationEmail from "../emails/emails/invitation.js";
+import VerifyEmailTemplate from "../emails/emails/verify-email.js";
+import { sendEmailNotification } from "../utils/notifications/utils.js";
+export const sendEmail = async ({ email, subject, text, attachments, }) => {
+    await sendEmailNotification({
+        fromAddress: process.env.SMTP_FROM_ADDRESS || "",
+        toAddresses: [email],
+        smtpServer: process.env.SMTP_SERVER || "",
+        smtpPort: Number(process.env.SMTP_PORT),
+        username: process.env.SMTP_USERNAME || "",
+        password: process.env.SMTP_PASSWORD || "",
+    }, subject, text, attachments);
+    return true;
+};
+export const sendVerificationEmail = async ({ userName, email, verificationUrl, }) => {
+    const html = await render(VerifyEmailTemplate({
+        userName: userName || "User",
+        verificationUrl,
+    }));
+    await sendEmail({
+        email,
+        subject: "Verify your email",
+        text: html,
+    });
+};
+export const renderInvitationEmail = async ({ email, inviteLink, organizationName, }) => {
+    return render(InvitationEmail({
+        inviteLink,
+        toEmail: email,
+        organizationName,
+    }));
+};
+export const sendInvitationEmail = async ({ email, inviteLink, organizationName, }) => {
+    const html = await renderInvitationEmail({
+        email,
+        inviteLink,
+        organizationName,
+    });
+    await sendEmail({
+        email,
+        subject: `You've been invited to join ${organizationName} on Aether Mailer`,
+        text: html,
+    });
+};

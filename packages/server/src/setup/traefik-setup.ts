@@ -2,17 +2,20 @@ import {
 	chmodSync,
 	existsSync,
 	mkdirSync,
+	readdirSync,
+	readFileSync,
 	rmSync,
 	statSync,
 	writeFileSync,
 } from "node:fs";
 import path from "node:path";
 import type { ContainerCreateOptions, CreateServiceOptions } from "dockerode";
-import { stringify } from "yaml";
+import { parse as parseToml } from "toml";
+import { parse, stringify } from "yaml";
 import { paths } from "../constants";
 import { getRemoteDocker } from "../utils/servers/remote-docker";
-import { writeGatewayErrorsConfig } from "../utils/traefik/gateway-errors";
 import type { FileConfig } from "../utils/traefik/file-types";
+import { writeGatewayErrorsConfig } from "../utils/traefik/gateway-errors";
 import type { MainTraefikConfig } from "../utils/traefik/types";
 import { setupGatewayErrors } from "./gateway-errors-setup";
 
@@ -49,7 +52,10 @@ export const initializeStandaloneTraefik = async ({
 		[`${TRAEFIK_HTTP3_PORT}/udp`]: {},
 	};
 
-	const portBindings: Record<string, Array<{ HostPort: string }>> = {
+	const portBindings: Record<
+		string,
+		Array<{ HostPort: string; HostIp?: string }>
+	> = {
 		[`${TRAEFIK_PORT}/tcp`]: [{ HostPort: TRAEFIK_PORT.toString() }],
 		[`${TRAEFIK_SSL_PORT}/tcp`]: [{ HostPort: TRAEFIK_SSL_PORT.toString() }],
 		[`${TRAEFIK_HTTP3_PORT}/udp`]: [
@@ -63,7 +69,8 @@ export const initializeStandaloneTraefik = async ({
 
 	if (enableDashboard) {
 		exposedPorts["8080/tcp"] = {};
-		portBindings["8080/tcp"] = [{ HostPort: "8080" }];
+		// Administration API stays reachable only from the host loopback.
+		portBindings["8080/tcp"] = [{ HostPort: "8080", HostIp: "127.0.0.1" }];
 	}
 
 	for (const port of additionalPorts) {
@@ -228,7 +235,7 @@ export const createDefaultServerTraefikConfig = () => {
 	}
 
 	const appName = "aether-mailer";
-	const serviceURLDefault = `http://${appName}:${process.env.PORT || 3000}`;
+	const serviceURLDefault = `http://${appName}:3000`;
 	const config: FileConfig = {
 		http: {
 			routers: {
@@ -297,12 +304,11 @@ export const getDefaultTraefikConfig = () => {
 					advertisedPort: TRAEFIK_HTTP3_PORT,
 				},
 				...(process.env.NODE_ENV === "production" && {
-					http: {
-						tls: {
-							certResolver: "letsencrypt",
-						},
-					},
+					http: { tls: {} },
 				}),
+			},
+			traefik: {
+				address: "127.0.0.1:8080",
 			},
 		},
 		api: {
@@ -312,7 +318,6 @@ export const getDefaultTraefikConfig = () => {
 			certificatesResolvers: {
 				letsencrypt: {
 					acme: {
-						email: "test@localhost.com",
 						storage: "/etc/aether-mailer/traefik/dynamic/acme.json",
 						httpChallenge: {
 							entryPoint: "web",
@@ -354,11 +359,10 @@ export const getDefaultServerTraefikConfig = () => {
 				http3: {
 					advertisedPort: TRAEFIK_HTTP3_PORT,
 				},
-				http: {
-					tls: {
-						certResolver: "letsencrypt",
-					},
-				},
+				http: { tls: {} },
+			},
+			traefik: {
+				address: "127.0.0.1:8080",
 			},
 		},
 		api: {
@@ -367,7 +371,6 @@ export const getDefaultServerTraefikConfig = () => {
 		certificatesResolvers: {
 			letsencrypt: {
 				acme: {
-					email: "test@localhost.com",
 					storage: "/etc/aether-mailer/traefik/dynamic/acme.json",
 					httpChallenge: {
 						entryPoint: "web",
@@ -428,10 +431,39 @@ export const getDefaultMiddlewares = () => {
 	const yamlStr = stringify(defaultMiddlewares);
 	return yamlStr;
 };
+// Administrators may keep the shared redirect in another provider file.
+export function hasDashboardRedirect(
+	directory = paths().DYNAMIC_TRAEFIK_PATH,
+): boolean {
+	if (!existsSync(directory)) return false;
+	const entries = readdirSync(directory, { withFileTypes: true });
+	// Try the shared file before opening unrelated application configs.
+	entries.sort(
+		(a, b) =>
+			Number(b.name === "middlewares.yml") -
+			Number(a.name === "middlewares.yml"),
+	);
+	return entries.some((entry) => {
+		const file = path.join(directory, entry.name);
+		if (entry.isDirectory()) return hasDashboardRedirect(file);
+		if (!entry.isFile() || !/\.(ya?ml|toml)$/i.test(entry.name)) return false;
+		try {
+			const content = readFileSync(file, "utf8");
+			if (!content.includes("redirect-to-https")) return false;
+			const config = /\.toml$/i.test(entry.name)
+				? parseToml(content)
+				: parse(content);
+			return !!config?.http?.middlewares?.["redirect-to-https"];
+		} catch {
+			return false;
+		}
+	});
+}
+
 export const createDefaultMiddlewares = () => {
 	const { DYNAMIC_TRAEFIK_PATH } = paths();
 	const middlewaresPath = path.join(DYNAMIC_TRAEFIK_PATH, "middlewares.yml");
-	if (existsSync(middlewaresPath)) {
+	if (existsSync(middlewaresPath) || hasDashboardRedirect()) {
 		console.log("Default middlewares already exists");
 		return;
 	}

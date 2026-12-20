@@ -7,6 +7,7 @@ import {
 	destinations,
 	domains,
 	environments,
+	gameServers,
 	libsql,
 	mariadb,
 	mongo,
@@ -41,7 +42,8 @@ type TypeQueryConfig = {
 		| typeof mongo
 		| typeof redis
 		| typeof compose
-		| typeof libsql;
+		| typeof libsql
+		| typeof gameServers;
 	idColumn: { name: string };
 	statusColumn: { name: string };
 	hasIcon: boolean;
@@ -181,6 +183,14 @@ const SERVICE_TYPE_CONFIGS: TypeQueryConfig[] = [
 		hasIcon: false,
 		hasReplicas: true,
 	},
+	{
+		type: "game-server",
+		table: gameServers,
+		idColumn: { name: "gameServerId" },
+		statusColumn: { name: "gameServerStatus" },
+		hasIcon: false,
+		hasReplicas: false,
+	},
 ];
 
 // Only application/compose have a deployments FK, so lastDeployAt only applies to those.
@@ -193,8 +203,11 @@ async function attachLastDeployAt(
 	const composeIds = services
 		.filter((s) => s.type === "compose")
 		.map((s) => s.id);
+	const gameServerIds = services
+		.filter((s) => s.type === "game-server")
+		.map((s) => s.id);
 
-	const [appDeploys, composeDeploys] = await Promise.all([
+	const [appDeploys, composeDeploys, gameServerDeploys] = await Promise.all([
 		applicationIds.length > 0
 			? db
 					.select({
@@ -215,6 +228,16 @@ async function attachLastDeployAt(
 					.where(inArray(deployments.composeId, composeIds))
 					.groupBy(deployments.composeId)
 			: Promise.resolve([]),
+		gameServerIds.length > 0
+			? db
+					.select({
+						gameServerId: deployments.gameServerId,
+						lastDeployAt: max(deployments.createdAt),
+					})
+					.from(deployments)
+					.where(inArray(deployments.gameServerId, gameServerIds))
+					.groupBy(deployments.gameServerId)
+			: Promise.resolve([]),
 	]);
 
 	const lastAppDeploy = new Map<string, string>();
@@ -229,6 +252,12 @@ async function attachLastDeployAt(
 			lastComposeDeploy.set(row.composeId, row.lastDeployAt);
 		}
 	}
+	const lastGameServerDeploy = new Map<string, string>();
+	for (const row of gameServerDeploys) {
+		if (row.gameServerId && row.lastDeployAt) {
+			lastGameServerDeploy.set(row.gameServerId, row.lastDeployAt);
+		}
+	}
 
 	return services.map((service) => {
 		if (service.type === "application") {
@@ -241,6 +270,12 @@ async function attachLastDeployAt(
 			return {
 				...service,
 				lastDeployAt: lastComposeDeploy.get(service.id) ?? null,
+			};
+		}
+		if (service.type === "game-server") {
+			return {
+				...service,
+				lastDeployAt: lastGameServerDeploy.get(service.id) ?? null,
 			};
 		}
 		return service;
@@ -357,7 +392,7 @@ function pickVolumeBackupOwner(volumeBackup: {
 	return found ? ownerFrom(...found) : null;
 }
 
-// Ownerless backups (e.g. the AetherMailer host's own database) are visible to everyone.
+// Ownerless backups (e.g. the Aether Mailer host's own database) are visible to everyone.
 function ownerAccessCondition(
 	ownerColumns: AnyPgColumn[],
 	accessedServices: string[] | null,
@@ -565,7 +600,7 @@ export const getAllBackupsForOrganization = async (
 				databaseType: deployment.backup.databaseType,
 				serviceType: null,
 				backupType: deployment.backup.backupType,
-				serviceName: owner?.name ?? "AetherMailer Server",
+				serviceName: owner?.name ?? "Aether Mailer Server",
 				serviceOwnerId: owner?.id ?? null,
 				serviceOwnerType: owner?.type ?? "web-server",
 				serverId: owner?.serverId ?? null,

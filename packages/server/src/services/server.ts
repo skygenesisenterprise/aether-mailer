@@ -123,7 +123,7 @@ export const testSshConnectionWithPassword = async ({
 };
 
 /**
- * Installs AetherMailer's public key on the server. Delegates to the dedicated SSH
+ * Installs Aether Mailer's public key on the server. Delegates to the dedicated SSH
  * provisioning layer, which validates the account can manage its own SSH
  * configuration (root or passwordless sudo) and makes the installation
  * idempotent.

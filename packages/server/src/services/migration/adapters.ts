@@ -191,7 +191,7 @@ export class AetherMailerSourceAdapter implements MigrationSourceAdapter {
       version: "unknown",
       installationType: "swarm",
       confidence: "medium",
-      evidence: ["AetherMailer source declared by caller"],
+      evidence: ["Aether Mailer source declared by caller"],
     };
   }
   async inventory(detected: DetectedInstallation): Promise<MigrationInventory> {

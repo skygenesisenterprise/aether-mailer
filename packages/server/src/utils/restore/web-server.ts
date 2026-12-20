@@ -91,7 +91,7 @@ export const restoreWebServerBackup = async (
 			);
 
 			if (!postgresContainer) {
-				throw new Error("AetherMailer Postgres container not found");
+				throw new Error("Aether Mailer Postgres container not found");
 			}
 
 			const postgresContainerId = postgresContainer.trim();

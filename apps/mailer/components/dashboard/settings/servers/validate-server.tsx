@@ -144,10 +144,10 @@ export const ValidateServer = ({ serverId }: Props) => {
 													}
 												/>
 												<StatusRow
-													label="Notploy Network Created"
-													isEnabled={data?.isNotployNetworkInstalled}
+													label="Aether Mailer Network Created"
+													isEnabled={data?.isAetherMailerNetworkInstalled}
 													description={
-														data?.isNotployNetworkInstalled
+														data?.isAetherMailerNetworkInstalled
 															? "Created"
 															: "Not Created"
 													}

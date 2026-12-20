@@ -32,7 +32,7 @@ export const sendDockerCleanupNotifications = async (
 		),
 		with: {
 			email: true,
-			aether-mailer: true,
+			discord: true,
 			telegram: true,
 			slack: true,
 			resend: true,
@@ -50,7 +50,7 @@ export const sendDockerCleanupNotifications = async (
 		const {
 			email,
 			resend,
-			aether-mailer,
+			discord,
 			telegram,
 			slack,
 			gotify,
@@ -84,11 +84,11 @@ export const sendDockerCleanupNotifications = async (
 				}
 			}
 
-			if (aether-mailer) {
+			if (discord) {
 				const decorate = (decoration: string, text: string) =>
-					`${aether-mailer.decoration ? decoration : ""} ${text}`.trim();
+					`${discord.decoration ? decoration : ""} ${text}`.trim();
 
-				await sendDiscordNotification(aether-mailer, {
+				await sendDiscordNotification(discord, {
 					title: decorate(">", "`✅` Docker Cleanup"),
 					color: 0x57f287,
 					fields: [
@@ -114,7 +114,7 @@ export const sendDockerCleanupNotifications = async (
 					],
 					timestamp: date.toISOString(),
 					footer: {
-						text: "AetherMailer Docker Cleanup Notification",
+						text: "Aether Mailer Docker Cleanup Notification",
 					},
 				});
 			}
@@ -175,7 +175,7 @@ export const sendDockerCleanupNotifications = async (
 				await sendMattermostNotification(mattermost, {
 					text: `**✅ Docker Cleanup**\n\n**Message:** ${message}\n**Date:** ${format(date, "PP")}\n**Time:** ${format(date, "pp")}`,
 					channel: mattermost.channel,
-					username: mattermost.username || "AetherMailer",
+					username: mattermost.username || "Aether Mailer",
 				});
 			}
 

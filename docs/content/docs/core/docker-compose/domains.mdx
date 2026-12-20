@@ -7,23 +7,23 @@ import { Callout } from "fumadocs-ui/components/callout";
 
 When using Docker Compose, there are **two ways** to configure domains for your services:
 
-## Method 1: Using Notploy Domains (Recommended)
+## Method 1: Using Aether Mailer Domains (Recommended)
 
-The easiest way to configure domains is using Notploy's native domain management feature. This method allows you to configure domains directly through the Notploy UI without manually editing your Docker Compose file.
+The easiest way to configure domains is using Aether Mailer's native domain management feature. This method allows you to configure domains directly through the Aether Mailer UI without manually editing your Docker Compose file.
 
 <Callout type="info">
-  **Recommended**: Since v0.7.0, Notploy supports domains natively. You can configure your domains directly in the Notploy UI through the **Domains** tab of your Docker Compose application. This is the simplest and most user-friendly approach.
+  **Recommended**: Since v0.7.0, Aether Mailer supports domains natively. You can configure your domains directly in the Aether Mailer UI through the **Domains** tab of your Docker Compose application. This is the simplest and most user-friendly approach.
 </Callout>
 
 To use this method:
-1. Navigate to your Docker Compose application in Notploy
+1. Navigate to your Docker Compose application in Aether Mailer
 2. Go to the **Domains** tab
 3. Click **Add Domain** and configure your domain
-4. Notploy will automatically handle the routing configuration
+4. Aether Mailer will automatically handle the routing configuration
 
 ### How It Works
 
-At runtime, during the deployment phase, Notploy automatically adds Traefik labels internally to your Docker Compose file. You don't need to manually add these labels - Notploy handles this automatically based on the domains you configure in the UI.
+At runtime, during the deployment phase, Aether Mailer automatically adds Traefik labels internally to your Docker Compose file. You don't need to manually add these labels - Aether Mailer handles this automatically based on the domains you configure in the UI.
 
 **Example:**
 
@@ -85,25 +85,25 @@ networks:
 **Important Notes:**
 
 - If you don't add any domains through the UI and don't use [Isolated Deployments](/docs/core/docker-compose/utilities#isolated-deployments), your application will be deployed exactly as you specified in your original Docker Compose file - no labels or network modifications will be added.
-- If you're not using [Isolated Deployments](/docs/core/docker-compose/utilities#isolated-deployments), Notploy will add the `notploy-network` to the service you selected, however you need to add `notploy-network` to the other services to maintain connectivity.
-- The Preview Compose button is useful for verifying how Notploy will modify your compose file before deployment.
-- All label generation and network configuration is handled automatically by Notploy based on your domain settings.
+- If you're not using [Isolated Deployments](/docs/core/docker-compose/utilities#isolated-deployments), Aether Mailer will add the `aether-mailer-network` to the service you selected, however you need to add `aether-mailer-network` to the other services to maintain connectivity.
+- The Preview Compose button is useful for verifying how Aether Mailer will modify your compose file before deployment.
+- All label generation and network configuration is handled automatically by Aether Mailer based on your domain settings.
 
-For detailed instructions on using Notploy's domain management, see the [Domains guide](/docs/core/domains).
+For detailed instructions on using Aether Mailer's domain management, see the [Domains guide](/docs/core/domains).
 
 ## Method 2: Manual Configuration (Advanced)
 
 If you prefer to configure domains manually using Traefik labels in your Docker Compose file, you can do so by following the steps below. This method gives you more control but requires manual configuration.
 
 <Callout type="warn">
-  Manual configuration is more complex and requires editing your Docker Compose file. We recommend using Method 1 (Notploy Domains) unless you have specific requirements that need manual Traefik label configuration.
+  Manual configuration is more complex and requires editing your Docker Compose file. We recommend using Method 1 (Aether Mailer Domains) unless you have specific requirements that need manual Traefik label configuration.
 </Callout>
 
 ### Manual Configuration Steps
 
 Key Steps for manual configuration:
 
-1. Add the service to the `notploy-network`.
+1. Add the service to the `aether-mailer-network`.
 2. Use Traefik labels to configure routing.
 
 ### Example Scenario
@@ -153,10 +153,10 @@ volumes:
 
 ### Step 1: Add the Network
 
-First, we'll add the notploy-network to our services:
+First, we'll add the aether-mailer-network to our services:
 
 <Callout type="info">
-  **Tip**: If you prefer to isolate all services and avoid adding them to the `notploy-network`, you can use the **Isolated Deployments** feature. This feature isolates all services and eliminates the need to manually add them to the notploy-network. See the [Isolated Deployments guide](/docs/core/docker-compose/utilities#isolated-deployments) for more information.
+  **Tip**: If you prefer to isolate all services and avoid adding them to the `aether-mailer-network`, you can use the **Isolated Deployments** feature. This feature isolates all services and eliminates the need to manually add them to the aether-mailer-network. See the [Isolated Deployments guide](/docs/core/docker-compose/utilities#isolated-deployments) for more information.
 </Callout>
 
 ```yaml
@@ -166,23 +166,23 @@ services:
   frontend:
     # ... (previous configuration)
     networks:
-      - notploy-network
+      - aether-mailer-network
 
   backend:
     # ... (previous configuration)
     networks:
-      - notploy-network
+      - aether-mailer-network
 
   database:
     # ... (previous configuration)
     networks:
-      - notploy-network
+      - aether-mailer-network
 
 volumes:
   db-data:
 
 networks:
-  notploy-network:
+  aether-mailer-network:
     external: true
 ```
 
@@ -209,10 +209,10 @@ services:
     depends_on:
       - backend
     networks:
-      - notploy-network
+      - aether-mailer-network
     labels:
       - traefik.enable=true
-      - traefik.http.routers.frontend-app.rule=Host(`frontend.notploy.com`)
+      - traefik.http.routers.frontend-app.rule=Host(`frontend.aether-mailer.com`)
       - traefik.http.routers.frontend-app.entrypoints=web
       - traefik.http.services.frontend-app.loadbalancer.server.port=3000
 
@@ -229,10 +229,10 @@ services:
     depends_on:
       - database
     networks:
-      - notploy-network
+      - aether-mailer-network
     labels:
       - traefik.enable=true
-      - traefik.http.routers.backend-app.rule=Host(`backend.notploy.com`)
+      - traefik.http.routers.backend-app.rule=Host(`backend.aether-mailer.com`)
       - traefik.http.routers.backend-app.entrypoints=web
       - traefik.http.services.backend-app.loadbalancer.server.port=5000
 
@@ -243,14 +243,14 @@ volumes:
   db-data:
 
 networks:
-  notploy-network:
+  aether-mailer-network:
     external: true
 ```
 
 ### Understanding Traefik Labels
 
 1. `traefik.enable=true` Enables Traefik routing for the service.
-2. `traefik.http.routers.<UNIQUE-RULE>.rule=Host('your-domain.notploy.com')` Specifies the domain for the service
+2. `traefik.http.routers.<UNIQUE-RULE>.rule=Host('your-domain.aether-mailer.com')` Specifies the domain for the service
 3. `traefik.http.routers.<UNIQUE-RULE>.entrypoints=web` Sets the service to be accessible via HTTP.
 4. `traefik.http.services.<UNIQUE-RULE>.loadbalancer.server.port=3000` Specifies the port your service is using internally.
 
@@ -275,11 +275,11 @@ services:
     expose:
       - 3000
     networks:
-      - notploy-network
+      - aether-mailer-network
     deploy:
       labels:
         - traefik.enable=true
-        - traefik.http.routers.frontend-app.rule=Host(`frontend.notploy.com`)
+        - traefik.http.routers.frontend-app.rule=Host(`frontend.aether-mailer.com`)
         - traefik.http.routers.frontend-app.entrypoints=web
         - traefik.http.services.frontend-app.loadbalancer.server.port=3000
 
@@ -290,16 +290,16 @@ services:
     expose:
       - 5000
     networks:
-      - notploy-network
+      - aether-mailer-network
     deploy:
       labels:
         - traefik.enable=true
-        - traefik.http.routers.backend-app.rule=Host(`backend.notploy.com`)
+        - traefik.http.routers.backend-app.rule=Host(`backend.aether-mailer.com`)
         - traefik.http.routers.backend-app.entrypoints=web
         - traefik.http.services.backend-app.loadbalancer.server.port=5000
 
 networks:
-  notploy-network:
+  aether-mailer-network:
     external: true
 ```
 
@@ -315,14 +315,14 @@ networks:
 1. **Port Exposure**: Use `expose` instead of `ports` to limit port access to the container network, avoiding exposure to the host machine.
 2. **DNS Configuration**: Ensure you create `A` records pointing to your domain in your DNS Provider Settings.
 3. **HTTPS**: For HTTPS, you can use Let's Encrypt or other SSL/TLS certificates.
-4. **Isolated Deployments**: As an alternative to manually adding services to `notploy-network`, you can use the [Isolated Deployments](/docs/core/docker-compose/utilities#isolated-deployments) feature, which automatically isolates all services and handles networking configuration for you.
+4. **Isolated Deployments**: As an alternative to manually adding services to `aether-mailer-network`, you can use the [Isolated Deployments](/docs/core/docker-compose/utilities#isolated-deployments) feature, which automatically isolates all services and handles networking configuration for you.
 
 ### Deployment
 
 With these manual configurations in place, you're now ready to deploy your application using Docker Compose. This setup should be sufficient to get your services up and running with custom domain routing through Traefik.
 
 <Callout type="info">
-  Remember: For most use cases, we recommend using **Method 1 (Notploy Domains)** as it's simpler and doesn't require manual Docker Compose file editing. See the [Domains guide](/docs/core/domains) for more information.
+  Remember: For most use cases, we recommend using **Method 1 (Aether Mailer Domains)** as it's simpler and doesn't require manual Docker Compose file editing. See the [Domains guide](/docs/core/domains) for more information.
 </Callout>
 
 If you have any further questions or need assistance, join our [Discord server](https://discord.com/invite/GUkDugVh34) and we'll be happy to help.

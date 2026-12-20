@@ -1,8 +1,10 @@
 import { exec, execFile } from "node:child_process";
+import { randomUUID } from "node:crypto";
 import util from "node:util";
 import { findServerById } from "@aether-mailer/server/services/server";
-import { Client } from "ssh2";
+import { Client, type SFTPWrapper } from "ssh2";
 import { ExecError } from "./ExecError";
+import { remoteWriteCapabilities } from "./remote-sftp";
 
 export class WriteFileRemoteError extends Error {
 	constructor(
@@ -25,10 +27,20 @@ const execAsyncBase = util.promisify(exec);
 
 export const execAsync = async (
 	command: string,
-	options?: { cwd?: string; env?: NodeJS.ProcessEnv; shell?: string },
+	options?: {
+		cwd?: string;
+		env?: NodeJS.ProcessEnv;
+		shell?: string;
+		/** Kills the child after this delay. Undefined means no limit. */
+		timeoutMs?: number;
+	},
 ): Promise<{ stdout: string; stderr: string }> => {
 	try {
-		const result = await execAsyncBase(command, options);
+		const { timeoutMs, ...execOptions } = options ?? {};
+		const result = await execAsyncBase(command, {
+			...execOptions,
+			timeout: timeoutMs,
+		});
 		return {
 			stdout: result.stdout.toString(),
 			stderr: result.stderr.toString(),
@@ -156,22 +168,27 @@ export const execAsyncRemote = async (
 	serverId: string | null,
 	command: string,
 	onData?: (data: string) => void,
+	stdin?:string,
 ): Promise<{ stdout: string; stderr: string }> => {
 	if (!serverId) return { stdout: "", stderr: "" };
 	const server = await findServerById(serverId);
-	if (!server.sshKeyId) throw new Error("No SSH key available for this server");
+	if (!server.sshKeyId || !server.sshKey?.privateKey) {
+		throw new Error(
+			"This server has no usable SSH private key. Reconnect it from Settings → Servers before deploying.",
+		);
+	}
 
 	let stdout = "";
 	let stderr = "";
 	return new Promise((resolve, reject) => {
 		const conn = new Client();
 
-		sleep(1000);
 		conn
 			.once("ready", () => {
 				conn.exec(command, (err, stream) => {
 					if (err) {
 						onData?.(err.message);
+						conn.end();
 						reject(
 							new ExecError(`Remote command execution failed: ${err.message}`, {
 								command,
@@ -181,10 +198,13 @@ export const execAsyncRemote = async (
 						);
 						return;
 					}
+					if(stdin!==undefined) stream.end(stdin);
 					stream
-						.on("close", (code: number, _signal: string) => {
+						.on("close", (code: number | null, _signal: string | null) => {
 							conn.end();
-							if (code === 0) {
+							// Some SSH servers report `null` instead of `0` when a command
+							// exits normally. Treat both as success.
+							if (code === 0 || code === null) {
 								resolve({ stdout, stderr });
 							} else {
 								reject(
@@ -205,7 +225,7 @@ export const execAsyncRemote = async (
 							stdout += data.toString();
 							onData?.(data.toString());
 						})
-						.stderr.on("data", (data) => {
+						.stderr.on("data", (data: Buffer | string) => {
 							stderr += data.toString();
 							onData?.(data.toString());
 						});
@@ -224,11 +244,10 @@ export const execAsyncRemote = async (
 						`Technical details: ${technicalDetail}`,
 						"",
 						"💡 Hints:",
-						"  • Check that the SSH key you added in AetherMailer is the same one installed on the server (e.g. in ~/.ssh/authorized_keys).",
-						"  • Try generating a new SSH key in AetherMailer and add only the public key to the server, then try again.",
+						"  • Check that the SSH key you added in Aether Mailer is the same one installed on the server (e.g. in ~/.ssh/authorized_keys).",
+						"  • Try generating a new SSH key in Aether Mailer and add only the public key to the server, then try again.",
 						"  • Make sure to follow the instructions on the Setup Server Button on the SSH Keys tab and then click on deployments tab and check the logs for more details.",
 					].join("\n");
-					const errorMsg = `Authentication failed: Invalid SSH private key. ❌ Error: ${err.message} ${err.level}`;
 					onData?.(friendlyMessage);
 					reject(
 						new ExecError(
@@ -262,54 +281,251 @@ export const execAsyncRemote = async (
 	});
 };
 
+export { remoteWriteCapabilities } from "./remote-sftp";
+
+type SftpExtensions = Record<string, string> | undefined;
+const sftpExtensions = (sftp: SFTPWrapper): SftpExtensions =>
+	(sftp as unknown as { _extensions?: SftpExtensions })._extensions;
+
+const unlinkQuiet = (sftp: SFTPWrapper, filePath: string) =>
+	new Promise<void>((resolve) => {
+		sftp.unlink(filePath, () => resolve());
+	});
+
+const closeQuiet = (sftp: SFTPWrapper, handle: Buffer) =>
+	new Promise<void>((resolve) => {
+		sftp.close(handle, () => resolve());
+	});
+
+/**
+ * Exclusive creation without the OpenSSH hardlink extension. The destination
+ * is opened with O_EXCL ("wx") so a concurrent creator cannot be overwritten.
+ * If writing fails after creation the incomplete destination is removed.
+ */
+const writeExclusiveFinal = (
+	sftp: SFTPWrapper,
+	remotePath: string,
+	content: string,
+): Promise<void> =>
+	new Promise((resolve, reject) => {
+		sftp.open(
+			remotePath,
+			"wx",
+			{ mode: 0o600 },
+			(openErr: Error | undefined, handle: Buffer) => {
+				if (openErr) {
+					reject(openErr);
+					return;
+				}
+				const data = Buffer.from(content, "utf8");
+				let offset = 0;
+				const writeNext = () => {
+					const length = Math.min(64 * 1024, data.length - offset);
+					if (length <= 0) {
+						sftp.close(handle, (closeErr) => {
+							if (closeErr) reject(closeErr);
+							else resolve();
+						});
+						return;
+					}
+					sftp.write(handle, data, offset, length, offset, (writeErr) => {
+						if (writeErr) {
+							closeQuiet(sftp, handle).finally(() => {
+								unlinkQuiet(sftp, remotePath).finally(() => reject(writeErr));
+							});
+							return;
+						}
+						offset += length;
+						writeNext();
+					});
+				};
+				writeNext();
+			},
+		);
+	});
+
+/**
+ * Publish a temp file to its destination.
+ * - Replacement uses `posix-rename@openssh.com` when advertised, which has
+ *   POSIX atomic replace semantics. Without it we try the server's standard
+ *   rename (OpenSSH maps it to rename(2)); if that fails the destination is
+ *   left untouched and the error is reported. An operational destination is
+ *   never deleted before the replacement is safely published.
+ * - Exclusive creation uses `hardlink@openssh.com` to publish the completed
+ *   temp file atomically and fail on existing destinations, or O_EXCL open
+ *   directly on the final path when the extension is unavailable.
+ */
 export const writeFileRemote = async (
 	serverId: string,
 	remotePath: string,
 	content: string,
+	exclusive = false,
 ): Promise<void> => {
 	const server = await findServerById(serverId);
-	if (!server.sshKeyId) throw new Error("No SSH key available for this server");
+	if (!server.sshKeyId || !server.sshKey?.privateKey) {
+		throw new Error(
+			"This server has no usable SSH private key. Reconnect it from Settings → Servers before deploying.",
+		);
+	}
 
 	return new Promise((resolve, reject) => {
 		const conn = new Client();
+		let settled = false;
+		let tmpCreated = false;
+		const tmp = `${remotePath}.${randomUUID()}.tmp`;
+
+		const finish = (sftp?: SFTPWrapper, error?: WriteFileRemoteError) => {
+			if (settled) return;
+			const done = () => {
+				if (settled) return;
+				settled = true;
+				conn.end();
+				if (error) reject(error);
+				else resolve();
+			};
+			if (sftp && tmpCreated) {
+				sftp.unlink(tmp, () => done());
+				return;
+			}
+			done();
+		};
+		const fail = (sftp: SFTPWrapper | undefined, message: string, originalError: Error) =>
+			finish(sftp, new WriteFileRemoteError(message, { remotePath, serverId, originalError }));
+
 		conn
 			.once("ready", () => {
 				conn.sftp((err, sftp) => {
 					if (err) {
-						conn.end();
-						reject(
-							new WriteFileRemoteError(`SFTP session failed: ${err.message}`, {
-								remotePath,
-								serverId,
-								originalError: err,
-							}),
-						);
+						finish(undefined, new WriteFileRemoteError(`SFTP session failed: ${err.message}`, {
+							remotePath,
+							serverId,
+							originalError: err,
+						}));
 						return;
 					}
-					sftp.writeFile(remotePath, content, (writeErr) => {
-						conn.end();
-						if (writeErr) {
-							reject(
-								new WriteFileRemoteError(
-									`Failed to write remote file ${remotePath}: ${writeErr.message}`,
-									{ remotePath, serverId, originalError: writeErr },
-								),
-							);
+					const dir = remotePath.substring(0, remotePath.lastIndexOf("/"));
+					if (!dir) {
+						fail(sftp, `Invalid remote path ${remotePath}`, new Error("INVALID_REMOTE_PATH"));
+						return;
+					}
+					sftp.mkdir(dir, (mkdirError?: Error | null) => {
+						const mkdirErr = mkdirError as NodeJS.ErrnoException | undefined;
+						// Code 4 (EEXIST) is the only acceptable failure: the
+						// directory is normally already there. Everything else
+						// means the write cannot be trusted.
+						if (mkdirErr && mkdirErr.code !== undefined && Number(mkdirErr.code) !== 4) {
+							fail(sftp, `Failed to prepare remote directory ${dir}: ${mkdirErr.message}`, mkdirErr);
 							return;
 						}
-						resolve();
+						const capabilities = remoteWriteCapabilities(sftpExtensions(sftp));
+
+						const publishExclusive = () => {
+							if (capabilities.hardlink && typeof sftp.ext_openssh_hardlink === "function") {
+								try {
+									sftp.ext_openssh_hardlink(tmp, remotePath, (linkError?: Error | null) => {
+										const linkErr = linkError as NodeJS.ErrnoException | undefined;
+										if (linkErr) {
+											fail(sftp, `Remote file already exists or cannot be linked: ${remotePath}: ${linkErr.message}`, linkErr);
+											return;
+										}
+										tmpCreated = false;
+										sftp.unlink(tmp, () => finish(sftp));
+									});
+								} catch (linkError) {
+									const error = linkError instanceof Error ? linkError : new Error(String(linkError));
+									// Unsupported extension despite advertisement: fall back safely.
+									unlinkQuiet(sftp, tmp).finally(() => {
+										tmpCreated = false;
+										writeExclusiveFinal(sftp, remotePath, content)
+											.then(() => finish(sftp))
+											.catch((fallbackError: Error) =>
+												fail(sftp, `Exclusive remote write failed for ${remotePath}: ${fallbackError.message}`, fallbackError),
+											);
+									});
+									void error;
+								}
+								return;
+							}
+							// No hardlink extension: O_EXCL on the final destination.
+							// Do not keep the temp file around.
+							unlinkQuiet(sftp, tmp).finally(() => {
+								tmpCreated = false;
+								writeExclusiveFinal(sftp, remotePath, content)
+									.then(() => finish(sftp))
+									.catch((fallbackError: Error) => {
+										const normalized =
+											(normalizedErrorCode(fallbackError) === "EEXIST" || Number((fallbackError as NodeJS.ErrnoException).code) === 4)
+												? new Error("FILE_EXISTS")
+												: fallbackError;
+										fail(sftp, `Exclusive remote write failed for ${remotePath}: ${fallbackError.message}`, normalized);
+									});
+							});
+						};
+
+						const publishReplace = () => {
+							const renameSuccess = () => finish(sftp);
+							if (capabilities.posixRename && typeof sftp.ext_openssh_rename === "function") {
+								try {
+									sftp.ext_openssh_rename(tmp, remotePath, (renameError?: Error | null) => {
+										const renameErr = renameError as NodeJS.ErrnoException | undefined;
+										if (renameErr) {
+											fail(sftp, `Failed to atomically replace remote file ${remotePath}: ${renameErr.message}`, renameErr);
+											return;
+										}
+										tmpCreated = false;
+										renameSuccess();
+									});
+									return;
+								} catch {
+									// Extension advertised but unusable: try standard rename below.
+								}
+							}
+							sftp.rename(tmp, remotePath, (renameError?: Error | null) => {
+								const renameErr = renameError as NodeJS.ErrnoException | undefined;
+								if (renameErr) {
+									// Destination is untouched; cleanup temp only.
+									fail(sftp, `Failed to atomically replace remote file ${remotePath}: ${renameErr.message}`, renameErr);
+									return;
+								}
+								tmpCreated = false;
+								renameSuccess();
+							});
+						};
+
+						const writeTemp = () => {
+							sftp.writeFile(tmp, content, { mode: 0o600, flag: "wx" }, (writeError?: Error | null) => {
+								const writeErr = writeError as NodeJS.ErrnoException | undefined;
+								if (writeErr) {
+									// Do not remove a file created by another process if the
+									// exclusive open itself failed (EEXIST).
+									if (normalizedErrorCode(writeErr) !== "EEXIST") tmpCreated = true;
+									fail(sftp, `Failed to write remote file ${remotePath}: ${writeErr.message}`, writeErr);
+									return;
+								}
+								tmpCreated = true;
+								if (exclusive) publishExclusive();
+								else publishReplace();
+							});
+						};
+						writeTemp();
 					});
 				});
 			})
 			.on("error", (err) => {
-				conn.end();
-				reject(
-					new WriteFileRemoteError(`SSH connection error: ${err.message}`, {
+				finish(undefined, new WriteFileRemoteError(`SSH connection error: ${err.message}`, {
+					remotePath,
+					serverId,
+					originalError: err,
+				}));
+			})
+			.on("close", () => {
+				if (!settled) {
+					finish(undefined, new WriteFileRemoteError("SSH connection closed before the write completed", {
 						remotePath,
 						serverId,
-						originalError: err,
-					}),
-				);
+						originalError: new Error("SSH_CONNECTION_CLOSED"),
+					}));
+				}
 			})
 			.connect({
 				host: server.ipAddress,
@@ -319,6 +535,14 @@ export const writeFileRemote = async (
 				timeout: 99999,
 			});
 	});
+};
+
+const normalizedErrorCode = (error: Error): string | undefined => {
+	const code = (error as NodeJS.ErrnoException).code;
+	if (typeof code === "string") return code;
+	// SSH_FX_FILE_ALREADY_EXISTS = 11, SFTP v3 status.
+	if (typeof code === "number" && code === 11) return "EEXIST";
+	return undefined;
 };
 
 export const sleep = (ms: number) => {

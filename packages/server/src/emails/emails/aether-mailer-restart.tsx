@@ -35,12 +35,12 @@ export const AetherMailerRestartEmail = ({
 								}
 								width="100"
 								height="50"
-								alt="AetherMailer"
+								alt="Aether Mailer"
 								className="my-0 mx-auto"
 							/>
 						</Section>
 						<Heading className="text-black text-[24px] font-normal text-center p-0 my-[30px] mx-0">
-							AetherMailer Server Restart
+							Aether Mailer Server Restart
 						</Heading>
 						<Text className="text-black text-[14px] leading-[24px]">
 							Hello,

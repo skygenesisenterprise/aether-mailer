@@ -1,3 +1,4 @@
+import { routerTls,type TlsPlan } from "../tls/strategy";
 import { db } from "@aether-mailer/server/db";
 import { forwardAuthSettings } from "@aether-mailer/server/db/schema";
 import type { Domain } from "@aether-mailer/server/services/domain";
@@ -21,6 +22,7 @@ import {
 } from "./middleware";
 
 export interface AuthDomainConfig {
+	tlsPlan?:TlsPlan|null;
 	authDomain: string;
 	https: boolean;
 	certificateType: "none" | "letsencrypt" | "custom";
@@ -56,7 +58,7 @@ const persistMiddlewares = async (
 	if (serverId) {
 		await writeTraefikConfigRemote(config, "middlewares", serverId);
 	} else {
-		writeMiddleware(config);
+		await writeMiddleware(config);
 	}
 };
 
@@ -157,13 +159,7 @@ export const buildAuthDomainRouter = (cfg: AuthDomainConfig): FileConfig => {
 	};
 
 	if (cfg.https) {
-		if (cfg.certificateType === "letsencrypt") {
-			oauthRouter.tls = { certResolver: "letsencrypt" };
-		} else if (cfg.certificateType === "custom" && cfg.customCertResolver) {
-			oauthRouter.tls = { certResolver: cfg.customCertResolver };
-		} else {
-			oauthRouter.tls = {};
-		}
+		oauthRouter.tls = routerTls({...cfg,host:cfg.authDomain});
 	}
 
 	return {
@@ -191,7 +187,7 @@ export const manageForwardAuthDomain = async (
 	if (serverId) {
 		await writeTraefikConfigRemote(config, authDomainConfigName, serverId);
 	} else {
-		writeTraefikConfig(config, authDomainConfigName);
+		await writeTraefikConfig(config, authDomainConfigName);
 	}
 };
 

@@ -76,15 +76,15 @@ done
 echo "Step 3 completed"
 echo ""
 
-# Step 4: Replace Notploy (with capital N)
-echo "=== Step 4: Replacing Notploy ==="
+# Step 4: Replace Aether Mailer (with capital N)
+echo "=== Step 4: Replacing Aether Mailer ==="
 find . -type f \( -name "*.ts" -o -name "*.tsx" -o -name "*.js" -o -name "*.jsx" -o -name "*.json" -o -name "*.md" -o -name "*.yaml" -o -name "*.yml" -o -name "*.txt" -o -name "*.html" -o -name "*.css" \) \
     ! -path "./node_modules/*" \
     ! -path "./.git/*" \
     ! -path "./.pnpm-store/*" \
-    -exec grep -l "Notploy" {} + | while read -r file; do
+    -exec grep -l "Aether Mailer" {} + | while read -r file; do
     echo "  Processing: $file"
-    sed -i 's/Notploy/AetherMailer/g' "$file"
+    sed -i 's/Aether Mailer/AetherMailer/g' "$file"
 done
 
 echo "Step 4 completed"

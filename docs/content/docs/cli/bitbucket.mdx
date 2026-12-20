@@ -1,39 +1,39 @@
 ---
 title: "Bitbucket"
-description: "Bitbucket connections, plus branch and repository lookups. Generated from the `notploy` command surface."
+description: "Bitbucket connections, plus branch and repository lookups. Generated from the `aether-mailer` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Bitbucket connections, plus branch and repository lookups.
 
-`notploy bitbucket` exposes **7 commands**. They map one-to-one onto the `bitbucket.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-mailer bitbucket` exposes **7 commands**. They map one-to-one onto the `bitbucket.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `notploy bitbucket --help` to list these commands in your terminal, or
-	`notploy bitbucket <command> --help` for a single command.
+	Run `aether-mailer bitbucket --help` to list these commands in your terminal, or
+	`aether-mailer bitbucket <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `notploy bitbucket bitbucket-providers`
+### `aether-mailer bitbucket bitbucket-providers`
 
 Calls `GET /api/trpc/bitbucket.bitbucketProviders`.
 
 ```bash
-notploy bitbucket bitbucket-providers [options]
+aether-mailer bitbucket bitbucket-providers [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy bitbucket create`
+### `aether-mailer bitbucket create`
 
 Calls `POST /api/trpc/bitbucket.create`.
 
 ```bash
-notploy bitbucket create --authId <value> --name <value> [options]
+aether-mailer bitbucket create --authId <value> --name <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -49,12 +49,12 @@ notploy bitbucket create --authId <value> --name <value> [options]
 | `--name <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy bitbucket get-bitbucket-branches`
+### `aether-mailer bitbucket get-bitbucket-branches`
 
 Calls `GET /api/trpc/bitbucket.getBitbucketBranches`.
 
 ```bash
-notploy bitbucket get-bitbucket-branches --owner <value> --repo <value> [options]
+aether-mailer bitbucket get-bitbucket-branches --owner <value> --repo <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -64,12 +64,12 @@ notploy bitbucket get-bitbucket-branches --owner <value> --repo <value> [options
 | `--bitbucketId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy bitbucket get-bitbucket-repositories`
+### `aether-mailer bitbucket get-bitbucket-repositories`
 
 Calls `GET /api/trpc/bitbucket.getBitbucketRepositories`.
 
 ```bash
-notploy bitbucket get-bitbucket-repositories --bitbucketId <value> [options]
+aether-mailer bitbucket get-bitbucket-repositories --bitbucketId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -77,12 +77,12 @@ notploy bitbucket get-bitbucket-repositories --bitbucketId <value> [options]
 | `--bitbucketId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy bitbucket one`
+### `aether-mailer bitbucket one`
 
 Calls `GET /api/trpc/bitbucket.one`.
 
 ```bash
-notploy bitbucket one --bitbucketId <value> [options]
+aether-mailer bitbucket one --bitbucketId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -90,12 +90,12 @@ notploy bitbucket one --bitbucketId <value> [options]
 | `--bitbucketId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy bitbucket test-connection`
+### `aether-mailer bitbucket test-connection`
 
 Calls `POST /api/trpc/bitbucket.testConnection`.
 
 ```bash
-notploy bitbucket test-connection --bitbucketId <value> [options]
+aether-mailer bitbucket test-connection --bitbucketId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -108,12 +108,12 @@ notploy bitbucket test-connection --bitbucketId <value> [options]
 | `--appPassword <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy bitbucket update`
+### `aether-mailer bitbucket update`
 
 Calls `POST /api/trpc/bitbucket.update`.
 
 ```bash
-notploy bitbucket update --bitbucketId <value> --gitProviderId <value> --name <value> [options]
+aether-mailer bitbucket update --bitbucketId <value> --gitProviderId <value> --name <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

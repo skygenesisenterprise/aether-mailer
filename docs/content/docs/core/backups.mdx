@@ -1,11 +1,11 @@
 ---
 title: Backups
-description: 'Learn how to create and restore backups of your Notploy applications and services.'
+description: 'Learn how to create and restore backups of your Aether Mailer applications and services.'
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
-Notploy provides a comprehensive backup and restore system that saves your entire Notploy file system and database to ensure your data is safe and recoverable.
+Aether Mailer provides a comprehensive backup and restore system that saves your entire Aether Mailer file system and database to ensure your data is safe and recoverable.
 
 ## Prerequisites
 
@@ -20,9 +20,9 @@ To create a backup:
 3. Choose your S3 destination
 4. Configure the backup schedule using cron syntax (optional)
 
-When a backup is created, Notploy will:
-- Back up the PostgreSQL database (`notploy-postgres`)
-- Save the Notploy file system (`/etc/notploy`)
+When a backup is created, Aether Mailer will:
+- Back up the PostgreSQL database (`aether-mailer-postgres`)
+- Save the Aether Mailer file system (`/etc/aether-mailer`)
 - Combine and compress both into a single backup file (.zip)
 - Upload the backup to your specified S3 destination
 
@@ -36,9 +36,9 @@ To restore a backup:
 4. Browse and select the backup file you want to restore
 5. Review the summary of files to be restored
 
-During restoration, Notploy will:
-- Clear the existing `/etc/notploy` directory and replace it with the backup contents
-- Drop the existing `notploy-postgres` database
+During restoration, Aether Mailer will:
+- Clear the existing `/etc/aether-mailer` directory and replace it with the backup contents
+- Drop the existing `aether-mailer-postgres` database
 - Disconnect current database users
 - Restore the database from the backup
 

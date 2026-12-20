@@ -303,6 +303,11 @@ const parseSizeToBytes = (size: string): number => {
 // The cache lives in Redis when configured, so every app process (and a
 // restart) reuses the same snapshot instead of recomputing it.
 const DOCKER_DISK_USAGE_TTL_MS = 60_000;
+// The command walks every image, volume and build-cache entry: on a host with a
+// few hundred images it takes about 40 s. It runs in the background and never
+// inside a page request, so the budget only has to cover the slowest host.
+const DOCKER_DISK_USAGE_TIMEOUT_MS = 120_000;
+const DOCKER_DISK_USAGE_RETRY_MS = 60_000;
 const dockerDiskUsageCache = createRedisTtlCache<DockerDiskUsageItem[]>({
 	namespace: "docker-disk-usage",
 	ttlMs: DOCKER_DISK_USAGE_TTL_MS,
@@ -311,36 +316,90 @@ const dockerDiskUsageCache = createRedisTtlCache<DockerDiskUsageItem[]>({
 const dockerDiskUsageCacheKey = (serverId?: string) =>
 	serverId ? `remote:${serverId}` : "local";
 
+// A tRPC batch must never wait for `docker system df`: the monitoring page
+// reads this together with the Docker stats, and one 40 s command used to fail
+// the whole page. Serve the last snapshot and refresh it in the background; the
+// first read after a start returns "no data" and the dashboard fills the card
+// on a later poll.
+const dockerDiskUsageSnapshots = new Map<
+	string,
+	{ value: DockerDiskUsageItem[]; readAt: number }
+>();
+const dockerDiskUsageRefreshes = new Map<string, Promise<void>>();
+const dockerDiskUsageRetryAt = new Map<string, number>();
+
+const readDockerDiskUsage = async (
+	serverId?: string,
+): Promise<DockerDiskUsageItem[]> => {
+	const command = "docker system df --format '{{json .}}'";
+	const { stdout } = serverId
+		? await execAsyncRemote(serverId, command)
+		: await execAsync(command, { timeoutMs: DOCKER_DISK_USAGE_TIMEOUT_MS });
+
+	const lines = stdout.trim().split("\n").filter(Boolean);
+	return lines.map((line) => {
+		const data = JSON.parse(line);
+		return {
+			type: data.Type,
+			totalCount: Number.parseInt(data.TotalCount, 10) || 0,
+			active: Number.parseInt(data.Active, 10) || 0,
+			size: data.Size,
+			reclaimable: data.Reclaimable,
+			sizeBytes: parseSizeToBytes(data.Size),
+		};
+	});
+};
+
+const refreshDockerDiskUsage = (key: string, serverId?: string) => {
+	const running = dockerDiskUsageRefreshes.get(key);
+	if (running) return running;
+
+	const run = (async () => {
+		try {
+			const value = await dockerDiskUsageCache.get(key, () =>
+				readDockerDiskUsage(serverId),
+			);
+			dockerDiskUsageSnapshots.set(key, { value, readAt: Date.now() });
+			dockerDiskUsageRetryAt.delete(key);
+		} catch (error) {
+			// Back off, so a host where the command always fails does not start it
+			// again on every poll.
+			dockerDiskUsageRetryAt.set(key, Date.now() + DOCKER_DISK_USAGE_RETRY_MS);
+			console.error("Could not read Docker disk usage", error);
+		} finally {
+			dockerDiskUsageRefreshes.delete(key);
+		}
+	})();
+
+	dockerDiskUsageRefreshes.set(key, run);
+	return run;
+};
+
 /**
  * Drop cached Docker disk usage so the next read reflects a cleanup that just
  * ran. Call this from every prune/cleanup path.
  */
 export const invalidateDockerDiskUsageCache = (serverId?: string) => {
-	dockerDiskUsageCache.invalidate(dockerDiskUsageCacheKey(serverId));
+	const key = dockerDiskUsageCacheKey(serverId);
+	dockerDiskUsageCache.invalidate(key);
+	dockerDiskUsageSnapshots.delete(key);
+	dockerDiskUsageRetryAt.delete(key);
 };
 
 export const getDockerDiskUsage = async (
 	serverId?: string,
-): Promise<DockerDiskUsageItem[]> =>
-	dockerDiskUsageCache.get(dockerDiskUsageCacheKey(serverId), async () => {
-		const command = "docker system df --format '{{json .}}'";
-		const { stdout } = serverId
-			? await execAsyncRemote(serverId, command)
-			: await execAsync(command);
+): Promise<DockerDiskUsageItem[]> => {
+	const key = dockerDiskUsageCacheKey(serverId);
+	const snapshot = dockerDiskUsageSnapshots.get(key);
+	const stale =
+		!snapshot || Date.now() - snapshot.readAt > DOCKER_DISK_USAGE_TTL_MS;
 
-		const lines = stdout.trim().split("\n").filter(Boolean);
-		return lines.map((line) => {
-			const data = JSON.parse(line);
-			return {
-				type: data.Type,
-				totalCount: Number.parseInt(data.TotalCount, 10) || 0,
-				active: Number.parseInt(data.Active, 10) || 0,
-				size: data.Size,
-				reclaimable: data.Reclaimable,
-				sizeBytes: parseSizeToBytes(data.Size),
-			};
-		});
-	});
+	if (stale && Date.now() >= (dockerDiskUsageRetryAt.get(key) ?? 0)) {
+		void refreshDockerDiskUsage(key, serverId);
+	}
+
+	return snapshot?.value ?? [];
+};
 
 export interface DockerBuildCacheItem {
 	id: string;

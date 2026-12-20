@@ -414,7 +414,7 @@ export const HandleAi = ({ aiId, trigger }: Props) => {
 						{aiId ? "Edit AI Provider" : "Add AI Provider"}
 					</DialogTitle>
 					<DialogDescription>
-						Connect an AI endpoint so Notploy&apos;s AI features can resolve a
+						Connect an AI endpoint so Aether Mailer&apos;s AI features can resolve a
 						model without being tied to one vendor.
 					</DialogDescription>
 				</DialogHeader>

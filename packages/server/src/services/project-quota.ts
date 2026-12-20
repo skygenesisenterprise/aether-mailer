@@ -6,7 +6,7 @@ import { eq, sql } from "drizzle-orm";
 /**
  * Project resource quotas.
  *
- * Quotas are a **logical AetherMailer guardrail**: they cap the per-service Docker
+ * Quotas are a **logical Aether Mailer guardrail**: they cap the per-service Docker
  * limits that services *declare* inside a project. They do not create an
  * additional runtime isolation layer — Docker/Swarm still enforce each
  * service's own `cpuLimit`/`memoryLimit`. Services with no declared limit
@@ -27,6 +27,7 @@ export type QuotaMeter = (typeof QUOTA_METERS)[number];
 
 export const RESOURCE_SERVICE_TYPES = [
 	"application",
+	"game-server",
 	"libsql",
 	"mariadb",
 	"mongo",
@@ -61,6 +62,11 @@ export const RESOURCE_SERVICE_TABLES: Array<{
 	idColumn: string;
 }> = [
 	{ type: "application", table: "application", idColumn: "applicationId" },
+	{
+		type: "game-server",
+		table: "game_server",
+		idColumn: "gameServerId",
+	},
 	{ type: "libsql", table: "libsql", idColumn: "libsqlId" },
 	{ type: "mariadb", table: "mariadb", idColumn: "mariadbId" },
 	{ type: "mongo", table: "mongo", idColumn: "mongoId" },

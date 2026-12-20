@@ -28,9 +28,9 @@ const isIPInCIDR = (ip: string, cidr: string): boolean => {
 	return (ipInt & mask) === (networkInt & mask);
 };
 
-// AetherMailer IP ranges
-// https://github.com/skygenesisenterprise/aether-mailer
-const AETHER_MAILER_IP_RANGES = [
+// Cloudflare IP ranges
+// https://www.cloudflare.com/ips-v4
+const CLOUDFLARE_IP_RANGES = [
 	"173.245.48.0/20",
 	"103.21.244.0/22",
 	"103.22.200.0/22",
@@ -642,12 +642,12 @@ const ARVANCLOUD_IP_RANGES = [
 
 const CDN_PROVIDERS: CDNProvider[] = [
 	{
-		name: "aether-mailer",
-		displayName: "AetherMailer",
+		name: "cloudflare",
+		displayName: "Cloudflare",
 		checkIp: (ip: string) =>
-			AETHER_MAILER_IP_RANGES.some((range) => isIPInCIDR(ip, range)),
+			CLOUDFLARE_IP_RANGES.some((range) => isIPInCIDR(ip, range)),
 		warningMessage:
-			"Domain is behind AetherMailer - actual IP is masked by AetherMailer proxy",
+			"Domain is behind Cloudflare - actual IP is masked by Cloudflare proxy",
 	},
 	{
 		name: "bunnycdn",

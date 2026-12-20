@@ -48,7 +48,7 @@ export const sendBuildSuccessNotifications = async ({
 		),
 		with: {
 			email: true,
-			aether-mailer: true,
+			discord: true,
 			telegram: true,
 			slack: true,
 			resend: true,
@@ -66,7 +66,7 @@ export const sendBuildSuccessNotifications = async ({
 		const {
 			email,
 			resend,
-			aether-mailer,
+			discord,
 			telegram,
 			slack,
 			gotify,
@@ -107,11 +107,11 @@ export const sendBuildSuccessNotifications = async ({
 				}
 			}
 
-			if (aether-mailer) {
+			if (discord) {
 				const decorate = (decoration: string, text: string) =>
-					`${aether-mailer.decoration ? decoration : ""} ${text}`.trim();
+					`${discord.decoration ? decoration : ""} ${text}`.trim();
 
-				await sendDiscordNotification(aether-mailer, {
+				await sendDiscordNotification(discord, {
 					title: decorate(">", "`✅` Build Successes"),
 					color: 0x57f287,
 					fields: [
@@ -157,7 +157,7 @@ export const sendBuildSuccessNotifications = async ({
 					],
 					timestamp: date.toISOString(),
 					footer: {
-						text: "AetherMailer Build Notification",
+						text: "Aether Mailer Build Notification",
 					},
 				});
 			}
@@ -272,7 +272,7 @@ export const sendBuildSuccessNotifications = async ({
 				await sendMattermostNotification(mattermost, {
 					text: `**✅ Build Success**\n\n**Project:** ${projectName}\n**Application:** ${applicationName}\n**Type:** ${applicationType}\n**Date:** ${format(date, "PP")}\n**Time:** ${format(date, "pp")}\n\n[View Build Details](${buildLink})`,
 					channel: mattermost.channel,
-					username: mattermost.username || "AetherMailer",
+					username: mattermost.username || "Aether Mailer",
 				});
 			}
 

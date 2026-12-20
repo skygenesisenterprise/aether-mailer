@@ -4,7 +4,7 @@ import { getRegistryTag } from "@aether-mailer/server/utils/cluster/upload";
 import { parse, quote } from "shell-quote";
 import { describe, expect, it } from "vitest";
 
-const MARK = `/tmp/aether-mailerregnode_pwned_${process.pid}`;
+const MARK = `/tmp/aetherMailerRegnode_pwned_${process.pid}`;
 
 const runsSafely = (command: string) => {
 	if (existsSync(MARK)) rmSync(MARK);

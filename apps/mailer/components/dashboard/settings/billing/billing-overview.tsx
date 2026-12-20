@@ -87,7 +87,7 @@ const UsageRow = ({
  *
  * Summarises the plan the organization is on, its consumption against the
  * plan's limits, the card on file, and the billing contact. Any mutation is
- * delegated to the Stripe customer portal so Notploy never handles card data.
+ * delegated to the Stripe customer portal so Aether Mailer never handles card data.
  */
 export const BillingOverview = () => {
 	const { data: overview, isPending: isOverviewPending } =
@@ -273,7 +273,7 @@ export const BillingOverview = () => {
 						Payment method
 					</CardTitle>
 					<CardDescription>
-						Cards are stored securely by Stripe. Notploy never sees your card
+						Cards are stored securely by Stripe. Aether Mailer never sees your card
 						details.
 					</CardDescription>
 				</CardHeader>

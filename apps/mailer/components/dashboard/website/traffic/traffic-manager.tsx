@@ -190,7 +190,7 @@ export const TrafficManager = () => {
 					<ConsoleError
 						message={
 							otherError.message ||
-							"Unable to load the traffic reports from the Notploy API."
+							"Unable to load the traffic reports from the Aether Mailer API."
 						}
 						onRetry={refreshAll}
 					/>

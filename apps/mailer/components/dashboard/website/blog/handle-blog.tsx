@@ -115,7 +115,7 @@ export const HandleBlog = () => {
 				<DialogHeader>
 					<DialogTitle>New Blog Post</DialogTitle>
 					<DialogDescription>
-						Write an article and publish it to the Notploy website.
+						Write an article and publish it to the Aether Mailer website.
 					</DialogDescription>
 				</DialogHeader>
 				<Form {...form}>
@@ -135,7 +135,7 @@ export const HandleBlog = () => {
 									<FormLabel>Title</FormLabel>
 									<FormControl>
 										<Input
-											placeholder="e.g., Introducing Notploy Cloud"
+											placeholder="e.g., Introducing Aether Mailer Cloud"
 											{...field}
 										/>
 									</FormControl>

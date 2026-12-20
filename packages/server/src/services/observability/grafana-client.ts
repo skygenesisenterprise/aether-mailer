@@ -170,7 +170,7 @@ export const createGrafanaClient = (options: GrafanaClientOptions) => {
 		exploreUrl: (expr: string): string =>
 			`${baseUrl}/explore?left=${encodeURIComponent(
 				JSON.stringify({
-					datasource: "AetherMailer Prometheus",
+					datasource: "Aether Mailer Prometheus",
 					queries: [{ expr }],
 				}),
 			)}`,

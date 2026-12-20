@@ -217,7 +217,7 @@ export const HandleServers = ({ serverId, asButton = false }: Props) => {
 					<DialogDescription>
 						{serverId
 							? "Update the connection details and role for this execution server."
-							: "Connect an execution server. Notploy will install a dedicated SSH key using the credentials provided below."}
+							: "Connect an execution server. Aether Mailer will install a dedicated SSH key using the credentials provided below."}
 					</DialogDescription>
 				</DialogHeader>
 				{!canCreateMoreServers && (
@@ -391,7 +391,7 @@ export const HandleServers = ({ serverId, asButton = false }: Props) => {
 											/>
 										</FormControl>
 										<FormDescription>
-											Used once to add Notploy&apos;s SSH key to this account.
+											Used once to add Aether Mailer&apos;s SSH key to this account.
 											The password is not stored. The account must be root or
 											have passwordless sudo access.
 										</FormDescription>

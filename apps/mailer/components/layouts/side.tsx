@@ -759,7 +759,7 @@ export default function Page({ children, pageTitle }: Props) {
 	const router = useRouter();
 	const { data: auth } = api.user.get.useQuery();
 	const { data: permissions } = api.user.getPermissions.useQuery();
-	const { data: aether-mailerVersion } =
+	const { data: aetherMailerVersion } =
 		api.settings.getAetherMailerVersion.useQuery();
 	const { data: whitelabeling } = api.whitelabeling.get.useQuery(undefined, {
 		staleTime: 5 * 60 * 1000,
@@ -898,9 +898,9 @@ export default function Page({ children, pageTitle }: Props) {
 						{/* Cloud surfaces its own product version elsewhere. Self-hosted and
 						    the operator console both show the build version under the account
 						    block. */}
-						{environment !== "cloud" && aether-mailerVersion && (
+						{environment !== "cloud" && aetherMailerVersion && (
 							<div className="px-3 text-xs text-muted-foreground text-center group-data-[collapsible=icon]:hidden">
-								Version {aether-mailerVersion}
+								Version {aetherMailerVersion}
 							</div>
 						)}
 					</SidebarMenu>

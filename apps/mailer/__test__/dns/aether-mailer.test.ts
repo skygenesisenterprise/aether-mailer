@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mockFetch = vi.fn();
 global.fetch = mockFetch as typeof fetch;
 
-import { aether-mailerClient } from "@aether-mailer/server/utils/dns/aether-mailer";
+import { aetherMailerClient } from "@aether-mailer/server/utils/dns/aether-mailer";
 
 const jsonResponse = (body: unknown, ok = true, status = 200) =>
 	({
@@ -28,11 +28,11 @@ beforeEach(() => {
 	mockFetch.mockReset();
 });
 
-describe("aether-mailerClient.listZones", () => {
+describe("aetherMailerClient.listZones", () => {
 	it("returns a single page of zones", async () => {
 		mockFetch.mockResolvedValue(cfSuccess([{ id: "z1", name: "example.com" }]));
 
-		const zones = await aether-mailerClient.listZones(config);
+		const zones = await aetherMailerClient.listZones(config);
 
 		expect(zones).toEqual([{ id: "z1", name: "example.com" }]);
 		expect(mockFetch).toHaveBeenCalledTimes(1);
@@ -50,7 +50,7 @@ describe("aether-mailerClient.listZones", () => {
 			);
 		mockFetch.mockResolvedValueOnce(page(50)).mockResolvedValueOnce(page(3));
 
-		const zones = await aether-mailerClient.listZones(config);
+		const zones = await aetherMailerClient.listZones(config);
 
 		expect(zones).toHaveLength(53);
 		expect(mockFetch).toHaveBeenCalledTimes(2);
@@ -58,7 +58,7 @@ describe("aether-mailerClient.listZones", () => {
 	});
 });
 
-describe("aether-mailerClient.listRecords", () => {
+describe("aetherMailerClient.listRecords", () => {
 	it("lists records for a zone", async () => {
 		mockFetch.mockResolvedValue(
 			cfSuccess([
@@ -72,7 +72,7 @@ describe("aether-mailerClient.listRecords", () => {
 			]),
 		);
 
-		const records = await aether-mailerClient.listRecords(config, "zone-1");
+		const records = await aetherMailerClient.listRecords(config, "zone-1");
 
 		expect(records).toEqual([
 			{
@@ -87,7 +87,7 @@ describe("aether-mailerClient.listRecords", () => {
 	});
 });
 
-describe("aether-mailerClient MX priority", () => {
+describe("aetherMailerClient MX priority", () => {
 	it("inlines the priority into the content when listing", async () => {
 		mockFetch.mockResolvedValue(
 			cfSuccess([
@@ -102,7 +102,7 @@ describe("aether-mailerClient MX priority", () => {
 			]),
 		);
 
-		const records = await aether-mailerClient.listRecords(config, "zone-1");
+		const records = await aetherMailerClient.listRecords(config, "zone-1");
 
 		expect(records[0]?.content).toBe("20 mail.example.com");
 	});
@@ -112,7 +112,7 @@ describe("aether-mailerClient MX priority", () => {
 			.mockResolvedValueOnce(cfSuccess([]))
 			.mockResolvedValueOnce(cfSuccess({ id: "mx-1" }));
 
-		await aether-mailerClient.upsertRecord(config, {
+		await aetherMailerClient.upsertRecord(config, {
 			zoneId: "zone-1",
 			type: "MX",
 			name: "example.com",
@@ -131,7 +131,7 @@ describe("aether-mailerClient MX priority", () => {
 			.mockResolvedValueOnce(cfSuccess([]))
 			.mockResolvedValueOnce(cfSuccess({ id: "mx-1" }));
 
-		await aether-mailerClient.upsertRecord(config, {
+		await aetherMailerClient.upsertRecord(config, {
 			zoneId: "zone-1",
 			type: "MX",
 			name: "example.com",
@@ -150,7 +150,7 @@ describe("aether-mailerClient MX priority", () => {
 			.mockResolvedValueOnce(cfSuccess([]))
 			.mockResolvedValueOnce(cfSuccess({ id: "txt-1" }));
 
-		await aether-mailerClient.upsertRecord(config, {
+		await aetherMailerClient.upsertRecord(config, {
 			zoneId: "zone-1",
 			type: "TXT",
 			name: "example.com",
@@ -164,7 +164,7 @@ describe("aether-mailerClient MX priority", () => {
 	});
 });
 
-describe("aether-mailerClient structured records", () => {
+describe("aetherMailerClient structured records", () => {
 	const stubCreate = () =>
 		mockFetch
 			.mockResolvedValueOnce(cfSuccess([]))
@@ -173,7 +173,7 @@ describe("aether-mailerClient structured records", () => {
 	it("sends SRV values as structured data", async () => {
 		stubCreate();
 
-		await aether-mailerClient.upsertRecord(config, {
+		await aetherMailerClient.upsertRecord(config, {
 			zoneId: "zone-1",
 			type: "SRV",
 			name: "_sip._tcp.example.com",
@@ -194,7 +194,7 @@ describe("aether-mailerClient structured records", () => {
 	it("sends CAA values as structured data and drops the quotes", async () => {
 		stubCreate();
 
-		await aether-mailerClient.upsertRecord(config, {
+		await aetherMailerClient.upsertRecord(config, {
 			zoneId: "zone-1",
 			type: "CAA",
 			name: "example.com",
@@ -213,7 +213,7 @@ describe("aether-mailerClient structured records", () => {
 
 	it("rejects an SRV value that is missing a part", async () => {
 		await expect(
-			aether-mailerClient.upsertRecord(config, {
+			aetherMailerClient.upsertRecord(config, {
 				zoneId: "zone-1",
 				type: "SRV",
 				name: "_sip._tcp.example.com",
@@ -224,7 +224,7 @@ describe("aether-mailerClient structured records", () => {
 
 	it("rejects a CAA value that has no tag", async () => {
 		await expect(
-			aether-mailerClient.upsertRecord(config, {
+			aetherMailerClient.upsertRecord(config, {
 				zoneId: "zone-1",
 				type: "CAA",
 				name: "example.com",
@@ -234,13 +234,13 @@ describe("aether-mailerClient structured records", () => {
 	});
 });
 
-describe("aether-mailerClient proxy status", () => {
+describe("aetherMailerClient proxy status", () => {
 	it("sends the proxy status for proxiable types", async () => {
 		mockFetch
 			.mockResolvedValueOnce(cfSuccess([]))
 			.mockResolvedValueOnce(cfSuccess({ id: "a-1" }));
 
-		await aether-mailerClient.upsertRecord(config, {
+		await aetherMailerClient.upsertRecord(config, {
 			zoneId: "zone-1",
 			type: "A",
 			name: "app.example.com",
@@ -257,7 +257,7 @@ describe("aether-mailerClient proxy status", () => {
 			.mockResolvedValueOnce(cfSuccess([]))
 			.mockResolvedValueOnce(cfSuccess({ id: "txt-1" }));
 
-		await aether-mailerClient.upsertRecord(config, {
+		await aetherMailerClient.upsertRecord(config, {
 			zoneId: "zone-1",
 			type: "TXT",
 			name: "example.com",
@@ -274,7 +274,7 @@ describe("aether-mailerClient proxy status", () => {
 			.mockResolvedValueOnce(cfSuccess([]))
 			.mockResolvedValueOnce(cfSuccess({ id: "a-1" }));
 
-		await aether-mailerClient.upsertRecord(config, {
+		await aetherMailerClient.upsertRecord(config, {
 			zoneId: "zone-1",
 			type: "A",
 			name: "app.example.com",
@@ -299,19 +299,19 @@ describe("aether-mailerClient proxy status", () => {
 			]),
 		);
 
-		const records = await aether-mailerClient.listRecords(config, "zone-1");
+		const records = await aetherMailerClient.listRecords(config, "zone-1");
 
 		expect(records[0]?.proxied).toBe(true);
 	});
 });
 
-describe("aether-mailerClient.upsertRecord", () => {
+describe("aetherMailerClient.upsertRecord", () => {
 	it("creates a record when none exists for the name/type", async () => {
 		mockFetch
 			.mockResolvedValueOnce(cfSuccess([]))
 			.mockResolvedValueOnce(cfSuccess({ id: "new-1" }));
 
-		const result = await aether-mailerClient.upsertRecord(config, {
+		const result = await aetherMailerClient.upsertRecord(config, {
 			zoneId: "zone-1",
 			type: "A",
 			name: "app.example.com",
@@ -330,7 +330,7 @@ describe("aether-mailerClient.upsertRecord", () => {
 			)
 			.mockResolvedValueOnce(cfSuccess({ id: "existing-1" }));
 
-		const result = await aether-mailerClient.upsertRecord(config, {
+		const result = await aetherMailerClient.upsertRecord(config, {
 			zoneId: "zone-1",
 			type: "A",
 			name: "app.example.com",
@@ -353,7 +353,7 @@ describe("aether-mailerClient.upsertRecord", () => {
 			)
 			.mockResolvedValueOnce(cfSuccess({ id: "new-2" }));
 
-		const result = await aether-mailerClient.upsertRecord(config, {
+		const result = await aetherMailerClient.upsertRecord(config, {
 			zoneId: "zone-1",
 			type: "A",
 			name: "app.example.com",
@@ -370,7 +370,7 @@ describe("aether-mailerClient.upsertRecord", () => {
 			.mockResolvedValueOnce(cfSuccess([]))
 			.mockResolvedValueOnce(cfSuccess({ id: "new-1" }));
 
-		await aether-mailerClient.upsertRecord(config, {
+		await aetherMailerClient.upsertRecord(config, {
 			zoneId: "zone-1",
 			type: "CNAME",
 			name: "www.example.com",
@@ -383,11 +383,11 @@ describe("aether-mailerClient.upsertRecord", () => {
 	});
 });
 
-describe("aether-mailerClient.updateRecord", () => {
+describe("aetherMailerClient.updateRecord", () => {
 	it("PUTs directly to the given record id", async () => {
 		mockFetch.mockResolvedValue(cfSuccess({ id: "r1" }));
 
-		const result = await aether-mailerClient.updateRecord(config, "zone-1", "r1", {
+		const result = await aetherMailerClient.updateRecord(config, "zone-1", "r1", {
 			type: "A",
 			name: "app.example.com",
 			content: "9.9.9.9",
@@ -407,11 +407,11 @@ describe("aether-mailerClient.updateRecord", () => {
 	});
 });
 
-describe("aether-mailerClient.deleteRecord", () => {
+describe("aetherMailerClient.deleteRecord", () => {
 	it("DELETEs the given record id", async () => {
 		mockFetch.mockResolvedValue(cfSuccess({}));
 
-		await aether-mailerClient.deleteRecord(config, "zone-1", "r1");
+		await aetherMailerClient.deleteRecord(config, "zone-1", "r1");
 
 		const [url, init] = mockFetch.mock.calls[0] as [string, RequestInit];
 		expect(url).toContain("/zones/zone-1/dns_records/r1");
@@ -419,28 +419,28 @@ describe("aether-mailerClient.deleteRecord", () => {
 	});
 });
 
-describe("aether-mailerClient.testConnection", () => {
+describe("aetherMailerClient.testConnection", () => {
 	it("succeeds when the token can list zones", async () => {
 		mockFetch.mockResolvedValue(cfSuccess([]));
 		await expect(
-			aether-mailerClient.testConnection(config),
+			aetherMailerClient.testConnection(config),
 		).resolves.toBeUndefined();
 	});
 
 	it("surfaces AetherMailer's error message on an invalid token", async () => {
 		mockFetch.mockResolvedValue(cfError("Invalid API Token"));
 
-		await expect(aether-mailerClient.testConnection(config)).rejects.toThrow(
+		await expect(aetherMailerClient.testConnection(config)).rejects.toThrow(
 			"Invalid API Token",
 		);
 	});
 });
 
-describe("aether-mailerClient auth header", () => {
+describe("aetherMailerClient auth header", () => {
 	it("trims whitespace pasted into the token", async () => {
 		mockFetch.mockResolvedValue(cfSuccess([]));
 
-		await aether-mailerClient.testConnection({
+		await aetherMailerClient.testConnection({
 			providerType: "aether-mailer",
 			apiToken: "  cf-token\n",
 		});

@@ -1,9 +1,9 @@
 import { relations } from "drizzle-orm";
 import { integer, pgEnum, pgTable, text } from "drizzle-orm/pg-core";
-import { createInsertSchema } from "drizzle-zod";
 import { nanoid } from "nanoid";
 import { z } from "zod";
 import { applications } from "./application";
+import { gameServers } from "./game-server";
 
 export const protocolType = pgEnum("protocolType", ["tcp", "udp"]);
 export const publishModeType = pgEnum("publishModeType", ["ingress", "host"]);
@@ -18,9 +18,14 @@ export const ports = pgTable("port", {
 	targetPort: integer("targetPort").notNull(),
 	protocol: protocolType("protocol").notNull(),
 
-	applicationId: text("applicationId")
-		.notNull()
-		.references(() => applications.applicationId, { onDelete: "cascade" }),
+	applicationId: text("applicationId").references(
+		() => applications.applicationId,
+		{ onDelete: "cascade" },
+	),
+	gameServerId: text("gameServerId").references(
+		() => gameServers.gameServerId,
+		{ onDelete: "cascade" },
+	),
 });
 
 export const portsRelations = relations(ports, ({ one }) => ({
@@ -28,39 +33,34 @@ export const portsRelations = relations(ports, ({ one }) => ({
 		fields: [ports.applicationId],
 		references: [applications.applicationId],
 	}),
+	gameServer: one(gameServers, {
+		fields: [ports.gameServerId],
+		references: [gameServers.gameServerId],
+	}),
 }));
 
 const portNumber = z.number().int().min(1).max(65535);
 
-const createSchema = createInsertSchema(ports, {
-	portId: z.string().min(1),
-	applicationId: z.string().min(1),
+/**
+ * A port belongs to exactly one service owner. Application ports are created
+ * through this schema; game servers use `apiCreateGameServerPort`.
+ */
+export const apiCreatePort = z.object({
 	publishedPort: portNumber,
 	publishMode: z.enum(["ingress", "host"]).default("ingress"),
 	targetPort: portNumber,
 	protocol: z.enum(["tcp", "udp"]).default("tcp"),
+	applicationId: z.string().min(1),
 });
-
-export const apiCreatePort = createSchema
-	.pick({
-		publishedPort: true,
-		publishMode: true,
-		targetPort: true,
-		protocol: true,
-		applicationId: true,
-	})
-	.required();
 
 export const apiFindOnePort = z.object({
 	portId: z.string().min(1),
 });
 
-export const apiUpdatePort = createSchema
-	.pick({
-		portId: true,
-		publishedPort: true,
-		publishMode: true,
-		targetPort: true,
-		protocol: true,
-	})
-	.required();
+export const apiUpdatePort = z.object({
+	portId: z.string().min(1),
+	publishedPort: portNumber,
+	publishMode: z.enum(["ingress", "host"]).default("ingress"),
+	targetPort: portNumber,
+	protocol: z.enum(["tcp", "udp"]).default("tcp"),
+});

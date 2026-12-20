@@ -19,12 +19,12 @@ const AUTH_TAG_LENGTH = 16;
 const deriveKey = (secret: string) =>
 	createHmac("sha256", secret).update("aether-mailer:db-encryption:v1").digest();
 
-// Dokploy (the project AetherMailer migrates from) derived its at-rest key with a
+// Dokploy (the project Aether Mailer migrates from) derived its at-rest key with a
 // different domain-separation tag. Keep that derivation as a decrypt-only
 // fallback so values imported from a Dokploy installation (environment
 // variables, build args/secrets, registry and git credentials, web server
 // secrets) stay readable after migration; they are lazily re-encrypted under
-// the AetherMailer key on their next write. Encryption never uses this key.
+// the Aether Mailer key on their next write. Encryption never uses this key.
 const deriveLegacyDokployKey = (secret: string) =>
 	createHmac("sha256", secret).update("dokploy:db-encryption:v1").digest();
 

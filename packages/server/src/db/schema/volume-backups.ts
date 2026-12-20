@@ -7,6 +7,7 @@ import { applications } from "./application";
 import { compose } from "./compose";
 import { deployments } from "./deployment";
 import { destinations } from "./destination";
+import { gameServers } from "./game-server";
 import { libsql } from "./libsql";
 import { mariadb } from "./mariadb";
 import { mongo } from "./mongo";
@@ -64,6 +65,12 @@ export const volumeBackups = pgTable("volume_backup", {
 	composeId: text("composeId").references(() => compose.composeId, {
 		onDelete: "cascade",
 	}),
+	gameServerId: text("gameServerId").references(
+		() => gameServers.gameServerId,
+		{
+			onDelete: "cascade",
+		},
+	),
 	createdAt: text("createdAt")
 		.notNull()
 		.$defaultFn(() => new Date().toISOString()),
@@ -108,6 +115,10 @@ export const volumeBackupsRelations = relations(
 		compose: one(compose, {
 			fields: [volumeBackups.composeId],
 			references: [compose.composeId],
+		}),
+		gameServer: one(gameServers, {
+			fields: [volumeBackups.gameServerId],
+			references: [gameServers.gameServerId],
 		}),
 		destination: one(destinations, {
 			fields: [volumeBackups.destinationId],

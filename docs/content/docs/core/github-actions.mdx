@@ -1,9 +1,9 @@
 ---
 title: GitHub Actions
-description: "Trigger a Notploy deployment from a workflow and wait for it with the official notploy-actions GitHub Action."
+description: "Trigger a Aether Mailer deployment from a workflow and wait for it with the official aether-mailer-actions GitHub Action."
 ---
 
-**Purpose** — The official Notploy GitHub Action ([skygenesisenterprise/notploy-actions](https://github.com/skygenesisenterprise/notploy-actions)) triggers a deployment on your Notploy instance from a workflow and, by default, waits for it to finish — so the job fails when the deployment fails. It is a container action: a GitHub-hosted runner (or any runner with Docker) is enough, no Node.js tooling required.
+**Purpose** — The official Aether Mailer GitHub Action ([skygenesisenterprise/aether-mailer-actions](https://github.com/skygenesisenterprise/aether-mailer-actions)) triggers a deployment on your Aether Mailer instance from a workflow and, by default, waits for it to finish — so the job fails when the deployment fails. It is a container action: a GitHub-hosted runner (or any runner with Docker) is enough, no Node.js tooling required.
 
 ## What it does
 
@@ -24,7 +24,7 @@ With `wait: true` (the default) the step polls until the deployment reaches a fi
 
 ## Requirements
 
-- A Notploy instance reachable from the runner.
+- A Aether Mailer instance reachable from the runner.
 - An [API key](/docs/core/security/api-keys) that can trigger and read deployments on the target application. Store it as a secret — never in the workflow file.
 - The **application id** of the service to deploy, from the application's settings.
 - A runner with Docker (any GitHub-hosted runner qualifies).
@@ -33,8 +33,8 @@ With `wait: true` (the default) the step polls until the deployment reaches a fi
 
 | Input | Required | Default | Description |
 | --- | --- | --- | --- |
-| `endpoint` | yes | — | Base URL of the Notploy instance, e.g. `https://notploy.example.com`. Do **not** append `/api`; it is added automatically. |
-| `api-key` | yes | — | Notploy API key, sent as the `x-api-key` header. Always pass it via a secret. |
+| `endpoint` | yes | — | Base URL of the Aether Mailer instance, e.g. `https://aether-mailer.example.com`. Do **not** append `/api`; it is added automatically. |
+| `api-key` | yes | — | Aether Mailer API key, sent as the `x-api-key` header. Always pass it via a secret. |
 | `application-id` | yes | — | Identifier of the application to deploy. |
 | `wait` | no | `true` | Wait for the deployment to reach a final state. |
 | `timeout` | no | `30m` | Maximum time to wait, as a Go duration (`30m`, `90s`, `1h`). Only used when `wait` is `true`. |
@@ -52,7 +52,7 @@ Durations use Go syntax: `s`, `m`, `h` (`1h30m`, `90s`). Days (`1d`) are not sup
 | `deployment-status` | Last observed status: `running`, `done`, `error`, `cancelled`, or `triggered` when `wait` is `false`. |
 | `deployment-url` | Public URL of the application, when it has an enabled domain. |
 
-**About `deployment-status`** — these are the four statuses Notploy actually stores for a deployment. A deployment row is created with the status `running`; Notploy has no separate queued state, and `done`/`error` are what a successful or failed deployment ends as.
+**About `deployment-status`** — these are the four statuses Aether Mailer actually stores for a deployment. A deployment row is created with the status `running`; Aether Mailer has no separate queued state, and `done`/`error` are what a successful or failed deployment ends as.
 
 **About `deployment-url`** — `POST /api/application.deploy` returns an empty body, so the action resolves the application's first enabled domain (`https` preferred). It is empty when the application has no domain yet, and resolving it is best effort: a failure there never fails the step.
 
@@ -75,13 +75,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Deploy to Notploy
+      - name: Deploy to Aether Mailer
         id: deploy
-        uses: skygenesisenterprise/notploy-actions@v1
+        uses: skygenesisenterprise/aether-mailer-actions@v1
         with:
-          endpoint: ${{ secrets.NOTPLOY_URL }}
-          api-key: ${{ secrets.NOTPLOY_API_KEY }}
-          application-id: ${{ secrets.NOTPLOY_APPLICATION_ID }}
+          endpoint: ${{ secrets.AETHER_MAILER_URL }}
+          api-key: ${{ secrets.AETHER_MAILER_API_KEY }}
+          application-id: ${{ secrets.AETHER_MAILER_APPLICATION_ID }}
 ```
 
 `wait` defaults to `true`, so this step fails if the deployment fails.
@@ -89,29 +89,29 @@ jobs:
 ### Consume the outputs
 
 ```yaml
-      - name: Deploy to Notploy
-        id: notploy
-        uses: skygenesisenterprise/notploy-actions@v1
+      - name: Deploy to Aether Mailer
+        id: aether-mailer
+        uses: skygenesisenterprise/aether-mailer-actions@v1
         with:
-          endpoint: ${{ secrets.NOTPLOY_URL }}
-          api-key: ${{ secrets.NOTPLOY_API_KEY }}
-          application-id: ${{ secrets.NOTPLOY_APPLICATION_ID }}
+          endpoint: ${{ secrets.AETHER_MAILER_URL }}
+          api-key: ${{ secrets.AETHER_MAILER_API_KEY }}
+          application-id: ${{ secrets.AETHER_MAILER_APPLICATION_ID }}
           wait: true
           timeout: 30m
           poll-interval: 5s
 
       - name: Show deployment
         run: |
-          echo "Deployment: ${{ steps.notploy.outputs.deployment-id }}"
-          echo "Status: ${{ steps.notploy.outputs.deployment-status }}"
-          echo "URL: ${{ steps.notploy.outputs.deployment-url }}"
+          echo "Deployment: ${{ steps.aether-mailer.outputs.deployment-id }}"
+          echo "Status: ${{ steps.aether-mailer.outputs.deployment-status }}"
+          echo "URL: ${{ steps.aether-mailer.outputs.deployment-url }}"
 ```
 
 Use these outputs to annotate the run, comment on a pull request, post a notification, or pass the URL to a smoke-test step.
 
 ### Build in CI, deploy the image
 
-The recommended production flow: build and push the image in CI, then ask Notploy to deploy that exact tag. The Notploy server then only pulls and runs the image instead of building it.
+The recommended production flow: build and push the image in CI, then ask Aether Mailer to deploy that exact tag. The Aether Mailer server then only pulls and runs the image instead of building it.
 
 ```yaml
 name: Build and deploy
@@ -143,35 +143,35 @@ jobs:
           push: true
           tags: ghcr.io/${{ github.repository }}:${{ github.sha }}
 
-      - name: Deploy to Notploy
-        id: notploy
-        uses: skygenesisenterprise/notploy-actions@v1
+      - name: Deploy to Aether Mailer
+        id: aether-mailer
+        uses: skygenesisenterprise/aether-mailer-actions@v1
         with:
-          endpoint: ${{ secrets.NOTPLOY_URL }}
-          api-key: ${{ secrets.NOTPLOY_API_KEY }}
-          application-id: ${{ secrets.NOTPLOY_APPLICATION_ID }}
+          endpoint: ${{ secrets.AETHER_MAILER_URL }}
+          api-key: ${{ secrets.AETHER_MAILER_API_KEY }}
+          application-id: ${{ secrets.AETHER_MAILER_APPLICATION_ID }}
           wait: true
           timeout: 15m
 
       - name: Smoke test
-        run: curl --fail --retry 5 --retry-delay 5 "${{ steps.notploy.outputs.deployment-url }}"
+        run: curl --fail --retry 5 --retry-delay 5 "${{ steps.aether-mailer.outputs.deployment-url }}"
 ```
 
-The application in Notploy must be configured with the **Docker** source type pointing at the tag pushed above. If the tag changes per commit, update it through `application.update` before deploying, or use a moving tag such as `latest`.
+The application in Aether Mailer must be configured with the **Docker** source type pointing at the tag pushed above. If the tag changes per commit, update it through `application.update` before deploying, or use a moving tag such as `latest`.
 
 ## Handling secrets
 
 - Store the endpoint, the API key and the application id as repository or environment secrets and reference them with `${{ secrets.NAME }}`. Never put them in the workflow file or in `with:` as literals.
 - The action registers the API key with `::add-mask::` as its very first action, so the runner redacts it from every later log line — including lines produced by the action itself and by other steps.
-- The API key is never written to `$GITHUB_OUTPUT`, to `$GITHUB_STEP_SUMMARY`, to an error message or to any annotation. Error messages only carry the operation, the HTTP status and the public message Notploy returned.
-- `GITHUB_TOKEN` is not used: the action only talks to Notploy. Give the job `permissions: contents: read` unless it needs more.
+- The API key is never written to `$GITHUB_OUTPUT`, to `$GITHUB_STEP_SUMMARY`, to an error message or to any annotation. Error messages only carry the operation, the HTTP status and the public message Aether Mailer returned.
+- `GITHUB_TOKEN` is not used: the action only talks to Aether Mailer. Give the job `permissions: contents: read` unless it needs more.
 
 ## Behaviour on failure
 
 | Situation | Step result |
 | --- | --- |
 | Deployment reaches `done` | success |
-| Deployment reaches `error` | **failure** — the step exits non-zero, with the deployment id, status and Notploy's `errorMessage` |
+| Deployment reaches `error` | **failure** — the step exits non-zero, with the deployment id, status and Aether Mailer's `errorMessage` |
 | Deployment reaches `cancelled` | success, with a warning annotation (a cancelled deployment is not a CI failure) |
 | `timeout` reached while still `running` | **failure**, after reporting the last observed status |
 | Job cancelled (`SIGTERM`) | **failure**, the wait stops immediately |
@@ -183,11 +183,11 @@ Outputs are written even when the deployment fails, so later steps can still lin
 ## Versioning
 
 ```yaml
-uses: skygenesisenterprise/notploy-actions@v1     # moving major tag
-uses: skygenesisenterprise/notploy-actions@v1.2.0 # exact release
+uses: skygenesisenterprise/aether-mailer-actions@v1     # moving major tag
+uses: skygenesisenterprise/aether-mailer-actions@v1.2.0 # exact release
 ```
 
-A release is a Git tag on the repository plus a moving `v1` tag pointing at the latest `v1.x.x`. The action is also published on the [GitHub Marketplace](https://github.com/marketplace/actions/notploy-deployment).
+A release is a Git tag on the repository plus a moving `v1` tag pointing at the latest `v1.x.x`. The action is also published on the [GitHub Marketplace](https://github.com/marketplace/actions/aether-mailer-deployment).
 
 ## Related
 
@@ -195,4 +195,4 @@ A release is a Git tag on the repository plus a moving `v1` tag pointing at the 
 - [API keys](/docs/core/security/api-keys) — credentials for the action
 - [Auto-deploy](/docs/core/auto-deploy) — deploy on push without a workflow
 - [Integrations](/docs/core/develop/integrations) — CI/CD patterns
-- [notploy-actions on GitHub](https://github.com/skygenesisenterprise/notploy-actions)
+- [aether-mailer-actions on GitHub](https://github.com/skygenesisenterprise/aether-mailer-actions)

@@ -30,13 +30,13 @@ export const TrialExpiringEmail = ({
 	planName = "Hobby",
 	daysRemaining = 3,
 	endsOn = "2024-01-01",
-	billingUrl = "https://dash.aether-mailer.com/dashboard/settings/billing",
+	billingUrl = "https://app.aether-mailer.com/dashboard/settings/billing",
 }: TemplateProps) => {
 	const dayLabel = daysRemaining === 1 ? "day" : "days";
 	const previewText =
 		daysRemaining === 1
-			? "Your AetherMailer trial ends tomorrow"
-			: `Your AetherMailer trial ends in ${daysRemaining} ${dayLabel}`;
+			? "Your Aether Mailer trial ends tomorrow"
+			: `Your Aether Mailer trial ends in ${daysRemaining} ${dayLabel}`;
 
 	return (
 		<Html>
@@ -50,7 +50,7 @@ export const TrialExpiringEmail = ({
 								src="https://raw.githubusercontent.com/skygenesisenterprise/aether-mailer/refs/heads/master/web/apps/docs/public/logo-aether-mailer-blackpng.png"
 								width="190"
 								height="120"
-								alt="AetherMailer"
+								alt="Aether Mailer"
 								className="my-0 mx-auto"
 							/>
 						</Section>
@@ -118,12 +118,12 @@ export const TrialExpiringEmail = ({
 									href="https://aether-mailer.com"
 									className="text-[#71717a] underline"
 								>
-									AetherMailer Cloud
+									Aether Mailer Cloud
 								</Link>
 								. If you have any questions about your billing, please contact
 								our{" "}
 								<Link
-									href="https://aether-mailer.com/community"
+									href="https://discord.gg/GUkDugVh34"
 									className="text-[#71717a] underline"
 								>
 									support team

@@ -164,7 +164,7 @@ export const ShowRegistry = () => {
 							</CardTitle>
 							<CardDescription>
 								Connect the OCI registries you already operate — managed,
-								self-hosted or completely custom — so Notploy can deploy,
+								self-hosted or completely custom — so Aether Mailer can deploy,
 								inspect and verify the images they hold.
 							</CardDescription>
 						</CardHeader>

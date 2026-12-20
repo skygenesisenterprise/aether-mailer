@@ -1,11 +1,11 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "aether-mailer API",
-    "description": "Complete API documentation for aether-mailer - Deploy applications, manage databases, and orchestrate your infrastructure. This API allows you to programmatically manage all aspects of your aether-mailer instance.",
+    "title": "Aether Mailer API",
+    "description": "Complete API documentation for Aether Mailer - Deploy applications, manage databases, and orchestrate your infrastructure. This API allows you to programmatically manage all aspects of your Aether Mailer instance.",
     "version": "1.0.0",
     "contact": {
-      "name": "aether-mailer Team",
+      "name": "Aether Mailer Team",
       "url": "https://aether-mailer.com"
     },
     "license": {
@@ -3406,7 +3406,7 @@
                       }
                     ]
                   },
-                  "detachaether-mailerNetwork": {
+                  "detachAetherMailerNetwork": {
                     "type": "boolean"
                   },
                   "isolatedNetwork": {
@@ -9871,7 +9871,7 @@
       "post": {
         "operationId": "cicd-deploy",
         "summary": "Deploy a commit",
-        "description": "Queues a deployment for an exact commit sha and returns the aether-mailer deployment id, which can be polled with the status endpoint.",
+        "description": "Queues a deployment for an exact commit sha and returns the Aether Mailer deployment id, which can be polled with the status endpoint.",
         "tags": [
           "cicd"
         ],
@@ -10043,7 +10043,7 @@
       "get": {
         "operationId": "cicd-status",
         "summary": "Get a deployment status",
-        "description": "Returns the aether-mailer status, the GitHub Deployments state to publish, and the links to the deployment and its logs.",
+        "description": "Returns the Aether Mailer status, the GitHub Deployments state to publish, and the links to the deployment and its logs.",
         "tags": [
           "cicd"
         ],
@@ -10133,7 +10133,7 @@
       "get": {
         "operationId": "cicd-logs",
         "summary": "Read deployment logs",
-        "description": "Returns the last lines of the build log, so a workflow can surface a failing build without asking the user to open aether-mailer.",
+        "description": "Returns the last lines of the build log, so a workflow can surface a failing build without asking the user to open Aether Mailer.",
         "tags": [
           "cicd"
         ],
@@ -12737,14 +12737,14 @@
                                 "type": "string"
                               }
                             },
-                            "detachaether-mailerNetwork": {
+                            "detachAetherMailerNetwork": {
                               "type": "boolean"
                             }
                           },
                           "required": [
                             "serviceName",
                             "networkIds",
-                            "detachaether-mailerNetwork"
+                            "detachAetherMailerNetwork"
                           ]
                         }
                       },
@@ -17227,7 +17227,7 @@
                         "properties": {
                           "providerType": {
                             "type": "string",
-                            "const": "aether-mailer"
+                            "const": "cloudflare"
                           },
                           "apiToken": {
                             "type": "string",
@@ -17896,7 +17896,7 @@
                         "properties": {
                           "providerType": {
                             "type": "string",
-                            "const": "aether-mailer"
+                            "const": "cloudflare"
                           },
                           "apiToken": {
                             "type": "string",
@@ -18812,7 +18812,7 @@
                         "properties": {
                           "providerType": {
                             "type": "string",
-                            "const": "aether-mailer"
+                            "const": "cloudflare"
                           },
                           "apiToken": {
                             "type": "string",
@@ -28609,7 +28609,7 @@
                       }
                     ]
                   },
-                  "detachaether-mailerNetwork": {
+                  "detachAetherMailerNetwork": {
                     "type": "boolean"
                   },
                   "createdAt": {
@@ -30489,7 +30489,7 @@
                       }
                     ]
                   },
-                  "detachaether-mailerNetwork": {
+                  "detachAetherMailerNetwork": {
                     "type": "boolean"
                   }
                 },
@@ -32601,7 +32601,7 @@
                       }
                     ]
                   },
-                  "detachaether-mailerNetwork": {
+                  "detachAetherMailerNetwork": {
                     "type": "boolean"
                   }
                 },
@@ -35389,7 +35389,7 @@
                       }
                     ]
                   },
-                  "detachaether-mailerNetwork": {
+                  "detachAetherMailerNetwork": {
                     "type": "boolean"
                   }
                 },
@@ -38101,10 +38101,10 @@
                 "type": "object",
                 "properties": {
                   "ServerType": {
-                    "default": "aether-mailer",
+                    "default": "Aether Mailer",
                     "type": "string",
                     "enum": [
-                      "aether-mailer",
+                      "Aether Mailer",
                       "Remote"
                     ]
                   },
@@ -40863,7 +40863,7 @@
                     "type": "string",
                     "enum": [
                       "aws",
-                      "aether-mailer-r2",
+                      "cloudflare-r2",
                       "scaleway",
                       "wasabi",
                       "digitalocean",
@@ -41028,7 +41028,7 @@
                     "type": "string",
                     "enum": [
                       "aws",
-                      "aether-mailer-r2",
+                      "cloudflare-r2",
                       "scaleway",
                       "wasabi",
                       "digitalocean",
@@ -41613,7 +41613,7 @@
                     "type": "string",
                     "enum": [
                       "aws",
-                      "aether-mailer-r2",
+                      "cloudflare-r2",
                       "scaleway",
                       "wasabi",
                       "digitalocean",
@@ -45344,7 +45344,7 @@
                       }
                     ]
                   },
-                  "detachaether-mailerNetwork": {
+                  "detachAetherMailerNetwork": {
                     "type": "boolean"
                   }
                 },
@@ -49152,7 +49152,7 @@
                       }
                     ]
                   },
-                  "detachaether-mailerNetwork": {
+                  "detachAetherMailerNetwork": {
                     "type": "boolean"
                   }
                 },
@@ -56491,9 +56491,9 @@
         }
       }
     },
-    "/settings.getaether-mailerVersion": {
+    "/settings.getAetherMailerVersion": {
       "get": {
-        "operationId": "settings-getaether-mailerVersion",
+        "operationId": "settings-getAetherMailerVersion",
         "tags": [
           "settings"
         ],
@@ -58590,9 +58590,9 @@
         }
       }
     },
-    "/settings.getaether-mailerCloudIps": {
+    "/settings.getAetherMailerCloudIps": {
       "get": {
-        "operationId": "settings-getaether-mailerCloudIps",
+        "operationId": "settings-getAetherMailerCloudIps",
         "tags": [
           "settings"
         ],
@@ -79983,7 +79983,7 @@
         "type": "apiKey",
         "in": "header",
         "name": "x-api-key",
-        "description": "API key authentication. Generate an API key from your aether-mailer dashboard under Settings > API Keys."
+        "description": "API key authentication. Generate an API key from your Aether Mailer dashboard under Settings > API Keys."
       }
     }
   },

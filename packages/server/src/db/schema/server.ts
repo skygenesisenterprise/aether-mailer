@@ -15,6 +15,7 @@ import { applications } from "./application";
 import { certificates } from "./certificate";
 import { compose } from "./compose";
 import { deployments } from "./deployment";
+import { gameServers } from "./game-server";
 import { libsql } from "./libsql";
 import { mariadb } from "./mariadb";
 import { mongo } from "./mongo";
@@ -56,7 +57,7 @@ export const server = pgTable("server", {
 	metricsConfig: jsonb("metricsConfig")
 		.$type<{
 			server: {
-				type: "AetherMailer" | "Remote";
+				type: "Aether Mailer" | "Remote";
 				refreshRate: number;
 				port: number;
 				token: string;
@@ -119,6 +120,7 @@ export const serverRelations = relations(server, ({ one, many }) => ({
 		relationName: "applicationBuildServer",
 	}),
 	compose: many(compose),
+	gameServers: many(gameServers),
 	libsql: many(libsql),
 	redis: many(redis),
 	mariadb: many(mariadb),

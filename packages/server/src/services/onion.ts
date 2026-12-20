@@ -84,7 +84,7 @@ export const assertManagedOnionServicesEnabled = () => {
 		throw new TRPCError({
 			code: "FORBIDDEN",
 			message:
-				"Managed Tor Onion Services are disabled on AetherMailer Cloud. Enable them deliberately with AETHER_MAILER_ALLOW_CLOUD_ONION_SERVICES after a security review.",
+				"Managed Tor Onion Services are disabled on Aether Mailer Cloud. Enable them deliberately with AETHER_MAILER_ALLOW_CLOUD_ONION_SERVICES after a security review.",
 		});
 	}
 };
@@ -109,7 +109,7 @@ const assertComposeSupportsOnionServices = (compose: OnionCompose) => {
 
 /**
  * Service names of a Compose project. Raw projects keep their file in the
- * database; every other source is read from disk (or over SSH) because AetherMailer
+ * database; every other source is read from disk (or over SSH) because Aether Mailer
  * never parses the file it deployed from memory.
  */
 export const listComposeServiceNames = async (
@@ -140,7 +140,7 @@ const ensureTargetServiceExists = async (
 		throw new TRPCError({
 			code: "BAD_REQUEST",
 			message:
-				"The Compose file of this project could not be read. Deploy the project once so AetherMailer can inspect its services, then try again",
+				"The Compose file of this project could not be read. Deploy the project once so Aether Mailer can inspect its services, then try again",
 		});
 	}
 

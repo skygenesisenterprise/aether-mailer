@@ -54,15 +54,15 @@ export const OBJECT_STORAGE_PROVIDER_META: Record<
 		rcloneProvider: "AWS",
 		docsUrl: "https://docs.aws.amazon.com/s3/",
 	},
-	"aether-mailer-r2": {
-		providerType: "aether-mailer-r2",
+	"cloudflare-r2": {
+		providerType: "cloudflare-r2",
 		category: "external",
-		label: "AetherMailer R2",
-		endpointTemplate: "https://<accountid>.r2.aether-mailerstorage.com",
+		label: "Cloudflare R2",
+		endpointTemplate: "https://<accountid>.r2.cloudflarestorage.com",
 		defaultRegion: "auto",
 		pathStyle: true,
-		rcloneProvider: "AetherMailer",
-		docsUrl: "https://github.com/skygenesisenterprise/aether-mailer",
+		rcloneProvider: "Cloudflare",
+		docsUrl: "https://developers.cloudflare.com/r2/",
 	},
 	scaleway: {
 		providerType: "scaleway",
@@ -206,12 +206,12 @@ export const OBJECT_STORAGE_PROVIDER_META: Record<
 	"aether-mailer-internal": {
 		providerType: "aether-mailer-internal",
 		category: "internal",
-		label: "AetherMailer Internal Storage",
+		label: "Aether Mailer Internal Storage",
 		endpointTemplate: "",
 		defaultRegion: "aether-mailer",
 		pathStyle: false,
 		// The internal provider does not speak S3: it stores buckets as
-		// directories under AetherMailer's own storage root.
+		// directories under Aether Mailer's own storage root.
 		rcloneProvider: "local",
 	},
 };
@@ -590,7 +590,7 @@ const buildRcloneFlags = ({
  */
 /**
  * Root directory backing the first-party internal provider. Providers may
- * override it, otherwise it lives under the AetherMailer config path so it survives
+ * override it, otherwise it lives under the Aether Mailer config path so it survives
  * restarts and can itself be backed up.
  */
 export const internalObjectStorageRoot = (rootPath?: string) =>
@@ -620,7 +620,7 @@ export const testObjectStorageConnection = async ({
 	bucket,
 	serverId,
 }: RcloneConnectionInput) => {
-	// The internal provider is AetherMailer's own storage root, so a connection test
+	// The internal provider is Aether Mailer's own storage root, so a connection test
 	// just proves the directory exists and is writable.
 	if (providerType === "aether-mailer-internal") {
 		try {

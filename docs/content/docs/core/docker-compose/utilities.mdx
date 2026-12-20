@@ -3,7 +3,7 @@ title: Utilities
 description: "Utilities for your Docker Compose application"
 ---
 
-Notploy provides a set of utilities to enhance your Docker Compose application deployment experience.
+Aether Mailer provides a set of utilities to enhance your Docker Compose application deployment experience.
 
 ## Isolated Deployments
 
@@ -11,7 +11,7 @@ All open source templates come with this feature enabled by default.
 
 This feature allows you to deploy your application in a separate network, isolated from other applications. This isolation is particularly useful when you need to deploy multiple instances of the same application.
 
-For example, if you want to deploy two WordPress instances, you would typically encounter service naming conflicts since they share the same network (notploy-network). Docker doesn't allow services with identical names in the same network. Consider this typical WordPress service:
+For example, if you want to deploy two WordPress instances, you would typically encounter service naming conflicts since they share the same network (aether-mailer-network). Docker doesn't allow services with identical names in the same network. Consider this typical WordPress service:
 
 ```yaml
 services:
@@ -28,13 +28,13 @@ services:
   height={600}
 />
 
-When Isolated Deployments is enabled, Notploy will:
+When Isolated Deployments is enabled, Aether Mailer will:
 
 1. Create a network based on your `appName` and associate it with each service in your compose file
 2. Add the network to every service in your compose file
 3. Connect the Traefik load balancer to this isolated network, maintaining service isolation while ensuring proper routing
 
-When using this feature, you don't need to explicitly define notploy-network in your networks section, as isolation is handled automatically.
+When using this feature, you don't need to explicitly define aether-mailer-network in your networks section, as isolation is handled automatically.
 
 <Callout type="warn">
   **Important: Installation Type Considerations**
@@ -45,7 +45,7 @@ When using this feature, you don't need to explicitly define notploy-network in 
 
   2. **Manual Redeployment Required**: After a system restart, you may need to manually redeploy your Docker Compose applications to restore network connectivity, which can be tedious and time-consuming.
 
-  3. **Reference**: For more details about this issue, see [GitHub Issue #1004](https://github.com/skygenesisenterprise/notploy/issues/1004).
+  3. **Reference**: For more details about this issue, see [GitHub Issue #1004](https://github.com/skygenesisenterprise/aether-mailer/issues/1004).
 
   **Recommended Approach**: If you use the **official installation** or **manual installation with the standalone Traefik container**, you won't experience these issues. Your services should start normally after a system restart without requiring manual intervention.
 </Callout>

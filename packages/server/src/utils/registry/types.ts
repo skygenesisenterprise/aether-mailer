@@ -1,7 +1,7 @@
 /**
  * Container Registry domain model.
  *
- * AetherMailer integrates with the registry infrastructure the user already runs
+ * Aether Mailer integrates with the registry infrastructure the user already runs
  * instead of forcing a specific vendor. A registry is any endpoint capable of
  * serving OCI artifacts — Docker Hub is just one provider — so providers are
  * described by a common contract and a provider that only speaks the OCI
@@ -12,7 +12,7 @@
  */
 
 /**
- * Provider types AetherMailer can describe.
+ * Provider types Aether Mailer can describe.
  *
  * `generic-oci` is the universal fallback: any OCI-compatible endpoint is
  * reachable through it, so the catalogue never becomes a hardcoded vendor list.
@@ -353,9 +353,9 @@ export const describeRegistryNetworkError = (
 	switch (code) {
 		case "ENOTFOUND":
 		case "EAI_AGAIN":
-			return `The AetherMailer server could not resolve ${host}. Check the endpoint and the DNS configuration of the server running AetherMailer.`;
+			return `The Aether Mailer server could not resolve ${host}. Check the endpoint and the DNS configuration of the server running Aether Mailer.`;
 		case "ECONNREFUSED":
-			return `${host} refused the connection. Check that the registry is running and that its port is reachable from the AetherMailer server.`;
+			return `${host} refused the connection. Check that the registry is running and that its port is reachable from the Aether Mailer server.`;
 		case "ECONNRESET":
 			return `The connection to ${host} was reset before the registry answered.`;
 		case "ETIMEDOUT":
@@ -365,7 +365,7 @@ export const describeRegistryNetworkError = (
 		case "DEPTH_ZERO_SELF_SIGNED_CERT":
 		case "SELF_SIGNED_CERT_IN_CHAIN":
 		case "UNABLE_TO_VERIFY_LEAF_SIGNATURE":
-			return `The TLS certificate of ${host} could not be verified. Install its certificate authority on the AetherMailer server, or serve a trusted certificate.`;
+			return `The TLS certificate of ${host} could not be verified. Install its certificate authority on the Aether Mailer server, or serve a trusted certificate.`;
 		default:
 			return `${host} could not be reached${
 				failure?.cause?.message ? `: ${failure.cause.message}` : "."

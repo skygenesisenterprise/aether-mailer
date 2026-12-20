@@ -1,6 +1,6 @@
 import type { DnsProviderConfig } from "@aether-mailer/server/db/schema";
 import { bindClient } from "./bind";
-import { aether-mailerClient } from "./aether-mailer";
+import { cloudflareClient } from "./cloudflare";
 import {
 	type InternalConfigWithProvider,
 	internalDnsClient,
@@ -33,7 +33,7 @@ import {
 } from "./types";
 
 const clients: Record<DnsProviderConfig["providerType"], DnsClient> = {
-	aether-mailer: aether-mailerClient as DnsClient,
+	cloudflare: cloudflareClient as DnsClient,
 	route53: route53Client as DnsClient,
 	porkbun: porkbunClient as DnsClient,
 	infomaniak: infomaniakClient as DnsClient,
@@ -81,7 +81,7 @@ const capabilityMatrix: Record<
 	DnsProviderConfig["providerType"],
 	DnsCapabilityMatrix
 > = {
-	aether-mailer: { ...managedCapabilities },
+	cloudflare: { ...managedCapabilities },
 	route53: { ...managedCapabilities },
 	porkbun: { ...managedCapabilities },
 	infomaniak: { ...managedCapabilities },

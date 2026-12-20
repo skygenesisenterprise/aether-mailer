@@ -76,7 +76,7 @@ export const validateDeploymentTarget = async ({
 		});
 	}
 
-	if (!server.sshKeyId) {
+	if (!server.sshKeyId || !server.sshKey?.privateKey) {
 		throw new TRPCError({
 			code: "BAD_REQUEST",
 			message:
@@ -131,7 +131,7 @@ export const validateBuildServer = async ({
 			message: "The selected build server is disabled.",
 		});
 	}
-	if (!server.sshKeyId) {
+	if (!server.sshKeyId || !server.sshKey?.privateKey) {
 		throw new TRPCError({
 			code: "BAD_REQUEST",
 			message: "The selected build server is not connected over SSH.",

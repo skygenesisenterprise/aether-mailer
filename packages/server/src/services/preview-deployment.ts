@@ -152,7 +152,7 @@ export const createPreviewDeployment = async (
 	// `findApplicationById` redacts `githubPrivateKey` from the `github`
 	// relation, so the provider must be refetched to authenticate.
 	const githubProvider = await findGithubById(application.githubId);
-	const octokit = authGithub(githubProvider);
+	const octokit = await authGithub(githubProvider);
 
 	const runningComment = getIssueComment(
 		application.name,
@@ -164,7 +164,7 @@ export const createPreviewDeployment = async (
 		owner: application?.owner || "",
 		repo: application?.repository || "",
 		issue_number: Number.parseInt(schema.pullRequestNumber),
-		body: `### AetherMailer Preview Deployment\n\n${runningComment}`,
+		body: `### Aether Mailer Preview Deployment\n\n${runningComment}`,
 	});
 
 	const previewDeployment = await db

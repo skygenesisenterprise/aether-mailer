@@ -2,6 +2,7 @@ import { db } from "@aether-mailer/server/db";
 import {
 	type apiCreateProject,
 	applications,
+	gameServers,
 	libsql,
 	mariadb,
 	mongo,
@@ -86,6 +87,16 @@ export const findProjectById = async (projectId: string) => {
 					},
 					libsql: {
 						columns: { ...serviceColumns, libsqlId: true },
+						with: { server: { columns: { name: true } } },
+					},
+					gameServers: {
+						columns: {
+							...serviceColumns,
+							gameServerId: true,
+							gameServerStatus: true,
+							gameType: true,
+							variant: true,
+						},
 						with: { server: { columns: { name: true } } },
 					},
 					mariadb: {
@@ -227,6 +238,12 @@ export const validUniqueServerAppName = async (appName: string) => {
 					appName: true,
 				},
 			},
+			gameServers: {
+				where: eq(gameServers.appName, appName),
+				columns: {
+					appName: true,
+				},
+			},
 			mariadb: {
 				where: eq(mariadb.appName, appName),
 				columns: {
@@ -265,6 +282,7 @@ export const validUniqueServerAppName = async (appName: string) => {
 		(project) =>
 			project.applications.length > 0 ||
 			project.libsql.length > 0 ||
+			project.gameServers.length > 0 ||
 			project.mariadb.length > 0 ||
 			project.mongo.length > 0 ||
 			project.mysql.length > 0 ||

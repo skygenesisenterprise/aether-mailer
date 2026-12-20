@@ -258,7 +258,7 @@ function SessionTable({
 										{active && (
 											<DialogAction
 												title="Revoke session"
-												description={`This will sign out ${sessionUserName(session)} (${session.email}) from this Notploy instance.`}
+												description={`This will sign out ${sessionUserName(session)} (${session.email}) from this Aether Mailer instance.`}
 												type="destructive"
 												disabled={isRevoking}
 												onClick={() => onRevoke(session)}
@@ -381,7 +381,7 @@ export const ShowSessions = () => {
 								Sessions
 							</h1>
 							<p className="text-sm text-muted-foreground">
-								Manage active access to this Notploy instance.
+								Manage active access to this Aether Mailer instance.
 							</p>
 						</div>
 						<Button
@@ -595,7 +595,7 @@ function CurrentSession({ session }: { session: Session | null }) {
 						Your current session
 					</CardTitle>
 					<CardDescription>
-						This is the session you are using to access Notploy.
+						This is the session you are using to access Aether Mailer.
 					</CardDescription>
 				</div>
 				<Badge variant={active ? "green" : "outline"}>

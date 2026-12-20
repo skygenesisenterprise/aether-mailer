@@ -242,7 +242,7 @@ export const HandleGitProvider = ({
 				}&userId=${session?.user?.id ?? ""}&githubUrl=${encodeURIComponent(
 					githubBase.baseUrl,
 				)}`,
-				name: `Notploy-${format(new Date(), "yyyy-MM-dd")}-${randomString()}`,
+				name: `Aether Mailer-${format(new Date(), "yyyy-MM-dd")}-${randomString()}`,
 				url: origin,
 				hook_attributes: { url: `${origin}/api/deploy/github` },
 				callback_urls: [`${origin}/api/providers/github/setup`],
@@ -638,7 +638,7 @@ export const HandleGitProvider = ({
 						{textField("internalUrl", "Internal URL (optional)", {
 							placeholder: "http://gitlab:80",
 							description:
-								"Used for the OAuth token exchange when GitLab runs next to Notploy (e.g. a Docker service name).",
+								"Used for the OAuth token exchange when GitLab runs next to Aether Mailer (e.g. a Docker service name).",
 						})}
 						{textField("applicationId", "Application ID")}
 						{textField("applicationSecret", "Application Secret", {
@@ -662,7 +662,7 @@ export const HandleGitProvider = ({
 						{textField("internalUrl", "Internal URL (optional)", {
 							placeholder: "http://gitea:3000",
 							description:
-								"Used for the OAuth token exchange when Gitea runs next to Notploy.",
+								"Used for the OAuth token exchange when Gitea runs next to Aether Mailer.",
 						})}
 						{textField("clientId", "Client ID")}
 						{textField("clientSecret", "Client Secret", {
@@ -730,7 +730,7 @@ export const HandleGitProvider = ({
 					<DialogDescription>
 						{isEdit
 							? "Update this connection's name, endpoint and credentials."
-							: "Connect a Git forge so Notploy can list, clone and deploy from its repositories."}
+							: "Connect a Git forge so Aether Mailer can list, clone and deploy from its repositories."}
 					</DialogDescription>
 				</DialogHeader>
 
@@ -848,7 +848,7 @@ export const HandleGitProvider = ({
 										placeholder: "acme",
 									})}
 								<AlertBlock type="info">
-									Creating the app opens GitHub to install it; Notploy then
+									Creating the app opens GitHub to install it; Aether Mailer then
 									registers the connection automatically.
 								</AlertBlock>
 								<input

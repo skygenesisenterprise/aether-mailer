@@ -1,27 +1,27 @@
 ---
 title: "Applications"
-description: "Create applications, connect a source, configure the build and drive the whole lifecycle. Generated from the `notploy` command surface."
+description: "Create applications, connect a source, configure the build and drive the whole lifecycle. Generated from the `aether-mailer` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Create applications, connect a source, configure the build and drive the whole lifecycle.
 
-`notploy application` exposes **32 commands**. They map one-to-one onto the `application.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-mailer application` exposes **32 commands**. They map one-to-one onto the `application.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `notploy application --help` to list these commands in your terminal, or
-	`notploy application <command> --help` for a single command.
+	Run `aether-mailer application --help` to list these commands in your terminal, or
+	`aether-mailer application <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `notploy application cancel-deployment`
+### `aether-mailer application cancel-deployment`
 
 Calls `POST /api/trpc/application.cancelDeployment`.
 
 ```bash
-notploy application cancel-deployment --applicationId <value> [options]
+aether-mailer application cancel-deployment --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -29,12 +29,12 @@ notploy application cancel-deployment --applicationId <value> [options]
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application clean-queues`
+### `aether-mailer application clean-queues`
 
 Calls `POST /api/trpc/application.cleanQueues`.
 
 ```bash
-notploy application clean-queues --applicationId <value> [options]
+aether-mailer application clean-queues --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -42,12 +42,12 @@ notploy application clean-queues --applicationId <value> [options]
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application clear-deployments`
+### `aether-mailer application clear-deployments`
 
 Calls `POST /api/trpc/application.clearDeployments`.
 
 ```bash
-notploy application clear-deployments --applicationId <value> [options]
+aether-mailer application clear-deployments --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -55,12 +55,12 @@ notploy application clear-deployments --applicationId <value> [options]
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application create`
+### `aether-mailer application create`
 
 Calls `POST /api/trpc/application.create`.
 
 ```bash
-notploy application create --name <value> --environmentId <value> [options]
+aether-mailer application create --name <value> --environmentId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -73,12 +73,12 @@ notploy application create --name <value> --environmentId <value> [options]
 | `--sourceType <value>` | string | No | `github`, `docker`, `git`, `gitlab`, `bitbucket`, `gitea`, `drop` |
 | `--profile <name>` | string | No | — |
 
-### `notploy application delete`
+### `aether-mailer application delete`
 
 Calls `POST /api/trpc/application.delete`.
 
 ```bash
-notploy application delete --applicationId <value> [options]
+aether-mailer application delete --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -86,12 +86,12 @@ notploy application delete --applicationId <value> [options]
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application deploy`
+### `aether-mailer application deploy`
 
 Calls `POST /api/trpc/application.deploy`.
 
 ```bash
-notploy application deploy --applicationId <value> [options]
+aether-mailer application deploy --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -101,12 +101,12 @@ notploy application deploy --applicationId <value> [options]
 | `--description <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application deploy-nginx-quickstart`
+### `aether-mailer application deploy-nginx-quickstart`
 
 Calls `POST /api/trpc/application.deployNginxQuickstart`.
 
 ```bash
-notploy application deploy-nginx-quickstart --environmentId <value> [options]
+aether-mailer application deploy-nginx-quickstart --environmentId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -115,12 +115,12 @@ notploy application deploy-nginx-quickstart --environmentId <value> [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application disconnect-git-provider`
+### `aether-mailer application disconnect-git-provider`
 
 Calls `POST /api/trpc/application.disconnectGitProvider`.
 
 ```bash
-notploy application disconnect-git-provider --applicationId <value> [options]
+aether-mailer application disconnect-git-provider --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -128,24 +128,24 @@ notploy application disconnect-git-provider --applicationId <value> [options]
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application drop-deployment`
+### `aether-mailer application drop-deployment`
 
 Calls `POST /api/trpc/application.dropDeployment`.
 
 ```bash
-notploy application drop-deployment [options]
+aether-mailer application drop-deployment [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy application kill-build`
+### `aether-mailer application kill-build`
 
 Calls `POST /api/trpc/application.killBuild`.
 
 ```bash
-notploy application kill-build --applicationId <value> [options]
+aether-mailer application kill-build --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -153,12 +153,12 @@ notploy application kill-build --applicationId <value> [options]
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application mark-running`
+### `aether-mailer application mark-running`
 
 Calls `POST /api/trpc/application.markRunning`.
 
 ```bash
-notploy application mark-running --applicationId <value> [options]
+aether-mailer application mark-running --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -166,12 +166,12 @@ notploy application mark-running --applicationId <value> [options]
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application move`
+### `aether-mailer application move`
 
 Calls `POST /api/trpc/application.move`.
 
 ```bash
-notploy application move --applicationId <value> --targetEnvironmentId <value> [options]
+aether-mailer application move --applicationId <value> --targetEnvironmentId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -180,12 +180,12 @@ notploy application move --applicationId <value> --targetEnvironmentId <value> [
 | `--targetEnvironmentId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application one`
+### `aether-mailer application one`
 
 Calls `GET /api/trpc/application.one`.
 
 ```bash
-notploy application one --applicationId <value> [options]
+aether-mailer application one --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -193,12 +193,12 @@ notploy application one --applicationId <value> [options]
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application read-app-monitoring`
+### `aether-mailer application read-app-monitoring`
 
 Calls `GET /api/trpc/application.readAppMonitoring`.
 
 ```bash
-notploy application read-app-monitoring --appName <value> [options]
+aether-mailer application read-app-monitoring --appName <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -206,12 +206,12 @@ notploy application read-app-monitoring --appName <value> [options]
 | `--appName <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application read-logs`
+### `aether-mailer application read-logs`
 
 Calls `GET /api/trpc/application.readLogs`.
 
 ```bash
-notploy application read-logs --applicationId <value> [options]
+aether-mailer application read-logs --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -222,12 +222,12 @@ notploy application read-logs --applicationId <value> [options]
 | `--search <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application read-traefik-config`
+### `aether-mailer application read-traefik-config`
 
 Calls `GET /api/trpc/application.readTraefikConfig`.
 
 ```bash
-notploy application read-traefik-config --applicationId <value> [options]
+aether-mailer application read-traefik-config --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -235,12 +235,12 @@ notploy application read-traefik-config --applicationId <value> [options]
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application redeploy`
+### `aether-mailer application redeploy`
 
 Calls `POST /api/trpc/application.redeploy`.
 
 ```bash
-notploy application redeploy --applicationId <value> [options]
+aether-mailer application redeploy --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -250,12 +250,12 @@ notploy application redeploy --applicationId <value> [options]
 | `--description <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application refresh-token`
+### `aether-mailer application refresh-token`
 
 Calls `POST /api/trpc/application.refreshToken`.
 
 ```bash
-notploy application refresh-token --applicationId <value> [options]
+aether-mailer application refresh-token --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -263,12 +263,12 @@ notploy application refresh-token --applicationId <value> [options]
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application reload`
+### `aether-mailer application reload`
 
 Calls `POST /api/trpc/application.reload`.
 
 ```bash
-notploy application reload --appName <value> --applicationId <value> [options]
+aether-mailer application reload --appName <value> --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -277,12 +277,12 @@ notploy application reload --appName <value> --applicationId <value> [options]
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application save-bitbucket-provider`
+### `aether-mailer application save-bitbucket-provider`
 
 Calls `POST /api/trpc/application.saveBitbucketProvider`.
 
 ```bash
-notploy application save-bitbucket-provider --bitbucketBuildPath <value> --bitbucketOwner <value> --bitbucketRepository <value> --bitbucketRepositorySlug <value> --bitbucketId <value> --applicationId <value> --bitbucketBranch <value> [options]
+aether-mailer application save-bitbucket-provider --bitbucketBuildPath <value> --bitbucketOwner <value> --bitbucketRepository <value> --bitbucketRepositorySlug <value> --bitbucketId <value> --applicationId <value> --bitbucketBranch <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -299,12 +299,12 @@ notploy application save-bitbucket-provider --bitbucketBuildPath <value> --bitbu
 | `--watchPaths <json>` | array | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application save-build-type`
+### `aether-mailer application save-build-type`
 
 Calls `POST /api/trpc/application.saveBuildType`.
 
 ```bash
-notploy application save-build-type --applicationId <value> --buildType <value> --dockerfile <value> --dockerContextPath <value> --dockerBuildStage <value> --herokuVersion <value> --railpackVersion <value> [options]
+aether-mailer application save-build-type --applicationId <value> --buildType <value> --dockerfile <value> --dockerContextPath <value> --dockerBuildStage <value> --herokuVersion <value> --railpackVersion <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -321,12 +321,12 @@ notploy application save-build-type --applicationId <value> --buildType <value> 
 | `--no-isStaticSpa` | boolean | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application save-docker-provider`
+### `aether-mailer application save-docker-provider`
 
 Calls `POST /api/trpc/application.saveDockerProvider`.
 
 ```bash
-notploy application save-docker-provider --dockerImage <value> --applicationId <value> --username <value> --password <value> --registryUrl <value> [options]
+aether-mailer application save-docker-provider --dockerImage <value> --applicationId <value> --username <value> --password <value> --registryUrl <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -338,12 +338,12 @@ notploy application save-docker-provider --dockerImage <value> --applicationId <
 | `--registryUrl <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application save-environment`
+### `aether-mailer application save-environment`
 
 Calls `POST /api/trpc/application.saveEnvironment`.
 
 ```bash
-notploy application save-environment --applicationId <value> --env <value> --buildArgs <value> --buildSecrets <value> --createEnvFile [options]
+aether-mailer application save-environment --applicationId <value> --env <value> --buildArgs <value> --buildSecrets <value> --createEnvFile [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -355,12 +355,12 @@ notploy application save-environment --applicationId <value> --env <value> --bui
 | `--createEnvFile [boolean]` | boolean | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application save-gitea-provider`
+### `aether-mailer application save-gitea-provider`
 
 Calls `POST /api/trpc/application.saveGiteaProvider`.
 
 ```bash
-notploy application save-gitea-provider --applicationId <value> --giteaBuildPath <value> --giteaOwner <value> --giteaRepository <value> --giteaId <value> --giteaBranch <value> [options]
+aether-mailer application save-gitea-provider --applicationId <value> --giteaBuildPath <value> --giteaOwner <value> --giteaRepository <value> --giteaId <value> --giteaBranch <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -376,12 +376,12 @@ notploy application save-gitea-provider --applicationId <value> --giteaBuildPath
 | `--watchPaths <json>` | array | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application save-github-provider`
+### `aether-mailer application save-github-provider`
 
 Calls `POST /api/trpc/application.saveGithubProvider`.
 
 ```bash
-notploy application save-github-provider --applicationId <value> --repository <value> --owner <value> --buildPath <value> --githubId <value> --branch <value> --triggerType <value> [options]
+aether-mailer application save-github-provider --applicationId <value> --repository <value> --owner <value> --buildPath <value> --githubId <value> --branch <value> --triggerType <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -398,12 +398,12 @@ notploy application save-github-provider --applicationId <value> --repository <v
 | `--watchPaths <json>` | array | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application save-gitlab-provider`
+### `aether-mailer application save-gitlab-provider`
 
 Calls `POST /api/trpc/application.saveGitlabProvider`.
 
 ```bash
-notploy application save-gitlab-provider --applicationId <value> --gitlabBuildPath <value> --gitlabOwner <value> --gitlabRepository <value> --gitlabId <value> --gitlabProjectId <value> --gitlabPathNamespace <value> --gitlabBranch <value> [options]
+aether-mailer application save-gitlab-provider --applicationId <value> --gitlabBuildPath <value> --gitlabOwner <value> --gitlabRepository <value> --gitlabId <value> --gitlabProjectId <value> --gitlabPathNamespace <value> --gitlabBranch <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -421,12 +421,12 @@ notploy application save-gitlab-provider --applicationId <value> --gitlabBuildPa
 | `--watchPaths <json>` | array | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application save-git-provider`
+### `aether-mailer application save-git-provider`
 
 Calls `POST /api/trpc/application.saveGitProvider`.
 
 ```bash
-notploy application save-git-provider --applicationId <value> --customGitBuildPath <value> --customGitUrl <value> --watchPaths <json> --customGitBranch <value> [options]
+aether-mailer application save-git-provider --applicationId <value> --customGitBuildPath <value> --customGitUrl <value> --watchPaths <json> --customGitBranch <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -441,12 +441,12 @@ notploy application save-git-provider --applicationId <value> --customGitBuildPa
 | `--customGitSSHKeyId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application search`
+### `aether-mailer application search`
 
 Calls `GET /api/trpc/application.search`.
 
 ```bash
-notploy application search [options]
+aether-mailer application search [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -464,12 +464,12 @@ notploy application search [options]
 | `--offset <value>` | number | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application start`
+### `aether-mailer application start`
 
 Calls `POST /api/trpc/application.start`.
 
 ```bash
-notploy application start --applicationId <value> [options]
+aether-mailer application start --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -477,12 +477,12 @@ notploy application start --applicationId <value> [options]
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application stop`
+### `aether-mailer application stop`
 
 Calls `POST /api/trpc/application.stop`.
 
 ```bash
-notploy application stop --applicationId <value> [options]
+aether-mailer application stop --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -490,12 +490,12 @@ notploy application stop --applicationId <value> [options]
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application update`
+### `aether-mailer application update`
 
 Calls `POST /api/trpc/application.update`.
 
 ```bash
-notploy application update --applicationId <value> [options]
+aether-mailer application update --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -609,18 +609,18 @@ notploy application update --applicationId <value> [options]
 | `--buildServerId <value>` | string | No | — |
 | `--buildRegistryId <value>` | string | No | — |
 | `--networkIds <json>` | array | No | — |
-| `--detachNotployNetwork [boolean]` | boolean | No | — |
-| `--no-detachNotployNetwork` | boolean | No | — |
+| `--detachAetherMailerNetwork [boolean]` | boolean | No | — |
+| `--no-detachAetherMailerNetwork` | boolean | No | — |
 | `--isolatedNetwork [boolean]` | boolean | No | — |
 | `--no-isolatedNetwork` | boolean | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy application update-traefik-config`
+### `aether-mailer application update-traefik-config`
 
 Calls `POST /api/trpc/application.updateTraefikConfig`.
 
 ```bash
-notploy application update-traefik-config --applicationId <value> --traefikConfig <value> [options]
+aether-mailer application update-traefik-config --applicationId <value> --traefikConfig <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

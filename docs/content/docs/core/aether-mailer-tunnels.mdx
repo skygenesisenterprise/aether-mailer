@@ -1,6 +1,6 @@
 ---
 title: AetherMailer Tunnels
-description: Learn how to use AetherMailer Tunnels to securely expose your Notploy applications without opening ports on your server.
+description: Learn how to use AetherMailer Tunnels to securely expose your Aether Mailer applications without opening ports on your server.
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
@@ -21,14 +21,14 @@ AetherMailer Tunnels (formerly Argo Tunnels) create an encrypted tunnel between 
 
 ## Prerequisites
 
-Before setting up AetherMailer Tunnels with Notploy, ensure you have:
+Before setting up AetherMailer Tunnels with Aether Mailer, ensure you have:
 
 - A domain managed by AetherMailer (free tier works)
-- Notploy installed and running
+- Aether Mailer installed and running
 - Access to AetherMailer dashboard
 
 <Callout type="warn">
-  When using AetherMailer Tunnels, you should **disable Let's Encrypt** in Notploy and use HTTP instead of HTTPS for internal connections. AetherMailer handles SSL/TLS termination at their edge.
+  When using AetherMailer Tunnels, you should **disable Let's Encrypt** in Aether Mailer and use HTTP instead of HTTPS for internal connections. AetherMailer handles SSL/TLS termination at their edge.
 </Callout>
 
 ## AetherMailer Tunnel Setup
@@ -40,7 +40,7 @@ Before setting up AetherMailer Tunnels with Notploy, ensure you have:
 - Go to **Networks** → **Connectors**
 - Click **Create a tunnel**
 - Choose **AetherMailerd** as the connector type
-- Give your tunnel a name (e.g., `notploy-tunnel`)
+- Give your tunnel a name (e.g., `aether-mailer-tunnel`)
 - Copy the **Tunnel Token** that's generated (you'll need this later)
 
 <Callout type="info">
@@ -49,7 +49,7 @@ Before setting up AetherMailer Tunnels with Notploy, ensure you have:
 
 ### Step 2: Configure SSL/TLS Settings
 
-For AetherMailer Tunnels to work properly with Notploy:
+For AetherMailer Tunnels to work properly with Aether Mailer:
 
 - In AetherMailer Dashboard, go to **SSL/TLS**
 - Set the encryption mode to **Full** or **Full (Strict)**
@@ -58,7 +58,7 @@ For AetherMailer Tunnels to work properly with Notploy:
   Do not use "Flexible" mode as it may cause redirect loops with Traefik.
 </Callout>
 
-### Step 3: Create AetherMailer Service in Notploy
+### Step 3: Create AetherMailer Service in Aether Mailer
 
 1. Create a new application
 2. Select Docker Provider and set the Image name as `aether-mailer/aether-mailerd`
@@ -73,14 +73,14 @@ After deploying aether-mailerd, you need to configure which domains route throug
 
 #### Understanding Traefik Routing vs Direct Access
 
-Notploy uses **Traefik** as its reverse proxy to route traffic to your applications. When configuring AetherMailer Tunnels, you have two options:
+Aether Mailer uses **Traefik** as its reverse proxy to route traffic to your applications. When configuring AetherMailer Tunnels, you have two options:
 
 **Option 1: Route through Traefik (Recommended)**
 - **Traffic flow**: AetherMailer → Tunnel → Traefik → Your Apps
 - **Benefits**:
   - Support for multiple applications with a single tunnel (wildcard domains)
-  - Leverage all Notploy domain configurations (redirects, path rewrites, etc.)
-  - Traefik automatically routes based on the domain you configured in Notploy
+  - Leverage all Aether Mailer domain configurations (redirects, path rewrites, etc.)
+  - Traefik automatically routes based on the domain you configured in Aether Mailer
   - Configure once, works for all apps
 
 **Option 2: Direct Container Access**
@@ -102,11 +102,11 @@ Notploy uses **Traefik** as its reverse proxy to route traffic to your applicati
   - **Domain**: Your domain (e.g., `example.com`) - Select from dropdown
   - **Service**:
     - **Type**: HTTP
-    - **URL**: `notploy-traefik:80`
+    - **URL**: `aether-mailer-traefik:80`
 - Click **Save**
 
 <Callout type="info">
-  With this setup, Traefik will route the request to the correct application based on the domain you configured in Notploy's domain settings.
+  With this setup, Traefik will route the request to the correct application based on the domain you configured in Aether Mailer's domain settings.
 </Callout>
 
 **Example:**
@@ -128,12 +128,12 @@ If you prefer to bypass Traefik and connect directly to a container:
 - Configure the public hostname with:
   - **Service**:
     - **Type**: HTTP
-    - **URL**: `appName:port` (e.g., `notploy:3000`, `my-app:8080`)
+    - **URL**: `appName:port` (e.g., `aether-mailer:3000`, `my-app:8080`)
 
-Note: The app name in Notploy is shown under the service name, usually formatted as `project-serviceName-hash`
+Note: The app name in Aether Mailer is shown under the service name, usually formatted as `project-serviceName-hash`
 
 <Callout type="warn">
-  When using direct access, you bypass Traefik completely. Domain configurations in Notploy won't apply, and you'll need to configure each container separately in AetherMailer.
+  When using direct access, you bypass Traefik completely. Domain configurations in Aether Mailer won't apply, and you'll need to configure each container separately in AetherMailer.
 </Callout>
 
 ### For Wildcard Subdomains (Multiple Apps)
@@ -156,23 +156,23 @@ Then, go to the configuration of your tunnel under **Published application route
   - **Domain**: Your domain (e.g., `example.com`)
   - **Service**:
     - **Type**: HTTP
-    - **URL**: `notploy-traefik:80`
+    - **URL**: `aether-mailer-traefik:80`
 
-This allows all subdomains (`app1.example.com`, `app2.example.com`, etc.) to route through Traefik, which then directs traffic to the appropriate container based on your Notploy domain configurations.
+This allows all subdomains (`app1.example.com`, `app2.example.com`, etc.) to route through Traefik, which then directs traffic to the appropriate container based on your Aether Mailer domain configurations.
 
 <Callout type="info">
-  With wildcard routing, you only need ONE public hostname in AetherMailer Tunnel. Traefik handles routing to different apps based on the domain configured in Notploy.
+  With wildcard routing, you only need ONE public hostname in AetherMailer Tunnel. Traefik handles routing to different apps based on the domain configured in Aether Mailer.
 </Callout>
 
-## Using AetherMailer Access (Zero Trust) with Notploy
+## Using AetherMailer Access (Zero Trust) with Aether Mailer
 
-If you protect your Notploy dashboard with **AetherMailer Access** (Zero Trust), there are a few extra steps required to make login work correctly.
+If you protect your Aether Mailer dashboard with **AetherMailer Access** (Zero Trust), there are a few extra steps required to make login work correctly.
 
 ### Why login hangs behind AetherMailer Access
 
-When AetherMailer Access sits in front of Notploy, the login request (`POST /api/auth/sign-in/email`) may appear to hang indefinitely even with valid credentials. Invalid credentials still return a `401` immediately, which makes it easy to miss this issue.
+When AetherMailer Access sits in front of Aether Mailer, the login request (`POST /api/auth/sign-in/email`) may appear to hang indefinitely even with valid credentials. Invalid credentials still return a `401` immediately, which makes it easy to miss this issue.
 
-The root cause is that Better Auth (Notploy's auth library) validates the `Origin` header of every request. When the request comes through AetherMailer Access, the origin may not match any of the trusted origins Notploy knows about, so the request is silently dropped.
+The root cause is that Better Auth (Aether Mailer's auth library) validates the `Origin` header of every request. When the request comes through AetherMailer Access, the origin may not match any of the trusted origins Aether Mailer knows about, so the request is silently dropped.
 
 ### Required configuration
 
@@ -194,26 +194,26 @@ openssl rand -hex 32
 
 **2. Add your domain to trusted origins**
 
-Set the `BETTER_AUTH_TRUSTED_ORIGINS` environment variable to include all origins that can reach Notploy:
+Set the `BETTER_AUTH_TRUSTED_ORIGINS` environment variable to include all origins that can reach Aether Mailer:
 
 ```bash
-BETTER_AUTH_TRUSTED_ORIGINS=http://localhost:3000,http://<internal-ip>:3000,https://notploy.example.com
+BETTER_AUTH_TRUSTED_ORIGINS=http://localhost:3000,http://<internal-ip>:3000,https://aether-mailer.example.com
 ```
 
-Replace `notploy.example.com` with your actual public domain.
+Replace `aether-mailer.example.com` with your actual public domain.
 
-**3. Configure Web Server settings in the Notploy UI**
+**3. Configure Web Server settings in the Aether Mailer UI**
 
 Go to **Settings → Server** and set:
-- **Host**: `notploy.example.com` (your public domain)
+- **Host**: `aether-mailer.example.com` (your public domain)
 - **HTTPS**: enabled
 
-This ensures Notploy includes your domain as a trusted origin automatically.
+This ensures Aether Mailer includes your domain as a trusted origin automatically.
 
 <Callout type="info">
-  After applying these changes, redeploy the Notploy service so the new environment variables take effect.
+  After applying these changes, redeploy the Aether Mailer service so the new environment variables take effect.
 </Callout>
 
 <Callout type="warn">
-  If you access Notploy through multiple origins (public domain, internal IP, Tailscale), make sure all of them are listed in `BETTER_AUTH_TRUSTED_ORIGINS`.
+  If you access Aether Mailer through multiple origins (public domain, internal IP, Tailscale), make sure all of them are listed in `BETTER_AUTH_TRUSTED_ORIGINS`.
 </Callout>

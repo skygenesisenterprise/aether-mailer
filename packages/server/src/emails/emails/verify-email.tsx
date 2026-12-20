@@ -21,9 +21,9 @@ export type TemplateProps = {
 
 export const VerifyEmailTemplate = ({
 	userName = "User",
-	verificationUrl = "https://dash.aether-mailer.com/verify",
+	verificationUrl = "https://app.aether-mailer.com/verify",
 }: TemplateProps) => {
-	const previewText = "Verify your email address to get started with AetherMailer";
+	const previewText = "Verify your email address to get started with Aether Mailer";
 	return (
 		<Html>
 			<Head />
@@ -37,7 +37,7 @@ export const VerifyEmailTemplate = ({
 								src="https://raw.githubusercontent.com/skygenesisenterprise/aether-mailer/refs/heads/master/web/apps/docs/public/logo-aether-mailer-blackpng.png"
 								width="190"
 								height="120"
-								alt="AetherMailer"
+								alt="Aether Mailer"
 								className="my-0 mx-auto"
 							/>
 						</Section>
@@ -48,7 +48,7 @@ export const VerifyEmailTemplate = ({
 								Verify Your Email
 							</Heading>
 							<Text className="text-[#71717a] text-[14px] leading-[22px] m-0 mb-[24px]">
-								Hello {userName}, thank you for signing up for AetherMailer. Please
+								Hello {userName}, thank you for signing up for Aether Mailer. Please
 								verify your email address to activate your account.
 							</Text>
 
@@ -79,7 +79,7 @@ export const VerifyEmailTemplate = ({
 									href="https://aether-mailer.com"
 									className="text-[#71717a] underline"
 								>
-									AetherMailer Cloud
+									Aether Mailer Cloud
 								</Link>
 								. If you didn't create an account, you can safely ignore this
 								email.

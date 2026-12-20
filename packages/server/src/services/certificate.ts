@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { paths } from "@aether-mailer/server/constants";
@@ -10,14 +11,15 @@ import {
 } from "@aether-mailer/server/db/schema";
 import { removeDirectoryIfExistsContent } from "@aether-mailer/server/utils/filesystem/directory";
 import type { ParsedCertificate } from "@aether-mailer/server/utils/tls/certificate";
-import { parseCertificate } from "@aether-mailer/server/utils/tls/certificate";
+import { parseCertificate, privateKeyMatchesCertificate } from "@aether-mailer/server/utils/tls/certificate";
 import { TRPCError } from "@trpc/server";
 import { and, eq } from "drizzle-orm";
 import { quote } from "shell-quote";
 import { stringify } from "yaml";
 import type { z } from "zod";
-import { encodeBase64 } from "../utils/docker/utils";
-import { execAsyncRemote } from "../utils/process/execAsync";
+
+import { writeFileRemote,execAsyncRemote } from "../utils/process/execAsync";
+import { withTraefikLock } from "../utils/traefik/lock";
 
 export type Certificate = typeof certificates.$inferSelect;
 
@@ -41,7 +43,7 @@ export type CertificateInventoryItem = CertificatePublic & {
 };
 
 /**
- * Derives the lifecycle state AetherMailer displays. Mirrors the states of issue #59:
+ * Derives the lifecycle state Aether Mailer displays. Mirrors the states of issue #59:
  * a certificate without validity dates cannot be judged yet, so it stays
  * `pending` until its metadata has been extracted.
  */
@@ -73,7 +75,7 @@ export const toPublicCertificate = (
 };
 
 /**
- * Extracts the metadata AetherMailer persists alongside the PEM so the inventory can
+ * Extracts the metadata Aether Mailer persists alongside the PEM so the inventory can
  * show issuer, SANs and expiration without re-parsing on every read.
  */
 const certificateMetadata = (certificateData: string) => {
@@ -153,7 +155,7 @@ export const findResolverUsage = async (
 };
 
 export const createCertificate = async (
-	certificateData: z.infer<typeof apiCreateCertificate>,
+	certificateData: z.infer<typeof apiCreateCertificate> & {certificatePath?:string},
 	organizationId: string,
 ) => {
 	const certificate = await db
@@ -186,19 +188,41 @@ export const createCertificate = async (
 			.where(eq(certificates.certificateId, cer.certificateId));
 		throw new TRPCError({
 			code: "INTERNAL_SERVER_ERROR",
-			message: `Failed to write the certificate files: ${(error as Error).message}`,
+			message: "Failed to write the certificate files",
 		});
 	}
 
 	return cer;
 };
 
+/** Routes referencing a certificate through a persisted TLS plan. */
+export const findTlsPlanCertificateUsage = async (certificate: Certificate) => {
+	const pathRef = certificate.certificatePath;
+	const idRef = certificate.certificateId;
+	const matches = (plan: unknown) => {
+		if (!plan || typeof plan !== "object") return false;
+		const value = plan as { certificatePath?: string | null; certificateId?: string | null };
+		return value.certificatePath === pathRef || value.certificateId === idRef;
+	};
+	const domainRows = await db.query.domains.findMany({ columns: { host: true, tlsPlan: true } });
+	const settingsRows = await db.query.webServerSettings.findMany({ columns: { host: true, tlsPlan: true } });
+	const authRows = await db.query.forwardAuthSettings.findMany({ columns: { authDomain: true, tlsPlan: true } });
+	return [
+		...domainRows.filter((row) => matches(row.tlsPlan)).map((row) => ({ host: row.host })),
+		...settingsRows.filter((row) => matches(row.tlsPlan)).map((row) => ({ host: row.host ?? "aether-mailer dashboard" })),
+		...authRows.filter((row) => matches(row.tlsPlan)).map((row) => ({ host: row.authDomain })),
+	];
+};
+
 export const removeCertificateById = async (certificateId: string) => {
 	const certificate = await findCertificateById(certificateId);
-	const { CERTIFICATES_PATH } = paths(!!certificate.serverId);
-	const certDir = path.join(CERTIFICATES_PATH, certificate.certificatePath);
+	const certDir = certificateDirectory(certificate.certificatePath,!!certificate.serverId);
+ if (!certificate.serverId && fs.existsSync(certDir) && fs.realpathSync(certDir)!==path.resolve(certDir)) throw new Error("Unsafe certificate directory");
 
-	const uses = await findResolverUsage(certificate.certificatePath);
+	const uses = [
+		...(await findResolverUsage(certificate.certificatePath)),
+		...(await findTlsPlanCertificateUsage(certificate)),
+	];
 	if (uses.length) {
 		throw new TRPCError({
 			code: "BAD_REQUEST",
@@ -209,7 +233,7 @@ export const removeCertificateById = async (certificateId: string) => {
 	}
 
 	if (certificate.serverId) {
-		await execAsyncRemote(certificate.serverId, `rm -rf ${quote([certDir])}`);
+		await execAsyncRemote(certificate.serverId, `test "$(realpath ${quote([certDir])})" = ${quote([certDir])} && rm -rf ${quote([certDir])}`);
 	} else {
 		await removeDirectoryIfExistsContent(certDir);
 	}
@@ -229,57 +253,148 @@ export const removeCertificateById = async (certificateId: string) => {
 	return result;
 };
 
-const PRIVATE_KEY_MODE = 0o600;
-const CERTIFICATE_MODE = 0o644;
+export function certificateDirectory(name:string,remote:boolean){
+ if(!/^[a-zA-Z0-9][a-zA-Z0-9_.-]*$/.test(name)) throw new Error("Unsafe certificate path");
+ return path.join(paths(remote).CERTIFICATES_PATH,name);
+}
 
-const createCertificateFiles = async (certificate: Certificate) => {
-	const { CERTIFICATES_PATH } = paths(!!certificate.serverId);
-	const certDir = path.join(CERTIFICATES_PATH, certificate.certificatePath);
-	const crtPath = path.join(certDir, "chain.crt");
-	const keyPath = path.join(certDir, "privkey.key");
+// Immutable generations: only the YAML pointer is switched, after both files are durable.
+/**
+ * Keep the active generation and a bounded set of recent generations.
+ * Never remove material referenced by certificate.yml or by another route.
+ */
+const referencedGenerations=(config:string)=>new Set([...config.matchAll(/([a-zA-Z0-9-]+)\.(?:crt|key)/g)].map(m=>m[1]!));
 
-	const traefikConfig = {
-		tls: {
-			certificates: [
-				{
-					certFile: crtPath,
-					keyFile: keyPath,
-				},
-			],
-		},
-	};
-	const yamlConfig = stringify(traefikConfig);
-	const configFile = path.join(certDir, "certificate.yml");
-
-	if (certificate.serverId) {
-		const certificateData = encodeBase64(certificate.certificateData);
-		const privateKey = encodeBase64(certificate.privateKey);
-		const command = `
-			mkdir -p ${quote([certDir])};
-			echo "${certificateData}" | base64 -d > ${quote([crtPath])};
-			chmod ${CERTIFICATE_MODE.toString(8)} ${quote([crtPath])};
-			echo "${privateKey}" | base64 -d > ${quote([keyPath])};
-			chmod ${PRIVATE_KEY_MODE.toString(8)} ${quote([keyPath])};
-			echo "${yamlConfig}" > ${quote([configFile])};
-		`;
-
-		await execAsyncRemote(certificate.serverId, command);
-	} else {
-		if (!fs.existsSync(certDir)) {
-			fs.mkdirSync(certDir, { recursive: true, mode: 0o700 });
+/**
+ * Keep the active generation and a bounded set of recent generations.
+ * Never remove material referenced by certificate.yml or by the previous
+ * operational pointer. Ordering uses real file modification times, not random
+ * generation-name ordering. If active references cannot be read, cleanup is
+ * skipped instead of deleting potentially operational material.
+ */
+export const cleanupCertificateGenerations = async (
+	certificate: Certificate,
+	keep = 3,
+	preserve: Set<string> = new Set(),
+) => {
+	try {
+		const dir=certificateDirectory(certificate.certificatePath,!!certificate.serverId);
+		let generations: Array<{name:string;mtime:number}> = [];
+		let active = new Set<string>();
+		if(certificate.serverId){
+			const {stdout}=await execAsyncRemote(certificate.serverId,`cat ${quote([path.join(dir,"certificate.yml")])} 2>/dev/null || true`);
+			active=referencedGenerations(stdout);
+			const previous=await execAsyncRemote(certificate.serverId,`cat ${quote([path.join(dir,"certificate.yml.previous")])} 2>/dev/null || true`);
+			for(const name of referencedGenerations(previous.stdout)) preserve.add(name);
+			const listed=await execAsyncRemote(certificate.serverId,`{ find ${quote([dir])} -maxdepth 1 -type f -name '*.crt' -printf '%T@ %f\n'; find ${quote([dir])} -maxdepth 1 -type f -name '*.key' -printf '%T@ %f\n'; } 2>/dev/null || true`);
+			const times=new Map<string,number>();
+			for(const line of listed.stdout.split("\n")){
+				const match=line.trim().match(/^(\d+(?:\.\d+)?)\s+([a-zA-Z0-9-]+)\.(?:crt|key)$/);
+				if(!match) continue;
+				const name=match[2]!;
+				times.set(name,Math.max(times.get(name)??0,Number(match[1])));
+			}
+			generations=[...times.entries()].map(([name,mtime])=>({name,mtime}));
+		}else{
+			if(!fs.existsSync(dir)) return;
+			if(fs.realpathSync(dir)!==path.resolve(dir)) return;
+			const configPath=path.join(dir,"certificate.yml");
+			const config=fs.existsSync(configPath)?fs.readFileSync(configPath,"utf8"):"";
+			active=referencedGenerations(config);
+			const previousPath=path.join(dir,"certificate.yml.previous");
+			if(fs.existsSync(previousPath)){
+				for(const name of referencedGenerations(fs.readFileSync(previousPath,"utf8"))) preserve.add(name);
+			}
+			const times=new Map<string,number>();
+			for(const entry of fs.readdirSync(dir)){
+				const match=entry.match(/^([a-zA-Z0-9-]+)\.(crt|key)$/);
+				if(!match) continue;
+				const name=match[1]!;
+				const stat=fs.statSync(path.join(dir,entry));
+				times.set(name,Math.max(times.get(name)??0,stat.mtimeMs));
+			}
+			generations=[...times.entries()].map(([name,mtime])=>({name,mtime}));
 		}
+		if(active.size===0) return;
+		generations.sort((a,b)=>a.mtime-b.mtime);
+		const keepNames=new Set([...active,...preserve,...generations.slice(-keep).map(g=>g.name)]);
+		const obsolete=generations.map(g=>g.name).filter(name=>!keepNames.has(name)).slice(0,50);
+		for(const name of obsolete){
+			for(const ext of ["crt","key"]){
+				const target=path.join(dir,`${name}.${ext}`);
+				if(certificate.serverId) await execAsyncRemote(certificate.serverId,`rm -f ${quote([target])}`).catch(()=>undefined);
+				else fs.rmSync(target,{force:true});
+			}
+		}
+	} catch { /* best-effort bounded cleanup */ }
+};
 
-		fs.writeFileSync(crtPath, certificate.certificateData, {
-			mode: CERTIFICATE_MODE,
-		});
-		fs.writeFileSync(keyPath, certificate.privateKey, { mode: PRIVATE_KEY_MODE });
-		// writeFileSync only applies mode when creating the file, and umask can
-		// strip bits, so set it explicitly.
-		fs.chmodSync(keyPath, PRIVATE_KEY_MODE);
-		fs.chmodSync(crtPath, CERTIFICATE_MODE);
+export const createCertificateFiles = async (certificate: Certificate) => {
+ const {serverId,certificatePath,certificateData,privateKey}=certificate;
+ // Reject mismatched material before any pointer can reference it.
+ parseCertificate(certificateData);
+ if(!privateKeyMatchesCertificate(certificateData,privateKey)) throw new Error("CERTIFICATE_KEY_MISMATCH");
+ await withTraefikLock({ serverId, resource: `certificate:${certificatePath}` }, async () => {
+ const dir=certificateDirectory(certificatePath,!!serverId);
+ const generation=randomUUID();
+ const certFile=path.join(dir,`${generation}.crt`);
+ const keyFile=path.join(dir,`${generation}.key`);
+ const tmp=path.join(dir,`${generation}.tmp`);
+ const config=path.join(dir,"certificate.yml");
+ const previousConfig=path.join(dir,"certificate.yml.previous");
+ const yaml=stringify({tls:{certificates:[{certFile,keyFile}]}});
+ let previousYaml="";
+ if(serverId){
+  const q=quote([dir]);
+  try {
+   await execAsyncRemote(serverId,`set -eu
+umask 077
+mkdir -p ${q}
+test "$(realpath ${q})" = ${q}`);
+   previousYaml=(await execAsyncRemote(serverId,`cat ${quote([config])} 2>/dev/null || true`)).stdout??"";
+   await writeFileRemote(serverId,certFile,certificateData,true);
+   await writeFileRemote(serverId,keyFile,privateKey,true);
+   await writeFileRemote(serverId,tmp,yaml,true);
+   if(previousYaml.trim() && referencedGenerations(previousYaml).size>0){
+    const prevTmp=`${previousConfig}.${randomUUID()}.tmp`;
+    const encoded=Buffer.from(previousYaml,"utf8").toString("base64");
+    await execAsyncRemote(serverId,`set -eu; umask 077; printf '%s' ${quote([encoded])} | base64 -d > ${quote([prevTmp])} && mv -fT ${quote([prevTmp,previousConfig])}`);
+   }
+   await execAsyncRemote(serverId,`mv -fT ${quote([tmp,config])}`);
+  } catch (error) {
+   await execAsyncRemote(serverId,`rm -f ${quote([certFile,keyFile,tmp])}`).catch(()=>undefined);
+   throw error;
+  }
+ }else{
+  fs.mkdirSync(dir,{recursive:true,mode:0o700});
+  if(fs.realpathSync(dir)!==path.resolve(dir)) throw new Error("Unsafe certificate directory");
+  try {
+   previousYaml=fs.existsSync(config)?fs.readFileSync(config,"utf8"):"";
+   for(const [file,content] of [[certFile,certificateData],[keyFile,privateKey],[tmp,yaml]] as const){
+    fs.writeFileSync(file,content,{flag:"wx",mode:0o600,flush:true});
+   }
+   if(previousYaml.trim() && referencedGenerations(previousYaml).size>0){
+    atomicWriteLocalFile(previousConfig,previousYaml);
+   }
+   fs.renameSync(tmp,config);
+  } catch (error) {
+   for(const file of [certFile,keyFile,tmp]) fs.rmSync(file,{force:true});
+   throw error;
+  }
+ }
+ await cleanupCertificateGenerations(certificate,3,referencedGenerations(previousYaml));
+ });
+};
 
-		fs.writeFileSync(configFile, yamlConfig, { mode: 0o644 });
-	}
+const atomicWriteLocalFile=(target:string,content:string)=>{
+ const tmp=`${target}.${randomUUID()}.tmp`;
+ try{
+  fs.writeFileSync(tmp,content,{flag:"wx",mode:0o600,flush:true});
+  fs.renameSync(tmp,target);
+ }catch(error){
+  fs.rmSync(tmp,{force:true});
+  throw error;
+ }
 };
 
 export const updateCertificate = async (
@@ -290,7 +405,8 @@ export const updateCertificate = async (
 		privateKey?: string;
 	},
 ) => {
-	const updated = await db
+	return db.transaction(async tx=>{
+ const updated = await tx
 		.update(certificates)
 		.set({
 			...updates,
@@ -317,6 +433,7 @@ export const updateCertificate = async (
 	}
 
 	return cert;
+ });
 };
 
 /**

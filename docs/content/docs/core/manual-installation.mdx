@@ -1,26 +1,26 @@
 ---
 title: 'Manual Installation'
-description: 'Learn how to manually install Notploy on your server.'
+description: 'Learn how to manually install Aether Mailer on your server.'
 ---
 
-If you wish to customize the Notploy installation on your server, you can modify several environment variables:
+If you wish to customize the Aether Mailer installation on your server, you can modify several environment variables:
 
 1. **PORT** - Ideal for avoiding conflicts with other services.
 2. **TRAEFIK_SSL_PORT** - Set to another port if you want to use a different port for SSL.
 3. **TRAEFIK_PORT** - Set to another port if you want to use a different port for Traefik.
 4. **ADVERTISE_ADDR** - Set to another IP address if you want to use a different IP address for Swarm.
-5. **RELEASE_TAG** - Set to a Notploy image tag(`latest`, `canary`, `feature`, etc)
+5. **RELEASE_TAG** - Set to a Aether Mailer image tag(`latest`, `canary`, `feature`, etc)
 6. **DATABASE_URL** - Set to another database url if you want to use a different database.
 7. **TZ** - Set to another timezone if you want to use a different timezone.
 
 ## Installation Script
 
-Here is a Bash script for installing Notploy on a Linux server. Make sure you run this as root on a Linux environment that is not a container, and ensure ports 80, 443, and 3000 are free.
+Here is a Bash script for installing Aether Mailer on a Linux server. Make sure you run this as root on a Linux environment that is not a container, and ensure ports 80, 443, and 3000 are free.
 
 
 ```bash
 #!/bin/bash
-install_notploy() {
+install_aether-mailer() {
     if [ "$(id -u)" != "0" ]; then
         echo "This script must be run as root" >&2
         exit 1
@@ -53,7 +53,7 @@ install_notploy() {
     # check if something is running on port 3000
     if ss -tulnp | grep ':3000 ' >/dev/null; then
         echo "Error: something is already running on port 3000" >&2
-        echo "Notploy requires port 3000 to be available. Please stop any service using this port." >&2
+        echo "Aether Mailer requires port 3000 to be available. Please stop any service using this port." >&2
         exit 1
     fi
 
@@ -124,72 +124,72 @@ install_notploy() {
 
     echo "Swarm initialized"
 
-    docker network rm -f notploy-network 2>/dev/null
-    docker network create --driver overlay --attachable notploy-network
+    docker network rm -f aether-mailer-network 2>/dev/null
+    docker network create --driver overlay --attachable aether-mailer-network
 
     echo "Network created"
 
-    mkdir -p /etc/notploy
+    mkdir -p /etc/aether-mailer
 
-    chmod 777 /etc/notploy
+    chmod 777 /etc/aether-mailer
 
     # Generate secure random password for Postgres
     POSTGRES_PASSWORD=$(openssl rand -base64 32 | tr -d "=+/" | cut -c1-32)
     
     # Store password as Docker Secret (encrypted and secure)
-    echo "$POSTGRES_PASSWORD" | docker secret create notploy_postgres_password - 2>/dev/null || true
+    echo "$POSTGRES_PASSWORD" | docker secret create aether-mailer_postgres_password - 2>/dev/null || true
     
     echo "Generated secure database credentials (stored in Docker Secrets)"
 
     docker service create \
-    --name notploy-postgres \
+    --name aether-mailer-postgres \
     --constraint 'node.role==manager' \
-    --network notploy-network \
-    --env POSTGRES_USER=notploy \
-    --env POSTGRES_DB=notploy \
-    --secret source=notploy_postgres_password,target=/run/secrets/postgres_password \
+    --network aether-mailer-network \
+    --env POSTGRES_USER=aether-mailer \
+    --env POSTGRES_DB=aether-mailer \
+    --secret source=aether-mailer_postgres_password,target=/run/secrets/postgres_password \
     --env POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password \
-    --mount type=volume,source=notploy-postgres,target=/var/lib/postgresql/data \
+    --mount type=volume,source=aether-mailer-postgres,target=/var/lib/postgresql/data \
     postgres:16
 
     # Installation
     docker service create \
-      --name notploy \
+      --name aether-mailer \
       --replicas 1 \
-      --network notploy-network \
+      --network aether-mailer-network \
       --mount type=bind,source=/var/run/docker.sock,target=/var/run/docker.sock \
-      --mount type=bind,source=/etc/notploy,target=/etc/notploy \
-      --mount type=volume,source=notploy,target=/root/.docker \
-      --secret source=notploy_postgres_password,target=/run/secrets/postgres_password \
+      --mount type=bind,source=/etc/aether-mailer,target=/etc/aether-mailer \
+      --mount type=volume,source=aether-mailer,target=/root/.docker \
+      --secret source=aether-mailer_postgres_password,target=/run/secrets/postgres_password \
       --publish published=3000,target=3000,mode=host \
       --update-parallelism 1 \
       --update-order stop-first \
       --constraint 'node.role == manager' \
       -e POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password \
-     ghcr.io/skygenesisenterprise/notploy:latest
+     ghcr.io/skygenesisenterprise/aether-mailer:latest
 
 
     docker run -d \
-        --name notploy-traefik \
+        --name aether-mailer-traefik \
         --restart always \
-        -v /etc/notploy/traefik/traefik.yml:/etc/traefik/traefik.yml \
-        -v /etc/notploy/traefik/dynamic:/etc/notploy/traefik/dynamic \
+        -v /etc/aether-mailer/traefik/traefik.yml:/etc/traefik/traefik.yml \
+        -v /etc/aether-mailer/traefik/dynamic:/etc/aether-mailer/traefik/dynamic \
         -v /var/run/docker.sock:/var/run/docker.sock:ro \
         -p 80:80/tcp \
         -p 443:443/tcp \
         -p 443:443/udp \
         traefik:v3.6.25
 
-    docker network connect notploy-network notploy-traefik
+    docker network connect aether-mailer-network aether-mailer-traefik
 
 
     # Optional: Use docker service create instead of docker run
     #   docker service create \
-    #     --name notploy-traefik \
+    #     --name aether-mailer-traefik \
     #     --constraint 'node.role==manager' \
-    #     --network notploy-network \
-    #     --mount type=bind,source=/etc/notploy/traefik/traefik.yml,target=/etc/traefik/traefik.yml \
-    #     --mount type=bind,source=/etc/notploy/traefik/dynamic,target=/etc/notploy/traefik/dynamic \
+    #     --network aether-mailer-network \
+    #     --mount type=bind,source=/etc/aether-mailer/traefik/traefik.yml,target=/etc/traefik/traefik.yml \
+    #     --mount type=bind,source=/etc/aether-mailer/traefik/dynamic,target=/etc/aether-mailer/traefik/dynamic \
     #     --mount type=bind,source=/var/run/docker.sock,target=/var/run/docker.sock,readonly \
     #     --publish mode=host,published=443,target=443 \
     #     --publish mode=host,published=80,target=80 \
@@ -214,33 +214,33 @@ install_notploy() {
 
     formatted_addr=$(format_ip_for_url "$advertise_addr")
     echo ""
-    printf "${GREEN}Congratulations, Notploy is installed!${NC}\n"
+    printf "${GREEN}Congratulations, Aether Mailer is installed!${NC}\n"
     printf "${BLUE}Wait 15 seconds for the server to start${NC}\n"
     printf "${YELLOW}Please go to http://${formatted_addr}:3000${NC}\n\n"
 }
 
-update_notploy() {
-    echo "Updating Notploy..."
+update_aether-mailer() {
+    echo "Updating Aether Mailer..."
     
     # Pull the latest image
-    docker pullghcr.io/skygenesisenterprise/notploy:latest
+    docker pullghcr.io/skygenesisenterprise/aether-mailer:latest
 
     # Update the service
-    docker service update --imageghcr.io/skygenesisenterprise/notploy:latest notploy
+    docker service update --imageghcr.io/skygenesisenterprise/aether-mailer:latest aether-mailer
 
-    echo "Notploy has been updated to the latest version."
+    echo "Aether Mailer has been updated to the latest version."
 }
 
 # Main script execution
 if [ "$1" = "update" ]; then
-    update_notploy
+    update_aether-mailer
 else
-    install_notploy
+    install_aether-mailer
 fi
 
 ```
 
-This script includes checks for common pitfalls, installs Docker if it’s not already installed, initializes a Docker Swarm, creates a network, and then pulls and deploys Notploy. After the script runs, it provides a success message and instructions for accessing Notploy.
+This script includes checks for common pitfalls, installs Docker if it’s not already installed, initializes a Docker Swarm, creates a network, and then pulls and deploys Aether Mailer. After the script runs, it provides a success message and instructions for accessing Aether Mailer.
 
 This structured format clearly lays out the prerequisites, steps, and post-installation information, making it user-friendly and accessible for those performing manual installations.
 
@@ -249,12 +249,12 @@ This structured format clearly lays out the prerequisites, steps, and post-insta
 
 The --advertise-addr parameter in the docker swarm init command specifies the IP address or interface that the Docker Swarm manager node should advertise to other nodes in the Swarm. This address is used by other nodes to communicate with the manager.
 
-By default, the script auto-detects the server IP address (the installer at `notploy.com/install.sh` prefers a private RFC1918 address and falls back to the public IP). However, you might need to customize this address based on your network configuration, especially if your server has multiple network interfaces or if you're setting up Swarm in a private network.
+By default, the script auto-detects the server IP address (the installer at `aether-mailer.com/install.sh` prefers a private RFC1918 address and falls back to the public IP). However, you might need to customize this address based on your network configuration, especially if your server has multiple network interfaces or if you're setting up Swarm in a private network.
 
 To customize it, set the `ADVERTISE_ADDR` environment variable when running the script:
 
 ```bash
-curl -sSL https://notploy.com/install.sh | sudo ADVERTISE_ADDR=192.168.1.100 sh
+curl -sSL https://aether-mailer.com/install.sh | sudo ADVERTISE_ADDR=192.168.1.100 sh
 ```
 
 :warning: This IP address should be accessible to all nodes that will join the Swarm.
@@ -262,13 +262,13 @@ curl -sSL https://notploy.com/install.sh | sudo ADVERTISE_ADDR=192.168.1.100 sh
 
 ## Proxmox LXC Considerations
 
-If you're installing Notploy in a Proxmox LXC container, the installation script automatically detects the environment and adds `--endpoint-mode dnsrr` to Docker services for compatibility. 
+If you're installing Aether Mailer in a Proxmox LXC container, the installation script automatically detects the environment and adds `--endpoint-mode dnsrr` to Docker services for compatibility. 
 
 For manual installations in LXC, add this flag to your service creation commands:
 
 ```bash
 docker service create \
-  --name notploy-postgres \
+  --name aether-mailer-postgres \
   --endpoint-mode dnsrr \
   # ... rest of the configuration
 ```
@@ -285,91 +285,91 @@ Instead, run the following steps on a **manager** node. They replicate exactly w
 
 ```bash
 # 1. Create the network
-docker network create --driver overlay --attachable notploy-network
+docker network create --driver overlay --attachable aether-mailer-network
 
 # 2. Create the config directory
-mkdir -p /etc/notploy
-chmod 777 /etc/notploy
+mkdir -p /etc/aether-mailer
+chmod 777 /etc/aether-mailer
 
 # 3. Create the secrets (Postgres password + auth secret)
-openssl rand -base64 32 | tr -d "=+/" | cut -c1-32 | docker secret create notploy_postgres_password -
-openssl rand -hex 32 | docker secret create notploy_auth_secret -
+openssl rand -base64 32 | tr -d "=+/" | cut -c1-32 | docker secret create aether-mailer_postgres_password -
+openssl rand -hex 32 | docker secret create aether-mailer_auth_secret -
 
 # 4. Create the Postgres service
 docker service create \
-  --name notploy-postgres \
+  --name aether-mailer-postgres \
   --constraint 'node.role==manager' \
-  --network notploy-network \
-  --env POSTGRES_USER=notploy \
-  --env POSTGRES_DB=notploy \
-  --secret source=notploy_postgres_password,target=/run/secrets/postgres_password \
+  --network aether-mailer-network \
+  --env POSTGRES_USER=aether-mailer \
+  --env POSTGRES_DB=aether-mailer \
+  --secret source=aether-mailer_postgres_password,target=/run/secrets/postgres_password \
   --env POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password \
-  --mount type=volume,source=notploy-postgres,target=/var/lib/postgresql/data \
+  --mount type=volume,source=aether-mailer-postgres,target=/var/lib/postgresql/data \
   postgres:16
 
-# 5. Create the Notploy service
+# 5. Create the Aether Mailer service
 docker service create \
-  --name notploy \
+  --name aether-mailer \
   --replicas 1 \
-  --network notploy-network \
+  --network aether-mailer-network \
   --mount type=bind,source=/var/run/docker.sock,target=/var/run/docker.sock \
-  --mount type=bind,source=/etc/notploy,target=/etc/notploy \
-  --mount type=volume,source=notploy,target=/root/.docker \
-  --secret source=notploy_postgres_password,target=/run/secrets/postgres_password \
-  --secret source=notploy_auth_secret,target=/run/secrets/notploy_auth_secret \
+  --mount type=bind,source=/etc/aether-mailer,target=/etc/aether-mailer \
+  --mount type=volume,source=aether-mailer,target=/root/.docker \
+  --secret source=aether-mailer_postgres_password,target=/run/secrets/postgres_password \
+  --secret source=aether-mailer_auth_secret,target=/run/secrets/aether-mailer_auth_secret \
   --publish published=3000,target=3000,mode=host \
   --update-parallelism 1 \
   --update-order stop-first \
   --constraint 'node.role == manager' \
   -e POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password \
-  -e BETTER_AUTH_SECRET_FILE=/run/secrets/notploy_auth_secret \
- ghcr.io/skygenesisenterprise/notploy:latest
+  -e BETTER_AUTH_SECRET_FILE=/run/secrets/aether-mailer_auth_secret \
+ ghcr.io/skygenesisenterprise/aether-mailer:latest
 
 # 6. Create the Traefik container
-# Notploy generates the Traefik configuration in /etc/notploy/traefik
+# Aether Mailer generates the Traefik configuration in /etc/aether-mailer/traefik
 # on first boot, so give it a few seconds to start
 sleep 10
 
 docker run -d \
-  --name notploy-traefik \
+  --name aether-mailer-traefik \
   --restart always \
-  -v /etc/notploy/traefik/traefik.yml:/etc/traefik/traefik.yml \
-  -v /etc/notploy/traefik/dynamic:/etc/notploy/traefik/dynamic \
+  -v /etc/aether-mailer/traefik/traefik.yml:/etc/traefik/traefik.yml \
+  -v /etc/aether-mailer/traefik/dynamic:/etc/aether-mailer/traefik/dynamic \
   -v /var/run/docker.sock:/var/run/docker.sock:ro \
   -p 80:80/tcp \
   -p 443:443/tcp \
   -p 443:443/udp \
   traefik:v3.6.25
 
-docker network connect notploy-network notploy-traefik
+docker network connect aether-mailer-network aether-mailer-traefik
 ```
 
-Once everything is running, open `http://<your-server-ip>:3000` to access the Notploy UI.
+Once everything is running, open `http://<your-server-ip>:3000` to access the Aether Mailer UI.
 
 <Callout type='warn'>
-  Ports **80**, **443**, and **3000** must be free. If your existing swarm already runs a reverse proxy bound to 80/443, you will need to free those ports or adjust the published ports of the `notploy-traefik` container — Notploy manages its own Traefik instance to route the domains of the applications you deploy.
+  Ports **80**, **443**, and **3000** must be free. If your existing swarm already runs a reverse proxy bound to 80/443, you will need to free those ports or adjust the published ports of the `aether-mailer-traefik` container — Aether Mailer manages its own Traefik instance to route the domains of the applications you deploy.
 </Callout>
 
 <Callout type='info'>
-  **Using your own Postgres?** You can skip step 4 and point Notploy to an existing database instead: replace the `POSTGRES_PASSWORD_FILE` env var (and the `notploy_postgres_password` secret) on the `notploy` service with `-e DATABASE_URL=postgres://user:password@host:5432/dbname`. By default Notploy connects to `notploy-postgres:5432` with user and database `notploy`; these defaults can also be overridden individually with `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_USER`, and `POSTGRES_DB`.
+  **Using your own Postgres?** You can skip step 4 and point Aether Mailer to an existing database instead: replace the `POSTGRES_PASSWORD_FILE` env var (and the `aether-mailer_postgres_password` secret) on the `aether-mailer` service with `-e DATABASE_URL=postgres://user:password@host:5432/dbname`. By default Aether Mailer connects to `aether-mailer-postgres:5432` with user and database `aether-mailer`; these defaults can also be overridden individually with `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_USER`, and `POSTGRES_DB`.
 </Callout>
 
-## Setup Notploy Timezone
+## Setup Aether Mailer Timezone
 
-To setup the timezone of Notploy, you can use the following command:
+To setup the timezone of Aether Mailer, you can use the following command:
 
 ```bash
-docker service update --env-add TZ=America/New_York notploy
+docker service update --env-add TZ=America/New_York aether-mailer
 ```
 
 
 
 ## Manual Upgrade
 
-To upgrade Notploy manually, you can use the following command:
+To upgrade Aether Mailer manually, you can use the following command:
 
 ```bash
-curl -sSL https://notploy.com/install.sh | sh -s update
+curl -sSL https://aether-mailer.com/install.sh | sh -s update
 ```
 
 ### Version-Specific Installation & Updates
@@ -378,35 +378,35 @@ The installation script automatically detects the latest stable version from Git
 
 **Install a Specific Version (Recommended):**
 
-Every [Notploy release](https://github.com/skygenesisenterprise/notploy/releases) includes its own `install.sh` as a release asset, which installs exactly that version with the setup it expects. Just replace the version tag in the URL with the one you want:
+Every [Aether Mailer release](https://github.com/skygenesisenterprise/aether-mailer/releases) includes its own `install.sh` as a release asset, which installs exactly that version with the setup it expects. Just replace the version tag in the URL with the one you want:
 
 ```bash
-curl -sL https://github.com/skygenesisenterprise/notploy/releases/download/v0.15.0/install.sh | sh
+curl -sL https://github.com/skygenesisenterprise/aether-mailer/releases/download/v0.15.0/install.sh | sh
 ```
 
 <Callout type='info'>
-  This is the recommended way to install older versions of Notploy. The main script at `notploy.com/install.sh` always targets the latest release, so its setup may not be compatible with older versions.
+  This is the recommended way to install older versions of Aether Mailer. The main script at `aether-mailer.com/install.sh` always targets the latest release, so its setup may not be compatible with older versions.
 </Callout>
 
 **Install/Update to Canary (Development):**
 ```bash
-export NOTPLOY_VERSION=canary && curl -sSL https://notploy.com/install.sh | sh
+export AETHER_MAILER_VERSION=canary && curl -sSL https://aether-mailer.com/install.sh | sh
 ```
 
 **Install/Update to Latest Stable:**
 ```bash
-export NOTPLOY_VERSION=latest && curl -sSL https://notploy.com/install.sh | sh
+export AETHER_MAILER_VERSION=latest && curl -sSL https://aether-mailer.com/install.sh | sh
 ```
 
 **Auto-detect Latest Stable (Default):**
 ```bash
-curl -sSL https://notploy.com/install.sh | sh
+curl -sSL https://aether-mailer.com/install.sh | sh
 ```
 
 Alternatively, you can use `bash -s` for inline version specification:
 
 ```bash
-NOTPLOY_VERSION=canary bash -s < <(curl -sSL https://notploy.com/install.sh)
+AETHER_MAILER_VERSION=canary bash -s < <(curl -sSL https://aether-mailer.com/install.sh)
 ```
 
 ### Additional Environment Variables
@@ -414,43 +414,43 @@ NOTPLOY_VERSION=canary bash -s < <(curl -sSL https://notploy.com/install.sh)
 **Custom Docker Swarm Network Configuration:**
 ```bash
 export DOCKER_SWARM_INIT_ARGS="--default-addr-pool 172.20.0.0/16 --default-addr-pool-mask-length 24"
-curl -sSL https://notploy.com/install.sh | sh
+curl -sSL https://aether-mailer.com/install.sh | sh
 ```
 
 **Manual Advertise Address:**
 ```bash
-curl -sSL https://notploy.com/install.sh | sudo ADVERTISE_ADDR=192.168.1.100 sh
+curl -sSL https://aether-mailer.com/install.sh | sudo ADVERTISE_ADDR=192.168.1.100 sh
 ```
 
 Note: if you run the installer with `sudo`, pass the variable inline as shown above. Using `export` beforehand won't work because `sudo` resets the environment before executing the script.
 
 ## Updating Traefik Manually
 
-Notploy does not update the Traefik container automatically when you upgrade. This is intentional to avoid unexpected downtime for your services. If you need a newer Traefik version (for example, due to a breaking change or security fix), you can update it manually.
+Aether Mailer does not update the Traefik container automatically when you upgrade. This is intentional to avoid unexpected downtime for your services. If you need a newer Traefik version (for example, due to a breaking change or security fix), you can update it manually.
 
 1. Remove the existing Traefik container.
 2. Create a new container with the desired Traefik image version and the same configuration.
-3. Connect the new container to the Notploy network.
+3. Connect the new container to the Aether Mailer network.
 
 Example (replace `v3.6.7` with the version you want):
 
 ```bash
-docker rm -f notploy-traefik
+docker rm -f aether-mailer-traefik
 
 docker run -d \
-  --name notploy-traefik \
+  --name aether-mailer-traefik \
   --restart always \
-  -v /etc/notploy/traefik/traefik.yml:/etc/traefik/traefik.yml \
-  -v /etc/notploy/traefik/dynamic:/etc/notploy/traefik/dynamic \
+  -v /etc/aether-mailer/traefik/traefik.yml:/etc/traefik/traefik.yml \
+  -v /etc/aether-mailer/traefik/dynamic:/etc/aether-mailer/traefik/dynamic \
   -v /var/run/docker.sock:/var/run/docker.sock:ro \
   -p 80:80/tcp \
   -p 443:443/tcp \
   -p 443:443/udp \
   traefik:v3.6.25
 
-docker network connect notploy-network notploy-traefik
+docker network connect aether-mailer-network aether-mailer-traefik
 ```
 
 <Callout type='warn'>
-  **Breaking changes:** Some Traefik versions introduce breaking changes that may not be compatible with the configuration and structure Notploy uses. Before upgrading, check the [Traefik release notes](https://github.com/traefik/traefik/releases) and [Notploy releases](https://github.com/skygenesisenterprise/notploy/releases) for any announced breaking changes. Using an incompatible version can cause routing issues (e.g. 404s for applications using domains).
+  **Breaking changes:** Some Traefik versions introduce breaking changes that may not be compatible with the configuration and structure Aether Mailer uses. Before upgrading, check the [Traefik release notes](https://github.com/traefik/traefik/releases) and [Aether Mailer releases](https://github.com/skygenesisenterprise/aether-mailer/releases) for any announced breaking changes. Using an incompatible version can cause routing issues (e.g. 404s for applications using domains).
 </Callout>

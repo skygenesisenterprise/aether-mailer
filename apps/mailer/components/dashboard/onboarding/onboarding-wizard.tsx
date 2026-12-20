@@ -199,7 +199,7 @@ export const OnboardingWizard = ({ onClose }: Props) => {
 									<GithubIcon />
 								</Link>
 								<Link
-									href="https://x.com/getaether-mailer"
+									href="https://x.com/getAetherMailer"
 									target="_blank"
 									className="hover:text-zinc-200 transition-colors"
 								>

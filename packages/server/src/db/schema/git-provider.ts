@@ -5,6 +5,7 @@ import { z } from "zod";
 import { gitProviderTypes } from "../../utils/providers/types";
 import { organization } from "./account";
 import { bitbucket } from "./bitbucket";
+import { gitForgeConnection } from "./git-forge";
 import { gitea } from "./gitea";
 import { github } from "./github";
 import { gitlab } from "./gitlab";
@@ -39,6 +40,13 @@ export const gitProvider = pgTable("git_provider", {
 	sharedWithOrganization: boolean("sharedWithOrganization")
 		.notNull()
 		.default(false),
+	/**
+	 * Visible to every Aether Mailer organization on this instance.
+	 *
+	 * One Git App installation can then serve all the organizations without a
+	 * second install; access is still limited to this instance.
+	 */
+	sharedWithInstance: boolean("sharedWithInstance").notNull().default(false),
 });
 
 export const gitProviderRelations = relations(gitProvider, ({ one }) => ({
@@ -58,6 +66,10 @@ export const gitProviderRelations = relations(gitProvider, ({ one }) => ({
 		fields: [gitProvider.gitProviderId],
 		references: [gitea.gitProviderId],
 	}),
+	forge: one(gitForgeConnection, {
+		fields: [gitProvider.gitProviderId],
+		references: [gitForgeConnection.gitProviderId],
+	}),
 	organization: one(organization, {
 		fields: [gitProvider.organizationId],
 		references: [organization.id],
@@ -74,7 +86,8 @@ export const apiRemoveGitProvider = z.object({
 
 export const apiToggleShareGitProvider = z.object({
 	gitProviderId: z.string().min(1),
-	sharedWithOrganization: z.boolean(),
+	sharedWithOrganization: z.boolean().optional(),
+	sharedWithInstance: z.boolean().optional(),
 });
 
 export const apiFindOneGitProvider = z.object({
@@ -99,8 +112,8 @@ export const apiListGitProviderRepositories = z.object({
 	limit: z.coerce.number().int().min(1).max(500).optional(),
 });
 
-export const apiSearchGitProviderRepositories = apiListGitProviderRepositories
-	.extend({
+export const apiSearchGitProviderRepositories =
+	apiListGitProviderRepositories.extend({
 		q: z.string().trim().min(1),
 	});
 
@@ -112,3 +125,11 @@ export const apiListGitProviderBranches = z.object({
 export const apiGetGitProviderCommit = apiListGitProviderBranches.extend({
 	ref: z.string().trim().min(1),
 });
+
+/**
+ * Tags of a repository.
+ *
+ * The input is identical to the branches one (provider + repository), so the
+ * two queries stay interchangeable for the ref selector.
+ */
+export const apiListGitProviderTags = apiListGitProviderBranches;

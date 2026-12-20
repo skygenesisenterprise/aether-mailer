@@ -66,7 +66,7 @@ export function formatContactDataForHubSpot(
 			},
 		],
 		context: {
-			pageUri: "https://dash.aether-mailer.com/register",
+			pageUri: "https://app.aether-mailer.com/register",
 			pageName: "Sign Up",
 		},
 	};

@@ -61,7 +61,8 @@ export const getVolumeServiceAppName = (
 		volumeBackup.mariadb?.appName ||
 		volumeBackup.mongo?.appName ||
 		volumeBackup.redis?.appName ||
-		volumeBackup.libsql?.appName;
+		volumeBackup.libsql?.appName ||
+		volumeBackup.gameServer?.appName;
 	return serviceAppName || volumeBackup.appName;
 };
 
@@ -71,7 +72,9 @@ export const backupVolume = async (
 	const { serviceType, volumeName, turnOff, prefix } = volumeBackup;
 	const destination = await findDestinationById(volumeBackup.destinationId);
 	const serverId =
-		volumeBackup.application?.serverId || volumeBackup.compose?.serverId;
+		volumeBackup.application?.serverId ||
+		volumeBackup.compose?.serverId ||
+		volumeBackup.gameServer?.serverId;
 	const { VOLUME_BACKUPS_PATH, VOLUME_BACKUP_LOCK_PATH } = paths(!!serverId);
 	const s3AppName = getVolumeServiceAppName(volumeBackup);
 	const backupFileName = `${volumeName}-${getBackupTimestamp()}.tar`;
@@ -116,7 +119,9 @@ export const backupVolume = async (
 	const serviceLockId =
 		serviceType === "application"
 			? volumeBackup.application?.appName
-			: `${volumeBackup.compose?.appName}_${volumeBackup.serviceName}`;
+			: serviceType === "game-server"
+				? volumeBackup.gameServer?.appName
+				: `${volumeBackup.compose?.appName}_${volumeBackup.serviceName}`;
 
 	const lockPath = `${VOLUME_BACKUP_LOCK_PATH}-${serviceLockId}`;
 
@@ -165,6 +170,21 @@ export const backupVolume = async (
 				startCommand: `
 				echo "Starting application to $ACTUAL_REPLICAS replicas"
 				docker service update --replicas=$ACTUAL_REPLICAS --with-registry-auth ${volumeBackup.application?.appName}`,
+				uploadCommand,
+			}),
+		);
+	}
+	if (serviceType === "game-server") {
+		const appName = volumeBackup.gameServer?.appName;
+		return lockWrapper(
+			createRestartSafeBackupCommand({
+				stopCommand: `
+				echo "Stopping game server ${appName}"
+				docker stop ${appName} || true`,
+				backupCommand,
+				startCommand: `
+				echo "Starting game server ${appName}"
+				docker start ${appName}`,
 				uploadCommand,
 			}),
 		);

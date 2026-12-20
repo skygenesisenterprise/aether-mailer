@@ -74,7 +74,7 @@ export const parsePrivilegeProbe = (output: string): SshPrivilege => {
 	return { mode, home };
 };
 
-/** Resolves how (and where) AetherMailer's key should be installed. */
+/** Resolves how (and where) Aether Mailer's key should be installed. */
 export const detectSshPrivilege = async (
 	session: SshSession,
 ): Promise<SshPrivilege> => {
@@ -165,7 +165,7 @@ const asAuthorizationError = (error: unknown): never => {
 			cause: error,
 			detail: "the SSH account could not write to ~/.ssh/authorized_keys",
 			message:
-				"AetherMailer could not write its key to the server. Use root or a non-root account with passwordless sudo access.",
+				"Aether Mailer could not write its key to the server. Use root or a non-root account with passwordless sudo access.",
 		});
 	}
 	throw error;

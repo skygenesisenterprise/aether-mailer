@@ -85,7 +85,7 @@ export const gitProviderCategoryDescriptions: Record<
 	GitProviderCategory,
 	string
 > = {
-	app: "Authorize Notploy through a provider app or an OAuth grant.",
+	app: "Authorize Aether Mailer through a provider app or an OAuth grant.",
 	token: "Authenticate with an API token belonging to the connection.",
 };
 

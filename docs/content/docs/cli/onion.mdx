@@ -1,27 +1,27 @@
 ---
 title: "Onion services"
-description: "Tor onion services attached to a Compose stack: create, start, stop and inspect their status. Generated from the `notploy` command surface."
+description: "Tor onion services attached to a Compose stack: create, start, stop and inspect their status. Generated from the `aether-mailer` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Tor onion services attached to a Compose stack: create, start, stop and inspect their status.
 
-`notploy onion` exposes **9 commands**. They map one-to-one onto the `onion.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-mailer onion` exposes **9 commands**. They map one-to-one onto the `onion.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `notploy onion --help` to list these commands in your terminal, or
-	`notploy onion <command> --help` for a single command.
+	Run `aether-mailer onion --help` to list these commands in your terminal, or
+	`aether-mailer onion <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `notploy onion create`
+### `aether-mailer onion create`
 
 Calls `POST /api/trpc/onion.create`.
 
 ```bash
-notploy onion create --name <value> --composeId <value> --serviceName <value> --targetPort <value> [options]
+aether-mailer onion create --name <value> --composeId <value> --serviceName <value> --targetPort <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -33,12 +33,12 @@ notploy onion create --name <value> --composeId <value> --serviceName <value> --
 | `--virtualPort <value>` | number | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy onion delete`
+### `aether-mailer onion delete`
 
 Calls `POST /api/trpc/onion.delete`.
 
 ```bash
-notploy onion delete --onionServiceId <value> [options]
+aether-mailer onion delete --onionServiceId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -48,12 +48,12 @@ notploy onion delete --onionServiceId <value> [options]
 | `--no-deleteIdentity` | boolean | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy onion list`
+### `aether-mailer onion list`
 
 Calls `GET /api/trpc/onion.list`.
 
 ```bash
-notploy onion list --composeId <value> [options]
+aether-mailer onion list --composeId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -61,12 +61,12 @@ notploy onion list --composeId <value> [options]
 | `--composeId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy onion one`
+### `aether-mailer onion one`
 
 Calls `GET /api/trpc/onion.one`.
 
 ```bash
-notploy onion one --onionServiceId <value> [options]
+aether-mailer onion one --onionServiceId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -74,12 +74,12 @@ notploy onion one --onionServiceId <value> [options]
 | `--onionServiceId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy onion restart`
+### `aether-mailer onion restart`
 
 Calls `POST /api/trpc/onion.restart`.
 
 ```bash
-notploy onion restart --onionServiceId <value> [options]
+aether-mailer onion restart --onionServiceId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -87,12 +87,12 @@ notploy onion restart --onionServiceId <value> [options]
 | `--onionServiceId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy onion start`
+### `aether-mailer onion start`
 
 Calls `POST /api/trpc/onion.start`.
 
 ```bash
-notploy onion start --onionServiceId <value> [options]
+aether-mailer onion start --onionServiceId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -100,12 +100,12 @@ notploy onion start --onionServiceId <value> [options]
 | `--onionServiceId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy onion status`
+### `aether-mailer onion status`
 
 Calls `GET /api/trpc/onion.status`.
 
 ```bash
-notploy onion status --onionServiceId <value> [options]
+aether-mailer onion status --onionServiceId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -113,12 +113,12 @@ notploy onion status --onionServiceId <value> [options]
 | `--onionServiceId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy onion stop`
+### `aether-mailer onion stop`
 
 Calls `POST /api/trpc/onion.stop`.
 
 ```bash
-notploy onion stop --onionServiceId <value> [options]
+aether-mailer onion stop --onionServiceId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -126,12 +126,12 @@ notploy onion stop --onionServiceId <value> [options]
 | `--onionServiceId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy onion update`
+### `aether-mailer onion update`
 
 Calls `POST /api/trpc/onion.update`.
 
 ```bash
-notploy onion update --onionServiceId <value> [options]
+aether-mailer onion update --onionServiceId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

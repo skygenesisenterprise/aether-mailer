@@ -129,7 +129,7 @@ export const HandleVaultSecret = ({ vaultProviderId, secret, trigger }: Props) =
 						{isEdit ? "Update Secret" : "Add Secret"}
 					</DialogTitle>
 					<DialogDescription>
-						Store a secret directly in Notploy, encrypted at rest. Reference it
+						Store a secret directly in Aether Mailer, encrypted at rest. Reference it
 						in an environment variable with{" "}
 						{/* biome-ignore lint/suspicious/noTemplateCurlyInString: vault ${{...}} reference syntax shown as documentation, not a JS template */}
 						<code>{"${{vault.<name>.<secret>}}"}</code>.

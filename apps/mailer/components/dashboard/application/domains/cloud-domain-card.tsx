@@ -37,7 +37,7 @@ const STATUS_VARIANT: Record<
 };
 
 /**
- * Notploy Cloud generated hostname (issue #113).
+ * Aether Mailer Cloud generated hostname (issue #113).
  *
  * Rendered above the custom-domain list: the generated hostname is allocated
  * and provisioned automatically, and its lifecycle is managed here (retry,
@@ -96,7 +96,7 @@ export const CloudDomainCard = ({
 				<div className="min-w-0 space-y-1.5">
 					<div className="flex flex-wrap items-center gap-2">
 						<Globe2 className="size-4 text-muted-foreground" aria-hidden />
-						<span className="text-sm font-medium">Notploy Cloud domain</span>
+						<span className="text-sm font-medium">Aether Mailer Cloud domain</span>
 						<Badge variant={STATUS_VARIANT[domain?.status ?? "unavailable"]}>
 							{STATUS_LABEL[domain?.status ?? "unavailable"]}
 						</Badge>

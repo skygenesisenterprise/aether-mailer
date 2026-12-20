@@ -1,9 +1,9 @@
 ---
-title: Notploy API
-description: How to interact with the notploy API for administrators and users
+title: Aether Mailer API
+description: How to interact with the aether-mailer API for administrators and users
 ---
 
-In some cases, you may need to interact directly with the notploy API. Here's how both administrators and users can do this.
+In some cases, you may need to interact directly with the aether-mailer API. Here's how both administrators and users can do this.
 
 ## For Administrators
 
@@ -23,7 +23,7 @@ Note: The API provides advanced functionalities. Make sure you understand the op
 
 ## Usage
 
-By default the OpenApi base url is `http://localhost:3000/api`, you need to replace with the ip of your notploy instance or the domain name.
+By default the OpenApi base url is `http://localhost:3000/api`, you need to replace with the ip of your aether-mailer instance or the domain name.
 
 ### Authentication
 
@@ -32,7 +32,7 @@ The API uses JWT tokens for authentication. You can generate a token by going to
 Let's take a example of authenticated request:
 ```bash
 curl -X 'GET' \
-  'https://notploy.com/api/project.all' \
+  'https://aether-mailer.com/api/project.all' \
   -H 'accept: application/json' \
   -H 'x-api-key: YOUR-GENERATED-API-KEY'
 ```

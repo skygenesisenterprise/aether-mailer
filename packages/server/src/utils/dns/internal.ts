@@ -1,7 +1,7 @@
 import { db } from "@aether-mailer/server/db";
 import {
 	type DnsRecordType,
-	type aether-mailerInternalDnsConfigSchema,
+	type aetherMailerInternalDnsConfigSchema,
 	dnsRecord,
 	dnsZone,
 } from "@aether-mailer/server/db/schema";
@@ -10,11 +10,11 @@ import { and, eq } from "drizzle-orm";
 import type { z } from "zod";
 import type { DnsClient, DnsRecord, DnsZone } from "./types";
 
-type InternalConfig = z.infer<typeof aether-mailerInternalDnsConfigSchema>;
+type InternalConfig = z.infer<typeof aetherMailerInternalDnsConfigSchema>;
 
 /**
  * The first-party adapter is scoped to a single provider row: zones and records
- * are stored by AetherMailer itself, so the provider id has to travel with the
+ * are stored by Aether Mailer itself, so the provider id has to travel with the
  * config. It is attached by the service layer before the client is called.
  */
 export interface InternalConfigWithProvider extends InternalConfig {

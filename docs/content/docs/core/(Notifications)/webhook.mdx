@@ -3,7 +3,7 @@ title: Webhook
 description: 'Configure webhook notifications for your applications.'
 ---
 
-Webhook notifications are a generic way to receive notifications from Notploy to any HTTP endpoint. You can choose to receive notifications for specific events or all events. Notifications are sent in JSON format.
+Webhook notifications are a generic way to receive notifications from Aether Mailer to any HTTP endpoint. You can choose to receive notifications for specific events or all events. Notifications are sent in JSON format.
 
 ## Webhook Notifications
 
@@ -14,11 +14,11 @@ To start receiving webhook notifications, you need to fill the form with the fol
 
 ## Testing Your Webhook
 
-For testing purposes, you can use [Webhook.site](https://webhook.site) to generate a unique URL and inspect the JSON payload that Notploy sends:
+For testing purposes, you can use [Webhook.site](https://webhook.site) to generate a unique URL and inspect the JSON payload that Aether Mailer sends:
 
 1. Go to [https://webhook.site](https://webhook.site)
 2. Copy your unique webhook URL
-3. Go to Notploy **Notifications** and select **Webhook** as the notification provider
+3. Go to Aether Mailer **Notifications** and select **Webhook** as the notification provider
 4. Enter a name for your notification configuration
 5. Paste the webhook URL you copied
 6. Click on **Test** to send a test notification
@@ -27,14 +27,14 @@ For testing purposes, you can use [Webhook.site](https://webhook.site) to genera
 
 ## JSON Format
 
-Notploy sends notifications in JSON format. The payload structure includes information about the event type, timestamp, and relevant details about the action that triggered the notification.
+Aether Mailer sends notifications in JSON format. The payload structure includes information about the event type, timestamp, and relevant details about the action that triggered the notification.
 
 **Example notification payload:**
 
 ```json
 {
   "title": "Test Notification",
-  "message": "Hi, From Notploy 👋",
+  "message": "Hi, From Aether Mailer 👋",
   "timestamp": "2025-12-07T19:41:53.470Z"
 }
 ```
@@ -46,5 +46,5 @@ For production use, ensure your webhook endpoint:
 - Accepts POST requests
 - Returns a 2xx HTTP status code for successful delivery
 - Handles JSON payloads
-- Is accessible from the internet (or from your Notploy server's network)
+- Is accessible from the internet (or from your Aether Mailer server's network)
 - Implements proper authentication if needed (consider using HTTPS with API keys in headers)

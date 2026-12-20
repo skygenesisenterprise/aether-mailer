@@ -75,7 +75,7 @@ export const ShowApiKeys = () => {
 						API Keys
 					</CardTitle>
 					<CardDescription>
-						Personal keys authenticate your tools with Notploy. Secrets are
+						Personal keys authenticate your tools with Aether Mailer. Secrets are
 						shown only once when a key is created.
 					</CardDescription>
 					{activeKeyCount !== undefined && (

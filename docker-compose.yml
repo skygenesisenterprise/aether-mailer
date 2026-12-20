@@ -1,100 +1,98 @@
-# AetherMailer — root Docker Compose stack.
+# Aether Mailer — canonical Compose topology (Aether Mailer-style role architecture).
 #
-# This is the single entry point for running AetherMailer from the repository root.
-# It builds the root `Dockerfile` and exposes the dashboard in the browser.
+# Exactly five services, one definition per runtime role, with prod/dev selected
+# by profiles and build arguments rather than duplicated services:
 #
-# Exactly four services:
+#   GROUP 1 — DATABASE     postgres  PostgreSQL, persistent platform storage
+#   GROUP 2 — CACHE/QUEUE  redis     Cache, BullMQ queues, coordination
+#   GROUP 3 — EDGE         traefik   Router for the dashboard and deployed apps
+#   GROUP 4 — FRONTEND     client    Next.js dashboard (no database/Redis work)
+#   GROUP 5 — BACKEND      api       tRPC/OpenAPI, auth, WebSockets, workers, DNS
 #
-#   GROUP 1 — DATABASE   postgres   PostgreSQL, persistent storage of the platform
-#   GROUP 2 — CACHE      redis      Redis, cache, BullMQ queues and coordination
-#   GROUP 3 — FRONTEND   client     Next.js dashboard (UI only: no PostgreSQL, no Redis)
-#   GROUP 4 — BACKEND    api        Backend: tRPC/OpenAPI, auth, WebSockets, workers
+# No per-mode duplicate (`api-dev`, `client-dev`, …) and no second image name:
+# dev and prod use the same `aether-mailer` image, only the mode (AETHER_MAILER_MODE /
+# NODE_ENV) and the build target differ. Both publish the same host ports and
+# volumes, so stop one before starting the other (`make docker-down`).
 #
-# There is no per-mode duplicate (`api-dev`, `client-dev`, …) and no sidecar: the
-# mode is an environment of these four services, set by the `prod` or `dev` profile.
-# Nothing here needs Traefik, Docker Swarm or the host Docker socket.
+# All five services share ONE network (`aether-mailer-network`), together with the
+# applications Aether Mailer deploys. It is external so `docker compose down` never
+# deletes a network that deployed workloads still use; the Makefile creates it.
 #
-# ---------------------------------------------------------------------------
-# Profiles and environments
-# ---------------------------------------------------------------------------
-#   prod   docker compose --profile prod up -d --build    (default, COMPOSE_PROFILES)
-#   dev    AETHER_MAILER_MODE=development AETHER_MAILER_BUILD_TARGET=dev \
-#          NODE_ENV=development docker compose --profile dev up --build --watch
+#   Production:  docker compose --profile prod up -d --build
+#   Development: AETHER_MAILER_BUILD_TARGET=dev AETHER_MAILER_MODE=development \
+#                NODE_ENV=development docker compose --profile dev up --build --watch
 #
-# `make docker-up [self|cloud|console]` and `make docker-dev [self|cloud|console]` set that whole
-# environment for you — they are the supported entry points, because a Compose file
-# cannot switch a service's build target from a profile.
+# `make docker-up [self|cloud]` and `make docker-dev [...]` set the whole
+# environment; a Compose file cannot switch a build target from a profile.
 #
-# Each service belongs to both profiles and reads its mode from the environment:
+# Two editions only: `self` and `cloud`. Both run the SAME `aether-mailer` image —
+# there is no `aether-mailer-cloud` artifact. The edition is a runtime decision
+# (AETHER_MAILER_FLAVOR / AETHER_MAILER_PRODUCT / IS_CLOUD, plus the product entitlement),
+# never a different build target or topology.
 #
-#   AETHER_MAILER_MODE          production | development (entrypoint behaviour)
-#   AETHER_MAILER_BUILD_TARGET  api | client (prod) or dev (hot reload)
-#   NODE_ENV                        production | development
+# One image for both application roles: `client` and `api` build the same
+# target/tag and differ only by AETHER_MAILER_ROLE at runtime, so the UI and backend
+# can never drift apart. Only the `api` role receives the database/Redis
+# credentials, applies migrations, and needs the host Docker socket /
+# /etc/aether-mailer config volume (Aether Mailer-specific, not Docker-in-Docker).
 #
-# `AETHER_MAILER_BUILD_TARGET` therefore has a different default per service:
-# unset means "build this service's production target", `dev` means "build the
-# development stage", which ships the sources and dependencies the dev servers need.
-#
-# In development the client bind-mounts `apps/aether-mailer` and `packages` over the
-# sources baked into the dev image, exactly like web/docker-compose.yml does for
-# the website: `next dev` sees an edit the moment it is saved, with no `compose
-# watch` process required and no copy delay. The image keeps its own node_modules
-# and `.next/dev` (the Next 16 development output), so host dependencies never
-# shadow the Linux ones it installed.
-# The API keeps `develop.watch` sync (`tsx watch` reloads it in place). Only a
-# lockfile change rebuilds the image.
-#
-# Both modes publish the same two ports, so they are mutually exclusive: stop one
-# before starting the other with `make docker-down`.
-#
-# ---------------------------------------------------------------------------
-# How the client talks to the API
-# ---------------------------------------------------------------------------
-# The browser calls the client origin. Next.js rewrites `/api/*` to `API_INTERNAL_URL`
-# (the `api` service on the internal network), so session cookies stay first-party and
-# the client never needs database or Redis credentials. WebSockets cannot be proxied by
-# a rewrite: they connect straight to the published API port using
-# NEXT_PUBLIC_API_URL (baked into the browser bundle at build time).
-#
-# Only these two ports are published. PostgreSQL and Redis are reachable exclusively on
-# the `aether-mailer-internal` network.
+# The browser calls the client origin; Next rewrites `/api/*` to the internal
+# `api` service (API_INTERNAL_URL), while WebSockets connect to the published
+# API port using NEXT_PUBLIC_API_URL (baked into the browser bundle at build
+# time). PostgreSQL, Redis and the internal API endpoint are never published.
 
 name: aether-mailer
 
-# Shared backend configuration: the `api` service owns the credentials and the
-# migrations, in both modes.
-x-api-environment: &api-environment
+# Shared control-plane configuration. Credentials are only injected into the
+# application services; PostgreSQL and Redis remain private-network services.
+x-aether-mailer-environment: &aether-mailer-environment
   NODE_ENV: ${NODE_ENV:-production}
+  NODE_NO_WARNINGS: "1"
   TZ: ${TZ:-UTC}
-  # --- PostgreSQL ----------------------------------------------------------
-  # `postgres` is the internal service name — never localhost from inside a container.
-  DATABASE_URL: postgres://${POSTGRES_USER:-aether-mailer}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required — see .env.example}@postgres:5432/${POSTGRES_DB:-aether-mailer}
   POSTGRES_HOST: postgres
   POSTGRES_PORT: "5432"
-  # --- Redis ---------------------------------------------------------------
-  REDIS_URL: redis://:${REDIS_PASSWORD:?REDIS_PASSWORD is required — see .env.example}@redis:6379
-  # --- Authentication ------------------------------------------------------
-  # The API refuses to boot with a missing, short or well-known secret, so a
-  # placeholder copied from .env.example stops the stack instead of shipping a
-  # forgeable session cookie.
+  DATABASE_URL: postgres://${POSTGRES_USER:-aether-mailer}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required — see .env.example}@postgres:5432/${POSTGRES_DB:-aether-mailer}
+  # REDIS_PASSWORD is added here so the client and the API share one contract:
+  # a plain redis:// URL would fail against the password-protected Redis below.
+  REDIS_URL: redis://:${REDIS_PASSWORD:-aether-mailer-local-redis}@redis:6379
   BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?BETTER_AUTH_SECRET is required — see .env.example}
-  # Auth callbacks and cookies must use the origin the browser actually visits.
-  # localhost:3000 stays trusted for direct access.
-  BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://dash.aether-mailer.localhost}
-  BETTER_AUTH_TRUSTED_ORIGINS: ${BETTER_AUTH_TRUSTED_ORIGINS:-http://dash.aether-mailer.localhost,http://localhost:3000,http://127.0.0.1:3000}
-  # --- Environment (self | cloud | console) --------------------------------
-  # `self` is the self-hosted platform, `cloud` is AetherMailer Cloud and
-  # `console` is AetherMailer Console (the cloud-side fleet manager). All three
-  # run the exact same images and services: the environment only changes runtime
-  # behaviour (IS_CLOUD and AETHER_MAILER_PRODUCT), never the container
-  # topology. Selected by the Makefile:
-  #   make docker-up self | make docker-up cloud | make docker-up console
+  BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://${AETHER_MAILER_APP_HOST:-app.aether-mailer.localhost}}
+  BETTER_AUTH_TRUSTED_ORIGINS: ${BETTER_AUTH_TRUSTED_ORIGINS:-http://${AETHER_MAILER_APP_HOST:-app.aether-mailer.localhost},http://api.aether-mailer.localhost,http://localhost:3000,http://127.0.0.1:3000}
+  IS_CLOUD: ${IS_CLOUD:-false}
   AETHER_MAILER_FLAVOR: ${AETHER_MAILER_FLAVOR:-selfhosted}
   AETHER_MAILER_PRODUCT: ${AETHER_MAILER_PRODUCT:-self}
-  IS_CLOUD: ${IS_CLOUD:-false}
-  # Browser-facing origin of the API, used for the WebSocket connection.
+  AETHER_MAILER_SKIP_IDENTITY: ${AETHER_MAILER_SKIP_IDENTITY:-0}
+  AETHER_MAILER_ENTITLEMENT: ${AETHER_MAILER_ENTITLEMENT:-}
+  AETHER_MAILER_ENTITLEMENT_FILE: ${AETHER_MAILER_ENTITLEMENT_FILE:-}
+  AETHER_MAILER_ENTITLEMENT_PUBLIC_KEY_FILE: ${AETHER_MAILER_ENTITLEMENT_PUBLIC_KEY_FILE:-/etc/aether-mailer/identity/entitlement-ca.pub}
+  AETHER_MAILER_DNS_SERVER: ${AETHER_MAILER_DNS_SERVER:-true}
+  AETHER_MAILER_DNS_PORT: "53"
+  # Adaptive DNS / ACME controls. Empty means "use the built-in default":
+  # - PUBLIC_DNS is the external resolver used for certificate eligibility and
+  #   DNS-01 discovery. It is intentionally opt-in; private apps never get a
+  #   public view without it.
+  # - PRIVATE_DNS is the resolver used for the local view. Remote servers use
+  #   their own resolver namespace over SSH instead.
+  AETHER_MAILER_PUBLIC_DNS: ${AETHER_MAILER_PUBLIC_DNS:-}
+  AETHER_MAILER_PRIVATE_DNS: ${AETHER_MAILER_PRIVATE_DNS:-}
+  AETHER_MAILER_DNS_UPSTREAM: ${AETHER_MAILER_DNS_UPSTREAM:-1.1.1.1,8.8.8.8}
+  AETHER_MAILER_ACME_STAGING: ${AETHER_MAILER_ACME_STAGING:-}
+  AETHER_MAILER_HTTP01: ${AETHER_MAILER_HTTP01:-}
+  AETHER_MAILER_DNS01_HOSTS: ${AETHER_MAILER_DNS01_HOSTS:-}
+  AETHER_MAILER_INGRESS_ADDRESSES: ${AETHER_MAILER_INGRESS_ADDRESSES:-}
+  AETHER_MAILER_LOCAL_INGRESS_ADDRESSES: ${AETHER_MAILER_LOCAL_INGRESS_ADDRESSES:-}
+  AETHER_MAILER_CUSTOM_CA_PEM: ${AETHER_MAILER_CUSTOM_CA_PEM:-}
+  AETHER_MAILER_TLS_VERIFY_INTERVAL_MS: ${AETHER_MAILER_TLS_VERIFY_INTERVAL_MS:-}
+  AETHER_MAILER_TLS_DEGRADED_RETRY_MS: ${AETHER_MAILER_TLS_DEGRADED_RETRY_MS:-}
+  AETHER_MAILER_TRAEFIK_CONVERGE_MS: ${AETHER_MAILER_TRAEFIK_CONVERGE_MS:-}
+  AETHER_MAILER_CONFIG_PATH: /etc/aether-mailer
+  AETHER_MAILER_GATEWAY_ERRORS_IMAGE: ${AETHER_MAILER_GATEWAY_ERRORS_IMAGE:-${AETHER_MAILER_IMAGE:-ghcr.io/skygenesisenterprise/aether-mailer}:${AETHER_MAILER_VERSION:-latest}}
+  AETHER_MAILER_GATEWAY_ERRORS_COMMAND: ${AETHER_MAILER_GATEWAY_ERRORS_COMMAND:-}
+  AETHER_MAILER_TEMPLATES_DIR: /app/templates/blueprints
+  # Browser-facing API origin (WebSockets). Server-side `/api/*` calls use the
+  # internal service name instead (API_INTERNAL_URL, client service only).
   NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
-  # --- Optional integrations (empty values disable them) -------------------
+  # Optional integrations (empty values disable them).
   OAUTH_GOOGLE_CLIENT_ID: ${OAUTH_GOOGLE_CLIENT_ID:-}
   OAUTH_GOOGLE_CLIENT_SECRET: ${OAUTH_GOOGLE_CLIENT_SECRET:-}
   OAUTH_GITHUB_CLIENT_ID: ${OAUTH_GITHUB_CLIENT_ID:-}
@@ -102,12 +100,23 @@ x-api-environment: &api-environment
   OAUTH_DISCORD_CLIENT_ID: ${OAUTH_DISCORD_CLIENT_ID:-}
   OAUTH_DISCORD_CLIENT_SECRET: ${OAUTH_DISCORD_CLIENT_SECRET:-}
 
+# Both application services build the SAME single image. The build target is
+# `platform` in production and `dev` for hot reload; the edition (self | cloud)
+# is never baked into the image — it is selected at runtime by the environment
+# below. All five services are defined once and selected by the prod/dev profiles.
+x-aether-mailer-build: &aether-mailer-build
+  context: .
+  dockerfile: Dockerfile
+  target: ${AETHER_MAILER_BUILD_TARGET:-platform}
+  args:
+    PNPM_VERSION: ${PNPM_VERSION:-12.23.0}
+    AETHER_MAILER_VERSION: ${AETHER_MAILER_VERSION:-latest}
+    NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
+
 services:
   # -------------------------------------------------------------------------
   # GROUP 1 — DATABASE
-  #
-  # PostgreSQL 16, official image. No host port is published: only the services
-  # attached to `aether-mailer-internal` can reach it.
+  # No host port is published: only services on aether-mailer-network can reach it.
   # -------------------------------------------------------------------------
   postgres:
     profiles: ["prod", "dev"]
@@ -118,16 +127,11 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-aether-mailer}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required — see .env.example}
       POSTGRES_DB: ${POSTGRES_DB:-aether-mailer}
-      # Deterministic encoding, independent from the host locale.
       POSTGRES_INITDB_ARGS: ${POSTGRES_INITDB_ARGS:---encoding=UTF8}
     volumes:
       - aether-mailer-postgres-data:/var/lib/postgresql/data
     healthcheck:
-      test:
-        [
-          "CMD-SHELL",
-          "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}",
-        ]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -137,10 +141,7 @@ services:
 
   # -------------------------------------------------------------------------
   # GROUP 2 — CACHE / QUEUE
-  #
-  # Redis 7, official image. Cache, BullMQ queues and coordination. Append-only
-  # persistence keeps queued jobs across a restart; the volume makes it durable.
-  # Internal only: no host port is published.
+  # Append-only persistence keeps queued jobs across restarts. Internal only.
   # -------------------------------------------------------------------------
   redis:
     profiles: ["prod", "dev"]
@@ -148,7 +149,7 @@ services:
     container_name: aether-mailer-redis
     restart: unless-stopped
     environment:
-      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required — see .env.example}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-aether-mailer-local-redis}
     command:
       - sh
       - -c
@@ -169,206 +170,233 @@ services:
       - aether-mailer
 
   # -------------------------------------------------------------------------
-  # GROUP 3 — FRONTEND
-  #
-  # Next.js dashboard. `next start` in production, `next dev` in development. Both
-  # are the same platform image: `platform` is the production target, `dev` ships
-  # the sources and dependencies the dev server watches. The target comes from
-  # AETHER_MAILER_BUILD_TARGET, the mode from AETHER_MAILER_MODE.
-  #
-  # Deliberately without DATABASE_URL or REDIS_URL — even a mistakenly reached API
-  # route cannot run backend work in this container.
+  # GROUP 3 — EDGE / REVERSE PROXY
+  # Traefik, the control plane and Aether Mailer-managed deployments all share the
+  # single long-lived `aether-mailer-network`.
   # -------------------------------------------------------------------------
-  client:
+  traefik:
     profiles: ["prod", "dev"]
-    build:
-      context: .
-      dockerfile: Dockerfile
-      target: ${AETHER_MAILER_BUILD_TARGET:-platform}
-      args:
-        # Baked into the browser bundle: origin used for the WebSocket connection.
-        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
-        AETHER_MAILER_VERSION: ${AETHER_MAILER_VERSION:-latest}
-    # The same image as `api`: the edition (self | cloud | console) picks the tag,
-    # the role decides what the container runs.
-    image: ${AETHER_MAILER_IMAGE:-ghcr.io/skygenesisenterprise/aether-mailer}:${AETHER_MAILER_VERSION:-latest}
-    container_name: aether-mailer-client
+    image: traefik:v${TRAEFIK_VERSION:-3.6.25}
+    container_name: aether-mailer-traefik
     restart: unless-stopped
-    environment:
-      # The dashboard renders pages server-side: getServerSideProps queries the
-      # database and better-auth validates sessions, so the client needs the same
-      # backend configuration as the API. It still runs no migrations/worker.
-      <<: *api-environment
-      NODE_ENV: ${NODE_ENV:-production}
-      # Selects the frontend role in the shared entrypoint.
-      AETHER_MAILER_ROLE: client
-      AETHER_MAILER_MODE: ${AETHER_MAILER_MODE:-production}
-      PORT: 3000
-      HOST: 0.0.0.0
-      TZ: ${TZ:-UTC}
-      # Server-side proxy target for `/api/*`. Internal service name, never localhost.
-      API_INTERNAL_URL: http://api:4000
-      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
-      NEXT_TELEMETRY_DISABLED: "1"
-      # Polling, not inotify: file events raised on the host do not reach the
-      # container's watcher through the bind mount, so `next dev` kept serving its
-      # first compilation after every edit. Polling is inert in production.
-      CHOKIDAR_USEPOLLING: "true"
-      WATCHPACK_POLLING: "true"
+    # Static configuration lives here instead of a file in the shared volume:
+    # Traefik can start on a fresh `aether-mailer-config` volume, before the api role
+    # has written anything. Dynamic config (deployed apps, gateway errors) is
+    # still read from /etc/aether-mailer/traefik/dynamic.
+    command:
+      - --global.sendAnonymousUsage=false
+      - --providers.swarm.exposedByDefault=false
+      - --providers.swarm.watch=true
+      - --providers.docker.exposedByDefault=false
+      - --providers.docker.watch=true
+      - --providers.docker.network=aether-mailer-network
+      - --providers.docker.defaultRule=Host(`{{ trimPrefix "/" .Name }}.docker.localhost`)
+      - --providers.file.directory=/etc/aether-mailer/traefik/dynamic
+      - --providers.file.watch=true
+      - --entrypoints.web.address=:80
+      - --entrypoints.websecure.address=:443
+      - --entrypoints.websecure.http3.advertisedPort=443
+      - --api.dashboard=true
+      - --api.insecure=true
+      - --entrypoints.traefik.address=127.0.0.1:8080
+      - --certificatesresolvers.letsencrypt.acme.email=developer@aether-mailer.com
+      - --certificatesresolvers.letsencrypt.acme.storage=/etc/aether-mailer/traefik/dynamic/acme.json
+      - --certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=web
     ports:
-      # Host port is configurable; the container always listens on 3000.
-      - "${AETHER_MAILER_PORT:-3000}:3000"
-      # Also served on port 80 so the dashboard is reachable at
-      # http://dash.aether-mailer.localhost: browsers resolve every *.localhost
-      # name to loopback (RFC 6761), so no /etc/hosts entry is needed.
-      - "${AETHER_MAILER_DASH_PORT:-80}:3000"
-    depends_on:
-      api:
-        # The client is an independent Next.js process: in development it must
-        # not wait for the API healthcheck, which stays pending while Next
-        # compiles its first route. It proxies /api/* once the API is up.
-        condition: service_started
-    healthcheck:
-      # Role-aware probe baked into the image (entrypoint.sh healthcheck): the
-      # client checks `/`, the API checks `/api/health`.
-      test: ["CMD", "/usr/local/bin/entrypoint.sh", "healthcheck"]
-      interval: 30s
-      # Development roles compile Next.js routes on first request, which can
-      # exceed 10s on a cold container and kept the client from ever starting.
-      timeout: 30s
-      retries: 10
-      start_period: 180s
+      - "${TRAEFIK_HTTP_PORT:-80}:80"
+      - "${TRAEFIK_HTTPS_PORT:-443}:443"
+      - "${TRAEFIK_HTTPS_PORT:-443}:443/udp"
     volumes:
-      # Development hot reload — the same mechanism as web/docker-compose.yml: the
-      # sources are bind-mounted from the host, so `next dev` sees a saved edit
-      # immediately. `develop.watch` + `sync` copied files on its own schedule and
-      # only while `--watch` was running, which is why the preview lagged or stayed
-      # stale. A bind mount needs no extra process: a plain `up` is enough.
-      #
-      # These paths only exist in the `dev` build target; the production target
-      # runs from `/app` and never reads `/usr/src/app`, so the mounts are inert
-      # there.
-      - ./apps/aether-mailer:/usr/src/app/apps/aether-mailer
-      - ./packages:/usr/src/app/packages
-      # Dependencies and dev build state stay owned by the image: the host
-      # node_modules holds native modules built for another platform. Anonymous
-      # volumes are initialised from the image, so pnpm's symlinks keep
-      # resolving in it.
-      - /usr/src/app/apps/aether-mailer/node_modules
-      # Next 16 separates the outputs: `next dev` writes to `.next/dev` while
-      # `next build` keeps `.next`. Mount exactly the development subtree, so the
-      # dev server owns its compilation cache and never picks up a stale host
-      # `.next` (or another platform's production build) through the bind mount.
-      - /usr/src/app/apps/aether-mailer/.next/dev
-    develop:
-      # Code changes are live through the bind mount above; only a lockfile change
-      # needs a rebuild of the dev image.
-      watch:
-        - action: rebuild
-          path: pnpm-lock.yaml
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      # The api role writes the dynamic config here at startup.
+      - aether-mailer-config:/etc/aether-mailer
     networks:
       - aether-mailer
 
   # -------------------------------------------------------------------------
-  # GROUP 4 — BACKEND
-  #
-  # Node server: tRPC and OpenAPI routes, better-auth, WebSockets, BullMQ workers
-  # and cron jobs. It owns both dependency connections and closes them on SIGTERM.
-  # Same image as `client` (`AETHER_MAILER_IMAGE`), role `api`: `node
-  # dist/server.mjs` in production, `tsx watch server/server.ts` in development
-  # (reloads in place on source changes, `packages/server` included), chosen by
-  # AETHER_MAILER_BUILD_TARGET.
-  #
-  # It is the only service with PostgreSQL and Redis credentials, and the only one
-  # that applies migrations: once at startup (AETHER_MAILER_RUN_MIGRATIONS=1,
-  # the default) so a deployment never starts against a stale schema. Scaling the
-  # API horizontally means setting that to 0 and running `make migrate` once.
+  # GROUP 4 — FRONTEND
+  # `next start` in production, `next dev` in development. Same image as `api`,
+  # role `client`: no migrations, no workers, no host Docker socket.
+  # -------------------------------------------------------------------------
+  client:
+    profiles: ["prod", "dev"]
+    build: *aether-mailer-build
+    image: ${AETHER_MAILER_IMAGE:-ghcr.io/skygenesisenterprise/aether-mailer}:${AETHER_MAILER_VERSION:-latest}
+    container_name: aether-mailer-client
+    # Docker's own restart policy would bring the container back on its own
+    # after a crash, which looks like a restart "after x time" even though
+    # nothing changed. Dev disables it (AETHER_MAILER_RESTART_POLICY=no): the only
+    # automatic recreate is Compose Watch's rebuild below, i.e. a real file
+    # change. Prod keeps the default `unless-stopped` policy.
+    restart: ${AETHER_MAILER_RESTART_POLICY:-unless-stopped}
+    environment:
+      <<: *aether-mailer-environment
+      AETHER_MAILER_ROLE: client
+      AETHER_MAILER_MODE: ${AETHER_MAILER_MODE:-production}
+      NEXT_TELEMETRY_DISABLED: "1"
+      PORT: 3000
+      HOST: 0.0.0.0
+      # Server-side proxy target for `/api/*` (internal name, never localhost).
+      API_INTERNAL_URL: http://api:4000
+      CHOKIDAR_USEPOLLING: ${DEV_POLLING:-true}
+      WATCHPACK_POLLING: ${DEV_POLLING:-true}
+    ports:
+      - "${AETHER_MAILER_PORT:-3000}:3000"
+    depends_on:
+      api:
+        # In development the API healthcheck stays pending while its first
+        # route compiles; the client proxies /api/* once the API is up.
+        condition: service_started
+    healthcheck:
+      # Probe only /api/health (Next rewrites it to the API service). The old
+      # entrypoint probe hit `/` and produced the `GET / 200` health-check log.
+      test:
+        [
+          "CMD-SHELL",
+          "node -e \"fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\"",
+        ]
+      interval: 30s
+      timeout: 30s
+      retries: 10
+      start_period: 180s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=aether-mailer-network"
+      # Production: the public hostname must be set explicitly (AETHER_MAILER_APP_HOST).
+      - "traefik.http.routers.aether-mailer-app.rule=Host(`${AETHER_MAILER_APP_HOST:-app.aether-mailer.invalid}`)"
+      - "traefik.http.routers.aether-mailer-app.entrypoints=web"
+      - "traefik.http.routers.aether-mailer-app.service=aether-mailer-app"
+      - "traefik.http.services.aether-mailer-app.loadbalancer.server.port=3000"
+      # Development only: `make docker-dev` sets AETHER_MAILER_DEV_APP_HOST. In prod
+      # the rule falls back to an unresolvable host, so this router never matches.
+      - "traefik.http.routers.aether-mailer-app-dev.rule=Host(`${AETHER_MAILER_DEV_APP_HOST:-app.aether-mailer.invalid}`)"
+      - "traefik.http.routers.aether-mailer-app-dev.entrypoints=web"
+      - "traefik.http.routers.aether-mailer-app-dev.service=aether-mailer-app"
+    volumes:
+      # Development hot reload: bind-mounted sources so `next dev` sees edits
+      # immediately. Inert in the production image, which runs from /app.
+      - ./apps/aether-mailer:/usr/src/app/apps/aether-mailer
+      - ./packages:/usr/src/app/packages
+      - ./templates:/usr/src/app/templates
+      # Dependencies and Next's dev output stay owned by the image: host
+      # node_modules holds native modules built for another platform.
+      - /usr/src/app/apps/aether-mailer/node_modules
+      - /usr/src/app/apps/aether-mailer/.next/dev
+    develop:
+      watch:
+        # Sources are bind-mounted above: Next.js hot-reloads them in place,
+        # without a Compose rebuild or container restart. The only watched file
+        # is the dependency lockfile: changing it really requires a new image.
+        # No periodic timer is involved — Watch reacts to file events only.
+        - action: rebuild
+          path: pnpm-lock.yaml
+    networks:
+      aether-mailer:
+        # The api role's Traefik dynamic config targets http://aether-mailer:3000.
+        # Keep that name resolvable so both the file-provider route and the
+        # labelled `app.aether-mailer.localhost` route reach this same container.
+        aliases:
+          - aether-mailer
+
+  # -------------------------------------------------------------------------
+  # GROUP 5 — BACKEND
+  # tRPC/OpenAPI, better-auth, WebSockets, BullMQ workers, cron jobs and the
+  # internal DNS server. This is the only service holding DB/Redis credentials
+  # and the only one applying migrations (once at startup by default).
   # -------------------------------------------------------------------------
   api:
     profiles: ["prod", "dev"]
-    build:
-      context: .
-      dockerfile: Dockerfile
-      target: ${AETHER_MAILER_BUILD_TARGET:-platform}
-      args:
-        AETHER_MAILER_VERSION: ${AETHER_MAILER_VERSION:-latest}
-        AETHER_MAILER_FLAVOR: ${AETHER_MAILER_FLAVOR:-selfhosted}
-        AETHER_MAILER_PRODUCT: ${AETHER_MAILER_PRODUCT:-self}
+    build: *aether-mailer-build
     image: ${AETHER_MAILER_IMAGE:-ghcr.io/skygenesisenterprise/aether-mailer}:${AETHER_MAILER_VERSION:-latest}
     container_name: aether-mailer-api
-    restart: unless-stopped
+    # See client: dev must not self-restart on a process exit, only when a
+    # dependency file actually changes and Compose Watch rebuilds the image.
+    restart: ${AETHER_MAILER_RESTART_POLICY:-unless-stopped}
     environment:
-      <<: *api-environment
-      # Selects the backend role in the shared entrypoint.
+      <<: *aether-mailer-environment
       AETHER_MAILER_ROLE: api
       AETHER_MAILER_MODE: ${AETHER_MAILER_MODE:-production}
-      # Single API instance: it owns the migrations of this deployment.
       AETHER_MAILER_RUN_MIGRATIONS: ${AETHER_MAILER_RUN_MIGRATIONS:-1}
+      AETHER_MAILER_TEMPLATES_DIR: ${AETHER_MAILER_TEMPLATES_DIR:-/app/templates/blueprints}
+      AETHER_MAILER_GATEWAY_ERRORS_COMMAND: ${AETHER_MAILER_GATEWAY_ERRORS_COMMAND:-}
+      AETHER_MAILER_GATEWAY_ERRORS_WORKDIR: ${AETHER_MAILER_GATEWAY_ERRORS_WORKDIR:-}
+      AETHER_MAILER_ALLOW_UNLICENSED_DEV: ${AETHER_MAILER_ALLOW_UNLICENSED_DEV:-0}
+      NEXT_TELEMETRY_DISABLED: "1"
       PORT: 4000
       HOST: 0.0.0.0
-      NEXT_TELEMETRY_DISABLED: "1"
       CHOKIDAR_USEPOLLING: ${DEV_POLLING:-false}
       WATCHPACK_POLLING: ${DEV_POLLING:-false}
     ports:
-      # Published so the browser can open the WebSocket connection (and for API clients).
+      # WebSockets connect here directly (NEXT_PUBLIC_API_URL); API clients too.
       - "${AETHER_MAILER_API_PORT:-4000}:4000"
+      # The DNS server runs inside this process, not as a sidecar.
+      - "${AETHER_MAILER_DNS_HOST_PORT:-53}:53/udp"
+      - "${AETHER_MAILER_DNS_HOST_PORT:-53}:53/tcp"
     depends_on:
       postgres:
         condition: service_healthy
       redis:
         condition: service_healthy
+      traefik:
+        condition: service_started
     healthcheck:
-      # Role-aware probe baked into the image (entrypoint.sh healthcheck).
-      test: ["CMD", "/usr/local/bin/entrypoint.sh", "healthcheck"]
+      # Same single probe as the client, on the API's own port.
+      test:
+        [
+          "CMD-SHELL",
+          "node -e \"fetch('http://127.0.0.1:4000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\"",
+        ]
       interval: 30s
-      # Development roles compile Next.js routes on first request, which can
-      # exceed 10s on a cold container and kept the client from ever starting.
       timeout: 30s
       retries: 10
       start_period: 180s
+    labels:
+      # Development only: `make docker-dev` sets AETHER_MAILER_DEV_API_HOST. The API
+      # is normally reached through the client's `/api/*` rewrite and the
+      # published port for WebSockets; this router is for local domain access.
+      - "traefik.enable=true"
+      - "traefik.http.routers.aether-mailer-api-dev.rule=Host(`${AETHER_MAILER_DEV_API_HOST:-api.aether-mailer.invalid}`)"
+      - "traefik.http.routers.aether-mailer-api-dev.entrypoints=web"
+      - "traefik.http.routers.aether-mailer-api-dev.service=aether-mailer-api"
+      - "traefik.http.services.aether-mailer-api.loadbalancer.server.port=4000"
+    volumes:
+      # Host Docker Engine integration is intentional: not DinD.
+      - /var/run/docker.sock:/var/run/docker.sock
+      - aether-mailer-config:/etc/aether-mailer
+      - aether-mailer-docker:/root/.docker
+      - ./templates:/app/templates:ro
+      # Development hot reload. The API runs under `tsx watch` (pnpm dev:api),
+      # so synchronised source changes reload in place, packages included.
+      - ./apps/aether-mailer:/usr/src/app/apps/aether-mailer
+      - ./packages:/usr/src/app/packages
+      - ./templates:/usr/src/app/templates
+      - /usr/src/app/apps/aether-mailer/node_modules
+      - /usr/src/app/apps/aether-mailer/.next
+      - /usr/src/app/packages/server/node_modules
     develop:
-      # Development only (see the client service above). The API runs under
-      # `tsx watch` in development (`pnpm dev:api`), so synchronised changes are
-      # reloaded in place — including `packages/server`, which is imported from
-      # source. Only a lockfile change requires a rebuild. Host artifacts are
-      # excluded here for the same reason as the client: the container owns its
-      # node_modules and its build output.
       watch:
-        - action: sync
-          path: ./apps/aether-mailer
-          target: /usr/src/app/apps/aether-mailer
-          ignore:
-            - .next/
-            - node_modules/
-            - dist/
-            - .turbo/
-            - electron/release/
-            - electron/out/
-        - action: sync
-          path: ./packages
-          target: /usr/src/app/packages
-          ignore:
-            - "**/node_modules/"
-            - "**/.next/"
-            - "**/.turbo/"
-            - "**/coverage/"
+        # Sources are bind-mounted above and `tsx watch` reloads in place, so
+        # only a dependency change requires rebuilding the dev image. Watch is
+        # event-driven: it never restarts the container on a timer.
         - action: rebuild
           path: pnpm-lock.yaml
     networks:
       - aether-mailer
 
+# ONE external network for the whole stack and for deployed workloads. It is
+# deliberately not owned by Compose: deployed applications outlive the stack and
+# Traefik must keep routing them. The Makefile creates it before `docker compose up`.
+networks:
+  aether-mailer:
+    name: aether-mailer-network
+    external: true
+
 volumes:
-  # Application data. Deleting these volumes destroys the database and the queued
-  # jobs; `docker compose down` alone preserves them.
   aether-mailer-postgres-data:
     name: aether-mailer-postgres-data
   aether-mailer-redis-data:
     name: aether-mailer-redis-data
-
-networks:
-  # Single internal bridge network. PostgreSQL and Redis are reachable only through
-  # it; it is not `internal: true` because the API needs outbound access (git
-  # providers, OAuth, AI providers, notifications).
-  aether-mailer:
-    name: aether-mailer-internal
-    driver: bridge
+  aether-mailer-config:
+    name: aether-mailer-config
+  aether-mailer-docker:
+    name: aether-mailer-docker

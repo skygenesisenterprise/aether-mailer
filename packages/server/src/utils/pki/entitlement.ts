@@ -13,8 +13,8 @@ import {
  *
  * An entitlement answers "what is this instance authorized to use?" and is
  * deliberately *not* part of the certificate: identity and licensing must stay
- * separate. It is produced by AetherMailer's entitlement authority and verified
- * locally against AetherMailer's public key, so a `cloud`/`console` install cannot be
+ * separate. It is produced by Aether Mailer's entitlement authority and verified
+ * locally against Aether Mailer's public key, so a `cloud`/`console` install cannot be
  * unlocked by an environment variable alone.
  *
  * Token format (compact, shell-verifiable with `openssl dgst -verify`):
@@ -150,13 +150,13 @@ export const parseEntitlementPayload = (
 			subjectKeyFingerprint: raw.subjectKeyFingerprint,
 			issuedAt: raw.issuedAt,
 			expiresAt: raw.expiresAt as string | null,
-			issuer: typeof raw.issuer === "string" ? raw.issuer : "AetherMailer",
+			issuer: typeof raw.issuer === "string" ? raw.issuer : "Aether Mailer",
 		},
 	};
 };
 
 /**
- * Signs an entitlement payload with an RS256 private key. Used by AetherMailer's
+ * Signs an entitlement payload with an RS256 private key. Used by Aether Mailer's
  * entitlement authority and by tests/tooling; never called by a self-hosted
  * instance.
  */
@@ -173,7 +173,7 @@ export const signEntitlement = (
 };
 
 /**
- * Verifies an entitlement token against AetherMailer's public key. Never throws: the
+ * Verifies an entitlement token against Aether Mailer's public key. Never throws: the
  * reason is returned so the runtime can emit a precise diagnostic.
  */
 export const verifyEntitlementToken = (
@@ -214,7 +214,7 @@ export const verifyEntitlementToken = (
 	} catch {
 		return {
 			valid: false,
-			reason: "The AetherMailer entitlement public key is invalid",
+			reason: "The Aether Mailer entitlement public key is invalid",
 		};
 	}
 

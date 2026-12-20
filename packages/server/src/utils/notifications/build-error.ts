@@ -50,7 +50,7 @@ export const sendBuildErrorNotifications = async ({
 		),
 		with: {
 			email: true,
-			aether-mailer: true,
+			discord: true,
 			telegram: true,
 			slack: true,
 			resend: true,
@@ -68,7 +68,7 @@ export const sendBuildErrorNotifications = async ({
 		const {
 			email,
 			resend,
-			aether-mailer,
+			discord,
 			telegram,
 			slack,
 			gotify,
@@ -109,13 +109,13 @@ export const sendBuildErrorNotifications = async ({
 				}
 			}
 
-			if (aether-mailer) {
+			if (discord) {
 				const decorate = (decoration: string, text: string) =>
-					`${aether-mailer.decoration ? decoration : ""} ${text}`.trim();
+					`${discord.decoration ? decoration : ""} ${text}`.trim();
 
 				const limitCharacter = 800;
 				const truncatedErrorMessage = errorMessage.substring(0, limitCharacter);
-				await sendDiscordNotification(aether-mailer, {
+				await sendDiscordNotification(discord, {
 					title: decorate(">", "`⚠️` Build Failed"),
 					color: 0xed4245,
 					fields: [
@@ -160,7 +160,7 @@ export const sendBuildErrorNotifications = async ({
 					],
 					timestamp: date.toISOString(),
 					footer: {
-						text: "AetherMailer Build Notification",
+						text: "Aether Mailer Build Notification",
 					},
 				});
 			}
@@ -273,7 +273,7 @@ ${errorMessage}
 
 [View Build Details](${buildLink})`,
 					channel: mattermost.channel,
-					username: mattermost.username || "AetherMailer Bot",
+					username: mattermost.username || "Aether Mailer Bot",
 				});
 			}
 

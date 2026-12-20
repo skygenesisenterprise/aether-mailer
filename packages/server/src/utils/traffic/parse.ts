@@ -38,7 +38,7 @@ export interface TrafficHttpEvent {
 	bytesOut: number;
 	/** Total request duration (`Duration`, converted from nanoseconds). */
 	durationMs: number;
-	/** `ServiceName`, used to recognise AetherMailer's own control plane. */
+	/** `ServiceName`, used to recognise Aether Mailer's own control plane. */
 	serviceName: string | null;
 	protocol: string | null;
 }
@@ -50,7 +50,7 @@ export interface ParsedTrafficLog {
 	invalidLines: number;
 }
 
-/** The Traefik service name of AetherMailer's own dashboard, when observed locally. */
+/** The Traefik service name of Aether Mailer's own dashboard, when observed locally. */
 export const AETHER_MAILER_SERVICE_NAME = "aether-mailer-service-app@file";
 
 const MAX_ROUTE_LENGTH = 240;

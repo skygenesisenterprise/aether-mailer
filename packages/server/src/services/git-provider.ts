@@ -1,20 +1,20 @@
 import { db } from "@aether-mailer/server/db";
 import { gitProvider, member } from "@aether-mailer/server/db/schema";
 import {
+	classifyGitProviderFailure,
 	type GitProviderAdapter,
-	type GitProviderCapabilityMatrix,
 	type GitProviderHealth,
 	type GitProviderIdentity,
 	type GitProviderListOptions,
 	type GitProviderRepositoryRef,
 	type GitProviderType,
-	classifyGitProviderFailure,
 	getGitProviderAdapter,
 	gitProviderAuthorizationMessages,
 	gitProviderLabels,
 } from "@aether-mailer/server/utils/providers";
 import { TRPCError } from "@trpc/server";
-import { and, eq } from "drizzle-orm";
+import { and, eq, ne } from "drizzle-orm";
+import { syncGithubOfficialConnection } from "./github-device-flow";
 
 export type GitProvider = typeof gitProvider.$inferSelect;
 
@@ -79,12 +79,23 @@ export const canEditDeployGitSource = async (
 
 	const provider = await db.query.gitProvider.findFirst({
 		where: eq(gitProvider.gitProviderId, gitProviderId),
-		columns: { userId: true, sharedWithOrganization: true },
+		columns: {
+			userId: true,
+			sharedWithOrganization: true,
+			sharedWithInstance: true,
+		},
 	});
 
 	if (!provider) return false;
 
-	return provider.userId === userId || provider.sharedWithOrganization;
+	// `Boolean` keeps the result a real boolean: a row read without the sharing
+	// columns would otherwise make the expression `undefined`, and a caller that
+	// compares with `=== false` would read that as "allowed".
+	return Boolean(
+		provider.userId === userId ||
+			provider.sharedWithOrganization ||
+			provider.sharedWithInstance,
+	);
 };
 
 export const getAccessibleGitProviderIds = async (session: {
@@ -99,7 +110,18 @@ export const getAccessibleGitProviderIds = async (session: {
 			gitProviderId: true,
 			userId: true,
 			sharedWithOrganization: true,
+			sharedWithInstance: true,
 		},
+	});
+
+	// A connection shared with the instance is usable from every organization,
+	// so one GitHub install serves them all.
+	const instanceProviders = await db.query.gitProvider.findMany({
+		where: and(
+			eq(gitProvider.sharedWithInstance, true),
+			ne(gitProvider.organizationId, activeOrganizationId),
+		),
+		columns: { gitProviderId: true },
 	});
 
 	const memberRecord = await db.query.member.findFirst({
@@ -111,16 +133,20 @@ export const getAccessibleGitProviderIds = async (session: {
 	});
 
 	if (memberRecord?.role === "owner" || memberRecord?.role === "admin") {
-		return new Set(allOrgProviders.map((p) => p.gitProviderId));
+		return new Set([
+			...allOrgProviders.map((p) => p.gitProviderId),
+			...instanceProviders.map((p) => p.gitProviderId),
+		]);
 	}
 
 	const assignedSet = new Set(memberRecord?.accessedGitProviders ?? []);
 
-	const result = new Set<string>();
+	const result = new Set<string>(instanceProviders.map((p) => p.gitProviderId));
 	for (const p of allOrgProviders) {
 		if (
 			p.userId === userId ||
 			p.sharedWithOrganization ||
+			p.sharedWithInstance ||
 			assignedSet.has(p.gitProviderId)
 		) {
 			result.add(p.gitProviderId);
@@ -144,18 +170,19 @@ export const assertGitProviderAccess = async (
 	session: { userId: string; activeOrganizationId: string },
 	provider: { gitProviderId: string; organizationId: string },
 ) => {
-	if (provider.organizationId !== session.activeOrganizationId) {
-		throw new TRPCError({
-			code: "NOT_FOUND",
-			message: "Git provider not found",
-		});
-	}
-
 	const accessibleIds = await getAccessibleGitProviderIds(session);
 	if (!accessibleIds.has(provider.gitProviderId)) {
+		// A provider of another organization is reported as missing unless it is
+		// shared with the whole instance.
 		throw new TRPCError({
-			code: "FORBIDDEN",
-			message: "You don't have access to this git provider",
+			code:
+				provider.organizationId !== session.activeOrganizationId
+					? "NOT_FOUND"
+					: "FORBIDDEN",
+			message:
+				provider.organizationId !== session.activeOrganizationId
+					? "Git provider not found"
+					: "You don't have access to this git provider",
 		});
 	}
 };
@@ -219,6 +246,7 @@ export const loadConnectedGitProvider = async (
 			gitlab: true,
 			bitbucket: true,
 			gitea: true,
+			forge: true,
 		},
 	});
 
@@ -234,6 +262,7 @@ export const loadConnectedGitProvider = async (
 		provider.gitlab ??
 		provider.bitbucket ??
 		provider.gitea ??
+		provider.forge ??
 		null;
 
 	if (!config) {
@@ -297,6 +326,24 @@ export const getGitProviderHealth = async (
 			identity = null;
 		}
 
+		// Backfill the linked account label of a connection created before it
+		// was stored. Best effort: the check result does not depend on it.
+		const githubConfig = connected.config as {
+			githubAppMode?: string;
+			githubOfficialAccountName?: string | null;
+			githubOfficialAccountType?: string | null;
+		};
+		if (
+			connected.type === "github" &&
+			githubConfig.githubAppMode === "official" &&
+			(!githubConfig.githubOfficialAccountName ||
+				!githubConfig.githubOfficialAccountType)
+		) {
+			await syncGithubOfficialConnection(connected.config as never).catch(
+				() => undefined,
+			);
+		}
+
 		return {
 			status: "connected",
 			checkedAt,
@@ -351,7 +398,10 @@ export const searchGitProviderRepositories = async (
 	if (!adapter.searchRepositories) {
 		// Falling back to filtering the full list keeps the selector usable on
 		// providers without a search endpoint.
-		const repositories = await adapter.getRepositories(connected.config, options);
+		const repositories = await adapter.getRepositories(
+			connected.config,
+			options,
+		);
 		const needle = query.toLowerCase();
 		return repositories.filter(
 			(repository) =>
@@ -374,6 +424,27 @@ export const listGitProviderBranches = async (
 	assertGitProviderAuthorized(connected, adapter);
 
 	return adapter.getBranches(connected.config, repository);
+};
+
+/**
+ * Tags of a repository, in the normalized shape.
+ *
+ * A provider that cannot list tags reports an empty list instead of an error:
+ * the ref selector then shows branches only, which is the behaviour that
+ * existed before tags were part of the contract.
+ */
+export const listGitProviderTags = async (
+	gitProviderId: string,
+	repository: GitProviderRepositoryRef,
+) => {
+	const connected = await loadConnectedGitProvider(gitProviderId);
+	const adapter = getGitProviderAdapterFor(connected);
+
+	assertGitProviderAuthorized(connected, adapter);
+
+	if (!adapter.getTags) return [];
+
+	return adapter.getTags(connected.config, repository);
 };
 
 /** Identity the connection acts as. */

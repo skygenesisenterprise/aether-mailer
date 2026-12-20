@@ -87,7 +87,7 @@ export const sendInvitationEmail = async ({
 	});
 	await sendEmail({
 		email,
-		subject: `You've been invited to join ${organizationName} on AetherMailer`,
+		subject: `You've been invited to join ${organizationName} on Aether Mailer`,
 		text: html,
 	});
 };

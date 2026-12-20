@@ -299,7 +299,7 @@ export const HandleProject = ({ projectId }: Props) => {
 										Resource quotas (logical limits)
 									</p>
 									<p className="text-xs text-muted-foreground">
-										Notploy refuses any service change that would push the sum
+										Aether Mailer refuses any service change that would push the sum
 										of declared limits above these caps. Docker/Swarm still
 										enforce each service's own limits; services without a
 										declared limit count as 0. Leave a field empty for no quota.

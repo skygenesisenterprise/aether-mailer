@@ -161,7 +161,7 @@ export const renderTorrc = ({
 	const virtual = assertOnionPort(virtualPort, "Virtual port");
 
 	return [
-		"# Managed by AetherMailer — do not edit by hand.",
+		"# Managed by Aether Mailer — do not edit by hand.",
 		"# The address, the keys and this configuration are owned by the",
 		"# Onion Service resource and are rewritten on every lifecycle action.",
 		"DataDirectory /var/lib/tor",

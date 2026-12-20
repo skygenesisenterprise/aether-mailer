@@ -19,7 +19,7 @@ export const OnboardingLayout = ({ children }: Props) => {
 					</Link>
 				</Button>
 				<Button variant="ghost" size="icon">
-					<Link href="https://x.com/getaether-mailer">
+					<Link href="https://x.com/getAetherMailer">
 						<svg
 							stroke="currentColor"
 							fill="currentColor"

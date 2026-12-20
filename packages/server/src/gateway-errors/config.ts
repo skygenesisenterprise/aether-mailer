@@ -37,13 +37,13 @@ export const getGatewayErrorPageConfig = (
 		readString(env.AETHER_MAILER_GATEWAY_BRAND_NAME)?.slice(
 			0,
 			MAX_BRAND_NAME_LENGTH,
-		) ?? "AetherMailer";
+		) ?? "Aether Mailer";
 	const locale = readString(env.AETHER_MAILER_GATEWAY_LOCALE);
 	const isCloud =
 		env.IS_CLOUD === "true" || env.AETHER_MAILER_PRODUCT === "cloud";
 
 	return {
-		brandName: brandName || "AetherMailer",
+		brandName: brandName || "Aether Mailer",
 		docsUrl: safeHttpUrl(env.AETHER_MAILER_GATEWAY_DOCS_URL),
 		statusUrl: safeHttpUrl(env.AETHER_MAILER_GATEWAY_STATUS_URL),
 		supportUrl: safeHttpUrl(env.AETHER_MAILER_GATEWAY_SUPPORT_URL),

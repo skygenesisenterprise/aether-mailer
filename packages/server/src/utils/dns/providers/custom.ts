@@ -19,7 +19,7 @@ interface CustomRecord {
 }
 
 /**
- * Contract for organizations with their own DNS platform. AetherMailer does not need
+ * Contract for organizations with their own DNS platform. Aether Mailer does not need
  * to know the product natively — only this small documented interface:
  *
  *   GET    /zones

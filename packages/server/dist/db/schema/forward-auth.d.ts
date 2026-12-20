@@ -1,0 +1,206 @@
+import type { TlsPlan } from "../../utils/tls/strategy.js";
+import { z } from "zod";
+export declare const forwardAuthSettings: import("drizzle-orm/pg-core").PgTableWithColumns<{
+    name: "forward_auth_settings";
+    schema: undefined;
+    columns: {
+        forwardAuthSettingsId: import("drizzle-orm/pg-core").PgColumn<{
+            name: "forwardAuthSettingsId";
+            tableName: "forward_auth_settings";
+            dataType: "string";
+            columnType: "PgText";
+            data: string;
+            driverParam: string;
+            notNull: true;
+            hasDefault: true;
+            isPrimaryKey: true;
+            isAutoincrement: false;
+            hasRuntimeDefault: true;
+            enumValues: [string, ...string[]];
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+        authDomain: import("drizzle-orm/pg-core").PgColumn<{
+            name: "authDomain";
+            tableName: "forward_auth_settings";
+            dataType: "string";
+            columnType: "PgText";
+            data: string;
+            driverParam: string;
+            notNull: true;
+            hasDefault: false;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: [string, ...string[]];
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+        tlsPlan: import("drizzle-orm/pg-core").PgColumn<{
+            name: "tlsPlan";
+            tableName: "forward_auth_settings";
+            dataType: "json";
+            columnType: "PgJsonb";
+            data: TlsPlan;
+            driverParam: unknown;
+            notNull: false;
+            hasDefault: false;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: undefined;
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {
+            $type: TlsPlan;
+        }>;
+        baseDomain: import("drizzle-orm/pg-core").PgColumn<{
+            name: "baseDomain";
+            tableName: "forward_auth_settings";
+            dataType: "string";
+            columnType: "PgText";
+            data: string;
+            driverParam: string;
+            notNull: true;
+            hasDefault: false;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: [string, ...string[]];
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+        https: import("drizzle-orm/pg-core").PgColumn<{
+            name: "https";
+            tableName: "forward_auth_settings";
+            dataType: "boolean";
+            columnType: "PgBoolean";
+            data: boolean;
+            driverParam: boolean;
+            notNull: true;
+            hasDefault: true;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: undefined;
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+        certificateType: import("drizzle-orm/pg-core").PgColumn<{
+            name: "certificateType";
+            tableName: "forward_auth_settings";
+            dataType: "string";
+            columnType: "PgEnumColumn";
+            data: "custom" | "letsencrypt" | "none";
+            driverParam: string;
+            notNull: true;
+            hasDefault: true;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: ["letsencrypt", "none", "custom"];
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+        customCertResolver: import("drizzle-orm/pg-core").PgColumn<{
+            name: "customCertResolver";
+            tableName: "forward_auth_settings";
+            dataType: "string";
+            columnType: "PgText";
+            data: string;
+            driverParam: string;
+            notNull: false;
+            hasDefault: false;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: [string, ...string[]];
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+        providerId: import("drizzle-orm/pg-core").PgColumn<{
+            name: "providerId";
+            tableName: "forward_auth_settings";
+            dataType: "string";
+            columnType: "PgText";
+            data: string;
+            driverParam: string;
+            notNull: false;
+            hasDefault: false;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: [string, ...string[]];
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+        serverId: import("drizzle-orm/pg-core").PgColumn<{
+            name: "serverId";
+            tableName: "forward_auth_settings";
+            dataType: "string";
+            columnType: "PgText";
+            data: string;
+            driverParam: string;
+            notNull: false;
+            hasDefault: false;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: [string, ...string[]];
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+        createdAt: import("drizzle-orm/pg-core").PgColumn<{
+            name: "createdAt";
+            tableName: "forward_auth_settings";
+            dataType: "string";
+            columnType: "PgText";
+            data: string;
+            driverParam: string;
+            notNull: true;
+            hasDefault: true;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: true;
+            enumValues: [string, ...string[]];
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+    };
+    dialect: 'pg';
+}>;
+export declare const forwardAuthSettingsRelations: import("drizzle-orm").Relations<"forward_auth_settings", {
+    server: import("drizzle-orm").One<"server", false>;
+    provider: import("drizzle-orm").One<"sso_provider", false>;
+}>;
+export declare const apiForwardAuthServerTarget: z.ZodObject<{
+    serverId: z.ZodNullable<z.ZodString>;
+}, z.core.$strip>;
+export declare const apiForwardAuthDomainTarget: z.ZodObject<{
+    domainId: z.ZodString;
+}, z.core.$strip>;
+export declare const apiSetForwardAuthSettings: z.ZodObject<{
+    serverId: z.ZodNullable<z.ZodString>;
+    authDomain: z.ZodString;
+    https: z.ZodDefault<z.ZodBoolean>;
+    certificateType: z.ZodDefault<z.ZodEnum<{
+        custom: "custom";
+        letsencrypt: "letsencrypt";
+        none: "none";
+    }>>;
+    customCertResolver: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>;
+export declare const apiDeployForwardAuthOnServer: z.ZodObject<{
+    serverId: z.ZodNullable<z.ZodString>;
+    providerId: z.ZodString;
+}, z.core.$strip>;

@@ -49,6 +49,12 @@ import {
 	stopCompose,
 	updateCompose,
 } from "./compose";
+import {
+	deployGameServer,
+	findGameServerById,
+	removeGameServer,
+	updateGameServer,
+} from "./game-server";
 import { deployLibsql, findLibsqlById, updateLibsqlById } from "./libsql";
 import { deployMariadb, findMariadbById, updateMariadbById } from "./mariadb";
 import { deployMongo, findMongoById, updateMongoById } from "./mongo";
@@ -87,12 +93,15 @@ const findService = async (serviceType: ServiceType, serviceId: string) => {
 			return await findRedisById(serviceId);
 		case "libsql":
 			return await findLibsqlById(serviceId);
+		case "game-server":
+			return await findGameServerById(serviceId);
 	}
 };
 
 type TransferableService = Awaited<ReturnType<typeof findService>>;
 type ApplicationService = Awaited<ReturnType<typeof findApplicationById>>;
 type ComposeService = Awaited<ReturnType<typeof findComposeById>>;
+type GameServerService = Awaited<ReturnType<typeof findGameServerById>>;
 
 const isApplication = (
 	service: TransferableService,
@@ -100,6 +109,10 @@ const isApplication = (
 
 const isCompose = (service: TransferableService): service is ComposeService =>
 	"composeId" in service;
+
+const isGameServer = (
+	service: TransferableService,
+): service is GameServerService => "gameServerId" in service;
 
 const updateServer = async (
 	serviceType: ServiceType,
@@ -123,6 +136,10 @@ const updateServer = async (
 			return await updateRedisById(serviceId, data);
 		case "libsql":
 			return await updateLibsqlById(serviceId, data);
+		case "game-server":
+			return await updateGameServer(serviceId, {
+				serverId: data.serverId,
+			});
 	}
 };
 
@@ -150,6 +167,8 @@ const updateStatus = async (
 			return await updateRedisById(serviceId, { applicationStatus: status });
 		case "libsql":
 			return await updateLibsqlById(serviceId, { applicationStatus: status });
+		case "game-server":
+			return await updateGameServer(serviceId, { gameServerStatus: status });
 	}
 };
 
@@ -240,6 +259,10 @@ const listBindMounts = (service: TransferableService) => [
 ];
 
 const stopOnSource = async (service: TransferableService, log: Logger) => {
+	if (isGameServer(service)) {
+		await runOn(service.serverId ?? null, `docker stop ${q(service.appName)}`);
+		return;
+	}
 	if (isCompose(service)) {
 		try {
 			await stopCompose(service.composeId);
@@ -255,6 +278,10 @@ const stopOnSource = async (service: TransferableService, log: Logger) => {
 };
 
 const startOnSource = async (service: TransferableService, log: Logger) => {
+	if (isGameServer(service)) {
+		await runOn(service.serverId ?? null, `docker start ${q(service.appName)}`);
+		return;
+	}
 	if (isCompose(service)) {
 		if (service.composeType === "stack") {
 			log(
@@ -309,10 +336,15 @@ const moveTraefikConfig = async (
 		if (moved.serverId) {
 			await writeConfigRemote(moved.serverId, moved.appName, config);
 		} else {
-			writeConfig(moved.appName, config);
+			await writeConfig(moved.appName, config);
 		}
 	}
 	for (const domain of moved.domains) {
+		if(domain.https){
+			const {updateDomainById}=await import("./domain");
+			const updated=await updateDomainById(domain.domainId,{host:domain.host});
+			domain.tlsPlan=updated?.tlsPlan??null;
+		}
 		await manageDomain(moved, domain);
 	}
 	for (const security of moved.security) {
@@ -334,7 +366,7 @@ const removeSourceTraefikConfig = async (source: ApplicationService) => {
 };
 
 const moveDeploymentLogs = async (
-	service: ApplicationService | ComposeService,
+	service: ApplicationService | ComposeService | GameServerService,
 	targetServerId: string | null,
 	log: Logger,
 ) => {
@@ -357,7 +389,9 @@ const moveDeploymentLogs = async (
 			.where(
 				isCompose(service)
 					? eq(deployments.composeId, service.composeId)
-					: eq(deployments.applicationId, service.applicationId),
+					: isGameServer(service)
+						? eq(deployments.gameServerId, service.gameServerId)
+						: eq(deployments.applicationId, service.applicationId),
 			);
 	}
 	await runOn(sourceServerId, `rm -rf ${q(from)}`);
@@ -381,6 +415,8 @@ const cleanupSource = async (
 		);
 	} else if (isCompose(service)) {
 		steps.push(() => removeCompose(service, removeSourceData));
+	} else if (isGameServer(service)) {
+		steps.push(() => removeGameServer(service, removeSourceData));
 	} else {
 		steps.push(
 			() => removeService(service.appName, serverId),
@@ -443,6 +479,12 @@ const deployOnTarget = async (
 			return await deployRedis(serviceId, log);
 		case "libsql":
 			return await deployLibsql(serviceId, log);
+		case "game-server":
+			return await deployGameServer({
+				gameServerId: serviceId,
+				title: deployment.titleLog,
+				description: deployment.descriptionLog,
+			});
 	}
 };
 
@@ -487,8 +529,8 @@ export const transferService = async (
 		}
 	}
 
-	const sourceName = service.server?.name ?? "AetherMailer Server";
-	const targetName = targetServer?.name ?? "AetherMailer Server";
+	const sourceName = service.server?.name ?? "Aether Mailer Server";
+	const targetName = targetServer?.name ?? "Aether Mailer Server";
 	const originalNetworkIds =
 		"networkIds" in service ? service.networkIds : undefined;
 	let switched = false;
@@ -561,7 +603,11 @@ export const transferService = async (
 			log(`Recreating Traefik configuration on ${targetName}`);
 			await moveTraefikConfig(service, moved, log);
 		}
-		if (isApplication(service) || isCompose(service)) {
+		if (
+			isApplication(service) ||
+			isCompose(service) ||
+			isGameServer(service)
+		) {
 			await moveDeploymentLogs(service, targetServerId, log);
 		}
 

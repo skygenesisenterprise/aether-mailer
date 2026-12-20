@@ -36,6 +36,9 @@ export const createMount = async (input: z.infer<typeof apiCreateMount>) => {
 				...(input.serviceType === "compose" && {
 					composeId: serviceId,
 				}),
+				...(input.serviceType === "game-server" && {
+					gameServerId: serviceId,
+				}),
 				...(input.serviceType === "libsql" && {
 					libsqlId: serviceId,
 				}),

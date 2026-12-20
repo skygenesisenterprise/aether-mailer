@@ -1,11 +1,11 @@
 ---
 title: Going Production
-description: Learn how to deploy your application in production in Notploy.
+description: Learn how to deploy your application in production in Aether Mailer.
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
-By default, notploy offer multiple [Builds Types](/docs/core/applications/build-type) to deploy your application, the most common is `nixpacks` and `heroku buildpacks`
+By default, aether-mailer offer multiple [Builds Types](/docs/core/applications/build-type) to deploy your application, the most common is `nixpacks` and `heroku buildpacks`
 however this also comes with problems, first is the resources that are required to build your application which some times can lead to timeout on your server or even freezing your server
 and all your application will be down for this reason, this is mainly problem from `Docker` since the consumption of resources such as RAM, CPU is very high to build an application.
 
@@ -94,7 +94,7 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 ENV NODE_ENV=production
 RUN pnpm run build
 
-FROM base AS notploy
+FROM base AS aether-mailer
 WORKDIR /app
 ENV NODE_ENV=production
 
@@ -108,7 +108,7 @@ CMD ["pnpm", "start"]
 ```
 
 8. Now when you make a commit to your repository, the workflow will be triggered and the application will build and push to `Dockerhub`.
-9. Now let's create application in Notploy.
+9. Now let's create application in Aether Mailer.
 10. In `Source Type` select `Docker`
 11. In the docker image field enter `namespace/example:latest`
 12. Click on `Save`.
@@ -126,9 +126,9 @@ To setup auto deploys for Dockerhub, follow the steps below:
 2. Copy the `Webhook URL`.
 3. Go to your Dockerhub repository and select `Webhooks` tab.
 4. Set a name for the webhook and paste the `Webhook URL` copied in step 2.
-5. That's it, now every time you push to your repository, your application will trigger a deployment in notploy.
+5. That's it, now every time you push to your repository, your application will trigger a deployment in aether-mailer.
 
-The deployment will trigger only if the `Tag` matches the one specified in Notploy.
+The deployment will trigger only if the `Tag` matches the one specified in Aether Mailer.
 
 
 #### External Registry
@@ -153,11 +153,11 @@ jobs:
     steps:
        ...Same as step 7 from the previous example
           
-      - name: Trigger Notploy Deployment
-        uses: skygenesisenterprise/notploy-action@v1
+      - name: Trigger Aether Mailer Deployment
+        uses: skygenesisenterprise/aether-mailer-action@v1
         run: |
             curl -X 'POST' \
-            'https://<your-notploy-domain>/api/application.deploy' \
+            'https://<your-aether-mailer-domain>/api/application.deploy' \
             -H 'accept: application/json' \
             -H 'x-api-key: YOUR-GENERATED-API-KEY' \
             -H 'Content-Type: application/json' \
@@ -166,11 +166,11 @@ jobs:
             }'
 ```
 
-You can also use this Github Action [Action](https://github.com/marketplace/actions/notploy-deployment) to automate the deployment.
+You can also use this Github Action [Action](https://github.com/marketplace/actions/aether-mailer-deployment) to automate the deployment.
 
 ## Healthcheck & Rollbacks
 
-When using Notploy you can also configure healthchecks and rollbacks, this will allow you to configure your application to be able to recover from failures.
+When using Aether Mailer you can also configure healthchecks and rollbacks, this will allow you to configure your application to be able to recover from failures.
  
 In the repo we are using from the `Step 1.` we have a healthcheck endpoint `/health` that returns a 200 status code and running in the port 3000.
 

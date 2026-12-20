@@ -190,6 +190,26 @@ export const findEnvironmentById = async (environmentId: string) => {
 					serverId: true,
 				},
 			},
+			gameServers: {
+				with: {
+					server: {
+						columns: {
+							name: true,
+							serverId: true,
+						},
+					},
+				},
+				columns: {
+					gameServerId: true,
+					name: true,
+					createdAt: true,
+					gameServerStatus: true,
+					description: true,
+					serverId: true,
+					gameType: true,
+					variant: true,
+				},
+			},
 			project: true,
 		},
 	});
@@ -253,6 +273,16 @@ export const findEnvironmentsByProjectId = async (projectId: string) => {
 				columns: { ...serviceColumns, libsqlId: true },
 				with: { server: { columns: { name: true } } },
 			},
+			gameServers: {
+				columns: {
+					...serviceColumns,
+					gameServerId: true,
+					gameServerStatus: true,
+					gameType: true,
+					variant: true,
+				},
+				with: { server: { columns: { name: true } } },
+			},
 			project: true,
 		},
 		columns: {
@@ -271,6 +301,7 @@ const environmentHasServices = (
 	return (
 		(env.applications?.length ?? 0) > 0 ||
 		(env.compose?.length ?? 0) > 0 ||
+		(env.gameServers?.length ?? 0) > 0 ||
 		(env.libsql?.length ?? 0) > 0 ||
 		(env.mariadb?.length ?? 0) > 0 ||
 		(env.mongo?.length ?? 0) > 0 ||
@@ -351,6 +382,7 @@ export const duplicateEnvironment = async (
 interface EnvironmentWithServices {
 	applications: { applicationId: string }[];
 	compose: { composeId: string }[];
+	gameServers: { gameServerId: string }[];
 	libsql: { libsqlId: string }[];
 	mariadb: { mariadbId: string }[];
 	mongo: { mongoId: string }[];
@@ -369,6 +401,9 @@ export const filterEnvironmentServices = <T extends EnvironmentWithServices>(
 	),
 	compose: environment.compose.filter((comp) =>
 		accessedServices.includes(comp.composeId),
+	),
+	gameServers: environment.gameServers.filter((gameServer) =>
+		accessedServices.includes(gameServer.gameServerId),
 	),
 	libsql: environment.libsql.filter((db) =>
 		accessedServices.includes(db.libsqlId),

@@ -1,27 +1,27 @@
 ---
 title: "Rollbacks"
-description: "Roll a deployment back to a previously built image. Generated from the `notploy` command surface."
+description: "Roll a deployment back to a previously built image. Generated from the `aether-mailer` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Roll a deployment back to a previously built image.
 
-`notploy rollback` exposes **2 commands**. They map one-to-one onto the `rollback.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-mailer rollback` exposes **2 commands**. They map one-to-one onto the `rollback.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `notploy rollback --help` to list these commands in your terminal, or
-	`notploy rollback <command> --help` for a single command.
+	Run `aether-mailer rollback --help` to list these commands in your terminal, or
+	`aether-mailer rollback <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `notploy rollback delete`
+### `aether-mailer rollback delete`
 
 Calls `POST /api/trpc/rollback.delete`.
 
 ```bash
-notploy rollback delete --rollbackId <value> [options]
+aether-mailer rollback delete --rollbackId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -29,12 +29,12 @@ notploy rollback delete --rollbackId <value> [options]
 | `--rollbackId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy rollback rollback`
+### `aether-mailer rollback rollback`
 
 Calls `POST /api/trpc/rollback.rollback`.
 
 ```bash
-notploy rollback rollback --rollbackId <value> [options]
+aether-mailer rollback rollback --rollbackId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

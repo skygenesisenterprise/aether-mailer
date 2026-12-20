@@ -5,6 +5,7 @@ import { nanoid } from "nanoid";
 import { z } from "zod";
 import { applications } from "./application";
 import { compose } from "./compose";
+import { gameServers } from "./game-server";
 import { libsql } from "./libsql";
 import { mariadb } from "./mariadb";
 import { mongo } from "./mongo";
@@ -21,6 +22,7 @@ export const serviceType = pgEnum("serviceType", [
 	"redis",
 	"compose",
 	"libsql",
+	"game-server",
 ]);
 
 export type ServiceType = (typeof serviceType.enumValues)[number];
@@ -46,6 +48,12 @@ export const mounts = pgTable("mount", {
 	composeId: text("composeId").references(() => compose.composeId, {
 		onDelete: "cascade",
 	}),
+	gameServerId: text("gameServerId").references(
+		() => gameServers.gameServerId,
+		{
+			onDelete: "cascade",
+		},
+	),
 	libsqlId: text("libsqlId").references(() => libsql.libsqlId, {
 		onDelete: "cascade",
 	}),
@@ -74,6 +82,10 @@ export const MountssRelations = relations(mounts, ({ one }) => ({
 	compose: one(compose, {
 		fields: [mounts.composeId],
 		references: [compose.composeId],
+	}),
+	gameServer: one(gameServers, {
+		fields: [mounts.gameServerId],
+		references: [gameServers.gameServerId],
 	}),
 	libsql: one(libsql, {
 		fields: [mounts.libsqlId],
@@ -119,6 +131,7 @@ const createSchema = createInsertSchema(mounts, {
 		"redis",
 		"compose",
 		"libsql",
+		"game-server",
 	]),
 });
 

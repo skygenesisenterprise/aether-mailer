@@ -57,7 +57,7 @@ export const refreshGiteaToken = async (giteaProviderId: string) => {
 		}
 
 		// Token is expired or about to expire, refresh it
-		// Use internal URL when Gitea is on same instance as AetherMailer
+		// Use internal URL when Gitea is on same instance as Aether Mailer
 		const baseUrl = giteaProvider.giteaInternalUrl || giteaProvider.giteaUrl;
 		const tokenEndpoint = `${baseUrl}/login/oauth/access_token`;
 		const params = new URLSearchParams({
@@ -418,6 +418,7 @@ export const giteaGitProviderAdapter: GitProviderAdapter<Gitea> = {
 		repositories: true,
 		repositorySearch: true,
 		branches: true,
+		tags: true,
 		commits: true,
 		repositoryPermissions: true,
 		organizations: true,
@@ -498,6 +499,19 @@ export const giteaGitProviderAdapter: GitProviderAdapter<Gitea> = {
 			name: branch.name,
 			commitSha: branch.commit?.id ?? null,
 			protected: !!branch.protected,
+		}));
+	},
+
+	getTags: async (giteaProvider, repository) => {
+		const { owner, repo } = resolveGiteaRepository(repository);
+		const tags = await giteaPaginate<{
+			name: string;
+			commit?: { id?: string };
+		}>(giteaProvider, `/api/v1/repos/${owner}/${repo}/tags`);
+
+		return tags.map((tag) => ({
+			name: tag.name,
+			commitSha: tag.commit?.id ?? null,
 		}));
 	},
 

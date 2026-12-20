@@ -33,9 +33,10 @@ export {
 	normalizeVersion,
 	REQUIRED_RELEASE_ASSETS,
 	toReleaseTag,
-	type UpdateStatus,
 	UPDATE_INSTALLABLE_STATUS,
 	UPDATE_PENDING_STATUSES,
+	type UpdateStatus,
+	updateAetherMailerServices,
 } from "./update";
 
 interface TreeDataItem {
@@ -333,7 +334,7 @@ export const checkPortInUse = async (
 		}
 
 		// Check if port is in use by a host-level service (non-Docker)
-		// AetherMailer runs inside a container, so we spawn an ephemeral container
+		// Aether Mailer runs inside a container, so we spawn an ephemeral container
 		// with --net=host to share the host's network stack and use nc -z to
 		// check if something is listening on the port
 		const hostCommand = `docker run --rm --net=host busybox sh -c 'nc -z 0.0.0.0 ${port} 2>/dev/null && echo in_use || echo free'`;

@@ -109,7 +109,7 @@ export const ShowCareers = ({ jobs, isPending }: ShowCareersProps) => {
 							Careers
 						</CardTitle>
 						<CardDescription>
-							Open positions published on the Notploy website
+							Open positions published on the Aether Mailer website
 						</CardDescription>
 						<CardAction>
 							<HandleJob />

@@ -1,27 +1,27 @@
 ---
 title: "MySQL"
-description: "Provision and operate MySQL databases, including backups and external ports. Generated from the `notploy` command surface."
+description: "Provision and operate MySQL databases, including backups and external ports. Generated from the `aether-mailer` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Provision and operate MySQL databases, including backups and external ports.
 
-`notploy mysql` exposes **16 commands**. They map one-to-one onto the `mysql.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-mailer mysql` exposes **16 commands**. They map one-to-one onto the `mysql.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `notploy mysql --help` to list these commands in your terminal, or
-	`notploy mysql <command> --help` for a single command.
+	Run `aether-mailer mysql --help` to list these commands in your terminal, or
+	`aether-mailer mysql <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `notploy mysql change-password`
+### `aether-mailer mysql change-password`
 
 Calls `POST /api/trpc/mysql.changePassword`.
 
 ```bash
-notploy mysql change-password --mysqlId <value> --password <value> [options]
+aether-mailer mysql change-password --mysqlId <value> --password <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -31,12 +31,12 @@ notploy mysql change-password --mysqlId <value> --password <value> [options]
 | `--type <value>` | string | No | `user`, `root` |
 | `--profile <name>` | string | No | — |
 
-### `notploy mysql change-status`
+### `aether-mailer mysql change-status`
 
 Calls `POST /api/trpc/mysql.changeStatus`.
 
 ```bash
-notploy mysql change-status --mysqlId <value> --applicationStatus <value> [options]
+aether-mailer mysql change-status --mysqlId <value> --applicationStatus <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -45,12 +45,12 @@ notploy mysql change-status --mysqlId <value> --applicationStatus <value> [optio
 | `--applicationStatus <value>` | string | Yes | `idle`, `running`, `done`, `error` |
 | `--profile <name>` | string | No | — |
 
-### `notploy mysql create`
+### `aether-mailer mysql create`
 
 Calls `POST /api/trpc/mysql.create`.
 
 ```bash
-notploy mysql create --name <value> --environmentId <value> --databaseName <value> --databaseUser <value> --databasePassword <value> [options]
+aether-mailer mysql create --name <value> --environmentId <value> --databaseName <value> --databaseUser <value> --databasePassword <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -67,12 +67,12 @@ notploy mysql create --name <value> --environmentId <value> --databaseName <valu
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy mysql deploy`
+### `aether-mailer mysql deploy`
 
 Calls `POST /api/trpc/mysql.deploy`.
 
 ```bash
-notploy mysql deploy --mysqlId <value> [options]
+aether-mailer mysql deploy --mysqlId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -80,12 +80,12 @@ notploy mysql deploy --mysqlId <value> [options]
 | `--mysqlId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy mysql move`
+### `aether-mailer mysql move`
 
 Calls `POST /api/trpc/mysql.move`.
 
 ```bash
-notploy mysql move --mysqlId <value> --targetEnvironmentId <value> [options]
+aether-mailer mysql move --mysqlId <value> --targetEnvironmentId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -94,12 +94,12 @@ notploy mysql move --mysqlId <value> --targetEnvironmentId <value> [options]
 | `--targetEnvironmentId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy mysql one`
+### `aether-mailer mysql one`
 
 Calls `GET /api/trpc/mysql.one`.
 
 ```bash
-notploy mysql one --mysqlId <value> [options]
+aether-mailer mysql one --mysqlId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -107,12 +107,12 @@ notploy mysql one --mysqlId <value> [options]
 | `--mysqlId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy mysql read-logs`
+### `aether-mailer mysql read-logs`
 
 Calls `GET /api/trpc/mysql.readLogs`.
 
 ```bash
-notploy mysql read-logs --mysqlId <value> [options]
+aether-mailer mysql read-logs --mysqlId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -123,12 +123,12 @@ notploy mysql read-logs --mysqlId <value> [options]
 | `--search <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy mysql rebuild`
+### `aether-mailer mysql rebuild`
 
 Calls `POST /api/trpc/mysql.rebuild`.
 
 ```bash
-notploy mysql rebuild --mysqlId <value> [options]
+aether-mailer mysql rebuild --mysqlId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -136,12 +136,12 @@ notploy mysql rebuild --mysqlId <value> [options]
 | `--mysqlId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy mysql reload`
+### `aether-mailer mysql reload`
 
 Calls `POST /api/trpc/mysql.reload`.
 
 ```bash
-notploy mysql reload --mysqlId <value> --appName <value> [options]
+aether-mailer mysql reload --mysqlId <value> --appName <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -150,12 +150,12 @@ notploy mysql reload --mysqlId <value> --appName <value> [options]
 | `--appName <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy mysql remove`
+### `aether-mailer mysql remove`
 
 Calls `POST /api/trpc/mysql.remove`.
 
 ```bash
-notploy mysql remove --mysqlId <value> [options]
+aether-mailer mysql remove --mysqlId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -163,12 +163,12 @@ notploy mysql remove --mysqlId <value> [options]
 | `--mysqlId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy mysql save-environment`
+### `aether-mailer mysql save-environment`
 
 Calls `POST /api/trpc/mysql.saveEnvironment`.
 
 ```bash
-notploy mysql save-environment --mysqlId <value> --env <value> [options]
+aether-mailer mysql save-environment --mysqlId <value> --env <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -177,12 +177,12 @@ notploy mysql save-environment --mysqlId <value> --env <value> [options]
 | `--env <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy mysql save-external-port`
+### `aether-mailer mysql save-external-port`
 
 Calls `POST /api/trpc/mysql.saveExternalPort`.
 
 ```bash
-notploy mysql save-external-port --mysqlId <value> --externalPort <value> [options]
+aether-mailer mysql save-external-port --mysqlId <value> --externalPort <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -191,12 +191,12 @@ notploy mysql save-external-port --mysqlId <value> --externalPort <value> [optio
 | `--externalPort <value>` | number | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy mysql search`
+### `aether-mailer mysql search`
 
 Calls `GET /api/trpc/mysql.search`.
 
 ```bash
-notploy mysql search [options]
+aether-mailer mysql search [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -211,12 +211,12 @@ notploy mysql search [options]
 | `--offset <value>` | number | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy mysql start`
+### `aether-mailer mysql start`
 
 Calls `POST /api/trpc/mysql.start`.
 
 ```bash
-notploy mysql start --mysqlId <value> [options]
+aether-mailer mysql start --mysqlId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -224,12 +224,12 @@ notploy mysql start --mysqlId <value> [options]
 | `--mysqlId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy mysql stop`
+### `aether-mailer mysql stop`
 
 Calls `POST /api/trpc/mysql.stop`.
 
 ```bash
-notploy mysql stop --mysqlId <value> [options]
+aether-mailer mysql stop --mysqlId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -237,12 +237,12 @@ notploy mysql stop --mysqlId <value> [options]
 | `--mysqlId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy mysql update`
+### `aether-mailer mysql update`
 
 Calls `POST /api/trpc/mysql.update`.
 
 ```bash
-notploy mysql update --mysqlId <value> [options]
+aether-mailer mysql update --mysqlId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -280,6 +280,6 @@ notploy mysql update --mysqlId <value> [options]
 | `--createdAt <value>` | string | No | — |
 | `--environmentId <value>` | string | No | — |
 | `--networkIds <json>` | array | No | — |
-| `--detachNotployNetwork [boolean]` | boolean | No | — |
-| `--no-detachNotployNetwork` | boolean | No | — |
+| `--detachAetherMailerNetwork [boolean]` | boolean | No | — |
+| `--no-detachAetherMailerNetwork` | boolean | No | — |
 | `--profile <name>` | string | No | — |

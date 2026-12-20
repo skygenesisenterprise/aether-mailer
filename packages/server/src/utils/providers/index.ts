@@ -1,8 +1,15 @@
 import type { gitProvider } from "@aether-mailer/server/db/schema";
+import { azureDevOpsGitProviderAdapter } from "./azure-devops";
 import { bitbucketGitProviderAdapter } from "./bitbucket";
+import { bitbucketDataCenterGitProviderAdapter } from "./bitbucket-datacenter";
+import { codebergGitProviderAdapter } from "./codeberg";
+import { codeCommitGitProviderAdapter } from "./codecommit";
+import { forgejoGitProviderAdapter } from "./forgejo";
+import { gerritGitProviderAdapter } from "./gerrit";
 import { giteaGitProviderAdapter } from "./gitea";
 import { githubGitProviderAdapter } from "./github";
 import { gitlabGitProviderAdapter } from "./gitlab";
+import { secureSourceManagerGitProviderAdapter } from "./secure-source-manager";
 import {
 	type GitProviderAdapter,
 	type GitProviderCapabilityMatrix,
@@ -25,6 +32,13 @@ const adapters = {
 	gitlab: gitlabGitProviderAdapter,
 	bitbucket: bitbucketGitProviderAdapter,
 	gitea: giteaGitProviderAdapter,
+	forgejo: forgejoGitProviderAdapter,
+	codeberg: codebergGitProviderAdapter,
+	azuredevops: azureDevOpsGitProviderAdapter,
+	bitbucketdatacenter: bitbucketDataCenterGitProviderAdapter,
+	gerrit: gerritGitProviderAdapter,
+	codecommit: codeCommitGitProviderAdapter,
+	securesourcemanager: secureSourceManagerGitProviderAdapter,
 } as const satisfies Record<GitProviderType, GitProviderAdapter<never>>;
 
 export type GitProviderRow = typeof gitProvider.$inferSelect;
@@ -78,6 +92,13 @@ export const gitProviderLabels: Record<GitProviderType, string> = {
 	gitlab: "GitLab",
 	bitbucket: "Bitbucket",
 	gitea: "Gitea",
+	forgejo: "Forgejo",
+	codeberg: "Codeberg",
+	azuredevops: "Azure DevOps",
+	bitbucketdatacenter: "Bitbucket Data Center",
+	gerrit: "Gerrit",
+	codecommit: "AWS CodeCommit",
+	securesourcemanager: "Google Cloud Secure Source Manager",
 };
 
 export const listGitProviderDescriptors = (): GitProviderDescriptor[] =>

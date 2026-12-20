@@ -1,39 +1,39 @@
 ---
 title: "Stripe"
-description: "Billing for Notploy Cloud: plans, invoices, checkout and the customer portal. Generated from the `notploy` command surface."
+description: "Billing for Aether Mailer Cloud: plans, invoices, checkout and the customer portal. Generated from the `aether-mailer` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
-Billing for Notploy Cloud: plans, invoices, checkout and the customer portal.
+Billing for Aether Mailer Cloud: plans, invoices, checkout and the customer portal.
 
-`notploy stripe` exposes **15 commands**. They map one-to-one onto the `stripe.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-mailer stripe` exposes **15 commands**. They map one-to-one onto the `stripe.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `notploy stripe --help` to list these commands in your terminal, or
-	`notploy stripe <command> --help` for a single command.
+	Run `aether-mailer stripe --help` to list these commands in your terminal, or
+	`aether-mailer stripe <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `notploy stripe can-create-more-servers`
+### `aether-mailer stripe can-create-more-servers`
 
 Calls `GET /api/trpc/stripe.canCreateMoreServers`.
 
 ```bash
-notploy stripe can-create-more-servers [options]
+aether-mailer stripe can-create-more-servers [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy stripe create-checkout-session`
+### `aether-mailer stripe create-checkout-session`
 
 Calls `POST /api/trpc/stripe.createCheckoutSession`.
 
 ```bash
-notploy stripe create-checkout-session --tier <value> --productId <value> --serverQuantity <value> --isAnnual [options]
+aether-mailer stripe create-checkout-session --tier <value> --productId <value> --serverQuantity <value> --isAnnual [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -44,132 +44,132 @@ notploy stripe create-checkout-session --tier <value> --productId <value> --serv
 | `--isAnnual [boolean]` | boolean | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy stripe create-customer-portal-session`
+### `aether-mailer stripe create-customer-portal-session`
 
 Calls `POST /api/trpc/stripe.createCustomerPortalSession`.
 
 ```bash
-notploy stripe create-customer-portal-session [options]
+aether-mailer stripe create-customer-portal-session [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy stripe get-billing-contact`
+### `aether-mailer stripe get-billing-contact`
 
 Calls `GET /api/trpc/stripe.getBillingContact`.
 
 ```bash
-notploy stripe get-billing-contact [options]
+aether-mailer stripe get-billing-contact [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy stripe get-billing-overview`
+### `aether-mailer stripe get-billing-overview`
 
 Calls `GET /api/trpc/stripe.getBillingOverview`.
 
 ```bash
-notploy stripe get-billing-overview [options]
+aether-mailer stripe get-billing-overview [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy stripe get-billing-status`
+### `aether-mailer stripe get-billing-status`
 
 Calls `GET /api/trpc/stripe.getBillingStatus`.
 
 ```bash
-notploy stripe get-billing-status [options]
+aether-mailer stripe get-billing-status [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy stripe get-current-plan`
+### `aether-mailer stripe get-current-plan`
 
 Calls `GET /api/trpc/stripe.getCurrentPlan`.
 
 ```bash
-notploy stripe get-current-plan [options]
+aether-mailer stripe get-current-plan [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy stripe get-invoices`
+### `aether-mailer stripe get-invoices`
 
 Calls `GET /api/trpc/stripe.getInvoices`.
 
 ```bash
-notploy stripe get-invoices [options]
+aether-mailer stripe get-invoices [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy stripe get-payment-methods`
+### `aether-mailer stripe get-payment-methods`
 
 Calls `GET /api/trpc/stripe.getPaymentMethods`.
 
 ```bash
-notploy stripe get-payment-methods [options]
+aether-mailer stripe get-payment-methods [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy stripe get-plans`
+### `aether-mailer stripe get-plans`
 
 Calls `GET /api/trpc/stripe.getPlans`.
 
 ```bash
-notploy stripe get-plans [options]
+aether-mailer stripe get-plans [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy stripe get-products`
+### `aether-mailer stripe get-products`
 
 Calls `GET /api/trpc/stripe.getProducts`.
 
 ```bash
-notploy stripe get-products [options]
+aether-mailer stripe get-products [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy stripe get-usage`
+### `aether-mailer stripe get-usage`
 
 Calls `GET /api/trpc/stripe.getUsage`.
 
 ```bash
-notploy stripe get-usage [options]
+aether-mailer stripe get-usage [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy stripe start-free-trial`
+### `aether-mailer stripe start-free-trial`
 
 Calls `POST /api/trpc/stripe.startFreeTrial`.
 
 ```bash
-notploy stripe start-free-trial --tier <value> [options]
+aether-mailer stripe start-free-trial --tier <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -177,12 +177,12 @@ notploy stripe start-free-trial --tier <value> [options]
 | `--tier <value>` | string | Yes | `hobby`, `startup` |
 | `--profile <name>` | string | No | — |
 
-### `notploy stripe update-invoice-notifications`
+### `aether-mailer stripe update-invoice-notifications`
 
 Calls `POST /api/trpc/stripe.updateInvoiceNotifications`.
 
 ```bash
-notploy stripe update-invoice-notifications --enabled [options]
+aether-mailer stripe update-invoice-notifications --enabled [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -190,12 +190,12 @@ notploy stripe update-invoice-notifications --enabled [options]
 | `--enabled [boolean]` | boolean | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy stripe upgrade-subscription`
+### `aether-mailer stripe upgrade-subscription`
 
 Calls `POST /api/trpc/stripe.upgradeSubscription`.
 
 ```bash
-notploy stripe upgrade-subscription --tier <value> --serverQuantity <value> --isAnnual [options]
+aether-mailer stripe upgrade-subscription --tier <value> --serverQuantity <value> --isAnnual [options]
 ```
 
 | Option | Type | Required | Allowed values |

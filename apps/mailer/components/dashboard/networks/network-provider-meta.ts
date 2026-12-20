@@ -15,7 +15,7 @@ export const networkProviderCategoryLabels: Record<string, string> = {
 };
 
 export const networkProviderCategoryDescriptions: Record<string, string> = {
-	native: "Docker-managed networks running on a Notploy server.",
+	native: "Docker-managed networks running on a Aether Mailer server.",
 	vpn: "Encrypted networks that link servers over the internet.",
 	byo: "Your own connectivity platform, reached through a documented contract.",
 };

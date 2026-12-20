@@ -131,6 +131,7 @@ export const setForwardAuthSettings = async (input: {
 	const existing = await getForwardAuthSettings(input.serverId);
 
 	const values = {
+		tlsPlan:await planTls({...input,host:input.authDomain},input),
 		authDomain: input.authDomain,
 		baseDomain,
 		https: input.https,
@@ -151,6 +152,7 @@ export const setForwardAuthSettings = async (input: {
 	}
 
 	await manageForwardAuthDomain(input.serverId, {
+		tlsPlan:values.tlsPlan,
 		authDomain: input.authDomain,
 		https: input.https,
 		certificateType: input.certificateType,
@@ -264,7 +266,7 @@ export const getForwardAuthServerStatus = async (organizationId: string) => {
 			: [
 					{
 						serverId: null,
-						name: "AetherMailer Server (local)",
+						name: "Aether Mailer Server (local)",
 						ipAddress: null,
 					},
 				]),
@@ -380,3 +382,4 @@ export const disableForwardAuthOnDomain = async (input: {
 
 	return { ok: true } as const;
 };
+import { planTls } from "../tls-plan";

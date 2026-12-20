@@ -1,39 +1,39 @@
 ---
 title: "Certificates"
-description: "Custom TLS certificates loaded by Traefik alongside automatic Let's Encrypt ones. Generated from the `notploy` command surface."
+description: "Custom TLS certificates loaded by Traefik alongside automatic Let's Encrypt ones. Generated from the `aether-mailer` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Custom TLS certificates loaded by Traefik alongside automatic Let's Encrypt ones.
 
-`notploy certificates` exposes **8 commands**. They map one-to-one onto the `certificates.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-mailer certificates` exposes **8 commands**. They map one-to-one onto the `certificates.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `notploy certificates --help` to list these commands in your terminal, or
-	`notploy certificates <command> --help` for a single command.
+	Run `aether-mailer certificates --help` to list these commands in your terminal, or
+	`aether-mailer certificates <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `notploy certificates all`
+### `aether-mailer certificates all`
 
 Calls `GET /api/trpc/certificates.all`.
 
 ```bash
-notploy certificates all [options]
+aether-mailer certificates all [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy certificates chain`
+### `aether-mailer certificates chain`
 
 Calls `GET /api/trpc/certificates.chain`.
 
 ```bash
-notploy certificates chain --certificateId <value> [options]
+aether-mailer certificates chain --certificateId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -41,12 +41,12 @@ notploy certificates chain --certificateId <value> [options]
 | `--certificateId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy certificates covers`
+### `aether-mailer certificates covers`
 
 Calls `GET /api/trpc/certificates.covers`.
 
 ```bash
-notploy certificates covers --certificateId <value> --hostname <value> [options]
+aether-mailer certificates covers --certificateId <value> --hostname <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -55,12 +55,12 @@ notploy certificates covers --certificateId <value> --hostname <value> [options]
 | `--hostname <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy certificates create`
+### `aether-mailer certificates create`
 
 Calls `POST /api/trpc/certificates.create`.
 
 ```bash
-notploy certificates create --name <value> --certificateData <value> --privateKey <value> [options]
+aether-mailer certificates create --name <value> --certificateData <value> --privateKey <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -75,12 +75,12 @@ notploy certificates create --name <value> --certificateData <value> --privateKe
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy certificates one`
+### `aether-mailer certificates one`
 
 Calls `GET /api/trpc/certificates.one`.
 
 ```bash
-notploy certificates one --certificateId <value> [options]
+aether-mailer certificates one --certificateId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -88,12 +88,12 @@ notploy certificates one --certificateId <value> [options]
 | `--certificateId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy certificates remove`
+### `aether-mailer certificates remove`
 
 Calls `POST /api/trpc/certificates.remove`.
 
 ```bash
-notploy certificates remove --certificateId <value> [options]
+aether-mailer certificates remove --certificateId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -101,12 +101,12 @@ notploy certificates remove --certificateId <value> [options]
 | `--certificateId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy certificates update`
+### `aether-mailer certificates update`
 
 Calls `POST /api/trpc/certificates.update`.
 
 ```bash
-notploy certificates update --certificateId <value> [options]
+aether-mailer certificates update --certificateId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -117,12 +117,12 @@ notploy certificates update --certificateId <value> [options]
 | `--privateKey <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy certificates validate`
+### `aether-mailer certificates validate`
 
 Calls `POST /api/trpc/certificates.validate`.
 
 ```bash
-notploy certificates validate --certificateData <value> --privateKey <value> [options]
+aether-mailer certificates validate --certificateData <value> --privateKey <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

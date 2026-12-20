@@ -35,10 +35,10 @@ export const sendAetherMailerBackupNotifications = async ({
 	const date = new Date();
 	const unixDate = ~~(Number(date) / 1000);
 	const notificationList = await db.query.notifications.findMany({
-		where: eq(notifications.aether-mailerBackup, true),
+		where: eq(notifications.aetherMailerBackup, true),
 		with: {
 			email: true,
-			aether-mailer: true,
+			discord: true,
 			telegram: true,
 			slack: true,
 			resend: true,
@@ -55,7 +55,7 @@ export const sendAetherMailerBackupNotifications = async ({
 	for (const notification of notificationList) {
 		const {
 			email,
-			aether-mailer,
+			discord,
 			telegram,
 			slack,
 			resend,
@@ -82,7 +82,7 @@ export const sendAetherMailerBackupNotifications = async ({
 				if (email) {
 					await sendEmailNotification(
 						email,
-						"AetherMailer instance backup",
+						"Aether Mailer instance backup",
 						template,
 					);
 				}
@@ -90,26 +90,26 @@ export const sendAetherMailerBackupNotifications = async ({
 				if (resend) {
 					await sendResendNotification(
 						resend,
-						"AetherMailer instance backup",
+						"Aether Mailer instance backup",
 						template,
 					);
 				}
 			}
 
-			if (aether-mailer) {
+			if (discord) {
 				const decorate = (decoration: string, text: string) =>
-					`${aether-mailer.decoration ? decoration : ""} ${text}`.trim();
+					`${discord.decoration ? decoration : ""} ${text}`.trim();
 
-				await sendDiscordNotification(aether-mailer, {
+				await sendDiscordNotification(discord, {
 					title:
 						type === "success"
-							? decorate(">", "`✅` AetherMailer Backup Successful")
-							: decorate(">", "`❌` AetherMailer Backup Failed"),
+							? decorate(">", "`✅` Aether Mailer Backup Successful")
+							: decorate(">", "`❌` Aether Mailer Backup Failed"),
 					color: type === "success" ? 0x57f287 : 0xed4245,
 					fields: [
 						{
 							name: decorate("`📦`", "Backup Type"),
-							value: "Complete AetherMailer Instance",
+							value: "Complete Aether Mailer Instance",
 							inline: true,
 						},
 						...(backupSize
@@ -149,7 +149,7 @@ export const sendAetherMailerBackupNotifications = async ({
 					],
 					timestamp: date.toISOString(),
 					footer: {
-						text: "AetherMailer Instance Backup Notification",
+						text: "Aether Mailer Instance Backup Notification",
 					},
 				});
 			}
@@ -162,9 +162,9 @@ export const sendAetherMailerBackupNotifications = async ({
 					gotify,
 					decorate(
 						type === "success" ? "✅" : "❌",
-						`AetherMailer Backup ${type === "success" ? "Successful" : "Failed"}`,
+						`Aether Mailer Backup ${type === "success" ? "Successful" : "Failed"}`,
 					),
-					`${decorate("📦", "Backup Type: Complete AetherMailer Instance")}` +
+					`${decorate("📦", "Backup Type: Complete Aether Mailer Instance")}` +
 						`${backupSize ? decorate("💾", `Backup Size: ${backupSize}`) : ""}` +
 						`${decorate("🕒", `Date: ${date.toLocaleString()}`)}` +
 						`${type === "error" && errorMessage ? decorate("❌", `Error:\n${errorMessage}`) : ""}`,
@@ -174,10 +174,10 @@ export const sendAetherMailerBackupNotifications = async ({
 			if (ntfy) {
 				await sendNtfyNotification(
 					ntfy,
-					`AetherMailer Backup ${type === "success" ? "Successful" : "Failed"}`,
+					`Aether Mailer Backup ${type === "success" ? "Successful" : "Failed"}`,
 					`${type === "success" ? "white_check_mark" : "x"}`,
 					"",
-					"📦Backup Type: Complete AetherMailer Instance\n" +
+					"📦Backup Type: Complete Aether Mailer Instance\n" +
 						`${backupSize ? `💾Backup Size: ${backupSize}\n` : ""}` +
 						`🕒Date: ${date.toLocaleString()}\n` +
 						`${type === "error" && errorMessage ? `❌Error:\n${errorMessage}` : ""}`,
@@ -196,7 +196,7 @@ export const sendAetherMailerBackupNotifications = async ({
 					? `\n<b>Backup Size:</b> ${backupSize}`
 					: "";
 
-				const messageText = `<b>${statusEmoji} AetherMailer Backup ${typeStatus}</b>\n\n<b>Backup Type:</b> Complete AetherMailer Instance${sizeInfo}\n<b>Date:</b> ${format(date, "PP")}\n<b>Time:</b> ${format(date, "pp")}${isError ? errorMsg : ""}`;
+				const messageText = `<b>${statusEmoji} Aether Mailer Backup ${typeStatus}</b>\n\n<b>Backup Type:</b> Complete Aether Mailer Instance${sizeInfo}\n<b>Date:</b> ${format(date, "PP")}\n<b>Time:</b> ${format(date, "pp")}${isError ? errorMsg : ""}`;
 
 				await sendTelegramNotification(telegram, messageText);
 			}
@@ -210,8 +210,8 @@ export const sendAetherMailerBackupNotifications = async ({
 							color: type === "success" ? "#00FF00" : "#FF0000",
 							pretext:
 								type === "success"
-									? ":white_check_mark: *AetherMailer Backup Successful*"
-									: ":x: *AetherMailer Backup Failed*",
+									? ":white_check_mark: *Aether Mailer Backup Successful*"
+									: ":x: *Aether Mailer Backup Failed*",
 							fields: [
 								...(type === "error" && errorMessage
 									? [
@@ -224,7 +224,7 @@ export const sendAetherMailerBackupNotifications = async ({
 									: []),
 								{
 									title: "Backup Type",
-									value: "Complete AetherMailer Instance",
+									value: "Complete Aether Mailer Instance",
 									short: true,
 								},
 								...(backupSize
@@ -280,8 +280,8 @@ export const sendAetherMailerBackupNotifications = async ({
 								tag: "plain_text",
 								content:
 									type === "success"
-										? "✅ AetherMailer Backup Successful"
-										: "❌ AetherMailer Backup Failed",
+										? "✅ Aether Mailer Backup Successful"
+										: "❌ Aether Mailer Backup Failed",
 							},
 							subtitle: {
 								tag: "plain_text",
@@ -304,7 +304,7 @@ export const sendAetherMailerBackupNotifications = async ({
 												{
 													tag: "markdown",
 													content:
-														"**Backup Type:**\nComplete AetherMailer Instance",
+														"**Backup Type:**\nComplete Aether Mailer Instance",
 													text_align: "left",
 													text_size: "normal_v2",
 												},
@@ -364,21 +364,21 @@ export const sendAetherMailerBackupNotifications = async ({
 				const statusEmoji = type === "success" ? ":white_check_mark:" : ":x:";
 				const typeStatus = type === "success" ? "Successful" : "Failed";
 				await sendMattermostNotification(mattermost, {
-					text: `${statusEmoji} **AetherMailer Backup ${typeStatus}**
+					text: `${statusEmoji} **Aether Mailer Backup ${typeStatus}**
 
-**Backup Type:** Complete AetherMailer Instance${backupSize ? `\n**Backup Size:** ${backupSize}` : ""}
+**Backup Type:** Complete Aether Mailer Instance${backupSize ? `\n**Backup Size:** ${backupSize}` : ""}
 **Date:** ${date.toLocaleString()}
 **Status:** ${typeStatus}${type === "error" && errorMessage ? `\n\n**Error:**\n\`\`\`\n${errorMessage}\n\`\`\`` : ""}`,
 					channel: mattermost.channel,
-					username: mattermost.username || "AetherMailer Bot",
+					username: mattermost.username || "Aether Mailer Bot",
 				});
 			}
 
 			if (custom) {
 				await sendCustomNotification(custom, {
-					title: `AetherMailer Backup ${type === "success" ? "Successful" : "Failed"}`,
-					message: `AetherMailer instance backup ${type === "success" ? "completed successfully" : "failed"}`,
-					backupType: "Complete AetherMailer Instance",
+					title: `Aether Mailer Backup ${type === "success" ? "Successful" : "Failed"}`,
+					message: `Aether Mailer instance backup ${type === "success" ? "completed successfully" : "failed"}`,
+					backupType: "Complete Aether Mailer Instance",
 					...(backupSize ? { backupSize } : {}),
 					...(type === "error" && errorMessage ? { errorMessage } : {}),
 					timestamp: date.toISOString(),
@@ -391,16 +391,16 @@ export const sendAetherMailerBackupNotifications = async ({
 			if (pushover) {
 				await sendPushoverNotification(
 					pushover,
-					`AetherMailer Backup ${type === "success" ? "Successful" : "Failed"}`,
-					`Backup Type: Complete AetherMailer Instance${backupSize ? `\nBackup Size: ${backupSize}` : ""}\nDate: ${date.toLocaleString()}${type === "error" && errorMessage ? `\nError: ${errorMessage}` : ""}`,
+					`Aether Mailer Backup ${type === "success" ? "Successful" : "Failed"}`,
+					`Backup Type: Complete Aether Mailer Instance${backupSize ? `\nBackup Size: ${backupSize}` : ""}\nDate: ${date.toLocaleString()}${type === "error" && errorMessage ? `\nError: ${errorMessage}` : ""}`,
 				);
 			}
 
 			if (teams) {
 				await sendTeamsNotification(teams, {
-					title: `${type === "success" ? "✅" : "❌"} AetherMailer Backup ${type === "success" ? "Successful" : "Failed"}`,
+					title: `${type === "success" ? "✅" : "❌"} Aether Mailer Backup ${type === "success" ? "Successful" : "Failed"}`,
 					facts: [
-						{ name: "Backup Type", value: "Complete AetherMailer Instance" },
+						{ name: "Backup Type", value: "Complete Aether Mailer Instance" },
 						...(backupSize ? [{ name: "Backup Size", value: backupSize }] : []),
 						{ name: "Date", value: format(date, "PP pp") },
 						{

@@ -57,12 +57,12 @@ export const runWebServerBackup = async (backup: BackupSchedule) => {
 			);
 
 			if (!containerId) {
-				writeStream.write("AetherMailer postgres container not found❌\n");
+				writeStream.write("Aether Mailer postgres container not found❌\n");
 				writeStream.end();
-				throw new Error("AetherMailer postgres container not found");
+				throw new Error("Aether Mailer postgres container not found");
 			}
 
-			writeStream.write(`AetherMailer postgres container ID: ${containerId}\n`);
+			writeStream.write(`Aether Mailer postgres container ID: ${containerId}\n`);
 
 			const postgresContainerId = containerId.trim();
 

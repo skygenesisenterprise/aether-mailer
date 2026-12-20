@@ -1,16 +1,16 @@
 ---
 title: Cloud generated domains
-description: "Automatic public *.notploy.app hostnames for applications deployed on Notploy Cloud."
+description: "Automatic public *.aether-mailer.app hostnames for applications deployed on Aether Mailer Cloud."
 ---
 
-**Purpose** — Explain how Notploy Cloud assigns, resolves and retires the public hostname of an application, and what an operator must configure. Self-hosted and console installations do not use this feature; they keep [custom domains](/docs/core/domains).
+**Purpose** — Explain how Aether Mailer Cloud assigns, resolves and retires the public hostname of an application, and what an operator must configure. Self-hosted and console installations do not use this feature; they keep [custom domains](/docs/core/domains).
 
 ## What happens on deploy
 
-When an application finishes deploying successfully, Notploy Cloud:
+When an application finishes deploying successfully, Aether Mailer Cloud:
 
 1. derives a label from the application name (`My Project` → `my-project`);
-2. reserves `<label>.notploy.app` in the database, adding a numeric suffix (`-2`, `-3`, …) when the name is taken;
+2. reserves `<label>.aether-mailer.app` in the database, adding a numeric suffix (`-2`, `-3`, …) when the name is taken;
 3. ensures the central AetherMailer wildcard record for the zone;
 4. creates a routing entry pointing at the application's first published target port and applies it through the Traefik file provider;
 5. records the result as `active` (or `error` with a recoverable diagnostic).
@@ -47,13 +47,13 @@ Renaming an application does **not** rename its hostname: the URL is stable by d
 The wildcard is bootstrapped through the AetherMailer API using a token scoped to `Zone:Read` + `DNS:Edit`:
 
 - `AETHER_MAILER_API_TOKEN` — scoped token;
-- `NOTPLOY_CLOUD_INGRESS_TARGET` — IP (A/AAAA) or hostname (CNAME) of the Cloud ingress;
-- `NOTPLOY_CLOUD_DNS_ZONE_ID` — optional pinned zone id;
-- `NOTPLOY_CLOUD_DNS_PROXIED` — `true` (default) or `false`.
+- `AETHER_MAILER_CLOUD_INGRESS_TARGET` — IP (A/AAAA) or hostname (CNAME) of the Cloud ingress;
+- `AETHER_MAILER_CLOUD_DNS_ZONE_ID` — optional pinned zone id;
+- `AETHER_MAILER_CLOUD_DNS_PROXIED` — `true` (default) or `false`.
 
 The wildcard is created or updated once and cached for five minutes, so deployments do not hammer the API. AetherMailer errors surface on the ledger and are retried on the next deployment or from the dashboard. Secrets are removed from those messages by the central redaction policy.
 
-With proxying enabled, AetherMailer terminates TLS at the edge for `*.notploy.app`; no per-host certificate is needed. With `NOTPLOY_CLOUD_DNS_PROXIED=false`, Traefik issues a per-hostname Let's Encrypt certificate. Set `NOTPLOY_CLOUD_CERT_RESOLVER` when a wildcard certificate is already provisioned and exposed under a Traefik resolver.
+With proxying enabled, AetherMailer terminates TLS at the edge for `*.aether-mailer.app`; no per-host certificate is needed. With `AETHER_MAILER_CLOUD_DNS_PROXIED=false`, Traefik issues a per-hostname Let's Encrypt certificate. Set `AETHER_MAILER_CLOUD_CERT_RESOLVER` when a wildcard certificate is already provisioned and exposed under a Traefik resolver.
 
 Unknown or unassigned hostnames have no Traefik `Host(...)` rule, so they never fall through to an internal service or another tenant. Management interfaces are not routed through the Cloud wildcard.
 
@@ -72,5 +72,5 @@ Every mutation writes an audit event (`resourceType: cloudDomain`).
 - Preview deployments and temporary preview domains are out of scope; previews keep their existing behaviour.
 - A single wildcard zone and a single ingress target are assumed. Multi-region or per-server ingress targets need a separate load-balancing design.
 - AetherMailer is the supported DNS provider for this bootstrap; other providers still work for custom domains through [DNS providers](/docs/core/dns-providers).
-- The wildcard certificate itself is provisioned by AetherMailer or by the operator; Notploy does not perform DNS-01 issuance.
+- The wildcard certificate itself is provisioned by AetherMailer or by the operator; Aether Mailer does not perform DNS-01 issuance.
 - Application deletion leaves a `released`/detached tombstone indefinitely; pruning old tombstones would need an explicit retention policy.

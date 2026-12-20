@@ -1,27 +1,27 @@
 ---
 title: "Redirects"
-description: "HTTP redirects served by Traefik for an application's domains. Generated from the `notploy` command surface."
+description: "HTTP redirects served by Traefik for an application's domains. Generated from the `aether-mailer` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 HTTP redirects served by Traefik for an application's domains.
 
-`notploy redirects` exposes **4 commands**. They map one-to-one onto the `redirects.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-mailer redirects` exposes **4 commands**. They map one-to-one onto the `redirects.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `notploy redirects --help` to list these commands in your terminal, or
-	`notploy redirects <command> --help` for a single command.
+	Run `aether-mailer redirects --help` to list these commands in your terminal, or
+	`aether-mailer redirects <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `notploy redirects create`
+### `aether-mailer redirects create`
 
 Calls `POST /api/trpc/redirects.create`.
 
 ```bash
-notploy redirects create --regex <value> --replacement <value> --permanent --applicationId <value> [options]
+aether-mailer redirects create --regex <value> --replacement <value> --permanent --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -32,12 +32,12 @@ notploy redirects create --regex <value> --replacement <value> --permanent --app
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy redirects delete`
+### `aether-mailer redirects delete`
 
 Calls `POST /api/trpc/redirects.delete`.
 
 ```bash
-notploy redirects delete --redirectId <value> [options]
+aether-mailer redirects delete --redirectId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -45,12 +45,12 @@ notploy redirects delete --redirectId <value> [options]
 | `--redirectId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy redirects one`
+### `aether-mailer redirects one`
 
 Calls `GET /api/trpc/redirects.one`.
 
 ```bash
-notploy redirects one --redirectId <value> [options]
+aether-mailer redirects one --redirectId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -58,12 +58,12 @@ notploy redirects one --redirectId <value> [options]
 | `--redirectId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy redirects update`
+### `aether-mailer redirects update`
 
 Calls `POST /api/trpc/redirects.update`.
 
 ```bash
-notploy redirects update --redirectId <value> --regex <value> --replacement <value> --permanent [options]
+aether-mailer redirects update --redirectId <value> --regex <value> --replacement <value> --permanent [options]
 ```
 
 | Option | Type | Required | Allowed values |

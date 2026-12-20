@@ -1,27 +1,27 @@
 ---
 title: "SSO"
-description: "Single sign-on providers, enforcement and trusted origins. Generated from the `notploy` command surface."
+description: "Single sign-on providers, enforcement and trusted origins. Generated from the `aether-mailer` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Single sign-on providers, enforcement and trusted origins.
 
-`notploy sso` exposes **16 commands**. They map one-to-one onto the `sso.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-mailer sso` exposes **16 commands**. They map one-to-one onto the `sso.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `notploy sso --help` to list these commands in your terminal, or
-	`notploy sso <command> --help` for a single command.
+	Run `aether-mailer sso --help` to list these commands in your terminal, or
+	`aether-mailer sso <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `notploy sso add-trusted-origin`
+### `aether-mailer sso add-trusted-origin`
 
 Calls `POST /api/trpc/sso.addTrustedOrigin`.
 
 ```bash
-notploy sso add-trusted-origin --origin <value> [options]
+aether-mailer sso add-trusted-origin --origin <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -29,12 +29,12 @@ notploy sso add-trusted-origin --origin <value> [options]
 | `--origin <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy sso delete-provider`
+### `aether-mailer sso delete-provider`
 
 Calls `POST /api/trpc/sso.deleteProvider`.
 
 ```bash
-notploy sso delete-provider --providerId <value> [options]
+aether-mailer sso delete-provider --providerId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -42,48 +42,48 @@ notploy sso delete-provider --providerId <value> [options]
 | `--providerId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy sso descriptors`
+### `aether-mailer sso descriptors`
 
 Calls `GET /api/trpc/sso.descriptors`.
 
 ```bash
-notploy sso descriptors [options]
+aether-mailer sso descriptors [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy sso enforce-sso`
+### `aether-mailer sso enforce-sso`
 
 Calls `GET /api/trpc/sso.enforceSSO`.
 
 ```bash
-notploy sso enforce-sso [options]
+aether-mailer sso enforce-sso [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy sso get-trusted-origins`
+### `aether-mailer sso get-trusted-origins`
 
 Calls `GET /api/trpc/sso.getTrustedOrigins`.
 
 ```bash
-notploy sso get-trusted-origins [options]
+aether-mailer sso get-trusted-origins [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy sso health`
+### `aether-mailer sso health`
 
 Calls `GET /api/trpc/sso.health`.
 
 ```bash
-notploy sso health --providerId <value> [options]
+aether-mailer sso health --providerId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -91,24 +91,24 @@ notploy sso health --providerId <value> [options]
 | `--providerId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy sso list-providers`
+### `aether-mailer sso list-providers`
 
 Calls `GET /api/trpc/sso.listProviders`.
 
 ```bash
-notploy sso list-providers [options]
+aether-mailer sso list-providers [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy sso one`
+### `aether-mailer sso one`
 
 Calls `GET /api/trpc/sso.one`.
 
 ```bash
-notploy sso one --providerId <value> [options]
+aether-mailer sso one --providerId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -116,12 +116,12 @@ notploy sso one --providerId <value> [options]
 | `--providerId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy sso provider-kind`
+### `aether-mailer sso provider-kind`
 
 Calls `GET /api/trpc/sso.providerKind`.
 
 ```bash
-notploy sso provider-kind --email <value> [options]
+aether-mailer sso provider-kind --email <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -129,12 +129,12 @@ notploy sso provider-kind --email <value> [options]
 | `--email <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy sso register`
+### `aether-mailer sso register`
 
 Calls `POST /api/trpc/sso.register`.
 
 ```bash
-notploy sso register --providerId <value> --issuer <value> --domains <json> [options]
+aether-mailer sso register --providerId <value> --issuer <value> --domains <json> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -151,12 +151,12 @@ notploy sso register --providerId <value> --issuer <value> --domains <json> [opt
 | `--no-overrideUserInfo` | boolean | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy sso remove-trusted-origin`
+### `aether-mailer sso remove-trusted-origin`
 
 Calls `POST /api/trpc/sso.removeTrustedOrigin`.
 
 ```bash
-notploy sso remove-trusted-origin --origin <value> [options]
+aether-mailer sso remove-trusted-origin --origin <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -164,36 +164,36 @@ notploy sso remove-trusted-origin --origin <value> [options]
 | `--origin <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy sso show-sign-in-with-sso`
+### `aether-mailer sso show-sign-in-with-sso`
 
 Calls `GET /api/trpc/sso.showSignInWithSSO`.
 
 ```bash
-notploy sso show-sign-in-with-sso [options]
+aether-mailer sso show-sign-in-with-sso [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy sso social-provider`
+### `aether-mailer sso social-provider`
 
 Calls `GET /api/trpc/sso.socialProvider`.
 
 ```bash
-notploy sso social-provider [options]
+aether-mailer sso social-provider [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy sso test-connection`
+### `aether-mailer sso test-connection`
 
 Calls `POST /api/trpc/sso.testConnection`.
 
 ```bash
-notploy sso test-connection --issuer <value> [options]
+aether-mailer sso test-connection --issuer <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -206,12 +206,12 @@ notploy sso test-connection --issuer <value> [options]
 | `--oauthConfig <json>` | object | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy sso update`
+### `aether-mailer sso update`
 
 Calls `POST /api/trpc/sso.update`.
 
 ```bash
-notploy sso update --providerId <value> --issuer <value> --domains <json> [options]
+aether-mailer sso update --providerId <value> --issuer <value> --domains <json> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -228,12 +228,12 @@ notploy sso update --providerId <value> --issuer <value> --domains <json> [optio
 | `--no-overrideUserInfo` | boolean | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy sso update-trusted-origin`
+### `aether-mailer sso update-trusted-origin`
 
 Calls `POST /api/trpc/sso.updateTrustedOrigin`.
 
 ```bash
-notploy sso update-trusted-origin --oldOrigin <value> --newOrigin <value> [options]
+aether-mailer sso update-trusted-origin --oldOrigin <value> --newOrigin <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

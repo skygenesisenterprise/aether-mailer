@@ -55,7 +55,7 @@ import {
  * contributors are never mixed in one metric.
  *
  * Everything shown comes either straight from GitHub (synchronized into the
- * local cache) or from Notploy's own counts over it. When no source is
+ * local cache) or from Aether Mailer's own counts over it. When no source is
  * configured, the page shows an installation state instead of pretending to have
  * data.
  */

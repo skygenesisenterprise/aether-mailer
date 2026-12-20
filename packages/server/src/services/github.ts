@@ -64,6 +64,71 @@ export const findGithubById = async (githubId: string) => {
 	return githubProviderResult;
 };
 
+/**
+ * Which column identified a GitHub connection.
+ *
+ * `githubId` and `gitProviderId` are different identifiers of different rows:
+ * the first names the `github` credential row, the second the normalized
+ * `git_provider` connection. They are never interchangeable, so the lookup
+ * reports the column that matched instead of guessing.
+ */
+/** A GitHub credential row together with the connection it belongs to. */
+export type GithubWithProvider = Awaited<ReturnType<typeof findGithubById>>;
+
+export type GithubConnectionResolution = {
+	github: GithubWithProvider;
+	matchedBy: "githubId" | "gitProviderId";
+};
+
+/**
+ * Resolves a GitHub connection from either identifier the dashboard holds.
+ *
+ * Project Services works with the normalized `gitProviderId` (`gitProvider.getAll`
+ * and every source selector return it), while the GitHub settings dialog and
+ * services created before the unified layer store the `githubId`. Looking one up
+ * as the other is what made the Project Services repository selector fail, and
+ * the failure surfaced as an HTTP 400/404 instead of a usable list.
+ *
+ * The `githubId` is tried first so an existing caller keeps its exact behaviour;
+ * only when no GitHub row has that primary key is the value read as a
+ * `gitProviderId`.
+ */
+export const resolveGithubConnection = async (
+	identifier: string,
+): Promise<GithubConnectionResolution> => {
+	const value = identifier?.trim();
+
+	if (!value) {
+		throw new TRPCError({
+			code: "NOT_FOUND",
+			message: "Github Provider not found",
+		});
+	}
+
+	const byGithubId = await db.query.github.findFirst({
+		where: eq(github.githubId, value),
+		with: { gitProvider: true },
+	});
+
+	if (byGithubId) {
+		return { github: byGithubId, matchedBy: "githubId" };
+	}
+
+	const byGitProviderId = await db.query.github.findFirst({
+		where: eq(github.gitProviderId, value),
+		with: { gitProvider: true },
+	});
+
+	if (byGitProviderId) {
+		return { github: byGitProviderId, matchedBy: "gitProviderId" };
+	}
+
+	throw new TRPCError({
+		code: "NOT_FOUND",
+		message: "Github Provider not found",
+	});
+};
+
 export const updateGithub = async (
 	githubId: string,
 	input: Partial<Github>,
@@ -114,7 +179,7 @@ export const issueCommentExists = async ({
 	githubId,
 }: CommentExists) => {
 	const github = await findGithubById(githubId);
-	const octokit = authGithub(github);
+	const octokit = await authGithub(github);
 	try {
 		await octokit.rest.issues.getComment({
 			owner: owner || "",
@@ -143,7 +208,7 @@ export const updateIssueComment = async ({
 	githubId,
 }: Comment) => {
 	const github = await findGithubById(githubId);
-	const octokit = authGithub(github);
+	const octokit = await authGithub(github);
 
 	await octokit.rest.issues.updateComment({
 		owner: owner || "",
@@ -174,7 +239,7 @@ export const createPreviewDeploymentComment = async ({
 	previewDeploymentId,
 }: CommentCreate) => {
 	const github = await findGithubById(githubId);
-	const octokit = authGithub(github);
+	const octokit = await authGithub(github);
 
 	const runningComment = getIssueComment(
 		appName,
@@ -186,7 +251,7 @@ export const createPreviewDeploymentComment = async ({
 		owner: owner || "",
 		repo: repository || "",
 		issue_number: Number.parseInt(issue_number),
-		body: `### AetherMailer Preview Deployment\n\n${runningComment}`,
+		body: `### Aether Mailer Preview Deployment\n\n${runningComment}`,
 	});
 
 	return await updatePreviewDeployment(previewDeploymentId, {
@@ -256,7 +321,7 @@ export const hasExistingSecurityComment = async ({
 }): Promise<boolean> => {
 	try {
 		const github = await findGithubById(githubId);
-		const octokit = authGithub(github);
+		const octokit = await authGithub(github);
 
 		// Get all comments for this PR
 		const { data: comments } = await octokit.rest.issues.listComments({
@@ -318,7 +383,7 @@ export const createSecurityBlockedComment = async ({
 		}
 
 		const github = await findGithubById(githubId);
-		const octokit = authGithub(github);
+		const octokit = await authGithub(github);
 
 		const securityMessage = getSecurityBlockedMessage(
 			prAuthor,

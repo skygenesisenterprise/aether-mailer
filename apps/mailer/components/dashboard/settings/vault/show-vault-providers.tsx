@@ -119,7 +119,7 @@ export const ShowVaultProviders = () => {
 							</CardTitle>
 							<CardDescription>
 								Connect a secrets manager and reference its secrets in
-								environment variables in Notploy
+								environment variables in Aether Mailer
 							</CardDescription>
 						</CardHeader>
 						<div className="flex items-center gap-2">

@@ -1,13 +1,13 @@
 ---
 title: Prerequisites
-description: "Supported platforms, resources, network access and accounts you need before installing Notploy."
+description: "Supported platforms, resources, network access and accounts you need before installing Aether Mailer."
 ---
 
 Read this before installing. Almost every failed install comes down to a missing prerequisite — a busy port, too little memory, or a firewall that blocks access.
 
 ## Supported platforms
 
-Notploy targets **Linux hosts running Docker**. The install script has been tested on recent versions of:
+Aether Mailer targets **Linux hosts running Docker**. The install script has been tested on recent versions of:
 
 - Ubuntu (20.04 LTS and later)
 - Debian (10 and later)
@@ -29,7 +29,7 @@ run the containerized stack manually — see [Manual installation](/docs/core/ma
 | **Disk** | 30 GB | More if you store volumes and backups locally |
 | **CPU** | 1 vCPU | 2+ for concurrent builds |
 
-Docker builds are the main resource consumer and the most common cause of a server becoming unresponsive. If you plan to build on the Notploy host, size for the build, not just for the running application.
+Docker builds are the main resource consumer and the most common cause of a server becoming unresponsive. If you plan to build on the Aether Mailer host, size for the build, not just for the running application.
 
 When the control plane only *manages* remote servers and builds happen elsewhere, a much smaller host (around 250 MB of RAM) is sufficient.
 
@@ -41,7 +41,7 @@ The following ports must be free and reachable:
 | --- | --- |
 | **80** | HTTP traffic, handled by Traefik. |
 | **443** | HTTPS traffic, handled by Traefik. |
-| **3000** | Notploy web interface (default). |
+| **3000** | Aether Mailer web interface (default). |
 | **4500** | Metrics, only if [monitoring](/docs/core/monitoring) is enabled. |
 
 <Callout type="warn" title="Ports in use">
@@ -62,15 +62,15 @@ Outbound network access is required to pull images and packages, to reach Git pr
 The install script provides what is missing:
 
 - **Docker Engine** and the **Compose plugin**, installed if not present.
-- **Docker Swarm** initialised (Notploy runs services as Swarm services).
-- The Notploy stack: the application, PostgreSQL, Redis and Traefik.
+- **Docker Swarm** initialised (Aether Mailer runs services as Swarm services).
+- The Aether Mailer stack: the application, PostgreSQL, Redis and Traefik.
 
 ## Before you continue
 
 - [ ] The host is reachable over SSH and has 2 GB+ RAM.
 - [ ] Ports 80, 443 and 3000 are free.
 - [ ] DNS for your domain (if any) can point at the host's IP.
-- [ ] You have decided whether to self-host or use [Notploy Cloud](/docs/core/cloud).
+- [ ] You have decided whether to self-host or use [Aether Mailer Cloud](/docs/core/cloud).
 
 ## Related
 

@@ -1,27 +1,27 @@
 ---
 title: "Environments"
-description: "Applications and databases live inside an environment, and environments belong to a project. Generated from the `notploy` command surface."
+description: "Applications and databases live inside an environment, and environments belong to a project. Generated from the `aether-mailer` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Applications and databases live inside an environment, and environments belong to a project.
 
-`notploy environment` exposes **7 commands**. They map one-to-one onto the `environment.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-mailer environment` exposes **7 commands**. They map one-to-one onto the `environment.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `notploy environment --help` to list these commands in your terminal, or
-	`notploy environment <command> --help` for a single command.
+	Run `aether-mailer environment --help` to list these commands in your terminal, or
+	`aether-mailer environment <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `notploy environment by-project-id`
+### `aether-mailer environment by-project-id`
 
 Calls `GET /api/trpc/environment.byProjectId`.
 
 ```bash
-notploy environment by-project-id --projectId <value> [options]
+aether-mailer environment by-project-id --projectId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -29,12 +29,12 @@ notploy environment by-project-id --projectId <value> [options]
 | `--projectId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy environment create`
+### `aether-mailer environment create`
 
 Calls `POST /api/trpc/environment.create`.
 
 ```bash
-notploy environment create --name <value> --projectId <value> [options]
+aether-mailer environment create --name <value> --projectId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -44,12 +44,12 @@ notploy environment create --name <value> --projectId <value> [options]
 | `--projectId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy environment duplicate`
+### `aether-mailer environment duplicate`
 
 Calls `POST /api/trpc/environment.duplicate`.
 
 ```bash
-notploy environment duplicate --environmentId <value> --name <value> [options]
+aether-mailer environment duplicate --environmentId <value> --name <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -59,12 +59,12 @@ notploy environment duplicate --environmentId <value> --name <value> [options]
 | `--description <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy environment one`
+### `aether-mailer environment one`
 
 Calls `GET /api/trpc/environment.one`.
 
 ```bash
-notploy environment one --environmentId <value> [options]
+aether-mailer environment one --environmentId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -72,12 +72,12 @@ notploy environment one --environmentId <value> [options]
 | `--environmentId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy environment remove`
+### `aether-mailer environment remove`
 
 Calls `POST /api/trpc/environment.remove`.
 
 ```bash
-notploy environment remove --environmentId <value> [options]
+aether-mailer environment remove --environmentId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -85,12 +85,12 @@ notploy environment remove --environmentId <value> [options]
 | `--environmentId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy environment search`
+### `aether-mailer environment search`
 
 Calls `GET /api/trpc/environment.search`.
 
 ```bash
-notploy environment search [options]
+aether-mailer environment search [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -103,12 +103,12 @@ notploy environment search [options]
 | `--offset <value>` | number | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy environment update`
+### `aether-mailer environment update`
 
 Calls `POST /api/trpc/environment.update`.
 
 ```bash
-notploy environment update --environmentId <value> [options]
+aether-mailer environment update --environmentId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

@@ -246,7 +246,7 @@ export const EditGiteaProvider = ({ giteaId }: Props) => {
 										/>
 									</FormControl>
 									<FormDescription>
-										Use when Gitea runs on the same instance as Notploy. Used
+										Use when Gitea runs on the same instance as Aether Mailer. Used
 										for OAuth token exchange to reach Gitea via internal network
 										(e.g. Docker service name).
 									</FormDescription>

@@ -23,7 +23,7 @@ export const AETHER_MAILER_FLAVOR = process.env.AETHER_MAILER_FLAVOR;
 export const AETHER_MAILER_PRODUCT = process.env.AETHER_MAILER_PRODUCT;
 
 /**
- * Public key AetherMailer signs cloud/console entitlements with. Only the public half
+ * Public key Aether Mailer signs cloud/console entitlements with. Only the public half
  * ships here; the signing key is kept offline. Empty by default so a protected
  * product fails closed until a real key is configured.
  */
@@ -38,7 +38,7 @@ export const AETHER_MAILER_ENTITLEMENT_PUBLIC_KEY_FILE =
  * Development-only escape hatch for protected products (cloud/console).
  *
  * Local development must be able to boot a protected product without a real
- * AetherMailer-signed entitlement, which is only minted by AetherMailer's authority. It is
+ * Aether Mailer-signed entitlement, which is only minted by Aether Mailer's authority. It is
  * never a security downgrade: the check is ignored whenever NODE_ENV=production,
  * so a leaked environment variable can never unlock a protected product on a
  * real host. Opt in explicitly with AETHER_MAILER_ALLOW_UNLICENSED_DEV=1; the dev
@@ -175,11 +175,16 @@ export const paths = (isServer = false) => {
 	// `AETHER_MAILER_CONFIG_PATH` lets a containerized install share its config (Traefik
 	// dynamic files, certificates, applications…) through a volume with the
 	// Compose-managed Traefik service instead of the in-container `.docker` dir.
-	const BASE_PATH =
-		process.env.AETHER_MAILER_CONFIG_PATH ||
-		(isServer || process.env.NODE_ENV === "production"
-			? "/etc/aether-mailer"
-			: path.join(process.cwd(), ".docker"));
+	// Remote servers are provisioned by `installRequirements`, which always uses
+	// `/etc/aether-mailer`. Never let the master's local override leak into commands
+	// generated for a remote target, otherwise the compose file is written to a
+	// path that does not exist there and the deployment stops midway.
+	const BASE_PATH = isServer
+		? "/etc/aether-mailer"
+		: process.env.AETHER_MAILER_CONFIG_PATH ||
+			(process.env.NODE_ENV === "production"
+				? "/etc/aether-mailer"
+				: path.join(process.cwd(), ".docker"));
 	const MAIN_TRAEFIK_PATH = `${BASE_PATH}/traefik`;
 	const DYNAMIC_TRAEFIK_PATH = `${MAIN_TRAEFIK_PATH}/dynamic`;
 

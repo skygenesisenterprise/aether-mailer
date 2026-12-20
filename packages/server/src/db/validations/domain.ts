@@ -48,7 +48,7 @@ export const domain = z
 		}
 
 		if (
-			input.certificateType === "letsencrypt" &&
+			input.https && input.certificateType === "letsencrypt" &&
 			!getDomainRequirements(input.host).allowsPublicAcme
 		) {
 			ctx.addIssue({
@@ -58,16 +58,6 @@ export const domain = z
 			});
 		}
 
-		if (
-			input.certificateType === "custom" &&
-			!getDomainRequirements(input.host).allowsPublicAcme
-		) {
-			ctx.addIssue({
-				code: z.ZodIssueCode.custom,
-				path: ["certificateType"],
-				message: "Public certificate resolvers cannot be used for internal domains",
-			});
-		}
 
 		// Validate stripPath requires a valid path
 		if (input.stripPath && (!input.path || input.path === "/")) {
@@ -137,7 +127,7 @@ export const domainCompose = z
 		}
 
 		if (
-			input.certificateType === "letsencrypt" &&
+			input.https && input.certificateType === "letsencrypt" &&
 			!getDomainRequirements(input.host).allowsPublicAcme
 		) {
 			ctx.addIssue({
@@ -147,16 +137,6 @@ export const domainCompose = z
 			});
 		}
 
-		if (
-			input.certificateType === "custom" &&
-			!getDomainRequirements(input.host).allowsPublicAcme
-		) {
-			ctx.addIssue({
-				code: z.ZodIssueCode.custom,
-				path: ["certificateType"],
-				message: "Public certificate resolvers cannot be used for internal domains",
-			});
-		}
 
 		// Validate stripPath requires a valid path
 		if (input.stripPath && (!input.path || input.path === "/")) {

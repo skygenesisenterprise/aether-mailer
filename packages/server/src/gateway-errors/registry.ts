@@ -33,7 +33,7 @@ export const GATEWAY_ERRORS: Record<
 		category: "routing",
 		title: "Page not found",
 		description:
-			"This address does not match an application configured on this AetherMailer instance.",
+			"This address does not match an application configured on this Aether Mailer instance.",
 		visitorGuidance:
 			"Check the address for typos. If someone shared this link with you, ask them to confirm it is still valid.",
 		operatorGuidance:
@@ -95,7 +95,7 @@ export const GATEWAY_ERRORS: Record<
 		operatorGuidance:
 			"Check that the connector or tunnel client is connected, that its credentials are valid and that the target server is reachable. Reconnect the tunnel after fixing the underlying issue.",
 		retryable: true,
-		docsPath: "/docs/core/aether-mailer-tunnels",
+		docsPath: "/docs/core/cloudflare-tunnels",
 	},
 	"NP-1052": {
 		code: "NP-1052",

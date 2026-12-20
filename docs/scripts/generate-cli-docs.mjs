@@ -36,7 +36,7 @@ const LEGACY_OUT_DIR = join(OUT_DIR, "commands");
 // Fields the section's meta.json keeps next to the generated page list.
 const SECTION_META = {
 	title: "CLI",
-	description: "Command-line interface for managing Notploy from your terminal.",
+	description: "Command-line interface for managing Aether Mailer from your terminal.",
 	icon: "SquareTerminal",
 	root: true,
 };
@@ -327,7 +327,7 @@ const GROUPS = {
 	stripe: {
 		title: "Stripe",
 		section: "Platform",
-		blurb: "Billing for Notploy Cloud: plans, invoices, checkout and the customer portal.",
+		blurb: "Billing for Aether Mailer Cloud: plans, invoices, checkout and the customer portal.",
 	},
 	whitelabeling: {
 		title: "Whitelabeling",
@@ -543,7 +543,7 @@ ${rows}`;
 	return `---
 title: Command reference
 description: ${JSON.stringify(
-		`Every group and command the Notploy CLI exposes — ${groups.length} groups, ${total} commands.`,
+		`Every group and command the Aether Mailer CLI exposes — ${groups.length} groups, ${total} commands.`,
 	)}
 ---
 

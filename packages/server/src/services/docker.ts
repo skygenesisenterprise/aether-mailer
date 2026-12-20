@@ -728,7 +728,7 @@ export const uploadFileToContainer = async (
 export const CONTAINER_FILE_SIZE_LIMIT = 512 * 1024;
 
 const NO_SHELL_UTILITIES_ERROR =
-	"This container image has no shell utilities and its filesystem is not accessible from the AetherMailer host.";
+	"This container image has no shell utilities and its filesystem is not accessible from the Aether Mailer host.";
 
 const isMissingBinaryError = (error: unknown) =>
 	error instanceof ExecError &&

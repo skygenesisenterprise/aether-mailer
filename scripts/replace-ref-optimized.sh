@@ -39,10 +39,10 @@ done
 echo "Step 3 completed"
 echo ""
 
-# Step 4: Replace Notploy (case-sensitive) with AetherMailer
-echo "=== Step 4: Replacing Notploy ==="
-find . -type f \( $FILE_PATTERN \) $EXCLUDE_PATTERN -exec grep -l "Notploy" {} + | while read -r file; do
-    sed -i 's/Notploy/AetherMailer/g' "$file"
+# Step 4: Replace Aether Mailer (case-sensitive) with AetherMailer
+echo "=== Step 4: Replacing Aether Mailer ==="
+find . -type f \( $FILE_PATTERN \) $EXCLUDE_PATTERN -exec grep -l "Aether Mailer" {} + | while read -r file; do
+    sed -i 's/Aether Mailer/AetherMailer/g' "$file"
 done
 echo "Step 4 completed"
 echo ""
@@ -54,7 +54,7 @@ echo ""
 
 # Check for remaining references
 REMAINING_ASTRON=$(grep -r "aether-mailer" --include="*.ts" --include="*.tsx" --include="*.js" --include="*.jsx" --include="*.json" --include="*.md" --include="*.yaml" --include="*.yml" --include="*.txt" --include="*.html" --include="*.css" -l 2>/dev/null | grep -v node_modules | wc -l)
-REMAINING_NOTPLOY=$(grep -r "aether-mailer" --include="*.ts" --include="*.tsx" --include="*.js" --include="*.jsx" --include="*.json" --include="*.md" --include="*.yaml" --include="*.yml" --include="*.txt" --include="*.html" --include="*.css" -l 2>/dev/null | grep -v node_modules | wc -l)
+REMAINING_AETHER_MAILER=$(grep -r "aether-mailer" --include="*.ts" --include="*.tsx" --include="*.js" --include="*.jsx" --include="*.json" --include="*.md" --include="*.yaml" --include="*.yml" --include="*.txt" --include="*.html" --include="*.css" -l 2>/dev/null | grep -v node_modules | wc -l)
 
 echo "Remaining files with aether-mailer: $REMAINING_ASTRON"
-echo "Remaining files with aether-mailer: $REMAINING_NOTPLOY"
+echo "Remaining files with aether-mailer: $REMAINING_AETHER_MAILER"

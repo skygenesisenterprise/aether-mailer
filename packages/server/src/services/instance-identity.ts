@@ -33,7 +33,7 @@ import {
 /**
  * Runtime installation identity (issue #75 §1, §5, §6).
  *
- * Assembles the locally stored identity, the verified AetherMailer entitlement and
+ * Assembles the locally stored identity, the verified Aether Mailer entitlement and
  * the centralized capability evaluation into one `Installation` object. Both the
  * runtime and the UI query capabilities through `installation.hasCapability`,
  * so product authorization has a single source of truth.
@@ -150,9 +150,9 @@ export const getInstallation = (
 				code: "entitlement.invalid",
 				severity: "error",
 				message:
-					"An entitlement token is present but no AetherMailer entitlement public key is configured",
+					"An entitlement token is present but no Aether Mailer entitlement public key is configured",
 				remediation:
-					"Set AETHER_MAILER_ENTITLEMENT_PUBLIC_KEY or AETHER_MAILER_ENTITLEMENT_PUBLIC_KEY_FILE to AetherMailer's public key.",
+					"Set AETHER_MAILER_ENTITLEMENT_PUBLIC_KEY or AETHER_MAILER_ENTITLEMENT_PUBLIC_KEY_FILE to Aether Mailer's public key.",
 			});
 		} else {
 			const verified = verifyEntitlementForInstance(
@@ -173,7 +173,7 @@ export const getInstallation = (
 					severity: "error",
 					message: verified.reason,
 					remediation:
-						"Request a new entitlement for this instance from AetherMailer and place it in entitlement.token.",
+						"Request a new entitlement for this instance from Aether Mailer and place it in entitlement.token.",
 				});
 			}
 		}
@@ -231,7 +231,7 @@ export const getInstallation = (
 		diagnostics.push({
 			code: "entitlement.missing",
 			severity: allowUnlicensed ? "warning" : "error",
-			message: `Product "${product}" requires a AetherMailer-signed entitlement`,
+			message: `Product "${product}" requires a Aether Mailer-signed entitlement`,
 			remediation: allowUnlicensed
 				? "Running unlicensed is allowed only in development (AETHER_MAILER_ALLOW_UNLICENSED_DEV). Enroll this instance with a signed entitlement before deploying."
 				: "Enroll this instance with a signed entitlement; a local installer flag is not a security boundary.",
@@ -292,7 +292,7 @@ export interface InitializeInstallationOptions {
 	product?: AetherMailerProduct;
 	instanceId?: string;
 	subjectAltNames?: string[];
-	/** AetherMailer-signed entitlement required for cloud/console. */
+	/** Aether Mailer-signed entitlement required for cloud/console. */
 	entitlementToken?: string;
 	/** Overrides the configured entitlement public key (tests, tooling). */
 	entitlementPublicKey?: string;

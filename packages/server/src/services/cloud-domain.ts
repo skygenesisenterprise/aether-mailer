@@ -12,7 +12,7 @@ import { ensureCloudWildcardRecord } from "./cloud-domain-dns";
 import { isManagedCloud } from "./instance-identity";
 
 /**
- * AetherMailer Cloud managed hostnames (issue https://github.com/skygenesisenterprise/aether-mailer/issues/113).
+ * Aether Mailer Cloud managed hostnames (issue https://github.com/skygenesisenterprise/aether-mailer/issues/113).
  *
  * Allocation lives in `cloud_domain`, not in `domain`: the ledger must survive
  * application deletion so a released hostname can never be handed to another
@@ -273,8 +273,8 @@ export const provisionCloudDomainRouting = async (
 	}
 
 	try {
-		// Central AetherMailer wildcard (`*.aether-mailer.app`). Ownership stays in the
-		// ledger; DNS is only the resolution layer, so a AetherMailer outage marks
+		// Central Cloudflare wildcard (`*.aether-mailer.app`). Ownership stays in the
+		// ledger; DNS is only the resolution layer, so a Cloudflare outage marks
 		// the hostname recoverable instead of freeing it for another tenant.
 		await ensureCloudWildcardRecord({ base: getCloudDomainBase() });
 

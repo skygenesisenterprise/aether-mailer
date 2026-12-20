@@ -28,19 +28,10 @@ const parseRecordId = (id: string) => {
 const quote = (value: string) => `'${value.replace(/'/g, `'\\''`)}'`;
 
 const runNsupdate = async (config: BindConfig, script: string) => {
-	// The TSIG secret is passed through an environment variable so it never
-	// appears in the command line, the process list or the logs.
-	const command = [
-		`NSUPDATE_TSIG_NAME=${quote(config.tsigKeyName)}`,
-		`NSUPDATE_TSIG_ALGO=${quote(config.tsigAlgorithm)}`,
-		`NSUPDATE_TSIG_SECRET=${quote(config.tsigSecret)}`,
-		`NSUPDATE_SERVER=${quote(config.serverAddress)}`,
-		`NSUPDATE_PORT=${quote(String(config.port))}`,
-		"nsupdate -v -k /dev/stdin <<'NSUPDATE_EOF'",
-		script.trim(),
-		"NSUPDATE_EOF",
-	].join(" ");
-	await execAsyncRemote(config.serverId, command);
+	if ([config.tsigKeyName,config.tsigSecret,config.serverAddress].some(v=>/\s/.test(v))) throw new Error("Invalid BIND configuration");
+	await execAsyncRemote(config.serverId,"nsupdate -v -t 15",undefined,`${script}\n`).catch(()=>{
+		throw new Error("DNS update failed");
+	});
 };
 
 const buildUpdateScript = (config: BindConfig, lines: string[]) =>
@@ -89,6 +80,13 @@ const parseDigRecords = (output: string, zone: string): DnsRecord[] => {
 };
 
 export const bindClient: DnsClient<BindConfig> = {
+	async appendTxt(config,zone,name,value){
+		await runNsupdate(config,buildUpdateScript(config,[`zone ${zone}.`,`update add ${name}. 60 TXT ${formatTxt(value)}`]));
+		return buildRecordId("TXT",name);
+	},
+	async removeTxtValue(config,zone,name,value){
+		await runNsupdate(config,buildUpdateScript(config,[`zone ${zone}.`,`update delete ${name}. TXT ${formatTxt(value)}`]));
+	},
 	async listZones(config) {
 		// BIND has no zone discovery interface, so zones are declared in the
 		// provider configuration and verified with an SOA lookup.

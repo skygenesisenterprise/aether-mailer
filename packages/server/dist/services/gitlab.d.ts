@@ -1,0 +1,40 @@
+import { type apiCreateGitlab, gitlab } from "../db/schema/index.js";
+import type { z } from "zod";
+export type Gitlab = typeof gitlab.$inferSelect;
+export declare const createGitlab: (input: z.infer<typeof apiCreateGitlab>, organizationId: string, userId: string) => Promise<void>;
+export declare const findGitlabById: (gitlabId: string) => Promise<{
+    accessToken: string | null;
+    applicationId: string | null;
+    expiresAt: number | null;
+    gitProvider: {
+        createdAt: string;
+        gitProviderId: string;
+        name: string;
+        organizationId: string;
+        providerType: "azuredevops" | "bitbucket" | "bitbucketdatacenter" | "codeberg" | "codecommit" | "forgejo" | "gerrit" | "gitea" | "github" | "gitlab" | "securesourcemanager";
+        sharedWithInstance: boolean;
+        sharedWithOrganization: boolean;
+        userId: string;
+    };
+    gitProviderId: string;
+    gitlabId: string;
+    gitlabInternalUrl: string | null;
+    gitlabUrl: string;
+    groupName: string | null;
+    redirectUri: string | null;
+    refreshToken: string | null;
+    secret: string | null;
+}>;
+export declare const updateGitlab: (gitlabId: string, input: Partial<Gitlab>) => Promise<{
+    gitlabId: string;
+    gitlabUrl: string;
+    gitlabInternalUrl: string | null;
+    applicationId: string | null;
+    redirectUri: string | null;
+    secret: string | null;
+    accessToken: string | null;
+    refreshToken: string | null;
+    groupName: string | null;
+    expiresAt: number | null;
+    gitProviderId: string;
+} | undefined>;

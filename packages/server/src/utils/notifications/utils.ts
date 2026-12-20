@@ -1,6 +1,6 @@
 import type {
 	custom,
-	aether-mailer,
+	discord,
 	email,
 	gotify,
 	lark,
@@ -77,7 +77,7 @@ export const sendResendNotification = async (
 		);
 	}
 };export const sendDiscordNotification = async (
-	connection: typeof aether-mailer.$inferInsert,
+	connection: typeof discord.$inferInsert,
 	embed: any,
 ) => {
 	let response: Response;
@@ -89,7 +89,7 @@ export const sendResendNotification = async (
 		});
 	} catch (err) {
 		throw new Error(
-			`Failed to send aether-mailer notification: could not reach the webhook URL (${err instanceof Error ? err.message : "Unknown error"}). Check that the AetherMailer server has outbound HTTPS access and that the URL is correct.`,
+			`Failed to send discord notification: could not reach the webhook URL (${err instanceof Error ? err.message : "Unknown error"}). Check that the Aether Mailer server has outbound HTTPS access and that the URL is correct.`,
 		);
 	}
 	if (!response.ok) {
@@ -107,7 +107,7 @@ export const sendResendNotification = async (
 			}
 		}
 		throw new Error(
-			`Failed to send aether-mailer notification: Discord answered HTTP ${response.status}${detail}`,
+			`Failed to send discord notification: Discord answered HTTP ${response.status}${detail}`,
 		);
 	}
 };

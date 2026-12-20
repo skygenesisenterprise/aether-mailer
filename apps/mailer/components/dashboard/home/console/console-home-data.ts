@@ -482,7 +482,7 @@ const controlPlaneGroup = ({
 	const runtimeDetail = runtimeState.isLoading
 		? "Runtime details are loading."
 		: runtime
-			? `Runtime: Notploy ${runtime.version}, uptime ${formatDuration(runtime.uptimeSeconds)}.`
+			? `Runtime: Aether Mailer ${runtime.version}, uptime ${formatDuration(runtime.uptimeSeconds)}.`
 			: "Runtime details are unavailable.";
 	const scopeNote = `${runtimeDetail} Probes run against this instance's own host; they do not cover the whole Cloud fleet.`;
 
@@ -1457,7 +1457,7 @@ export const buildConsoleDependencies = ({
 	isOperator: boolean;
 }): ConsoleDependencyModel => {
 	const note =
-		"Notploy records the server that runs each workload. It records no relation between status components and workloads, so the two views are shown side by side rather than joined.";
+		"Aether Mailer records the server that runs each workload. It records no relation between status components and workloads, so the two views are shown side by side rather than joined.";
 
 	if (!canReadServices) {
 		return {
@@ -1989,7 +1989,7 @@ export const buildConsoleHomeModel = (
 		"The server and workload panels cover this console instance's own organisation only. The console has no aggregated view across Cloud tenants.",
 	);
 	limitations.push(
-		"No recorded relation links status components to workloads or servers. The dependency panel shows the relations Notploy actually stores: workload → server placement and status incident → component.",
+		"No recorded relation links status components to workloads or servers. The dependency panel shows the relations Aether Mailer actually stores: workload → server placement and status incident → component.",
 	);
 
 	return {

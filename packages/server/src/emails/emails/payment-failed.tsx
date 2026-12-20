@@ -34,7 +34,7 @@ export const PaymentFailedEmail = ({
 	date = "2024-01-01",
 	hostedInvoiceUrl = "https://invoice.stripe.com/example",
 }: TemplateProps) => {
-	const previewText = `Action required: Your AetherMailer payment for ${amountDue} failed`;
+	const previewText = `Action required: Your Aether Mailer payment for ${amountDue} failed`;
 	return (
 		<Html>
 			<Head />
@@ -48,7 +48,7 @@ export const PaymentFailedEmail = ({
 								src="https://raw.githubusercontent.com/skygenesisenterprise/aether-mailer/refs/heads/master/web/apps/docs/public/logo-aether-mailer-blackpng.png"
 								width="190"
 								height="120"
-								alt="AetherMailer"
+								alt="Aether Mailer"
 								className="my-0 mx-auto"
 							/>
 						</Section>
@@ -143,12 +143,12 @@ export const PaymentFailedEmail = ({
 									href="https://aether-mailer.com"
 									className="text-[#71717a] underline"
 								>
-									AetherMailer Cloud
+									Aether Mailer Cloud
 								</Link>
 								. If you have any questions about your billing, please contact
 								our{" "}
 								<Link
-									href="https://aether-mailer.com/community"
+									href="https://discord.gg/GUkDugVh34"
 									className="text-[#71717a] underline"
 								>
 									support team

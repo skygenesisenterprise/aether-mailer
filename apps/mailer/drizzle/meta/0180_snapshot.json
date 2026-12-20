@@ -1715,8 +1715,8 @@
           "notNull": false,
           "default": "'{}'"
         },
-        "detachNotployNetwork": {
-          "name": "detachNotployNetwork",
+        "detachAetherMailerNetwork": {
+          "name": "detachAetherMailerNetwork",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -4135,8 +4135,8 @@
           "notNull": false,
           "default": "'{}'"
         },
-        "detachNotployNetwork": {
-          "name": "detachNotployNetwork",
+        "detachAetherMailerNetwork": {
+          "name": "detachAetherMailerNetwork",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -4416,8 +4416,8 @@
           "notNull": false,
           "default": "'{}'"
         },
-        "detachNotployNetwork": {
-          "name": "detachNotployNetwork",
+        "detachAetherMailerNetwork": {
+          "name": "detachAetherMailerNetwork",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -4675,8 +4675,8 @@
           "notNull": false,
           "default": "'{}'"
         },
-        "detachNotployNetwork": {
-          "name": "detachNotployNetwork",
+        "detachAetherMailerNetwork": {
+          "name": "detachAetherMailerNetwork",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -5155,8 +5155,8 @@
           "notNull": false,
           "default": "'{}'"
         },
-        "detachNotployNetwork": {
-          "name": "detachNotployNetwork",
+        "detachAetherMailerNetwork": {
+          "name": "detachAetherMailerNetwork",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -5592,15 +5592,15 @@
           "notNull": true,
           "default": false
         },
-        "notployRestart": {
-          "name": "notployRestart",
+        "aether-mailerRestart": {
+          "name": "aether-mailerRestart",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
           "default": false
         },
-        "notployBackup": {
-          "name": "notployBackup",
+        "aether-mailerBackup": {
+          "name": "aether-mailerBackup",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -6500,8 +6500,8 @@
           "notNull": false,
           "default": "'{}'"
         },
-        "detachNotployNetwork": {
-          "name": "detachNotployNetwork",
+        "detachAetherMailerNetwork": {
+          "name": "detachAetherMailerNetwork",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -7007,8 +7007,8 @@
           "notNull": false,
           "default": "'{}'"
         },
-        "detachNotployNetwork": {
-          "name": "detachNotployNetwork",
+        "detachAetherMailerNetwork": {
+          "name": "detachAetherMailerNetwork",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -8592,7 +8592,7 @@
           "type": "jsonb",
           "primaryKey": false,
           "notNull": true,
-          "default": "'{\"server\":{\"type\":\"Notploy\",\"refreshRate\":60,\"port\":4500,\"token\":\"\",\"retentionDays\":2,\"cronJob\":\"\",\"urlCallback\":\"\",\"thresholds\":{\"cpu\":0,\"memory\":0}},\"containers\":{\"refreshRate\":60,\"services\":{\"include\":[],\"exclude\":[]}}}'::jsonb"
+          "default": "'{\"server\":{\"type\":\"Aether Mailer\",\"refreshRate\":60,\"port\":4500,\"token\":\"\",\"retentionDays\":2,\"cronJob\":\"\",\"urlCallback\":\"\",\"thresholds\":{\"cpu\":0,\"memory\":0}},\"containers\":{\"refreshRate\":60,\"services\":{\"include\":[],\"exclude\":[]}}}'::jsonb"
         },
         "whitelabelingConfig": {
           "name": "whitelabelingConfig",
@@ -8851,7 +8851,7 @@
         "application",
         "compose",
         "server",
-        "notploy-server"
+        "aether-mailer-server"
       ]
     },
     "public.shellType": {

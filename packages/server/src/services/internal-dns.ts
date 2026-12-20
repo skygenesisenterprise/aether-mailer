@@ -74,7 +74,7 @@ export const ensureInternalDnsZone = async (
 };
 
 /**
- * Registers a LAN/internal domain in the organization's AetherMailer Internal DNS
+ * Registers a LAN/internal domain in the organization's Aether Mailer Internal DNS
  * provider so `gitlab.aether-mailer.lan` or `gitlab.aether-mailer.local` resolves without
  * any external DNS. Public and localhost domains are ignored. The provider is
  * never created implicitly: when none exists the caller receives `no-provider`
@@ -98,7 +98,7 @@ export const syncDomainToInternalDns = async ({
 	if (!provider) {
 		return {
 			status: "no-provider",
-			message: "No AetherMailer Internal DNS provider is configured",
+			message: "No Aether Mailer Internal DNS provider is configured",
 		};
 	}
 

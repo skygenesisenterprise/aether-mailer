@@ -63,7 +63,7 @@ export const createSecurityMiddleware = async (
 	if (serverId) {
 		await writeTraefikConfigRemote(config, "middlewares", serverId);
 	} else {
-		writeMiddleware(config);
+		await writeMiddleware(config);
 	}
 	await writeAppTraefikConfig(appConfig, appName, serverId);
 };
@@ -114,7 +114,7 @@ export const removeSecurityMiddleware = async (
 	if (serverId) {
 		await writeTraefikConfigRemote(config, "middlewares", serverId);
 	} else {
-		writeMiddleware(config);
+		await writeMiddleware(config);
 	}
 	if (removedLastUser) {
 		await writeAppTraefikConfig(appConfig, appName, serverId);

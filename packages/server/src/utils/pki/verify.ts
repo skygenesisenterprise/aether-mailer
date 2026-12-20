@@ -45,7 +45,7 @@ const validateIdentityDocument = (
 		typeof document.subjectKeyFingerprint !== "string" ||
 		typeof document.createdAt !== "string"
 	) {
-		throw new Error("The AetherMailer instance identity document is malformed");
+		throw new Error("The Aether Mailer instance identity document is malformed");
 	}
 
 	const capabilities = document.capabilities.filter(
@@ -64,7 +64,7 @@ const validateIdentityDocument = (
 };
 
 /**
- * Extracts the AetherMailer identity document from an instance certificate. Throws
+ * Extracts the Aether Mailer identity document from an instance certificate. Throws
  * when the certificate does not carry a valid document.
  */
 export const parseIdentityDocument = (
@@ -78,7 +78,7 @@ export const parseIdentityDocument = (
 
 	if (!extension || typeof extension.value !== "string") {
 		throw new Error(
-			"The certificate has no AetherMailer instance identity extension",
+			"The certificate has no Aether Mailer instance identity extension",
 		);
 	}
 
@@ -87,7 +87,7 @@ export const parseIdentityDocument = (
 		parsed = JSON.parse(extension.value);
 	} catch {
 		throw new Error(
-			"The AetherMailer instance identity extension is not valid JSON",
+			"The Aether Mailer instance identity extension is not valid JSON",
 		);
 	}
 
@@ -102,7 +102,7 @@ export const parseIdentityDocumentJson = (
 	try {
 		parsed = JSON.parse(raw);
 	} catch {
-		throw new Error("The AetherMailer instance identity document is not valid JSON");
+		throw new Error("The Aether Mailer instance identity document is not valid JSON");
 	}
 	return validateIdentityDocument(parsed);
 };

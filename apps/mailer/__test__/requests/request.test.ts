@@ -78,15 +78,15 @@ describe("processLogs", () => {
 	});
 
 	it("should filter out AetherMailer dashboard requests", () => {
-		const aether-mailerDashboardEntry = `{"ClientAddr":"172.71.187.131:9485","ClientHost":"172.71.187.131","ClientPort":"9485","ClientUsername":"-","DownstreamContentSize":14550,"DownstreamStatus":200,"Duration":57681682,"OriginContentSize":14550,"OriginDuration":57612242,"OriginStatus":200,"Overhead":69440,"RequestAddr":"hostinger.aether-mailer.com","RequestContentSize":0,"RequestCount":20142,"RequestHost":"hostinger.aether-mailer.com","RequestMethod":"GET","RequestPath":"/_next/data/cb_zzI4Rp9G7Q7djrFKh0/en/dashboard/traefik.json","RequestPort":"-","RequestProtocol":"HTTP/2.0","RequestScheme":"https","RetryAttempts":0,"RouterName":"aether-mailer-router-app-secure@file","ServiceAddr":"aether-mailer:3000","ServiceName":"aether-mailer-service-app@file","ServiceURL":"http://aether-mailer:3000","StartLocal":"2025-12-10T05:10:41.957755949Z","StartUTC":"2025-12-10T05:10:41.957755949Z","TLSCipher":"TLS_AES_128_GCM_SHA256","TLSVersion":"1.3","entryPointName":"websecure","level":"info","msg":"","time":"2025-12-10T05:10:42Z"}`;
+		const aetherMailerDashboardEntry = `{"ClientAddr":"172.71.187.131:9485","ClientHost":"172.71.187.131","ClientPort":"9485","ClientUsername":"-","DownstreamContentSize":14550,"DownstreamStatus":200,"Duration":57681682,"OriginContentSize":14550,"OriginDuration":57612242,"OriginStatus":200,"Overhead":69440,"RequestAddr":"hostinger.aether-mailer.com","RequestContentSize":0,"RequestCount":20142,"RequestHost":"hostinger.aether-mailer.com","RequestMethod":"GET","RequestPath":"/_next/data/cb_zzI4Rp9G7Q7djrFKh0/en/dashboard/traefik.json","RequestPort":"-","RequestProtocol":"HTTP/2.0","RequestScheme":"https","RetryAttempts":0,"RouterName":"aether-mailer-router-app-secure@file","ServiceAddr":"aether-mailer:3000","ServiceName":"aether-mailer-service-app@file","ServiceURL":"http://aether-mailer:3000","StartLocal":"2025-12-10T05:10:41.957755949Z","StartUTC":"2025-12-10T05:10:41.957755949Z","TLSCipher":"TLS_AES_128_GCM_SHA256","TLSVersion":"1.3","entryPointName":"websecure","level":"info","msg":"","time":"2025-12-10T05:10:42Z"}`;
 
 		// Test with only AetherMailer dashboard entry - should be filtered out
-		const resultOnlyAetherMailer = parseRawConfig(aether-mailerDashboardEntry);
+		const resultOnlyAetherMailer = parseRawConfig(aetherMailerDashboardEntry);
 		expect(resultOnlyAetherMailer.data).toHaveLength(0);
 		expect(resultOnlyAetherMailer.totalCount).toBe(0);
 
 		// Test with mixed entries - AetherMailer should be filtered, others should remain
-		const mixedEntries = `${aether-mailerDashboardEntry}\n${sampleLogEntry}`;
+		const mixedEntries = `${aetherMailerDashboardEntry}\n${sampleLogEntry}`;
 		const resultMixed = parseRawConfig(mixedEntries);
 		expect(resultMixed.data).toHaveLength(1);
 		expect(resultMixed.totalCount).toBe(1);

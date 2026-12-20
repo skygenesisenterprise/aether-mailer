@@ -39,7 +39,7 @@ interface Props {
 const serviceSchema = z.object({
 	serviceName: z.string(),
 	networkIds: z.array(z.string()),
-	detachaether-mailerNetwork: z.boolean(),
+	detachAetherMailerNetwork: z.boolean(),
 });
 
 const formSchema = z.object({
@@ -95,7 +95,7 @@ export const AssignComposeNetworks = ({ composeId }: Props) => {
 				return {
 					serviceName,
 					networkIds: config?.networkIds ?? [],
-					detachaether-mailerNetwork: config?.detachaether-mailerNetwork ?? false,
+					detachAetherMailerNetwork: config?.detachAetherMailerNetwork ?? false,
 				};
 			}),
 		});
@@ -109,7 +109,7 @@ export const AssignComposeNetworks = ({ composeId }: Props) => {
 	const onSubmit = async (values: FormValues) => {
 		try {
 			const serviceNetworks = values.services.filter(
-				(s) => s.networkIds.length > 0 || s.detachaether-mailerNetwork,
+				(s) => s.networkIds.length > 0 || s.detachAetherMailerNetwork,
 			);
 			await mutateAsync({
 				composeId,
@@ -224,7 +224,7 @@ const ServiceRow = ({
 		<div className="flex flex-col gap-3 rounded-lg border p-4">
 			<FormField
 				control={control}
-				name={`services.${index}.detachaether-mailerNetwork`}
+				name={`services.${index}.detachAetherMailerNetwork`}
 				render={({ field }) => (
 					<FormItem className="flex flex-row items-center justify-between gap-3 space-y-0">
 						<span className="text-sm font-medium">{service}</span>

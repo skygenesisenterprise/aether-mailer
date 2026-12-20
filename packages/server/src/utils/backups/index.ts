@@ -1,3 +1,4 @@
+import { reconcileCertificates } from "../../services/native-acme";
 import { CLEANUP_CRON_JOB } from "@aether-mailer/server/constants";
 import { member } from "@aether-mailer/server/db/schema";
 import type { BackupSchedule } from "@aether-mailer/server/services/backup";
@@ -21,6 +22,7 @@ export const initCronJobs = async (options?: { scheduleJobs?: boolean }) => {
 	const webServerSettings = await getWebServerSettings();
 
 	if (scheduleJobs) {
+  scheduleJob("native-acme","* * * * *",()=>reconcileCertificates().catch(()=>console.error("Native ACME reconciliation failed")));
 		const admin = await db.query.member.findFirst({
 			where: eq(member.role, "owner"),
 			with: {

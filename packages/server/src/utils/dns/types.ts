@@ -33,6 +33,9 @@ export interface DnsRecord {
 }
 
 export interface DnsClient<C extends DnsProviderConfig = DnsProviderConfig> {
+	/** Append a distinct TXT value. Never emulate this with an RRset upsert. */
+	appendTxt?(config: C, zoneId: string, name: string, value: string): Promise<string>;
+	removeTxtValue?(config:C,zoneId:string,name:string,value:string):Promise<void>;
 	listZones(config: C): Promise<DnsZone[]>;
 	listRecords(config: C, zoneId: string): Promise<DnsRecord[]>;
 	upsertRecord(config: C, record: DnsRecordInput): Promise<{ id: string }>;
@@ -48,7 +51,7 @@ export interface DnsClient<C extends DnsProviderConfig = DnsProviderConfig> {
 
 /**
  * Providers fall into three categories. The UI groups providers by them and
- * the rest of AetherMailer never has to know which concrete product sits behind an
+ * the rest of Aether Mailer never has to know which concrete product sits behind an
  * adapter.
  */
 export type DnsProviderCategory = "managed" | "self-hosted" | "internal";
@@ -113,7 +116,7 @@ export const dnsProviderCategory: Record<
 	DnsProviderConfig["providerType"],
 	DnsProviderCategory
 > = {
-	aether-mailer: "managed",
+	cloudflare: "managed",
 	route53: "managed",
 	porkbun: "managed",
 	infomaniak: "managed",

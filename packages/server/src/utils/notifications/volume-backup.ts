@@ -41,7 +41,8 @@ export const sendVolumeBackupNotifications = async ({
 		| "mariadb"
 		| "redis"
 		| "compose"
-		| "libsql";
+		| "libsql"
+		| "game-server";
 	type: "error" | "success";
 	organizationId: string;
 	errorMessage?: string;
@@ -59,7 +60,7 @@ export const sendVolumeBackupNotifications = async ({
 		),
 		with: {
 			email: true,
-			aether-mailer: true,
+			discord: true,
 			telegram: true,
 			slack: true,
 			resend: true,
@@ -77,7 +78,7 @@ export const sendVolumeBackupNotifications = async ({
 		const {
 			email,
 			resend,
-			aether-mailer,
+			discord,
 			telegram,
 			slack,
 			gotify,
@@ -112,11 +113,11 @@ export const sendVolumeBackupNotifications = async ({
 				}
 			}
 
-			if (aether-mailer) {
+			if (discord) {
 				const decorate = (decoration: string, text: string) =>
-					`${aether-mailer.decoration ? decoration : ""} ${text}`.trim();
+					`${discord.decoration ? decoration : ""} ${text}`.trim();
 
-				await sendDiscordNotification(aether-mailer, {
+				await sendDiscordNotification(discord, {
 					title:
 						type === "success"
 							? decorate(">", "`✅` Volume Backup Successful")
@@ -180,7 +181,7 @@ export const sendVolumeBackupNotifications = async ({
 					],
 					timestamp: date.toISOString(),
 					footer: {
-						text: "AetherMailer Volume Backup Notification",
+						text: "Aether Mailer Volume Backup Notification",
 					},
 				});
 			}
@@ -321,7 +322,7 @@ export const sendVolumeBackupNotifications = async ({
 				await sendMattermostNotification(mattermost, {
 					text: `**${statusEmoji} Volume Backup ${typeStatus}**\n\n**Project:** ${projectName}\n**Application:** ${applicationName}\n**Volume Name:** ${volumeName}\n**Service Type:** ${serviceType}${sizeInfo}\n**Date:** ${format(date, "PP")}\n**Time:** ${format(date, "pp")}${errorMsg}`,
 					channel: mattermost.channel,
-					username: mattermost.username || "AetherMailer",
+					username: mattermost.username || "Aether Mailer",
 				});
 			}
 

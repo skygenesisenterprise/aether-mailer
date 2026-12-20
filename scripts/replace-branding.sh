@@ -60,8 +60,8 @@ replace_in_files "aether-mailer" "aether-mailer"
 
 # Replace aether-mailer with aether-mailer
 replace_in_files "aether-mailer" "aether-mailer"
-replace_in_files "Notploy" "AetherMailer"
-replace_in_files "NOTPLOY" "AETHER_MAILER"
+replace_in_files "Aether Mailer" "AetherMailer"
+replace_in_files "AETHER_MAILER" "AETHER_MAILER"
 
 # Replace discord references (but be careful with URLs)
 # We'll handle URLs separately
